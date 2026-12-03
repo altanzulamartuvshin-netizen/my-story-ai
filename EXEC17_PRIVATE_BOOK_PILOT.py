@@ -17,9 +17,11 @@ REVIEW = DATA / 'exec17-review'
 STYLE_KEYS = ['styleA','styleB','styleC']
 PREVIEW_KEYS = ['master','angle','cover','page01']
 PAGE_KEYS = ['cover'] + [f'page{x:02d}' for x in range(1,10)]
-MIN_NEURONS = {'styles':2000,'preview':1600,'repair-page':1000,'build':1000}
-BEFORE = {'styles':1,'preview':4,'repair-page':8,'build':8}
-AFTER = {'styles':4,'preview':8,'repair-page':9,'build':16}
+MIN_NEURONS = {'styles':2000,'preview':1600,'repair-page':1000,'repair-cover':1600,'build':1600}
+BEFORE = {'styles':1,'preview':4,'repair-page':8,'repair-cover':9,'build':10}
+AFTER = {'styles':4,'preview':8,'repair-page':9,'repair-cover':10,'build':18}
+REPAIRED_PAGE_SHA = 'c6ca763868faaa0f8089194ecd3f2dd1f014450e6611a88510fcbcc7ad60b63f'
+REPAIRED_PREVIEW_DIGEST = 'aa8745bf4159c3847bb475eb82bda5dc3c50326a0644258adaa07f78f4de6883'
 FAILED_PREVIEW_DIGEST = '94c550395bf5a5f34bc3618de981be3925f053f7e22596087e280e9c2a6b3153'
 SCENE_FIX_POLICY = 'EXEC17_SINGLE_MASTER_SCENE_V1'
 
@@ -93,7 +95,7 @@ def preflight(a):
     for key in ('GEMINI_API_KEY','GROQ_API_KEY','OPENAI_API_KEY','STORY_QWEN_MODEL_DIR','STORY_FLUX_MODEL_DIR'):
         os.environ.pop(key,None)
     os.environ.update(STORY_DATA_DIR=str(DATA),STORY_ENABLE_AI='1' if live else '0',
-        STORY_FREE_PLANS_CONFIRMED='1' if live else '0',STORY_IMAGE_LIMIT='16',STORY_TEXT_LIMIT='1',
+        STORY_FREE_PLANS_CONFIRMED='1' if live else '0',STORY_IMAGE_LIMIT='18',STORY_TEXT_LIMIT='1',
         STORY_PAYMENT_SANDBOX='0',STORY_PREVIEW='0',STORY_PREVIEW_ADMIN_PASSWORD='',STORY_BANK_INSTRUCTIONS='',
         STORY_PRIVATE_PHOTO_STORAGE_CONFIRMED='0',STORY_LOCAL_CHILD_PHOTO_RIGHTS_CONFIRMED='0',
         STORY_CLOUD_PRIVACY_REVIEWED='0',STORY_BIND='127.0.0.1')
@@ -147,7 +149,7 @@ def saved():
         if c.execute("SELECT 1 FROM jobs WHERE state IN ('QUEUED','RUNNING')").fetchone():
             raise ValueError('Active or interrupted job; reconcile first.')
     ledger=collect(DATA)
-    if ledger['attempts'].get('text')!=1 or not 1<=ledger['attempts'].get('image',0)<=16:
+    if ledger['attempts'].get('text')!=1 or not 1<=ledger['attempts'].get('image',0)<=18:
         raise ValueError('Provider ledger mismatch.')
     return u,ch,d,plans,dict(link) if link else None,ledger
 
@@ -239,6 +241,46 @@ def repair_page(u,r,o):
             c.execute('UPDATE orders SET state=? WHERE id=?',(o['state'],r['id']))
     return o
 
+def repair_cover(u,r,o):
+    import engine,studio,studio_pipeline as pipe
+    if (not o or o['state']!='PREVIEW_READY' or o.get('style_lock',{}).get('id')!='C'
+        or o.get('scene_repair',{}).get('status')!='CANDIDATE_READY'
+        or o.get('cover_repair') or o.get('approval') is not None or o['revision']!=2
+        or r['payment_state']!='UNPAID' or preview_digest(o)!=REPAIRED_PREVIEW_DIGEST):
+        raise ValueError('Exact repaired page preview required; no request sent.')
+    for key in STYLE_KEYS+PREVIEW_KEYS:pipe.validated_asset(o,key)
+    if sha(pipe.validated_asset(o,'page01'))!=REPAIRED_PAGE_SHA:
+        raise ValueError('Reviewed page hash mismatch.')
+    if not sys.stdin.isatty() or input('After visually reviewing the repaired page, type APPROVE-PAGE01: ')!='APPROVE-PAGE01':
+        raise ValueError('Explicit page review required.')
+    engine.capacity(o,9)
+    master=pipe.validated_asset(o,'master')
+    previous=pipe.validated_asset(o,'cover')
+    old=dict(o['assets']['cover'])
+    prompt=pipe.single_master_prompt(o,o['plan']['cover_scene'],cover=True)
+    reserve_stage('repair-cover')
+    o['cover_repair']={'policy':SCENE_FIX_POLICY,'status':'RESERVED_UNKNOWN','prior_cover':old,
+        'reviewed_page01_sha256':REPAIRED_PAGE_SHA,'page01_review':'OPERATOR_ATTESTED',
+        'master_sha256':sha(master),'prompt_sha256':hashlib.sha256(prompt.encode()).hexdigest(),
+        'visual_review':'REQUIRED'}
+    o['assets'].pop('cover');o['revision']=3;o['state']='PREPARING';engine.save(o)
+    try:
+        provider=pipe.provider(o)
+        new=pipe.produce(o,'cover',provider,[master],prompt)
+        if sha(previous)!=old['sha256'] or sha(new)==old['sha256'] or sha(master)!=o['cover_repair']['master_sha256']:
+            raise ValueError('Repair image mismatch or preserved source changed.')
+        o['cover_repair'].update(status='CANDIDATE_READY',new_cover_sha256=sha(new),
+            transport=getattr(provider,'last_request_meta',{}))
+        o['scene_reference_policy']=SCENE_FIX_POLICY
+        o['scene_repair']['cover_still_rejected']=False
+        o['state']='PREVIEW_READY';engine.save(o)
+    except Exception:
+        o['cover_repair']['status']='STOPPED_NO_RETRY';o['state']='PREVIEW_FAILED';engine.save(o)
+        raise
+    finally:
+        with studio.db() as c:c.execute('UPDATE orders SET state=? WHERE id=?',(o['state'],r['id']))
+    return o
+
 def reserve_stage(stage):
     REVIEW.mkdir(mode=0o700,parents=True,exist_ok=True)
     with (REVIEW/(stage+'.attempt')).open('x',encoding='utf8') as f:
@@ -269,6 +311,11 @@ def result(o,ledger):
                     raise ValueError('Original failed image no longer matches.')
                 v['original_page']=str(old_path.relative_to(ROOT))
                 v['build_gate']='BLOCKED_PENDING_SCENE_REVIEW_AND_COVER_REPAIR'
+        if o.get('cover_repair'):
+            v['cover_repair']=o['cover_repair']
+            if o['cover_repair']['status']=='CANDIDATE_READY':
+                v['corrected_cover']=str(engine.asset(o,'cover').relative_to(ROOT))
+                v['build_gate']='COVER_AND_PREVIEW_OPERATOR_REVIEW_REQUIRED' if o['state']=='PREVIEW_READY' else 'BOOK_VISUAL_REVIEW_REQUIRED'
         if o['state']=='STYLE_PREVIEW':
             v['style_sheet']=sheet(o,STYLE_KEYS,'styles.jpg')
         elif o['state']=='PREVIEW_READY':
@@ -311,7 +358,9 @@ def run(a):
         if a.stage=='status':
             result(o,ledger);return
         if a.stage=='build':
-            raise ValueError('Known scene quality failure: build blocked until repaired preview and reviewed scene policy are integrated.')
+            import studio_pipeline as pipe
+            if not o or not pipe.single_master_scene(o):
+                raise ValueError('Repaired cover and single-master policy required before building.')
         if not config.ready('FREE_CF_BOOK') or ledger['cloud_stop']:
             raise ValueError('Live provider unavailable or stopped.')
         engine.check_cloud_stop()
@@ -346,6 +395,9 @@ def run(a):
         elif a.stage=='repair-page':
             if not o or not r:raise ValueError('Existing pilot order missing.')
             i=r['id'];repair_page(u,r,o);expect='PREVIEW_READY'
+        elif a.stage=='repair-cover':
+            if not o or not r:raise ValueError('Existing pilot order missing.')
+            i=r['id'];repair_cover(u,r,o);expect='PREVIEW_READY'
         else:
             if not o or o['state']!='PREVIEW_READY' or a.preview_digest!=preview_digest(o):
                 raise ValueError('Review current preview and supply exact preview digest.')
@@ -365,7 +417,7 @@ def run(a):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('stage',choices=['inspect','review-story','status','styles','preview','repair-page','build'])
+    p.add_argument('stage',choices=['inspect','review-story','status','styles','preview','repair-page','repair-cover','build'])
     p.add_argument('--idea',type=int,choices=[1,2,3]);p.add_argument('--style',choices=['A','B','C'])
     p.add_argument('--editorial-digest');p.add_argument('--preview-digest');p.add_argument('--confirmed-zero-cost',action='store_true')
     p.add_argument('--confirmed-free-ai-quota',action='store_true');p.add_argument('--remaining-neurons',type=int)
