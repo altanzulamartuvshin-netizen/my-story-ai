@@ -21,6 +21,59 @@ MIN_NEURONS = {'styles':2000,'preview':1600,'build':1000}
 BEFORE = {'styles':1,'preview':4,'build':8}
 AFTER = {'styles':4,'preview':8,'build':16}
 
+# This is a separately authored editorial adaptation of saved idea 1, not raw AI output.
+# The original READY draft and its receipt are never rewritten.
+EDITORIAL_PLAN = {
+  "title": "Туяа ба нарны зураг",
+  "cover_scene": "A fictional preschool child proudly holds a bright sun drawing at a small table; a kind adult sits beside the child; cozy room, no letters.",
+  "pages": [
+    {
+      "text": "Туяа өнөөдөр нарны зураг зурахаар суулаа.",
+      "scene": "A fictional preschool child begins drawing a round bright sun with crayons at a small table; a calm adult sits nearby."
+    },
+    {
+      "text": "Туяа нарыг дугуй зурсан ч цацрагийг нь яаж зурахаа мэдсэнгүй.",
+      "scene": "The child pauses, puzzled by a round sun without rays on the paper; the adult waits nearby."
+    },
+    {
+      "text": "Туяа дэргэд нь суусан ээж рүүгээ харлаа.",
+      "scene": "The child looks up at the mother and points to the unfinished sun; the mother listens calmly."
+    },
+    {
+      "text": "«Ээж ээ, надад туслаач» гэж Туяа хэллээ.",
+      "scene": "The child politely asks the mother for help while pointing at the drawing."
+    },
+    {
+      "text": "Ээж нь «Мэдээж. Хамтдаа зуръя» гээд инээмсэглэв.",
+      "scene": "The mother smiles and demonstrates a single ray on a separate sheet of paper."
+    },
+    {
+      "text": "Туяа ээжийнхээ зааснаар нарны цацрагийг зурж эхэллээ.",
+      "scene": "The child draws several yellow rays independently while the mother encourages nearby."
+    },
+    {
+      "text": "Удалгүй шар нар цаасан дээр гэрэлтэн мандлаа. Туяа баярлав.",
+      "scene": "The child holds up the completed bright sun drawing with a proud smile."
+    },
+    {
+      "text": "«Баярлалаа, ээж ээ!» гээд Туяа ээжийгээ тэвэрлээ.",
+      "scene": "The child thanks and hugs the mother warmly beside the drawing table."
+    },
+    {
+      "text": "Туяа зургаа гэрийнхэндээ үзүүлэв. Хэцүү санагдвал тусламж хүсэж болдгийг тэр мэдлээ.",
+      "scene": "The child shows the completed sun drawing to smiling family members in a cozy living room."
+    }
+  ]
+}
+
+def editorial_plan():
+    import engine
+    return engine.validate_plan(EDITORIAL_PLAN)
+
+def editorial_digest():
+    import live_drafts
+    return live_drafts.digest(editorial_plan())
+
 def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
@@ -103,6 +156,9 @@ def order(u,oid):
         raise ValueError('Expected a fictional description-only book.')
     if r['payment_state'] not in ('UNPAID','PILOT_AUTHORIZED'):
         raise ValueError('Unexpected payment state.')
+    if (o.get('story_origin')!='AI_DRAFT_EDITED' or o.get('editorial_review',{}).get('original_draft_sha256')!=DRAFT_SHA
+        or o.get('editorial_review',{}).get('edited_plan_sha256')!=editorial_digest() or o.get('plan')!=editorial_plan()):
+        raise ValueError('Approved editorial adaptation missing or changed; no generation.')
     return r,o
 
 def sheet(o,keys,name):
@@ -145,7 +201,8 @@ def result(o,ledger):
     v={'stage':'EXEC17','state':o['state'] if o else 'NOT_CREATED','ledger':ledger['attempts'],
        'cloud_stop':ledger['cloud_stop'],'production':'NO_GO'}
     if o:
-        v.update(title=o['plan']['title'],style=o.get('style_lock',{}).get('id'),assets=sorted(o['assets']))
+        v.update(title=o['plan']['title'],style=o.get('style_lock',{}).get('id'),assets=sorted(o['assets']),
+                 story_origin=o['story_origin'],editorial_review=o['editorial_review'])
         if o['state']=='STYLE_PREVIEW':
             v['style_sheet']=sheet(o,STYLE_KEYS,'styles.jpg')
         elif o['state']=='PREVIEW_READY':
@@ -168,6 +225,13 @@ def run(a):
     with exclusive(DATA):
         u,ch,d,plans,link,ledger=saved()
         r,o=order(u,link['order_id']) if link else (None,None)
+        if a.stage=='review-story':
+            if link: raise ValueError('An order already exists; inspect status.')
+            emit({'stage':'EDITORIAL_REVIEW_REQUIRED','original_ai_quality':'FAIL_LANGUAGE_AND_PLOT_DIVERSITY',
+                'source_idea':1,'original_draft_sha256':DRAFT_SHA,'story_origin':'AI_DRAFT_EDITED',
+                'fictional_alias':'Туяа','edited_plan_sha256':editorial_digest(),'plan':editorial_plan(),
+                'ledger':ledger['attempts'],'new_api_calls':0,'production':'NO_GO'})
+            return
         if a.stage=='inspect':
             REVIEW.mkdir(mode=0o700,parents=True,exist_ok=True)
             with Image.open(DATA/'generated-image.bin') as im:
@@ -186,13 +250,26 @@ def run(a):
         if ledger['attempts'].get('image')!=BEFORE[a.stage]:
             raise ValueError('Unexpected image attempts; inspect status and do not reset the ledger.')
         if a.stage=='styles':
-            if link or a.idea not in (1,2,3):
-                raise ValueError('Choose one reviewed saved idea; no existing order allowed.')
+            if link or a.idea!=1 or a.editorial_digest!=editorial_digest():
+                raise ValueError('Original AI language review failed. Review edited idea 1 and supply its exact digest.')
+            if not sys.stdin.isatty() or input('After reading the corrected story, type APPROVE-STORY: ')!='APPROVE-STORY':
+                raise ValueError('Explicit editorial approval required.')
             reserve_stage('styles')
             v=studio.order_add(u,{'child_id':ch['id'],'topic_id':d['topic_id'],'interest':d['interest'],
                 'draft_id':d['id'],'idea':a.idea-1,'mode':'FREE_CF_BOOK','idempotency':'exec17-synthetic-book-v1',
                 'external_consent':True,'confirm_api_calls':True})
-            i=v['id'];job(u,i,'styles');expect='STYLE_PREVIEW'
+            i=v['id']
+            sr=studio.get_order(u,i); rec=engine.load(i,sr['engine_token'])
+            if rec['state']!='PHOTO_UPLOADED' or rec.get('assets') or rec['mode']!='FREE_CF_BOOK' or rec.get('synthetic_only') is not True:
+                raise ValueError('Unexpected order state; no generation.')
+            original_plan_sha=live_drafts.digest(rec['plan'])
+            rec['plan']=editorial_plan();rec['title']=rec['plan']['title'];rec['story_origin']='AI_DRAFT_EDITED'
+            rec['editorial_review']={'source_idea':1,'original_draft_sha256':DRAFT_SHA,'original_localized_plan_sha256':original_plan_sha,
+                'edited_plan_sha256':editorial_digest(),'approval':'OPERATOR_ATTESTED','editorial_source':'assistant-authored adaptation; not Cloudflare raw output',
+                'fictional_alias':'Туяа'}
+            engine.save(rec)
+            order(u,i)
+            job(u,i,'styles');expect='STYLE_PREVIEW'
         elif a.stage=='preview':
             if not o or o['state']!='STYLE_PREVIEW' or a.style not in ('A','B','C'):
                 raise ValueError('Review the style sheet and choose A/B/C first.')
@@ -217,9 +294,9 @@ def run(a):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('stage',choices=['inspect','status','styles','preview','build'])
+    p.add_argument('stage',choices=['inspect','review-story','status','styles','preview','build'])
     p.add_argument('--idea',type=int,choices=[1,2,3]);p.add_argument('--style',choices=['A','B','C'])
-    p.add_argument('--preview-digest');p.add_argument('--confirmed-zero-cost',action='store_true')
+    p.add_argument('--editorial-digest');p.add_argument('--preview-digest');p.add_argument('--confirmed-zero-cost',action='store_true')
     p.add_argument('--confirmed-free-ai-quota',action='store_true');p.add_argument('--remaining-neurons',type=int)
     a=p.parse_args()
     try:
