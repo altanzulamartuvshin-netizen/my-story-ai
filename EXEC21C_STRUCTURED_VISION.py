@@ -224,9 +224,43 @@ def gate_report(a):
     report['status']='PREFLIGHT_BLOCKED' if blockers else 'PREFLIGHT_READY'
     return report
 
+AUTH_REJECTED_RUN=RUN
+
+def auth_rejected_receipt():
+    """Recognize only the exact completed 401 with no completed image judgments."""
+    base=AUTH_REJECTED_RUN
+    need(base.is_dir() and base.resolve()==base,'unsafe original run')
+    paths=sorted(base.glob('call-*.json'))
+    need(len(paths)==1 and paths[0].name=='call-01.json','unexpected reservations')
+    need(not any((base/(c[0]+'.json')).exists() for c in CASES),'completed observations exist')
+    raw=safe_read(paths[0]);row=json.loads(raw)
+    expected={'case':'E01','phase':'locate','state':'COMPLETE','http_status':401,
+              'outcome':'HTTP_ERROR','body_sha256':'72daaf6117191255b9f2a0424a43b55a6d59a69c2cf0aa0c7ff25fd1e4f1cea9',
+              'request_id':'a64345509e344461-BOM','provider_error_codes':[10000]}
+    need(all(row.get(k)==v for k,v in expected.items()) and row.get('usage')=={},'not the known auth rejection')
+    return {'previous_auth_receipt_sha256':sha(raw),'previous_http_status':401,
+            'previous_inference_usage':'UNREPORTED','previous_reservation_retained':True}
+
+def verify_auth(account,token):
+    """Read model metadata only; no inference, no response body or token displayed."""
+    import requests
+    try:
+        r=requests.get('https://api.cloudflare.com/client/v4/accounts/'+account+'/ai/models/schema',
+            params={'model':MODEL},headers={'Authorization':'Bearer '+token},
+            timeout=(15,30),allow_redirects=False)
+        if r.status_code!=200:return {'status':'AUTH_METADATA_REJECTED','http_status':r.status_code,'new_vision_calls':0}
+        obj=r.json()
+        if not isinstance(obj,dict) or obj.get('success') is not True or not isinstance(obj.get('result'),dict):
+            return {'status':'AUTH_METADATA_UNVERIFIED','http_status':200,'new_vision_calls':0}
+        return {'status':'AUTH_METADATA_PASS','http_status':200,'new_vision_calls':0,
+                'inference_permission':'NOT_PROVEN_BY_METADATA'}
+    except Exception:
+        return {'status':'AUTH_METADATA_UNVERIFIED','new_vision_calls':0}
+
 def main():
+    global RUN
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('stage',choices=('self-test','inspect','diagnose','calibrate','status'))
+    p.add_argument('stage',choices=('self-test','inspect','diagnose','calibrate','status','resume-auth','status-auth'))
     p.add_argument('--remaining-neurons',type=int)
     p.add_argument('--confirmed-zero-cost',action='store_true')
     p.add_argument('--confirmed-free-ai-quota',action='store_true')
@@ -234,7 +268,12 @@ def main():
     a=p.parse_args()
     if a.stage=='self-test':self_test();return
     os.umask(0o077)
-    if a.stage=='status':emit(status());return
+    auth_recovery=a.stage in ('resume-auth','status-auth')
+    recovery_evidence=None
+    if auth_recovery:
+        recovery_evidence=auth_rejected_receipt()
+        RUN=AUTH_REJECTED_RUN/'auth-recovery'
+    if a.stage in ('status','status-auth'):emit(status());return
     if a.stage=='diagnose':
         emit(gate_report(a));return
     previous=prior();images=focused.verified_images()
@@ -250,6 +289,7 @@ def main():
          'confirm current free quota and free runtime; retain unknown prior spend')
     need(not RUN.exists(),'run already exists; use status; no retry')
     kill_switch(DATA);kill_switch(focused.RUN);kill_switch(diagnostic.RUN)
+    if auth_recovery:kill_switch(AUTH_REJECTED_RUN)
     account=os.getenv('CLOUDFLARE_ACCOUNT_ID') or input('Cloudflare Account ID: ').strip()
     token=os.getenv('CLOUDFLARE_API_TOKEN')
     if not token:
@@ -261,15 +301,19 @@ def main():
         emit({'status':'PREFLIGHT_BLOCKED','blockers':['ACCOUNT_FORMAT_INVALID'],'new_api_calls':0});return
     if not token or any(c.isspace() for c in token):
         emit({'status':'PREFLIGHT_BLOCKED','blockers':['TOKEN_FORMAT_INVALID'],'new_api_calls':0});return
+    if auth_recovery:
+        auth=verify_auth(account,token);emit(auth)
+        if auth['status']!='AUTH_METADATA_PASS':return
     observer=Observer(account,token,a.remaining_neurons)
     need(sys.stdin.isatty() and input('New schema-based evaluation, max ten vision calls. Preserve prior unknown spend. Type APPROVE-STRUCTURED-VISION: ')=='APPROVE-STRUCTURED-VISION','approval required')
     from instance_lock import exclusive
     from provider_usage import collect
     with exclusive(DATA):
         need(prior()==previous,'prior evidence changed')
+        if auth_recovery:need(auth_rejected_receipt()==recovery_evidence,'original auth receipt changed')
         baseline=collect(DATA);need(baseline['attempts']=={'image':21,'text':1} and not baseline['cloud_stop'],'unexpected legacy ledger')
         RUN.mkdir(mode=0o700,exist_ok=False);need(RUN.resolve()==RUN,'unsafe run folder')
-        _save(RUN/'run.json',{'stage':'EXEC21C','prior':previous,'confirmed_remaining':a.remaining_neurons,'max_calls':CAP,'production':'NO_GO'})
+        _save(RUN/'run.json',{'stage':'EXEC21C','prior':previous,'confirmed_remaining':a.remaining_neurons,'max_calls':CAP,'production':'NO_GO','auth_recovery':recovery_evidence})
         for cid,key,kind,expected in CASES:
             current=collect(DATA);need(current['attempts']==baseline['attempts'] and not current['cloud_stop'],'legacy ledger changed')
             o,b=observer.observe(cid,kind,images[key])
@@ -278,7 +322,7 @@ def main():
                  'crop_box':b,'observation':o}
             _save(RUN/(cid+'.json'),row);print(cid+': '+actual+' expected_match='+str(row['matched']),flush=True)
         need(collect(DATA)['attempts']==baseline['attempts'],'legacy ledger changed')
-        result=status();_save(RUN/'report.json',result);emit(result)
+        result=status();result['auth_recovery']=recovery_evidence;_save(RUN/'report.json',result);emit(result)
 if __name__=='__main__':
     try:main()
     except Exception as exc:
