@@ -29,6 +29,34 @@ class StudioFixtureProvider:
         from fixture_visual import art
         return art(prompt,STYLES)
 
+def single_master_scene(o):
+    """Explicit opt-in for the isolated, description-only EXEC17 synthetic pilot."""
+    policy=o.get('scene_reference_policy')
+    if policy is None:return False
+    if (policy!='EXEC17_SINGLE_MASTER_SCENE_V1' or o.get('mode')!='FREE_CF_BOOK'
+        or o.get('synthetic_only') is not True or o.get('strict_character')
+        or o.get('story_origin')!='AI_DRAFT_EDITED'
+        or o.get('scene_repair',{}).get('status')!='CANDIDATE_READY'
+        or o.get('cover_repair',{}).get('status')!='CANDIDATE_READY'):
+        raise ValueError('Unknown or incomplete single-master scene policy')
+    return True
+
+def single_master_prompt(o,scene,*,cover=False):
+    desc,_=locked_style(o)
+    action=('Make the completed round yellow sun with rays clearly visible ON THE PAPER held toward the viewer; '
+            'child and mother seated at the small wooden table, warm book-cover composition. '
+            'Leave a little breathing room; no written title or lettering. ') if cover else ''
+    return (
+        'Create ONE NEW complete storybook illustration, not a portrait or a reference sheet. '
+        'SCENE AND ACTION FIRST: '+scene+' '+action+
+        'Use the single supplied master image ONLY as the fictional child identity and outfit reference: '
+        'same curly brown hair, rounded face, apparent preschool age, teal/green coat, mustard scarf, trousers and shoes. '
+        'When the mother appears, show the same kind adult with brown hair tied back, beige knit sweater and dark trousers. '
+        'Change pose, gaze, expression, camera, composition and environment to match THIS scene. '
+        'Keep the cozy indoor setting, small wooden drawing table and bright yellow sun drawing on paper when called for. '
+        'Do not copy the standing reference pose, its plain backdrop or floating sun. '
+        'One continuous illustration, no split screen, collage, diptych, duplicate child, text, labels or logos. '+desc)
+
 def provider(o):
     return StudioFixtureProvider() if o['mode']=='DEMO_FIXTURE' else engine.provider(o)
 
@@ -170,6 +198,11 @@ def build_book(i,t):
         a=o['approval']; desc,ident=locked_style(o); clause=style_clause(desc,ident); style=o['style_lock']['id']; master=validated_asset(o,'master');angle=validated_asset(o,'angle');cover=validated_asset(o,'cover');sample=validated_asset(o,'page01');choice=validated_asset(o,'style'+style)
         if a['revision']!=o['revision'] or a['master_sha256']!=engine.digest(master.read_bytes()) or a['angle_sha256']!=engine.digest(angle.read_bytes()) or a['cover_sha256']!=engine.digest(cover.read_bytes()) or a['sample_sha256']!=engine.digest(sample.read_bytes()) or a['plan_sha256']!=engine.digest(json.dumps(o['plan'],sort_keys=True,ensure_ascii=False).encode()) or o['style_lock']['sample_sha256']!=engine.digest(choice.read_bytes()):raise ValueError('Locked assets changed')
         strict=bool(o.get('strict_character'))
+        single=single_master_scene(o)
+        if single:
+            for k in ('cover','page01'):
+                if o['assets'][k].get('reference_sha256')!=[o['assets']['master']['sha256']]:
+                    raise ValueError('Single-master preview reference mismatch')
         if strict:
             strict_character.assert_lock(o,validated_asset);strict_character.source_paths(o,engine.root(o))
         missing=sum(f'page{x:02d}' not in o['assets'] for x in range(2,10))
@@ -185,8 +218,11 @@ def build_book(i,t):
             for x,scene in enumerate(o['plan']['pages'],1):
                 key=f'page{x:02d}'
                 if key not in o['assets']:
-                    refs=[master,angle];variation=f' Repair variation {o.get("repair_counts",{}).get(key,0)}'
-                    prompt=strict_character.build(o,'page',clause,scene['scene']+variation,refs) if strict else f'{clause} Same fictional child, same clothes, hair, age and toy, no text. {o.get("topic_snapshot",{}).get("visual_rule","")} Scene {x}: {scene["scene"]}.'+variation
+                    refs=[master] if single else [master,angle]
+                    variation=f' Repair variation {o.get("repair_counts",{}).get(key,0)}'
+                    if single:prompt=single_master_prompt(o,scene['scene'])
+                    elif strict:prompt=strict_character.build(o,'page',clause,scene['scene']+variation,refs)
+                    else:prompt=f'{clause} Same fictional child, same clothes, hair, age and toy, no text. {o.get("topic_snapshot",{}).get("visual_rule","")} Scene {x}: {scene["scene"]}.'+variation
                     produce(o,key,p,refs,prompt)
                 else:validated_asset(o,key)
                 o['progress']=3+x;engine.save(o)
