@@ -6,7 +6,8 @@ from http.server import ThreadingHTTPServer
 from unittest.mock import patch
 from PIL import Image, ImageDraw
 from reportlab.pdfgen import canvas
-from pypdf import PdfReader
+from pypdf import PdfReader, PdfWriter
+from pypdf.generic import FloatObject
 import character_qa, config, engine, knowledge, payments, print_pdf, ratelimit, studio
 from test_personalization05 import artificial_reference
 
@@ -140,6 +141,38 @@ class PrintMode(Base):
         self.assertGreaterEqual(r['min_effective_dpi'],300);self.assertFalse(r['printer_validated']);self.assertFalse(r['artwork_extends_into_bleed'])
         r2=print_pdf.preflight(*self.render(1024));self.assertFalse(r2['preflight_pass']);self.assertAlmostEqual(r2['min_effective_dpi'],186.2,places=1)
         self.assertTrue(any('DPI' in b for b in r2['blockers']))
+
+    def test_preflight_uses_drawn_images_on_every_page(self):
+        pdf, layout = self.render(1650)
+        self.assertTrue(print_pdf.preflight(pdf, layout)['dpi_ok'])
+        writer = PdfWriter(clone_from=str(pdf))
+
+        missing_page = writer.pages[2]
+        content = missing_page.get_contents()
+        # Leave the image in the page resources but remove its draw operation.
+        content.operations = [(args, op) for args, op in content.operations if op != b'Do']
+        missing_page.replace_contents(content)
+
+        resized_page = writer.pages[4]
+        content = resized_page.get_contents()
+        for index, (_, operator) in enumerate(content.operations):
+            if operator == b'Do':
+                operands, transform = content.operations[index-1]
+                self.assertEqual(transform, b'cm')
+                operands[0] = FloatObject(396.01)
+                break
+        else:
+            self.fail('fixture page has no illustration')
+        content.operations = list(content.operations)
+        resized_page.replace_contents(content)
+
+        modified = pdf.with_name('modified.pdf')
+        writer.write(str(modified))
+        result = print_pdf.preflight(modified, layout)
+        self.assertFalse(result['preflight_pass'])
+        self.assertAlmostEqual(result['min_effective_dpi'], 299.99)
+        self.assertTrue(any('below 300 DPI' in reason for reason in result['blockers']))
+        self.assertIn('no placed illustration on pages [3]', result['blockers'])
     def test_preflight_catches_bad_files(self):
         def out_of_safe(lay):lay['pages'][3].append({'kind':'text','bbox':(print_pdf.BLEED+5,100,200,120)})
         r=print_pdf.preflight(*self.render(1800,out_of_safe));self.assertFalse(r['safe_area_ok']);self.assertTrue(any('safe area' in b and '4' in b for b in r['blockers']))
