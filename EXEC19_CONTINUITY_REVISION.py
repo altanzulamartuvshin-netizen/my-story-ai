@@ -17,6 +17,7 @@ import EXEC18_CONTINUITY_PROOF as proof
 import EXEC17_PRIVATE_BOOK_PILOT as base
 
 PROOF_SHA='85dbc34a05d84075612cf38767393ff25496be6018a0d46fe007d6ae27abecc1'
+REJECTED_PAGE01_SHA='fdff927d688ce5933ffcdbfc467781ed2fa076ba676ba0af2212f6f45d870e14'
 ORIGINAL_ID='488e4cbfdc13a250f23516314d87fa14'
 FOLDER=base.DATA/'exec19-continuity-revision'
 PROOF_DIR=base.DATA/'exec18-continuity'
@@ -26,6 +27,17 @@ POLICY='CONTINUITY_REVISION_V1'
 SEQUENCE=('page01','page03','page04','page05','page06','page07','page08','page09','cover')
 BASE_IMAGE_ATTEMPTS=19
 MAX_IMAGE_ATTEMPTS=BASE_IMAGE_ATTEMPTS+len(SEQUENCE)
+EMOTIONS={
+    'page01':'Content and curious, relaxed eyebrows, gentle smile; mother calm and attentive.',
+    'page03':'Child looks up with curiosity and uncertainty; mother listens calmly.',
+    'page04':'Child politely asks for help, hopeful rather than distressed; mother receptive.',
+    'page05':'Child watches with interest; mother smiles gently as she demonstrates.',
+    'page06':'Child concentrates confidently with a subtle smile; mother encourages.',
+    'page07':'Child proudly smiles with joy; mother looks pleased.',
+    'page08':'Both show warm happiness and gratitude during the hug.',
+    'page09':'Child is proud and cheerful; family smiles warmly.',
+    'cover':'Both are happy and proud of the completed drawing.'}
+
 
 def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -46,11 +58,13 @@ def self_test():
     assert 'separate demonstration sheet' in prompt_for('page05')
     assert 'only a few' in prompt_for('page06')
     assert 'completed same round yellow sun' in prompt_for('cover')
+    assert set(EMOTIONS)==set(SEQUENCE)
+    assert all('CURRENT EMOTION' in prompt_for(k) for k in SEQUENCE)
     return 'PASS_CONTRACT_ONLY'
 
 def prompt_for(key):
     if key=='cover':
-        return proof.build_prompt('page07')+' Book cover illustration: the same child and mother in their unchanged room; proudly show the completed drawing to the viewer. Leave some clear space for the separately rendered title. No letters.'
+        return proof.build_prompt('page07')+' CURRENT EMOTION: '+EMOTIONS[key]+' Book cover illustration: the same child and mother in their unchanged room; proudly show the completed drawing to the viewer. Leave some clear space for the separately rendered title. No letters.'
     prompt=proof.build_prompt(key)
     if key=='page01':
         prompt=prompt.replace('NEXT story moment','EARLIER story moment')
@@ -59,7 +73,7 @@ def prompt_for(key):
         prompt+=' Mother listens, without offering a pencil, demonstrating or adding rays yet.'
     elif key=='page05':
         prompt+=' Show TWO distinct sheets side by side: the original with zero rays, and a separate demonstration sheet with exactly one short ray example.'
-    return prompt
+    return prompt+' CURRENT EMOTION: '+EMOTIONS[key]+' Change facial expression from reference to the specified current emotional state; preserve identity, not the previous expression.'
 
 def setup(a):
     os.umask(0o077)
@@ -132,8 +146,14 @@ def check_state(state,anchor,ledger):
     if sha(anchor)!=PROOF_SHA:raise ValueError('Proof image changed.')
     for k,entry in list(pages.items())[1:]:
         path=FOLDER/entry['file']
-        if path.parent!=FOLDER or sha(path)!=entry['sha256'] or entry['review'] not in ('PENDING','APPROVED','REJECTED'):
+        if path.parent!=FOLDER or path.is_symlink() or sha(path)!=entry['sha256'] or entry['review'] not in ('PENDING','APPROVED','REJECTED'):
             raise ValueError('Candidate receipt mismatch.')
+        if entry.get('origin')=='REUSED_EXEC17_PAGE01':
+            rejected=entry.get('rejected_candidate',{})
+            if (k!='page01' or entry['sha256']!=proof.EXPECTED_ANCHOR or entry['review']!='APPROVED'
+                or rejected.get('sha256')!=REJECTED_PAGE01_SHA or rejected.get('file')!='page01.jpg'
+                or rejected.get('review')!='REJECTED' or sha(FOLDER/'page01.jpg')!=REJECTED_PAGE01_SHA):
+                raise ValueError('Reused page or historical rejected candidate mismatch.')
     if ledger['attempts'].get('image')!=BASE_IMAGE_ATTEMPTS+len(keys)-1:
         raise ValueError('Attempt ledger mismatch; reconcile before continuing.')
     if state.get('reserved') is not None:
@@ -172,10 +192,38 @@ def run(a):
         if not state:raise ValueError('Review and approve the existing proof first.')
         pending=[k for k,e in state['pages'].items() if e['review']=='PENDING']
         rejected=[k for k,e in state['pages'].items() if e['review']=='REJECTED']
+        if a.stage=='reuse-page01':
+            if list(state['pages'])!=['page02','page01'] or ledger['attempts']!={'image':20,'text':1}:
+                raise ValueError('Expected exact two-page revision and 20 image attempts.')
+            entry=state['pages']['page01']
+            if (entry['file']!='page01.jpg' or entry['sha256']!=REJECTED_PAGE01_SHA
+                or entry['review'] not in ('PENDING','REJECTED') or a.digest!=proof.EXPECTED_ANCHOR):
+                raise ValueError('Exact rejected candidate and original reviewed SHA required.')
+            if not sys.stdin.isatty() or input('Reuse the reviewed EXEC17 page01 with no new AI calls? Type REUSE-PAGE01: ')!='REUSE-PAGE01':
+                raise ValueError('Explicit reuse approval required.')
+            source=pipe.validated_asset(original_order,'page01')
+            if sha(source)!=proof.EXPECTED_ANCHOR or sha(FOLDER/entry['file'])!=REJECTED_PAGE01_SHA:
+                raise ValueError('Original or rejected image changed.')
+            dest=FOLDER/'page01-reused.png'
+            if dest.is_symlink():raise ValueError('Unsafe reuse path.')
+            if not dest.exists():
+                with dest.open('xb') as f:
+                    f.write(source.read_bytes());f.flush();os.fsync(f.fileno())
+            if sha(dest)!=proof.EXPECTED_ANCHOR:
+                raise ValueError('Reused file hash mismatch.')
+            entry=dict(entry,review='REJECTED',reason='Incorrect sad facial expression at story opening')
+            state['pages']['page01']={'file':dest.name,'sha256':sha(dest),'review':'APPROVED',
+                'origin':'REUSED_EXEC17_PAGE01','operator_review':'OPERATOR_ATTESTED',
+                'rejected_candidate':entry,'new_api_calls':0}
+            check_state(state,anchor,ledger)
+            write(FOLDER/'state.json',state)
+            status(state,ledger);return
         if a.stage in ('approve','reject'):
             if len(pending)!=1 or a.page!=pending[0]:raise ValueError('Review the current pending candidate.')
             entry=state['pages'][a.page]
             if a.digest!=entry['sha256']:raise ValueError('Exact candidate SHA-256 required.')
+            if a.stage=='approve' and a.page=='page01' and entry['sha256']==REJECTED_PAGE01_SHA:
+                raise ValueError('Known emotion failure. Use reuse-page01 instead.')
             entry['review']='APPROVED' if a.stage=='approve' else 'REJECTED'
             write(FOLDER/'state.json',state);status(state,ledger);return
         if pending or rejected:raise ValueError('Previous candidate must pass review; no additional API call.')
@@ -243,7 +291,7 @@ def run(a):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('stage',choices=['self-test','status','approve-proof','next','approve','reject'])
+    p.add_argument('stage',choices=['self-test','status','approve-proof','next','approve','reject','reuse-page01'])
     p.add_argument('--page',choices=SEQUENCE);p.add_argument('--digest')
     p.add_argument('--remaining-neurons',type=int)
     p.add_argument('--confirmed-zero-cost',action='store_true')
