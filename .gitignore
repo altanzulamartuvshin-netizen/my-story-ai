@@ -1,0 +1,13 @@
+data/
+.venv/
+.env
+__pycache__/
+.pytest_cache/
+.story-cloud-pilot/
+isolated_pilot_data/
+isolated_live_synthetic_data/
+.env.*
+!.env.example
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm

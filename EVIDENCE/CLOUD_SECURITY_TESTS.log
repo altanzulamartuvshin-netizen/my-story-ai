@@ -1,0 +1,11 @@
+test_forwarded_http_contract (test_codespace_security.ActualHTTP.test_forwarded_http_contract) ... ok
+test_bad_environment (test_codespace_security.Guards.test_bad_environment) ... ok
+test_exact_origin (test_codespace_security.Guards.test_exact_origin) ... ok
+test_no_other_hosts_or_origin (test_codespace_security.Guards.test_no_other_hosts_or_origin) ... ok
+test_proxy_only_and_header (test_codespace_security.Guards.test_proxy_only_and_header) ... ok
+test_startup_safety (test_codespace_security.Guards.test_startup_safety) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 1.046s
+
+OK

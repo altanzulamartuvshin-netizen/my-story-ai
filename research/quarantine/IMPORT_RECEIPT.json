@@ -1,0 +1,13 @@
+{
+  "archive": "MY_STORY_AI_COMPLETE_RESEARCH_REBUILT_20261203.zip",
+  "archive_sha256": "d0550103fb01f3bfc7880b69d591f1a9aed0a3fc4ad7c78ab0c5551c3a673dfd",
+  "verify_bundle": "PASS",
+  "verify_scope": "138 manifest files, SQLite integrity and JSON parity. Not scientific, clinical, language-editorial or commercial acceptance.",
+  "seed_sha256": "c82ba70ce57222e33ea51d46e24b0d3482213a4e481307f2f09650e6da250796",
+  "seed_matches_exec07_reference": true,
+  "raw_exports_imported": false,
+  "promotion_allowed": false,
+  "human_review": "NOT_REVIEWED",
+  "external_source_verification": "NOT_RUN",
+  "live_provider": "NOT_RUN"
+}

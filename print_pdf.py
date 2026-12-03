@@ -1,0 +1,116 @@
+"""Print-mode PDF (210 x 210 mm trim, 3 mm bleed) plus an honest preflight.
+
+The preflight measures the finished PDF. It does not assume the output is print-ready:
+`preflight_pass` is True only if every automated check passes (it is not a printer's approval); blockers say why not.
+Known limits (stated, not hidden): RGB output (no CMYK/ICC conversion), artwork is not
+extended into the bleed (only the page background is), and no printer has validated the file.
+"""
+from pathlib import Path
+from PIL import Image
+from pypdf import PdfReader
+from reportlab.lib.colors import HexColor
+from reportlab.lib.units import mm
+from reportlab.lib.utils import ImageReader
+from reportlab.pdfgen import canvas
+import renderer
+
+TRIM=210*mm; BLEED=3*mm; SAFE=10*mm; PAGE=TRIM+2*BLEED
+IMG=396.0            # placed picture side, points (5.5 in)
+TARGET_DPI=300
+TOL=0.05             # points
+# Fonts whose license permits embedding/redistribution in a sold PDF. Anything else is UNVERIFIED.
+OPEN_FONTS=(('dejavu','Bitstream Vera / DejaVu license (permissive)'),('notosans','SIL OFL 1.1'),('noto','SIL OFL 1.1'))
+
+def _square_native(im):
+    """Centre-crop to a square WITHOUT resampling, so effective DPI is the real one."""
+    im=im.convert('RGB');s=min(im.size);l=(im.width-s)//2;t=(im.height-s)//2
+    return im.crop((l,t,l+s,t+s))
+
+def _lines(text,font,size,width,limit):
+    lines=renderer.wrap(text,font,size,width)
+    while len(lines)>limit and size>15:
+        size-=1;lines=renderer.wrap(text,font,size,width)
+    if len(lines)>limit:raise ValueError('PDF text does not fit')
+    return size,lines
+
+def render_print(plan,cover,scenes,out,mode):
+    """Write the print PDF and return the layout report used by `preflight`."""
+    if len(scenes)!=9:raise ValueError('Expected 9 scene images')
+    renderer.fonts();F,B=renderer.FONT,renderer.BOLD;W=TRIM-75
+    c=canvas.Canvas(str(out),pagesize=(PAGE,PAGE),pageCompression=1);c.setTitle(plan['title']);c.setAuthor('MY STORY AI')
+    trim=(BLEED,BLEED,BLEED+TRIM,BLEED+TRIM)
+    pages=[]
+    for i,(img,caption) in enumerate([(cover,plan['title'])]+[(p,s['text']) for p,s in zip(scenes,plan['pages'])]):
+        c.setTrimBox(trim);c.setBleedBox((0,0,PAGE,PAGE));c.setCropBox((0,0,PAGE,PAGE))
+        c.setFillColor(HexColor('#fff9ef'));c.rect(0,0,PAGE,PAGE,fill=1,stroke=0)   # background runs into the bleed
+        items=[]
+        def text_item(s,x,y,font,size,align):
+            w=renderer.pdfmetrics.stringWidth(s,font,size)
+            x0=x-w/2 if align=='c' else x if align=='l' else x-w
+            items.append({'kind':'text','bbox':(x0,y-0.25*size,x0+w,y+0.95*size)})
+        c.setFillColor(HexColor('#547b74'));c.setFont(F,10)
+        hdr='МИНИЙ ХҮҮХЭД — МИНИЙ ҮЛГЭР';hy=BLEED+TRIM-14*mm;c.drawCentredString(PAGE/2,hy,hdr);text_item(hdr,PAGE/2,hy,F,10,'c')
+        with Image.open(img) as im:
+            pic=_square_native(im);px=pic.size[0]
+        x=BLEED+(TRIM-IMG)/2;y=BLEED+150
+        c.drawImage(ImageReader(pic),x,y,IMG,IMG,mask='auto');items.append({'kind':'image','bbox':(x,y,x+IMG,y+IMG),'pixels':px})
+        size,lines=_lines(caption,B if i==0 else F,25 if i==0 else 19,W,3)
+        c.setFillColor(HexColor('#254b4b'));font=B if i==0 else F;c.setFont(font,size)
+        for k,line in enumerate(lines):
+            ly=BLEED+118-k*size*1.28;c.drawCentredString(PAGE/2,ly,line);text_item(line,PAGE/2,ly,font,size,'c')
+        c.setFont(F,9);c.setFillColor(HexColor('#65827c'))
+        foot='DEMO FIXTURE — AI зураг биш' if mode=='DEMO_FIXTURE' else 'MY STORY AI — '+mode
+        c.drawString(BLEED+12*mm,BLEED+12*mm,foot);text_item(foot,BLEED+12*mm,BLEED+12*mm,F,9,'l')
+        num=f'{i+1} / 10';c.drawRightString(BLEED+TRIM-12*mm,BLEED+12*mm,num);text_item(num,BLEED+TRIM-12*mm,BLEED+12*mm,F,9,'r')
+        pages.append(items);c.showPage()
+    c.save()
+    return {'pages':pages,'font_path':renderer.FONT_PATH}
+
+def _walk_fonts(obj,found,depth=0):
+    obj=obj.get_object() if hasattr(obj,'get_object') else obj
+    if depth>6 or not hasattr(obj,'get'):return
+    fd=obj.get('/FontDescriptor')
+    if fd is not None:
+        fd=fd.get_object();found.append(any(k in fd for k in ('/FontFile','/FontFile2','/FontFile3')))
+    for d in obj.get('/DescendantFonts',[]) or []:_walk_fonts(d,found,depth+1)
+
+def preflight(pdf,layout):
+    """Inspect the written PDF; every figure below is measured from the file or the layout it was drawn from."""
+    r=PdfReader(str(pdf));blockers=[];n=len(r.pages)
+    exp_page=PAGE;exp_trim=(BLEED,BLEED,BLEED+TRIM,BLEED+TRIM)
+    boxes_ok=True;fonts_embedded=True;min_px=None;font_seen=0
+    for p in r.pages:
+        mb=[float(v) for v in p.mediabox]
+        tb=[float(v) for v in p.trimbox];bb=[float(v) for v in p.bleedbox]
+        if abs(mb[2]-mb[0]-exp_page)>TOL or abs(mb[3]-mb[1]-exp_page)>TOL:boxes_ok=False
+        if any(abs(a-b)>TOL for a,b in zip(tb,exp_trim)) or any(abs(a-b)>TOL for a,b in zip(bb,(0,0,exp_page,exp_page))):boxes_ok=False
+        res=p.get('/Resources');res=res.get_object() if res is not None else {}
+        found=[]
+        for f in (res.get('/Font') or {}).values():_walk_fonts(f,found)
+        font_seen+=len(found);fonts_embedded=fonts_embedded and bool(found) and all(found)
+        for x in (res.get('/XObject') or {}).values():
+            x=x.get_object()
+            if x.get('/Subtype')=='/Image':
+                m=min(int(x['/Width']),int(x['/Height']));min_px=m if min_px is None else min(min_px,m)
+    lo,hi=BLEED+SAFE,BLEED+TRIM-SAFE
+    safe_ok=True;outside=[]
+    for pi,items in enumerate(layout['pages'],1):
+        for it in items:
+            x0,y0,x1,y1=it['bbox']
+            if it['kind']=='text' and not (x0>=lo-TOL and y0>=lo-TOL and x1<=hi+TOL and y1<=hi+TOL):safe_ok=False;outside.append(pi)
+            if it['kind']=='image' and not (x0>=BLEED-TOL and y0>=BLEED-TOL and x1<=BLEED+TRIM+TOL and y1<=BLEED+TRIM+TOL):safe_ok=False;outside.append(pi)
+    dpi=None if min_px is None else round(min_px/(IMG/72),1)
+    dpi_ok=dpi is not None and dpi>=TARGET_DPI
+    fp=(layout.get('font_path') or '').lower().replace('-','').replace('_','')
+    lic=next((name for key,name in OPEN_FONTS if key in Path(fp).name or key in fp),'UNVERIFIED')
+    lic_ok=lic!='UNVERIFIED'
+    if n!=10:blockers.append(f'page count {n}, expected 10')
+    if not boxes_ok:blockers.append('MediaBox/TrimBox/BleedBox do not match 210 mm trim + 3 mm bleed')
+    if not safe_ok:blockers.append(f'content outside 10 mm safe area on pages {sorted(set(outside))}')
+    if not fonts_embedded:blockers.append('font not embedded')
+    if not dpi_ok:blockers.append(f'effective image resolution {dpi} DPI below {TARGET_DPI} DPI target')
+    if not lic_ok:blockers.append('font license not verified for commercial print')
+    return {'pages':n,'trim_mm':210,'bleed_mm':3,'safe_mm':10,'boxes_ok':boxes_ok,'safe_area_ok':safe_ok,'fonts_embedded':fonts_embedded,'font_license':lic,
+            'min_image_pixels':min_px,'placed_image_inches':round(IMG/72,3),'min_effective_dpi':dpi,'dpi_target':TARGET_DPI,'dpi_ok':dpi_ok,
+            'color_space':'DeviceRGB; no CMYK/ICC conversion','artwork_extends_into_bleed':False,'printer_validated':False,
+            'preflight_pass':not blockers,'blockers':blockers}

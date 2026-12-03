@@ -1,0 +1,8 @@
+{
+  "name": "MY STORY AI private fixture pilot",
+  "image": "mcr.microsoft.com/devcontainers/python:1-3.13-bookworm",
+  "forwardPorts": [8770],
+  "portsAttributes": {"8770": {"label": "MY STORY AI private pilot", "onAutoForward": "silent"}},
+  "otherPortsAttributes": {"onAutoForward": "ignore"},
+  "postCreateCommand": "bash CLOUD_SETUP.sh"
+}

@@ -1,0 +1,546 @@
+"""Local-only MY STORY AI integration pilot. Synthetic data only; no paid APIs."""
+import argparse, contextlib, getpass, hashlib, hmac, json, os, re, secrets, sqlite3, threading, time, shutil
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from http.cookies import SimpleCookie
+from urllib.parse import urlsplit,parse_qs
+from pathlib import Path
+import config, engine, knowledge, live_drafts, personalization, payments, provider_usage, ratelimit, research_quarantine, studio_pipeline as pipe
+import codespace_security
+ROOT=Path(__file__).resolve().parent
+PORT=8770
+WRITE=threading.RLock()
+WAKE=threading.Event(); STOP=threading.Event()
+
+def now():return int(time.time())
+def uid():return secrets.token_hex(16)
+def sha(s):return hashlib.sha256(s.encode()).hexdigest()
+@contextlib.contextmanager
+def db():
+    config.DATA.mkdir(parents=True,exist_ok=True,mode=0o700)
+    c=sqlite3.connect(config.DATA/'studio.sqlite3',timeout=20);c.row_factory=sqlite3.Row;c.execute('PRAGMA foreign_keys=ON');c.execute('PRAGMA busy_timeout=20000');c.execute('PRAGMA secure_delete=ON')
+    try:
+        with c:yield c
+    finally:c.close()
+
+def init():
+    engine.init()
+    with db() as c:
+        c.executescript((ROOT/'migrations/001_studio.sql').read_text())
+        c.executescript((ROOT/'migrations/002_live_drafts.sql').read_text())
+        c.executescript((ROOT/'migrations/003_personalization.sql').read_text())
+        c.executescript((ROOT/'migrations/004_payments.sql').read_text())
+        if c.execute("SELECT 1 FROM live_drafts WHERE state='RUNNING'").fetchone():
+            engine.stop_cloud('text','interrupted_unknown_draft_outcome')
+            c.execute("UPDATE live_drafts SET state='AMBIGUOUS' WHERE state='RUNNING'")
+        c.execute("UPDATE jobs SET state='INTERRUPTED',error='Restart: explicit retry required',updated=? WHERE state='RUNNING'",(now(),))
+        c.execute('DELETE FROM sessions WHERE expires<?',(now(),))
+        # Reconcile creation/processing outcomes from V4 storage. No provider calls on restart.
+        rows=c.execute('SELECT * FROM orders').fetchall()
+        for r in rows:
+            try:
+                o=engine.load(r['id'],r['engine_token'])
+                if o['mode'] in config.CLOUD_MODES and any(x.get('status')=='RESERVED_UNKNOWN' for x in o.get('image_receipts',[])):
+                    engine.stop_cloud('image','interrupted_unknown_image_outcome')
+                c.execute('UPDATE orders SET state=? WHERE id=?',(o['state'],r['id']))
+            except PermissionError:c.execute("UPDATE orders SET state='MISSING_ENGINE' WHERE id=?",(r['id'],))
+
+def password_hash(p,salt):return hashlib.pbkdf2_hmac('sha256',p.encode(),bytes.fromhex(salt),310000).hex()
+def create_user(name,password,role='customer'):
+    if not isinstance(name,str) or not re.fullmatch(r'[a-zA-Z0-9_.-]{3,32}',name):raise ValueError('Хэрэглэгчийн нэр 3–32 латин үсэг, тоо байна.')
+    if not isinstance(password,str) or not 12<=len(password)<=128:raise ValueError('Нууц үг 12–128 тэмдэгт байна.')
+    salt=secrets.token_hex(16); i=uid()
+    try:
+        with db() as c:c.execute('INSERT INTO users VALUES (?,?,?,?,?)',(i,name.lower(),salt,password_hash(password,salt),role))
+    except sqlite3.IntegrityError:raise ValueError('Хэрэглэгчийн нэр бүртгэлтэй байна.') from None
+    return i
+
+LOGIN_LIMIT=ratelimit.Limiter(5,900)   # 5 failed logins per username per 15 minutes
+SIGNUP_LIMIT=ratelimit.Limiter(20,3600)  # 20 signups per hour for this local instance
+
+def login(name,password):
+    if not isinstance(name,str) or not isinstance(password,str) or len(name)>32 or len(password)>128:raise PermissionError('Login failed')
+    key=name.lower();LOGIN_LIMIT.check(key)
+    with db() as c:
+        u=c.execute('SELECT * FROM users WHERE username=?',(key,)).fetchone()
+        expected=password_hash(password,u['salt'] if u else '0'*32)
+        if not u or not hmac.compare_digest(expected,u['password_hash']):LOGIN_LIMIT.fail(key);raise PermissionError('Login failed')
+        LOGIN_LIMIT.clear(key)
+        token=secrets.token_urlsafe(32);c.execute('INSERT INTO sessions VALUES (?,?,?)',(sha(token),u['id'],now()+43200));return token
+
+def session(token):
+    if not token or len(token)>128:raise PermissionError('Login required')
+    with db() as c:u=c.execute('SELECT u.id,u.username,u.role FROM users u JOIN sessions s ON s.user_id=u.id WHERE s.token_hash=? AND s.expires>?',(sha(token),now())).fetchone()
+    if not u:raise PermissionError('Login required')
+    return dict(u)
+
+def audit(c,actor,i,action):c.execute('INSERT INTO audit(actor,order_id,action,created) VALUES (?,?,?,?)',(actor,i,action,now()))
+
+def get_order(u,i):
+    if not re.fullmatch(r'[a-f0-9]{32}',i):raise PermissionError('Access denied')
+    with db() as c:r=c.execute('SELECT * FROM orders WHERE id=?',(i,)).fetchone()
+    if not r or (r['user_id']!=u['id'] and u['role']!='admin'):raise PermissionError('Access denied')
+    return dict(r)
+
+def child_add(u,b):
+    if u['role']!='customer' or b.get('consent') is not True:raise ValueError('Guardian consent required')
+    profile=None
+    if 'questionnaire' in b:
+        a,profile=personalization.parse(b)
+        if 'age' in b and b['age']!=a:raise ValueError('Age mismatch')
+    else:
+        if b.get('fictional') is not True:raise ValueError('Legacy pilot accepts fictional profiles only')
+        a=b.get('age')
+    n=engine.safe_str(b.get('nickname'),25);knowledge.topics(a)
+    if re.search(r'[^\w -]',n,re.UNICODE):raise ValueError('Use a simple nickname')
+    i=uid()
+    with WRITE,db() as c:
+        c.execute('INSERT INTO children VALUES (?,?,?,?,?)',(i,u['id'],n,a,now()))
+        if profile:personalization.record(c,i,profile)
+    return child_view(u,i)
+
+def child(u,i):
+    with db() as c:r=c.execute('SELECT * FROM children WHERE id=? AND user_id=?',(i,u['id'])).fetchone()
+    if not r:raise PermissionError('Access denied')
+    return dict(r)
+
+def child_view(u,i):
+    ch=child(u,i)
+    with db() as c:
+        p=personalization.get(c,i);photos=personalization.photos(c,i) if p else []
+    return {'id':i,'nickname':ch['nickname'],'age':ch['age'],'topics':knowledge.topics(ch['age']),'questionnaire':p,'photos':photos,'recommendation':personalization.recommend(ch,p)}
+
+def add_photo(u,i,raw,attested):
+    if u['role']!='customer':raise PermissionError('Customer only')
+    with WRITE,db() as c:
+        child(u,i);p=personalization.get(c,i)
+        return personalization.upload(c,i,p,raw,attested)
+
+def photo_get(u,i,k):
+    if u['role']!='customer':raise PermissionError('Customer only')
+    with WRITE,db() as c:
+        child(u,i);r=c.execute('SELECT data,sha256 FROM child_photos WHERE child_id=? AND id=?',(i,k)).fetchone()
+        if not r:raise PermissionError('Access denied')
+        if engine.digest(r['data'])!=r['sha256']:raise ValueError('Reference hash mismatch')
+        return r['data']
+
+def photo_delete(u,i,k):
+    if u['role']!='customer':raise PermissionError('Customer only')
+    with WRITE,db() as c:
+        child(u,i)
+        if c.execute('SELECT 1 FROM orders WHERE child_id=?',(i,)).fetchone():raise ValueError('Delete child orders first')
+        if c.execute('DELETE FROM child_photos WHERE child_id=? AND id=?',(i,k)).rowcount!=1:raise PermissionError('Access denied')
+    return {'state':'DELETED'}
+
+def draft_view(ch,row):
+    if row['state']!='READY':raise ValueError('Draft '+row['state']+'; no automatic retry. Operator reconciliation required.')
+    topic=knowledge.topic_for(ch['age'],row['topic_id']);plans=json.loads(row['plans'])
+    return {'draft_id':row['id'],'mode':'FREE_CF_BOOK','state':'READY','review_status':'NOT_REVIEWED','ideas':[{'id':i,'title':p['title'].replace(live_drafts.HERO,ch['nickname']),'summary':p['summary'].replace(live_drafts.HERO,ch['nickname']),'objective':topic['objective'],'source_ids':topic['source_ids']} for i,p in enumerate(plans)]}
+
+def make_draft(u,ch,b):
+    if u['role']!='customer':raise PermissionError('Customer only')
+    ch=child(u,ch['id'])
+    with db() as c:profile=personalization.get(c,ch['id'])
+    if profile and not profile['fictional']:raise ValueError('Real child data stays local; external draft generation disabled')
+    topic=knowledge.topic_for(ch['age'],b.get('topic_id'));interest=b.get('interest','art')
+    if interest not in live_drafts.INTERESTS:raise ValueError('Invalid interest')
+    if b.get('external_consent') is not True or b.get('confirm_api_calls') is not True or not config.ready('FREE_CF_BOOK'):raise ValueError('Live provider disabled or explicit adult consent missing')
+    with WRITE,db() as c:
+        # Re-read under the same lock as profile withdrawal/photo deletion. Do not
+        # spend text quota for a photo order with no authorized reference image.
+        child(u,ch['id']);profile=personalization.get(c,ch['id'])
+        if profile and not profile['fictional']:raise ValueError('Real child data stays local; external draft generation disabled')
+        if not 3<=ch['age']<=10:raise ValueError('Current book production supports ages 3-10')
+        refs=personalization.photos(c,ch['id'],True) if profile else []
+        personalization.gate(profile,'FREE_CF_BOOK',refs)
+        old=c.execute('SELECT * FROM live_drafts WHERE child_id=? AND topic_id=? AND interest=? AND kb_version=?',(ch['id'],topic['topic_id'],interest,knowledge.KB['version'])).fetchone()
+        if old:return draft_view(ch,old)
+        engine.check_cloud_stop()
+        # Fail before spending on text if image capacity is clearly insufficient.
+        engine.capacity({'id':'draft-'+ch['id'],'mode':'FREE_CF_BOOK'},16 if profile and profile['profile_mode']=='photo' else 15,1)
+        d=uid();c.execute('INSERT INTO live_drafts(id,child_id,topic_id,interest,kb_version,state,created) VALUES (?,?,?,?,?,?,?)',(d,ch['id'],topic['topic_id'],interest,knowledge.KB['version'],'RUNNING',now()))
+    try:
+        def save_receipt(receipt):
+            with db() as c:c.execute('UPDATE live_drafts SET receipt=? WHERE id=?',(json.dumps(receipt),d))
+        plans,receipt=live_drafts.generate(d,ch['age'],topic['topic_id'],interest,receipt_hook=save_receipt)
+        with WRITE,db() as c:
+            c.execute("UPDATE live_drafts SET state='READY',plans=?,receipt=? WHERE id=?",(json.dumps(plans,ensure_ascii=False),json.dumps(receipt),d))
+            row=c.execute('SELECT * FROM live_drafts WHERE id=?',(d,)).fetchone()
+        return draft_view(ch,row)
+    except Exception:
+        with WRITE,db() as c:c.execute("UPDATE live_drafts SET state='BLOCKED' WHERE id=? AND state='RUNNING'",(d,))
+        raise RuntimeError('Live draft blocked; explicit operator reconciliation required. No fallback.') from None
+
+def order_add(u,b):
+    if u['role']!='customer':raise PermissionError('Customer only')
+    ch=child(u,b.get('child_id'));topic=knowledge.topic_for(ch['age'],b.get('topic_id'))
+    idea=b.get('idea');mode=b.get('mode','DEMO_FIXTURE')
+    with db() as c:profile=personalization.get(c,ch['id'])
+    if profile and not profile['fictional'] and mode in config.CLOUD_MODES:raise ValueError('Real child data cannot be sent to cloud')
+    if type(idea)!=int or not 0<=idea<3:raise ValueError('Invalid idea')
+    plan=None;draft=None
+    if mode=='FREE_CF_BOOK':
+        with db() as c:draft=c.execute("SELECT * FROM live_drafts WHERE id=? AND child_id=? AND topic_id=? AND kb_version=? AND state='READY'",(b.get('draft_id'),ch['id'],topic['topic_id'],knowledge.KB['version'])).fetchone()
+        if not draft:raise ValueError('Current owned AI draft required')
+        plan=live_drafts.localize(json.loads(draft['plans'])[idea],ch['nickname'])
+    else:
+        interest=b.get('interest',profile['answers']['interest'] if profile else None)
+        if interest is not None and interest not in personalization.INTERESTS:raise ValueError('Invalid interest')
+        plan=knowledge.plan(ch['nickname'],ch['age'],topic['topic_id'],idea,interest=interest)
+    idem=b.get('idempotency','')
+    if not re.fullmatch(r'[a-zA-Z0-9_-]{16,80}',idem):raise ValueError('Idempotency key required')
+    mode=b.get('mode','DEMO_FIXTURE')
+    if mode not in ('DEMO_FIXTURE','FREE_CLOUD_TEMPLATE','LOCAL_FLUX','LOCAL_QWEN','FREE_CF_BOOK'):raise ValueError('Provider unsupported in integration')
+    if mode!='DEMO_FIXTURE' and ((mode in config.CLOUD_MODES and b.get('external_consent') is not True) or b.get('confirm_api_calls') is not True or not config.ready(mode)):raise ValueError('Live pilot disabled or explicit consent missing')
+    with WRITE:
+        with db() as c:
+            old=c.execute('SELECT id FROM orders WHERE user_id=? AND idempotency=?',(u['id'],idem)).fetchone()
+            if old:return order_view(u,old['id'])
+            child(u,ch['id']);profile=personalization.get(c,ch['id']);refs=personalization.photos(c,ch['id'],True) if profile else []
+        personalization.gate(profile,mode,refs)
+        is_photo=bool(profile and profile['profile_mode']=='photo')
+        if draft:
+            with db() as c:prior=c.execute('SELECT order_id,idea FROM live_order_drafts WHERE draft_id=?',(draft['id'],)).fetchone()
+            if prior:
+                if prior['idea']!=idea:raise ValueError('This draft already has a selected idea')
+                return order_view(u,prior['order_id'])
+        if mode!='DEMO_FIXTURE':engine.capacity({'id':'draft-'+ch['id'],'mode':mode},16 if is_photo else 15)
+        o=engine.new({'mode':mode,'nickname':ch['nickname'],'age':ch['age'],'theme':topic['name'],'outfit':'Preserve original reference outfit' if is_photo else 'Fictional teal outfit','theme_code':'forest','consent':True,'synthetic_only':not profile or profile['fictional'],'external_consent':mode in config.CLOUD_MODES,'adult_operator':True});i,t=o['id'],o['token']
+        try:
+            if is_photo:
+                import base64
+                for ref in refs:engine.upload(i,t,{'data':base64.b64encode(ref['data']).decode(),'synthetic_confirmed':bool(profile['fictional'])})
+            else:engine.upload(i,t,{'fixture':True})
+            rec=engine.load(i,t)
+            if profile:
+                rec['personalization']={'fictional':profile['fictional'],'mode':profile['profile_mode'],'source_asset_ids':[r['id'] for r in refs],'consent_version':profile['consent_version'],'guardian_consent_at':profile['guardian_consent_at']}
+                if is_photo:
+                    if rec['source_hashes']!=[r['sha256'] for r in refs]:raise ValueError('Reference snapshot mismatch')
+                    rec['strict_character']=True
+            rec['plan']=engine.validate_plan(plan);rec['title']=plan['title'];rec['kb_version']=knowledge.KB['version'];rec['topic_id']=topic['topic_id'];rec['topic_snapshot']=topic;rec['source_snapshot']=[knowledge.SOURCES[x] for x in topic['source_ids']];rec['story_origin']='AI_DRAFT' if draft else 'TEMPLATE_NON_AI';rec['draft_receipt']=json.loads(draft['receipt']) if draft else None;engine.save(rec)
+            with db() as c:
+                c.execute('INSERT INTO orders(id,user_id,child_id,engine_token,topic_id,idea,state,idempotency,price_mnt) VALUES (?,?,?,?,?,?,?,?,?)',(i,u['id'],ch['id'],t,topic['topic_id'],b['idea'],rec['state'],idem,payments.get_price(c)));audit(c,u['id'],i,'CREATE')
+                if draft:c.execute('INSERT INTO live_order_drafts VALUES (?,?,?)',(draft['id'],i,idea))
+        except Exception:
+            engine.erase(i,t);raise
+    return order_view(u,i)
+
+def order_view(u,i):
+    r=get_order(u,i);o=engine.load(i,r['engine_token']);p=engine.public(o)
+    with db() as c:j=c.execute('SELECT id,action,state,error FROM jobs WHERE order_id=? ORDER BY rowid DESC LIMIT 1',(i,)).fetchone()
+    return {'id':i,'title':o['plan']['title'],'state':o['state'],'style':o.get('style_lock',{}).get('id'),'mode':o['mode'],'payment_state':r['payment_state'],'price_mnt':r['price_mnt'],'review_state':r['review_state'],'assets':p['assets'],'progress':p['progress'],'revision':p['revision'],'quality':o.get('quality'),'review_digest':o.get('review_digest'),'job':dict(j) if j else None,'guide':pipe.guide(i,r['engine_token'],r['topic_id']),'release_class':p['release_class'],'plan':o['plan'],'story_origin':o.get('story_origin','TEMPLATE_NON_AI'),'image_receipts':o.get('image_receipts',[]),'draft_receipt':o.get('draft_receipt'),'preview_phase':o.get('preview_phase'),'strict_character':bool(o.get('strict_character')),'character_lock':o.get('character_lock'),'personalization_mode':o.get('personalization',{}).get('mode'),'print_preflight':o.get('assets',{}).get('print',{}).get('preflight')}
+
+def orders(u):
+    with db() as c:
+        ids=[r['id'] for r in c.execute('SELECT id FROM orders'+('' if u['role']=='admin' else ' WHERE user_id=?'),() if u['role']=='admin' else (u['id'],)).fetchall()]
+    return [order_view(u,i) for i in ids]
+
+def queue(u,i,action,b):
+    with WRITE:return _queue(u,i,action,b)
+
+def _queue(u,i,action,b):
+    r=get_order(u,i);o=engine.load(i,r['engine_token']);state=o['state'];t=r['engine_token']
+    if u['role']!='customer' or r['user_id']!=u['id']:raise PermissionError('Customer only')
+    if o['mode']!='DEMO_FIXTURE' and b.get('confirm_api_calls') is not True:raise ValueError('Explicit live generation confirmation required')
+    if action=='styles' and (state not in ('PHOTO_UPLOADED','PREVIEW_FAILED') or o.get('preview_phase')=='select'):raise ValueError('Preview not available')
+    if action.startswith('style:') and (action[-1] not in pipe.STYLES or not (state=='STYLE_PREVIEW' or (state=='PREVIEW_FAILED' and o.get('preview_phase')=='select' and o.get('style_lock',{}).get('id')==action[-1]))):raise ValueError('Choose one available style')
+    if action=='build' and (state not in ('APPROVED','BUILD_FAILED') or r['payment_state'] not in payments.BUILD_OK):raise ValueError('Approved master and verified payment (or admin pilot authorization) required')
+    if action not in ('styles','style:A','style:B','style:C','build'):raise ValueError('Unknown job')
+    with WRITE,db() as c:
+        try:
+            j=uid();c.execute('INSERT INTO jobs(id,order_id,action,state,created,updated) VALUES (?,?,?,?,?,?)',(j,i,action,'QUEUED',now(),now()));audit(c,u['id'],i,'QUEUE:'+action)
+        except sqlite3.IntegrityError:raise ValueError('Job already active') from None
+    WAKE.set();return {'job_id':j,'state':'QUEUED'}
+
+def work_one():
+    with WRITE,db() as c:
+        j=c.execute("SELECT * FROM jobs WHERE state='QUEUED' ORDER BY rowid LIMIT 1").fetchone()
+        if not j:return False
+        c.execute("UPDATE jobs SET state='RUNNING',updated=? WHERE id=?",(now(),j['id']));r=c.execute('SELECT * FROM orders WHERE id=?',(j['order_id'],)).fetchone()
+    i,t,action=r['id'],r['engine_token'],j['action']
+    try:
+        if action=='styles':pipe.prepare_styles(i,t)
+        elif action.startswith('style:'):pipe.select_style(i,t,action[-1])
+        elif action=='build':pipe.build_book(i,t)
+        else:raise ValueError('Unknown job')
+        status,error='DONE',''
+    except Exception as e:status,error='FAILED',str(e)[:150] if isinstance(e,(ValueError,RuntimeError)) else 'Job failed; explicit retry required'
+    with WRITE,db() as c:
+        o=engine.load(i,t);c.execute('UPDATE orders SET state=?,style=? WHERE id=?',(o['state'],o.get('style_lock',{}).get('id'),i));c.execute('UPDATE jobs SET state=?,error=?,updated=? WHERE id=?',(status,error,now(),j['id']))
+    return True
+
+def worker():
+    while not STOP.is_set():
+        if not work_one():WAKE.wait(1);WAKE.clear()
+
+def action(u,i,b):
+    with WRITE:return _action(u,i,b)
+
+def _action(u,i,b):
+    r=get_order(u,i);o=engine.load(i,r['engine_token']);a=b.get('action');t=r['engine_token']
+    with WRITE:
+        with db() as c:
+            busy=c.execute("SELECT 1 FROM jobs WHERE order_id=? AND state IN ('QUEUED','RUNNING')",(i,)).fetchone()
+        if busy:raise ValueError('Job active')
+        if a=='approve':
+            if u['id']!=r['user_id']:raise PermissionError('Owner only')
+            if b.get('approve') is not True:raise ValueError('Explicit approval required')
+            if o['mode']!='DEMO_FIXTURE':
+                for k in ('styleA','styleB','styleC','master','angle','cover','page01')+ (('sheet',) if o.get('strict_character') else ()):pipe.validated_asset(o,k)
+            engine.approve(i,t,{'revision':b.get('revision'),'approve':True,'preview_review':b.get('preview_review'),'sheet_review':b.get('sheet_review')})
+        elif a=='authorize_pilot':
+            if u['role']!='admin':raise PermissionError('Admin only')
+            if o['state']!='APPROVED' or b.get('confirm_test_only') is not True:raise ValueError('Approve master first; no payment transaction')
+            if r['payment_state'] in ('PAID','SANDBOX_PAID','REFUNDED'):raise ValueError('Order already has a payment record')
+            with db() as c:c.execute("UPDATE orders SET payment_state='PILOT_AUTHORIZED' WHERE id=?",(i,));payments.cancel_open_for_order(c,i);audit(c,u['id'],i,'PILOT_AUTHORIZED_NO_PAYMENT')
+        elif a=='finish_fixture':
+            if u['role']!='admin':raise PermissionError('Admin only')
+            if o['mode']!='DEMO_FIXTURE' or b.get('confirm_fixture_only') is not True:raise ValueError('Live quality review not accepted by this pilot')
+            if not o.get('quality',{}).get('technical_pass'):raise ValueError('Technical QA failed')
+            engine.finish(i,t,{'approve_book':True})
+            with db() as c:c.execute("UPDATE orders SET review_state='FIXTURE_TECHNICAL_ONLY' WHERE id=?",(i,))
+        elif a=='repair':
+            if u['role']!='admin':raise PermissionError('Admin only')
+            pipe.repair(i,t,b)
+        elif a=='finish_live':
+            if u['role']!='admin':raise PermissionError('Admin only')
+            if o['mode']=='DEMO_FIXTURE' or b.get('confirm_pilot_only') is not True:raise ValueError('Explicit synthetic pilot review required')
+            for k in ('flipbook','guide'):engine.asset(o,k)
+            for k in ('cover',)+tuple(f'page{x:02d}' for x in range(1,10)):pipe.validated_asset(o,k)
+            engine.finish(i,t,{'approve_book':True,'review_digest':b.get('review_digest'),'review':b.get('review'),'character_review':b.get('character_review')})
+            with db() as c:c.execute("UPDATE orders SET review_state='OPERATOR_PILOT_REVIEW_ONLY' WHERE id=?",(i,))
+        elif a=='delete':
+            if u['id']!=r['user_id']:raise PermissionError('Owner only')
+            engine.erase(i,t)
+            with db() as c:payments.cancel_open_for_order(c,i);c.execute('DELETE FROM orders WHERE id=?',(i,));audit(c,u['id'],i,'DELETE_ORDER')
+            return {'state':'DELETED'}
+        else:raise ValueError('Unknown action')
+        with db() as c:c.execute('UPDATE orders SET state=? WHERE id=?',(engine.load(i,t)['state'],i));audit(c,u['id'],i,a)
+    return order_view(u,i)
+
+def withdraw_consent(u,i):
+    """Guardian withdraws consent: erase every order file/row, photo, draft, questionnaire and the child profile.
+    Settled invoices stay as financial records (order id, amount, reference; no child data). Safe to retry after a failure."""
+    if u['role']!='customer':raise PermissionError('Customer only')
+    child(u,i)
+    with WRITE:
+        with db() as c:
+            if c.execute("SELECT 1 FROM live_drafts WHERE child_id=? AND state='RUNNING'",(i,)).fetchone():raise ValueError('Draft in progress')
+            if c.execute("SELECT 1 FROM jobs j JOIN orders o ON o.id=j.order_id WHERE o.child_id=? AND j.state IN ('QUEUED','RUNNING')",(i,)).fetchone():raise ValueError('Job active; wait for it to finish')
+            rows=c.execute('SELECT id,engine_token FROM orders WHERE child_id=?',(i,)).fetchall()
+        for r in rows:
+            engine.erase(r['id'],r['engine_token'])
+            with db() as c:payments.cancel_open_for_order(c,r['id']);c.execute('DELETE FROM orders WHERE id=?',(r['id'],));audit(c,u['id'],r['id'],'CONSENT_WITHDRAWN_ORDER_ERASED')
+        with db() as c:c.execute('DELETE FROM children WHERE id=?',(i,))
+    return {'state':'CONSENT_WITHDRAWN_ERASED','orders_erased':len(rows)}
+
+def pay_invoice(u,order_id,provider):
+    with WRITE,db() as c:
+        o=get_order(u,order_id);return payments.create_invoice(c,u,o,provider)
+
+def delete_child(u,i):
+    child(u,i)
+    with WRITE,db() as c:
+        if c.execute('SELECT 1 FROM orders WHERE child_id=?',(i,)).fetchone():raise ValueError('Delete child orders first')
+        if c.execute("SELECT 1 FROM live_drafts WHERE child_id=? AND state='RUNNING'",(i,)).fetchone():raise ValueError('Draft in progress')
+        c.execute('DELETE FROM children WHERE id=?',(i,))
+    return {'state':'DELETED'}
+
+STATIC={'/':('site.html','text/html; charset=utf-8'),'/site.js':('site.js','application/javascript; charset=utf-8'),'/site.css':('site.css','text/css; charset=utf-8'),'/studio':('studio.html','text/html; charset=utf-8'),'/studio.js':('studio.js','application/javascript; charset=utf-8'),'/studio.css':('studio.css','text/css; charset=utf-8'),'/mark.svg':('mark.svg','image/svg+xml')}
+MEDIA={'/media/style-a.png':'samples/integrated_fixture/STYLE_A_NON_AI.png','/media/style-b.png':'samples/integrated_fixture/STYLE_B_NON_AI.png','/media/style-c.png':'samples/integrated_fixture/STYLE_C_NON_AI.png'}
+FLIP_CSP="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+
+def _frame_policy():
+    # Default stays clickjacking-closed. STORY_PREVIEW only relaxes framing so the operator console can show this local app.
+    if os.getenv('STORY_PREVIEW')=='1':
+        return None,"default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'self'; frame-ancestors *; base-uri 'none'; form-action 'self'"
+    return 'DENY',"default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"
+
+def require_admin(u):
+    if u['role']!='admin':raise PermissionError('Admin only')
+
+def admin_users(u):
+    require_admin(u)
+    with db() as c:return [{'id':r['id'],'username':r['username'],'role':r['role']} for r in c.execute('SELECT id,username,role FROM users ORDER BY username')]
+
+def admin_audit(u):
+    require_admin(u)
+    with db() as c:return [{'actor':r['actor'],'order_id':r['order_id'],'action':r['action'],'created':r['created']} for r in c.execute('SELECT actor,order_id,action,created FROM audit ORDER BY id DESC LIMIT 80')]
+
+def admin_overview(u):
+    """Operator totals only. No nicknames, no questionnaires, no reference photos."""
+    require_admin(u)
+    with db() as c:
+        users={r['role']:r['n'] for r in c.execute('SELECT role,COUNT(*) n FROM users GROUP BY role')}
+        orders=[{'state':r['state'],'payment_state':r['payment_state'],'n':r['n']} for r in c.execute('SELECT state,payment_state,COUNT(*) n FROM orders GROUP BY state,payment_state')]
+        invoices=[{'state':r['state'],'amount_mnt':r['amt'],'n':r['n']} for r in c.execute('SELECT state,COALESCE(SUM(amount_mnt),0) amt,COUNT(*) n FROM invoices GROUP BY state')]
+        jobs={r['state']:r['n'] for r in c.execute('SELECT state,COUNT(*) n FROM jobs GROUP BY state')}
+    usage={'attempts':{},'cloud_stop':False,'draft_states':[],'image_receipt_count':0}
+    try:
+        raw=provider_usage.collect(config.DATA)
+        usage={'attempts':raw.get('attempts') or {},'cloud_stop':bool(raw.get('cloud_stop')),'draft_states':[d.get('state') for d in raw.get('drafts') or []],'image_receipt_count':len(raw.get('images') or [])}
+    except Exception:pass
+    return {'users':users,'orders':orders,'invoices':invoices,'jobs':jobs,'usage':usage,'kb':{'version':knowledge.KB['version'],'topics':len(knowledge.TOPICS),'sources':len(knowledge.SOURCES),'claims':len(knowledge.CLAIMS),'review':'NOT_REVIEWED'},'research_quarantine':{'status':research_quarantine.public()['status'],'promotion_allowed':False,'human_review':'NOT_REVIEWED'},'print_commercial_ready':False,'print_spec':{'trim_mm':210,'bleed_mm':3,'safe_mm':10,'target_dpi':300},'live_ready':config.live_ready(),'qpay':'LIVE_PAYMENT_BLOCKED','audio':'BLOCKED','messenger':'NOT_STARTED','pages_20_30':'NOT_SUPPORTED','postgres':'NOT_MIGRATED','tls':'NOT_STARTED','production':'NO-GO','admin_source_photo_access':False}
+class Handler(BaseHTTPRequestHandler):
+    def log_message(self,*args):pass
+    def respond(self,status,body,ct='application/json; charset=utf-8',cookie=None,attachment=None,csp=None):
+        frame,default=_frame_policy();policy=csp or default
+        self.send_response(status);self.send_header('Content-Type',ct);self.send_header('Content-Length',str(len(body)));self.send_header('Cache-Control','no-store');self.send_header('X-Content-Type-Options','nosniff');self.send_header('Referrer-Policy','no-referrer')
+        if frame:self.send_header('X-Frame-Options',frame)
+        self.send_header('Content-Security-Policy',policy)
+        if cookie:self.send_header('Set-Cookie',cookie+('; Secure' if codespace_security.active() else ''))
+        if attachment:self.send_header('Content-Disposition',f'attachment; filename="{attachment}"')
+        elif attachment is None and ct.startswith('application/pdf'):self.send_header('Content-Disposition','inline')
+        self.end_headers();self.wfile.write(body)
+    def j(self,status,data,**kw):self.respond(status,json.dumps(data,ensure_ascii=False).encode(),**kw)
+    def guard(self):
+        host=(self.headers.get('Host') or '').strip().lower()
+        if codespace_security.active():
+            return codespace_security.guard(host,self.headers.get('Origin'),self.command,self.client_address[0],self.headers.get('X-Story-Local'),PORT)
+        local={f'127.0.0.1:{PORT}',f'localhost:{PORT}','127.0.0.1','localhost',f'[::1]:{PORT}','::1'}
+        preview=os.getenv('STORY_PREVIEW')=='1'
+        loopback=self.client_address[0] in ('127.0.0.1','::1')
+        if host not in local and not (preview and loopback):raise PermissionError('Localhost only')
+        origin=self.headers.get('Origin')
+        allowed=(f'http://127.0.0.1:{PORT}',f'http://localhost:{PORT}')
+        if origin and origin not in allowed:
+            if not (preview and loopback and re.fullmatch(r'https?://[A-Za-z0-9._:-]+',origin)):raise PermissionError('Origin denied')
+        if self.command=='POST' and self.headers.get('X-Story-Local')!='1':raise PermissionError('Local request header required')
+    def body(self):
+        n=int(self.headers.get('Content-Length','0'))
+        if not 0<n<=65536 or self.headers.get('Content-Type','').split(';')[0]!='application/json':raise ValueError('Invalid body')
+        b=json.loads(self.rfile.read(n));
+        if not isinstance(b,dict):raise ValueError('Object required')
+        return b
+    def token(self):
+        c=SimpleCookie();c.load(self.headers.get('Cookie',''));return c['story_session'].value if 'story_session' in c else ''
+    def route(self):
+        self.guard();p=urlsplit(self.path).path;method=self.command
+        if method=='GET' and p in STATIC:
+            f,ct=STATIC[p];return self.respond(200,(ROOT/'static'/f).read_bytes(),ct)
+        if method=='GET' and p in MEDIA:
+            rel=MEDIA[p];return self.respond(200,(ROOT/rel).read_bytes(),'image/png')
+        if method=='GET' and p=='/api/health':return self.j(200,{'status':'ok','release':'EXEC05_PERSONALIZATION_PILOT','site_release':'EXEC07','live_ready':config.ready('FREE_CF_BOOK'),'live_mode':'FREE_CF_BOOK','kb_version':knowledge.KB['version'],'sources':len(knowledge.SOURCES),'topics':len(knowledge.TOPICS),'external_paid_calls':False,'real_photo_storage_ready':config.PRIVATE_PHOTO_STORAGE_CONFIRMED,'real_local_ready':config.real_local_ready(),'local_qwen_ready':config.local_ready('LOCAL_QWEN'),'local_flux_ready':config.local_ready('LOCAL_FLUX'),'print_commercial_ready':False,'payment_sandbox':config.PAYMENT_SANDBOX,'bank_configured':bool(config.BANK_INSTRUCTIONS),'demo_admin':({'username':'studio_admin','password':os.getenv('STORY_PREVIEW_ADMIN_PASSWORD',''),'scope':'LOCAL_PREVIEW_ONLY_NOT_PRODUCTION'} if os.getenv('STORY_PREVIEW')=='1' and os.getenv('STORY_PREVIEW_ADMIN_PASSWORD') else None)})
+        if method=='POST' and p=='/api/signup':
+            b=self.body();SIGNUP_LIMIT.check('signup');create_user(b.get('username'),b.get('password'));SIGNUP_LIMIT.fail('signup');return self.j(201,{'status':'created'})
+        if method=='POST' and p=='/api/login':
+            b=self.body();t=login(b.get('username'),b.get('password'));return self.j(200,session(t),cookie=f'story_session={t}; Path=/; HttpOnly; SameSite=Strict; Max-Age=43200')
+        u=session(self.token())
+        if method=='POST' and p=='/api/logout':
+            self.body()
+            with db() as c:c.execute('DELETE FROM sessions WHERE token_hash=?',(sha(self.token()),))
+            return self.j(200,{'status':'logged_out'},cookie='story_session=; Path=/; HttpOnly; SameSite=Strict; Max-Age=0')
+        if method=='GET' and p=='/api/me':return self.j(200,u)
+        if method=='GET' and p=='/api/topics':return self.j(200,{'topics':knowledge.topics(int(parse_qs(urlsplit(self.path).query).get('age',['3'])[0])),'sources':list(knowledge.SOURCES.values())})
+        if method=='GET' and p=='/api/research/quarantine':return self.j(200,research_quarantine.public())
+        if method=='GET' and p=='/api/children':
+            with db() as c:ids=[x['id'] for x in c.execute('SELECT id FROM children WHERE user_id=?',(u['id'],))]
+            return self.j(200,[child_view(u,i) for i in ids])
+        if method=='POST' and p=='/api/children':return self.j(201,child_add(u,self.body()))
+        if method=='GET' and p=='/api/orders':return self.j(200,orders(u))
+        if method=='POST' and p=='/api/orders':return self.j(201,order_add(u,self.body()))
+        if method=='GET' and p=='/api/payments/providers':return self.j(200,{'providers':payments.provider_status()})
+        if method=='GET' and p=='/api/price':
+            with db() as c:return self.j(200,{'price_mnt':payments.get_price(c)})
+        if p=='/api/admin/price':
+            if u['role']!='admin':raise PermissionError('Admin only')
+            if method=='POST':
+                b=self.body()
+                with WRITE,db() as c:payments.set_price(c,u,b.get('price_mnt'));audit(c,u['id'],'-','PRICE_SET')
+            with db() as c:return self.j(200,{'price_mnt':payments.get_price(c)})
+        if method=='GET' and p=='/api/admin/invoices':
+            if u['role']!='admin':raise PermissionError('Admin only')
+            with db() as c:return self.j(200,payments.list_all(c))
+        if method=='GET' and p=='/api/admin/users':return self.j(200,{'users':admin_users(u)})
+        if method=='GET' and p=='/api/admin/audit':return self.j(200,{'audit':admin_audit(u)})
+        if method=='GET' and p=='/api/admin/overview':return self.j(200,admin_overview(u))
+        if method=='GET' and p=='/api/admin/evidence-review':
+            require_admin(u)
+            import evidence_exec09
+            q=parse_qs(urlsplit(self.path).query,keep_blank_values=True)
+            if set(q)-{'age_months','reading_stage'} or any(len(v)!=1 for v in q.values()):raise ValueError('Invalid review query')
+            m=int(q['age_months'][0]) if 'age_months' in q else None
+            if m is None and 'reading_stage' in q:raise ValueError('Age required for reading stage')
+            return self.j(200,evidence_exec09.review_response(m,q.get('reading_stage',[None])[0]))
+        m=re.fullmatch(r'/api/orders/([a-f0-9]{32})/invoice',p)
+        if m:
+            i=m.group(1)
+            if method=='GET':
+                with db() as c:return self.j(200,payments.for_order(c,u,get_order(u,i)))
+            if method=='POST':b=self.body();return self.j(201,pay_invoice(u,i,b.get('provider')))
+        m=re.fullmatch(r'/api/invoices/([a-f0-9]{32})/(cancel|refund|confirm-bank|confirm-sandbox|refund-decision)',p)
+        if m and method=='POST':
+            k,a=m.groups();b=self.body()
+            with WRITE,db() as c:
+                if a=='cancel':return self.j(200,payments.cancel_invoice(c,u,k))
+                if a=='refund':return self.j(200,payments.request_refund(c,u,k,b.get('reason')))
+                if a=='confirm-bank':return self.j(200,payments.confirm_bank(c,u,k,b.get('bank_txn'),b.get('amount_mnt')))
+                if a=='confirm-sandbox':return self.j(200,payments.confirm_sandbox(c,u,k))
+                return self.j(200,payments.decide_refund(c,u,k,b.get('approve'),b.get('note','')))
+        m=re.fullmatch(r'/api/children/([a-f0-9]{32})/(ideas|live-ideas|delete|photos|withdraw-consent)',p)
+        if m and method=='POST':
+            i,a=m.groups();ch=child(u,i)
+            if a=='photos':
+                n=int(self.headers.get('Content-Length','0'));ct=self.headers.get('Content-Type','').split(';')[0]
+                if not 0<n<=config.MAX_UPLOAD or ct not in ('image/jpeg','image/png','image/webp'):raise ValueError('Still image, max 5 MiB required')
+                return self.j(201,add_photo(u,i,self.rfile.read(n),self.headers.get('X-Photo-Single-Child')=='1'))
+            b=self.body()
+            if a=='delete':return self.j(200,delete_child(u,i))
+            if a=='withdraw-consent':return self.j(200,withdraw_consent(u,i))
+            if a=='live-ideas':return self.j(200,make_draft(u,ch,b))
+            with db() as c:profile=personalization.get(c,i)
+            interest=b.get('interest',profile['answers']['interest'] if profile else None)
+            if interest is not None and interest not in personalization.INTERESTS:raise ValueError('Invalid interest')
+            return self.j(200,knowledge.ideas(ch['nickname'],ch['age'],b.get('topic_id'),interest=interest))
+        m=re.fullmatch(r'/api/children/([a-f0-9]{32})/photos/([a-f0-9]{32})(/delete)?',p)
+        if m:
+            i,k,delete=m.groups()
+            if method=='GET' and not delete:return self.respond(200,photo_get(u,i,k),'image/png')
+            if method=='POST' and delete:self.body();return self.j(200,photo_delete(u,i,k))
+        m=re.fullmatch(r'/api/orders/([a-f0-9]{32})(?:/(job|action|asset)/?([a-zA-Z0-9]*))?',p)
+        if m:
+            i,a,key=m.groups();r=get_order(u,i);t=r['engine_token'];o=engine.load(i,t)
+            if method=='GET' and not a:return self.j(200,order_view(u,i))
+            if method=='POST' and a=='job':
+                b=self.body();return self.j(202,queue(u,i,b.get('action',''),b))
+            if method=='POST' and a=='action':return self.j(200,action(u,i,self.body()))
+            if method=='GET' and a=='asset':
+                if not re.fullmatch(r'style[ABC]|master|angle|sheet|cover|page0[1-9]|book|print|flipbook|guide',key):raise PermissionError('Invalid asset')
+                if key in ('book','print','flipbook','guide') and o['state']!='READY' and u['role']!='admin':raise PermissionError('Book review pending')
+                if r['payment_state']=='REFUNDED' and u['role']!='admin':raise PermissionError('Refunded order')
+                if key.startswith('page') and key!='page01' and o['state'] not in ('BOOK_REVIEW','READY'):raise PermissionError('Page not ready')
+                raw=engine.asset(o,key).read_bytes()
+                ct='application/pdf' if key in ('book','print','guide') else 'text/html; charset=utf-8' if key=='flipbook' else o['assets'][key].get('content_type','image/png')
+                inline=parse_qs(urlsplit(self.path).query).get('inline',[''])[0]=='1' and key in ('book','print','flipbook','guide')
+                # Offline reader includes script. Default is download. Inline reader is our own generated HTML, not customer HTML.
+                name={'flipbook':'story.html','book':'story.pdf','print':'story-print.pdf','guide':'parent-guide.pdf'}.get(key)
+                return self.respond(200,raw,ct,attachment=None if inline else name,csp=FLIP_CSP if key=='flipbook' and inline else None)
+        return self.j(404,{'error':'Not found'})
+    def handle_request(self):
+        try:self.route()
+        except ratelimit.RateLimited:self.j(429,{'error':'Too many attempts / түр хүлээгээд дахин оролдоно уу'})
+        except PermissionError:self.j(403,{'error':'Access denied / нэвтрэх шаардлагатай'})
+        except (ValueError,KeyError,TypeError) as e:self.j(400,{'error':str(e)[:180]})
+        except RuntimeError as e:self.j(409,{'error':str(e)[:180]})
+        except Exception:self.j(500,{'error':'Internal error; check local operator logs'})
+    do_GET=do_POST=handle_request
+
+def _main():
+    global PORT
+    p=argparse.ArgumentParser();p.add_argument('--port',type=int,default=8770);p.add_argument('--bind',default=os.getenv('STORY_BIND','127.0.0.1'));p.add_argument('--init-admin');p.add_argument('--open-browser',action='store_true');a=p.parse_args();PORT=a.port
+    if a.bind not in ('127.0.0.1','0.0.0.0','::1'):raise SystemExit('Refusing bind address')
+    codespace_security.startup(a.bind,PORT)
+    init()
+    if a.init_admin:
+        pw=getpass.getpass('Admin password (12+ characters): ');create_user(a.init_admin,pw,'admin');print('Admin created.');return
+    with ThreadingHTTPServer((a.bind,PORT),Handler) as server:
+        threading.Thread(target=worker,daemon=True).start();print(f'MY STORY AI LOCAL PILOT http://{a.bind}:{PORT} | no public deployment',flush=True)
+        if a.open_browser:
+            import webbrowser
+            threading.Timer(.3,lambda:webbrowser.open(f'http://127.0.0.1:{PORT}/')).start()
+        try:server.serve_forever()
+        finally:STOP.set();WAKE.set()
+def main():
+    if os.name!='nt':os.umask(0o077)
+    from instance_lock import exclusive
+    with exclusive(config.DATA):_main()
+if __name__=='__main__':main()

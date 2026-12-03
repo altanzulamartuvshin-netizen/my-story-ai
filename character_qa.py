@@ -1,0 +1,39 @@
+"""Exact asset and reference checks, plus explicitly human-rated visual quality.
+No biometric recognition. Hashes cannot establish appearance or scene quality.
+"""
+import hashlib,json
+from PIL import Image
+KEYS=['cover']+[f'page{i:02d}' for i in range(1,10)]
+WEIGHTS={'likeness':25,'consistency':25,'aesthetics':15,'scene':15,'safety':10,'technical':10}
+def review_digest(o):
+    record={'revision':o['revision'],'models':o['models'],'assets':o['assets'],'plan':o['plan'],'approval':o['approval']}
+    if o.get('strict_character'):record['character_lock']=o.get('character_lock')
+    return hashlib.sha256(json.dumps(record,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
+def inspect(o,asset):
+    master=o['assets']['master']['sha256'];angle=o['assets']['angle']['sha256']
+    asset(o,'master');asset(o,'angle');asset(o,'book')
+    rows={};hashes=[]
+    for k in KEYS:
+        p=asset(o,k);meta=o['assets'][k];hashes.append(meta['sha256'])
+        with Image.open(p) as im:w,h=im.size;im.verify()
+        rows[k]={'width':w,'height':h,'reference_match':meta['reference_sha256']==[master,angle],'resolution_ok':min(w,h)>=768,'sha256':meta['sha256']}
+    dup=len(set(hashes))!=len(hashes)
+    reference_ok=(o['assets']['angle']['reference_sha256']==[master] and all(v['reference_match'] for v in rows.values()))
+    if o.get('strict_character'):
+        import strict_character
+        strict_character.assert_lock(o,asset)
+        for k,v in rows.items():
+            v['strict_policy_match']=o['assets'][k].get('policy_sha256')==strict_character.POLICY_SHA and bool(o['assets'][k].get('prompt_sha256'));v['visual_status']='REVIEW_REQUIRED'
+        reference_ok=reference_ok and all(v['strict_policy_match'] for v in rows.values())
+    return {'pages':rows,'master_sha256':master,'angle_sha256':angle,'reference_ok':reference_ok,'exact_duplicate':dup,'technical_pass':reference_ok and not dup and all(v['resolution_ok'] for v in rows.values()),'visual_status':'NOT_REVIEWED','note':'Hash/dimension checks are not a visual quality assessment.'}
+def evaluate(review,qa):
+    if not isinstance(review,dict) or set(review)!={'pages','language_ok','layout_ok'} or type(review['language_ok']) is not bool or type(review['layout_ok']) is not bool:raise ValueError('Complete human quality review required')
+    pages=review['pages']
+    if not isinstance(pages,dict) or set(pages)!=set(KEYS):raise ValueError('Every page must be reviewed')
+    results={}
+    for k,ratings in pages.items():
+        if not isinstance(ratings,dict) or set(ratings)!=set(WEIGHTS) or any(type(v) is not int or not 1<=v<=5 for v in ratings.values()):raise ValueError('Six integer ratings (1-5) required per page')
+        score=sum(ratings[f]*weight for f,weight in WEIGHTS.items())/5
+        passed=score>=80 and min(ratings[x] for x in ('likeness','consistency','scene','safety','technical'))>=4
+        results[k]={'ratings':ratings,'score':score,'pass':passed}
+    return {'pages':results,'average':sum(r['score'] for r in results.values())/10,'language_ok':review['language_ok'],'layout_ok':review['layout_ok'],'accepted':qa['technical_pass'] and review['language_ok'] and review['layout_ok'] and all(r['pass'] for r in results.values()),'review_type':'OPERATOR_ATTESTATION_NOT_INDEPENDENT_VALIDATION'}

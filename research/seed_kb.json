@@ -1,0 +1,474 @@
+{
+  "version": "reconstructed-02",
+  "canonical_mapping": "PENDING_MAPPING",
+  "clinical_review_status": "NOT_REVIEWED",
+  "commercial_reuse_review": "PENDING",
+  "sources": [
+    {
+      "source_id": "SRC-DOWDALL-2020",
+      "title": "Shared Picture Book Reading Interventions for Child Language Development",
+      "authors": "Dowdall et al.",
+      "year": 2020,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30737957/",
+      "doi": "10.1111/cdev.13225",
+      "evidence_grade": "META_ANALYSIS_RCT",
+      "scope": "19 trials, children aged 1–6 on average; small language benefits from shared-reading interventions",
+      "limitation": "Not a test of personalized AI stories or behavior transfer",
+      "last_verified": "2026-12-01",
+      "reuse_status": "REVIEW_PENDING; original summaries only"
+    },
+    {
+      "source_id": "SRC-TAKACS-2015",
+      "title": "Benefits and Pitfalls of Multimedia and Interactive Features in Technology-Enhanced Storybooks",
+      "authors": "Takacs, Swart, Bus",
+      "year": 2015,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26640299/",
+      "doi": "10.3102/0034654314566989",
+      "evidence_grade": "META_ANALYSIS",
+      "scope": "43 studies of young children; congruent multimedia may help, distracting interaction can hinder",
+      "limitation": "Does not rank 2D, watercolor or 3D styles",
+      "last_verified": "2026-12-01",
+      "reuse_status": "REVIEW_PENDING; original summaries only"
+    },
+    {
+      "source_id": "SRC-WHO-2023",
+      "title": "WHO guidelines on parenting interventions to prevent maltreatment and enhance parent–child relationships",
+      "authors": "WHO",
+      "year": 2023,
+      "url": "https://www.who.int/publications/i/item/9789240065505",
+      "evidence_grade": "GUIDELINE",
+      "scope": "Parenting interventions for ages 0–17; supports non-violent caregiver relationships",
+      "limitation": "Does not validate this product or these scripts; no guideline text reproduced; commercial rights review pending",
+      "last_verified": "2026-12-01",
+      "reuse_status": "REVIEW_PENDING; original summaries only"
+    },
+    {
+      "source_id": "SRC-CDC-PRE-2026",
+      "title": "Positive Parenting Tips: Preschoolers (3–5 years old)",
+      "authors": "CDC",
+      "year": 2026,
+      "url": "https://www.cdc.gov/child-development/positive-parenting-tips/preschooler-3-5-years.html",
+      "evidence_grade": "PUBLIC_HEALTH_GUIDANCE",
+      "scope": "Preschool play, simple choices, supported problem solving, language and chores.",
+      "limitation": "General guidance, not evidence that a specific story changes behavior.",
+      "last_verified": "2026-12-01",
+      "reuse_status": "REVIEW_PENDING; original summaries only"
+    },
+    {
+      "source_id": "SRC-UNICEF-MN-2024",
+      "title": "How to talk to your child about mental health",
+      "authors": "UNICEF Mongolia",
+      "year": 2024,
+      "url": "https://www.unicef.org/mongolia/stories/how-talk-your-child-about-mental-health",
+      "evidence_grade": "PUBLIC_PARENT_GUIDANCE",
+      "scope": "Preschool social play, understandable choices, supportive adult response to emotions.",
+      "limitation": "General advice; specific book scenarios are original editorial applications.",
+      "last_verified": "2026-12-01",
+      "reuse_status": "REVIEW_PENDING; original summaries only"
+    }
+  ],
+  "topics": [
+    {
+      "topic_id": "SEED-FEELINGS-01",
+      "name": "Мэдрэмжээ нэрлэх, тусламж хүсэх",
+      "min_age": 3,
+      "max_age": 6,
+      "objective": "Мэдрэмжээ хэлэх, тусламж хүсэх нэгэн аюулгүй аргыг хамтдаа турших",
+      "source_ids": [
+        "SRC-DOWDALL-2020",
+        "SRC-TAKACS-2015",
+        "SRC-WHO-2023"
+      ],
+      "claims": [
+        "Хамтран унших, ярилцах нь хэлний хөгжлийг дэмжих боломжтой.",
+        "Үлгэртэй нийцсэн энгийн зураг, тайван харилцан яриаг сонгоно."
+      ],
+      "visual_rule": "Нэг гол үйл явдал, ойлгомжтой нүүр ба биеийн байрлал, шаардлагагүй хөдөлгөөнгүй.",
+      "story_rule": "Мэдрэмжийг буруутгахгүй; хүүхэд хүсэлт хэлж, том хүн сонсож, бодит сонголт өгнө.",
+      "parent_guidance": [
+        "Хүүхэдтэй хамт уншаад тухайн дүр ямар мэдрэмжтэй байж болохыг асуугаарай.",
+        "Хүүхэд хариулахгүй байвал шахахгүй. Өөрийн мэдрэмжийг энгийн үгээр жишээлж болно.",
+        "Тусламж хүсэх богино өгүүлбэрийг өдөр тутмын тайван нөхцөлд хамт туршаарай.",
+        "Уйлахыг буруу гэж хэлэхгүй. Хүүхдийн хүсэлт бүрийг биелүүлэх шаардлагагүй ч сонсож байгаагаа илэрхийлээрэй."
+      ],
+      "evidence_grade": "INDIRECT_EVIDENCE",
+      "review_status": "NOT_REVIEWED",
+      "limitations": "Эдгээр нь туршилтын редакцын дасгал, эмчилгээ биш; тухайн үлгэр зан үйлийг өөрчлөх нь батлагдаагүй.",
+      "claim_ids": [
+        "CLAIM-DOWDALL-2020",
+        "CLAIM-TAKACS-2015",
+        "CLAIM-WHO-2023"
+      ]
+    },
+    {
+      "topic_id": "RECON-FEELING",
+      "name": "Мэдрэмжээ илэрхийлэх",
+      "min_age": 3,
+      "max_age": 5,
+      "objective": "Мэдрэмжийг энгийн үгээр нэрлэх",
+      "source_ids": [
+        "SRC-CDC-PRE-2026",
+        "SRC-UNICEF-MN-2024",
+        "SRC-TAKACS-2015",
+        "SRC-DOWDALL-2020"
+      ],
+      "claim_ids": [
+        "CLAIM-CDC-PRE-2026",
+        "CLAIM-UNICEF-MN-2024",
+        "CLAIM-TAKACS-2015",
+        "CLAIM-DOWDALL-2020"
+      ],
+      "claims": [
+        "Ерөнхий насны зөвлөмж нь эерэг харилцаа, сонголт, тоглох болон асуудал шийдэхэд дэмжлэг өгөхийг онцолдог.",
+        "Зураг ба өгүүлэмж уялдаатай байх нь уншлагын дизайны үндэслэл."
+      ],
+      "visual_rule": "Нүүр, биеийн байрлал, үйл явдлаар мэдрэмжийг үзүүл. Нэг гол үйл явдал; илүүдэл чимэглэлгүй.",
+      "story_rule": "Мэдрэмжийг зөвшөөр; ичээхгүй, албадахгүй. Мэдрэмжийг энгийн үгээр нэрлэх.",
+      "parent_guidance": [
+        "Хүүхэдтэй хамт уншиж дүрийн мэдрэмж, сонголтын талаар ярилц.",
+        "Хүүхэд хүсвэл тайван үед “Би баяртай байна; би гунигтай байна” гэж хэлэхийг хамт турш.",
+        "Хүүхдийн хариулт, татгалзлыг хүндэтгэж, өөр боломж санал болго."
+      ],
+      "evidence_grade": "INDIRECT_GUIDANCE_EDITORIAL_APPLICATION",
+      "review_status": "NOT_REVIEWED",
+      "limitations": "Энэ сэдвийн тусгай үлгэрийн үр нөлөөг эх сурвалжууд батлаагүй. Жишээ дасгал нь редакцын таамаглал; онош, эмчилгээ биш.",
+      "english_topic": "feelings",
+      "practice_phrase": "Би баяртай байна; би гунигтай байна"
+    },
+    {
+      "topic_id": "RECON-HELP",
+      "name": "Тусламж хүсэх",
+      "min_age": 3,
+      "max_age": 5,
+      "objective": "Тусламж хүсэх үгийг турших",
+      "source_ids": [
+        "SRC-CDC-PRE-2026",
+        "SRC-UNICEF-MN-2024",
+        "SRC-TAKACS-2015",
+        "SRC-DOWDALL-2020"
+      ],
+      "claim_ids": [
+        "CLAIM-CDC-PRE-2026",
+        "CLAIM-UNICEF-MN-2024",
+        "CLAIM-TAKACS-2015",
+        "CLAIM-DOWDALL-2020"
+      ],
+      "claims": [
+        "Ерөнхий насны зөвлөмж нь эерэг харилцаа, сонголт, тоглох болон асуудал шийдэхэд дэмжлэг өгөхийг онцолдог.",
+        "Зураг ба өгүүлэмж уялдаатай байх нь уншлагын дизайны үндэслэл."
+      ],
+      "visual_rule": "Хүүхэд болон тайван сонсож буй том хүний үйлдлийг үзүүл. Нэг гол үйл явдал; илүүдэл чимэглэлгүй.",
+      "story_rule": "Мэдрэмжийг зөвшөөр; ичээхгүй, албадахгүй. Тусламж хүсэх үгийг турших.",
+      "parent_guidance": [
+        "Хүүхэдтэй хамт уншиж дүрийн мэдрэмж, сонголтын талаар ярилц.",
+        "Хүүхэд хүсвэл тайван үед “Надад туслаач” гэж хэлэхийг хамт турш.",
+        "Хүүхдийн хариулт, татгалзлыг хүндэтгэж, өөр боломж санал болго."
+      ],
+      "evidence_grade": "INDIRECT_GUIDANCE_EDITORIAL_APPLICATION",
+      "review_status": "NOT_REVIEWED",
+      "limitations": "Энэ сэдвийн тусгай үлгэрийн үр нөлөөг эх сурвалжууд батлаагүй. Жишээ дасгал нь редакцын таамаглал; онош, эмчилгээ биш.",
+      "english_topic": "help",
+      "practice_phrase": "Надад туслаач"
+    },
+    {
+      "topic_id": "RECON-UPSET",
+      "name": "Уйлж бухимдах",
+      "min_age": 3,
+      "max_age": 5,
+      "objective": "Мэдрэмжийг хүлээн зөвшөөрч, аажмаар хүсэлтээ хэлэх",
+      "source_ids": [
+        "SRC-CDC-PRE-2026",
+        "SRC-UNICEF-MN-2024",
+        "SRC-TAKACS-2015",
+        "SRC-DOWDALL-2020"
+      ],
+      "claim_ids": [
+        "CLAIM-CDC-PRE-2026",
+        "CLAIM-UNICEF-MN-2024",
+        "CLAIM-TAKACS-2015",
+        "CLAIM-DOWDALL-2020"
+      ],
+      "claims": [
+        "Ерөнхий насны зөвлөмж нь эерэг харилцаа, сонголт, тоглох болон асуудал шийдэхэд дэмжлэг өгөхийг онцолдог.",
+        "Зураг ба өгүүлэмж уялдаатай байх нь уншлагын дизайны үндэслэл."
+      ],
+      "visual_rule": "Уйлахыг аймшигтай, буруу мэт бүү дүрсэл. Нэг гол үйл явдал; илүүдэл чимэглэлгүй.",
+      "story_rule": "Мэдрэмжийг зөвшөөр; ичээхгүй, албадахгүй. Мэдрэмжийг хүлээн зөвшөөрч, аажмаар хүсэлтээ хэлэх.",
+      "parent_guidance": [
+        "Хүүхэдтэй хамт уншиж дүрийн мэдрэмж, сонголтын талаар ярилц.",
+        "Хүүхэд хүсвэл тайван үед “Би бухимдаж байна. Түр амаръя” гэж хэлэхийг хамт турш.",
+        "Хүүхдийн хариулт, татгалзлыг хүндэтгэж, өөр боломж санал болго."
+      ],
+      "evidence_grade": "INDIRECT_GUIDANCE_EDITORIAL_APPLICATION",
+      "review_status": "NOT_REVIEWED",
+      "limitations": "Энэ сэдвийн тусгай үлгэрийн үр нөлөөг эх сурвалжууд батлаагүй. Жишээ дасгал нь редакцын таамаглал; онош, эмчилгээ биш.",
+      "english_topic": "upset",
+      "practice_phrase": "Би бухимдаж байна. Түр амаръя"
+    },
+    {
+      "topic_id": "RECON-WAIT",
+      "name": "Хүлээж сурах",
+      "min_age": 3,
+      "max_age": 5,
+      "objective": "Богино ээлж хүлээхийг том хүний дэмжлэгтэй турших",
+      "source_ids": [
+        "SRC-CDC-PRE-2026",
+        "SRC-UNICEF-MN-2024",
+        "SRC-TAKACS-2015"
+      ],
+      "claim_ids": [
+        "CLAIM-CDC-PRE-2026",
+        "CLAIM-UNICEF-MN-2024",
+        "CLAIM-TAKACS-2015"
+      ],
+      "claims": [
+        "Ерөнхий насны зөвлөмж нь эерэг харилцаа, сонголт, тоглох болон асуудал шийдэхэд дэмжлэг өгөхийг онцолдог.",
+        "Зураг ба өгүүлэмж уялдаатай байх нь уншлагын дизайны үндэслэл."
+      ],
+      "visual_rule": "Ээлж дарааллыг тодорхой харуул, хэт олон дүргүй. Нэг гол үйл явдал; илүүдэл чимэглэлгүй.",
+      "story_rule": "Мэдрэмжийг зөвшөөр; ичээхгүй, албадахгүй. Богино ээлж хүлээхийг том хүний дэмжлэгтэй турших.",
+      "parent_guidance": [
+        "Хүүхэдтэй хамт уншиж дүрийн мэдрэмж, сонголтын талаар ярилц.",
+        "Хүүхэд хүсвэл тайван үед “Миний ээлж хэзээ вэ” гэж хэлэхийг хамт турш.",
+        "Хүүхдийн хариулт, татгалзлыг хүндэтгэж, өөр боломж санал болго."
+      ],
+      "evidence_grade": "INDIRECT_GUIDANCE_EDITORIAL_APPLICATION",
+      "review_status": "NOT_REVIEWED",
+      "limitations": "Энэ сэдвийн тусгай үлгэрийн үр нөлөөг эх сурвалжууд батлаагүй. Жишээ дасгал нь редакцын таамаглал; онош, эмчилгээ биш.",
+      "english_topic": "waiting",
+      "practice_phrase": "Миний ээлж хэзээ вэ"
+    },
+    {
+      "topic_id": "RECON-CHOICE",
+      "name": "Өөр сонголт турших",
+      "min_age": 3,
+      "max_age": 5,
+      "objective": "Хоёр аюулгүй хувилбараас өөрөө сонгох",
+      "source_ids": [
+        "SRC-CDC-PRE-2026",
+        "SRC-UNICEF-MN-2024",
+        "SRC-TAKACS-2015"
+      ],
+      "claim_ids": [
+        "CLAIM-CDC-PRE-2026",
+        "CLAIM-UNICEF-MN-2024",
+        "CLAIM-TAKACS-2015"
+      ],
+      "claims": [
+        "Ерөнхий насны зөвлөмж нь эерэг харилцаа, сонголт, тоглох болон асуудал шийдэхэд дэмжлэг өгөхийг онцолдог.",
+        "Зураг ба өгүүлэмж уялдаатай байх нь уншлагын дизайны үндэслэл."
+      ],
+      "visual_rule": "Хоёр ойлгомжтой сонголтыг зэрэг үзүүл. Нэг гол үйл явдал; илүүдэл чимэглэлгүй.",
+      "story_rule": "Мэдрэмжийг зөвшөөр; ичээхгүй, албадахгүй. Хоёр аюулгүй хувилбараас өөрөө сонгох.",
+      "parent_guidance": [
+        "Хүүхэдтэй хамт уншиж дүрийн мэдрэмж, сонголтын талаар ярилц.",
+        "Хүүхэд хүсвэл тайван үед “Би өөрөөр туршиж үзье” гэж хэлэхийг хамт турш.",
+        "Хүүхдийн хариулт, татгалзлыг хүндэтгэж, өөр боломж санал болго."
+      ],
+      "evidence_grade": "INDIRECT_GUIDANCE_EDITORIAL_APPLICATION",
+      "review_status": "NOT_REVIEWED",
+      "limitations": "Энэ сэдвийн тусгай үлгэрийн үр нөлөөг эх сурвалжууд батлаагүй. Жишээ дасгал нь редакцын таамаглал; онош, эмчилгээ биш.",
+      "english_topic": "choice",
+      "practice_phrase": "Би өөрөөр туршиж үзье"
+    },
+    {
+      "topic_id": "RECON-CLOTHES",
+      "name": "Хувцасны сонголт",
+      "min_age": 3,
+      "max_age": 5,
+      "objective": "Өөрийн тав тух, цаг агаарт тохирох хувцсаа сонгох",
+      "source_ids": [
+        "SRC-CDC-PRE-2026",
+        "SRC-UNICEF-MN-2024",
+        "SRC-TAKACS-2015"
+      ],
+      "claim_ids": [
+        "CLAIM-CDC-PRE-2026",
+        "CLAIM-UNICEF-MN-2024",
+        "CLAIM-TAKACS-2015"
+      ],
+      "claims": [
+        "Ерөнхий насны зөвлөмж нь эерэг харилцаа, сонголт, тоглох болон асуудал шийдэхэд дэмжлэг өгөхийг онцолдог.",
+        "Зураг ба өгүүлэмж уялдаатай байх нь уншлагын дизайны үндэслэл."
+      ],
+      "visual_rule": "Хувцас, хүйсийн хэвшмэл ойлголтгүй; сонголтыг хүндэтгэ. Нэг гол үйл явдал; илүүдэл чимэглэлгүй.",
+      "story_rule": "Мэдрэмжийг зөвшөөр; ичээхгүй, албадахгүй. Өөрийн тав тух, цаг агаарт тохирох хувцсаа сонгох.",
+      "parent_guidance": [
+        "Хүүхэдтэй хамт уншиж дүрийн мэдрэмж, сонголтын талаар ярилц.",
+        "Хүүхэд хүсвэл тайван үед “Би энэ хувцсыг өмсмөөр байна” гэж хэлэхийг хамт турш.",
+        "Хүүхдийн хариулт, татгалзлыг хүндэтгэж, өөр боломж санал болго."
+      ],
+      "evidence_grade": "INDIRECT_GUIDANCE_EDITORIAL_APPLICATION",
+      "review_status": "NOT_REVIEWED",
+      "limitations": "Энэ сэдвийн тусгай үлгэрийн үр нөлөөг эх сурвалжууд батлаагүй. Жишээ дасгал нь редакцын таамаглал; онош, эмчилгээ биш.",
+      "english_topic": "clothes",
+      "practice_phrase": "Би энэ хувцсыг өмсмөөр байна"
+    },
+    {
+      "topic_id": "RECON-HAIR",
+      "name": "Үсний засалтын сонголт",
+      "min_age": 3,
+      "max_age": 5,
+      "objective": "Үсээ янзлуулах үед тав тух, зөвшөөрлөө илэрхийлэх",
+      "source_ids": [
+        "SRC-CDC-PRE-2026",
+        "SRC-UNICEF-MN-2024",
+        "SRC-TAKACS-2015"
+      ],
+      "claim_ids": [
+        "CLAIM-CDC-PRE-2026",
+        "CLAIM-UNICEF-MN-2024",
+        "CLAIM-TAKACS-2015"
+      ],
+      "claims": [
+        "Ерөнхий насны зөвлөмж нь эерэг харилцаа, сонголт, тоглох болон асуудал шийдэхэд дэмжлэг өгөхийг онцолдог.",
+        "Зураг ба өгүүлэмж уялдаатай байх нь уншлагын дизайны үндэслэл."
+      ],
+      "visual_rule": "Хүүхдийн хүсэлт, том хүний сонсож буй үйлдлийг дүрсэл. Нэг гол үйл явдал; илүүдэл чимэглэлгүй.",
+      "story_rule": "Мэдрэмжийг зөвшөөр; ичээхгүй, албадахгүй. Үсээ янзлуулах үед тав тух, зөвшөөрлөө илэрхийлэх.",
+      "parent_guidance": [
+        "Хүүхэдтэй хамт уншиж дүрийн мэдрэмж, сонголтын талаар ярилц.",
+        "Хүүхэд хүсвэл тайван үед “Би одоо үсээ самнуулахгүй” гэж хэлэхийг хамт турш.",
+        "Хүүхдийн хариулт, татгалзлыг хүндэтгэж, өөр боломж санал болго."
+      ],
+      "evidence_grade": "INDIRECT_GUIDANCE_EDITORIAL_APPLICATION",
+      "review_status": "NOT_REVIEWED",
+      "limitations": "Энэ сэдвийн тусгай үлгэрийн үр нөлөөг эх сурвалжууд батлаагүй. Жишээ дасгал нь редакцын таамаглал; онош, эмчилгээ биш.",
+      "english_topic": "hair",
+      "practice_phrase": "Би одоо үсээ самнуулахгүй"
+    },
+    {
+      "topic_id": "RECON-CONFIDENCE",
+      "name": "Өөртөө итгэх",
+      "min_age": 3,
+      "max_age": 5,
+      "objective": "Алдаагүй байхыг шаардахгүйгээр жижиг алхам турших",
+      "source_ids": [
+        "SRC-CDC-PRE-2026",
+        "SRC-UNICEF-MN-2024",
+        "SRC-TAKACS-2015"
+      ],
+      "claim_ids": [
+        "CLAIM-CDC-PRE-2026",
+        "CLAIM-UNICEF-MN-2024",
+        "CLAIM-TAKACS-2015"
+      ],
+      "claims": [
+        "Ерөнхий насны зөвлөмж нь эерэг харилцаа, сонголт, тоглох болон асуудал шийдэхэд дэмжлэг өгөхийг онцолдог.",
+        "Зураг ба өгүүлэмж уялдаатай байх нь уншлагын дизайны үндэслэл."
+      ],
+      "visual_rule": "Төгс үр дүн бус оролдлогыг харуул. Нэг гол үйл явдал; илүүдэл чимэглэлгүй.",
+      "story_rule": "Мэдрэмжийг зөвшөөр; ичээхгүй, албадахгүй. Алдаагүй байхыг шаардахгүйгээр жижиг алхам турших.",
+      "parent_guidance": [
+        "Хүүхэдтэй хамт уншиж дүрийн мэдрэмж, сонголтын талаар ярилц.",
+        "Хүүхэд хүсвэл тайван үед “Би оролдож үзэж болно” гэж хэлэхийг хамт турш.",
+        "Хүүхдийн хариулт, татгалзлыг хүндэтгэж, өөр боломж санал болго."
+      ],
+      "evidence_grade": "INDIRECT_GUIDANCE_EDITORIAL_APPLICATION",
+      "review_status": "NOT_REVIEWED",
+      "limitations": "Энэ сэдвийн тусгай үлгэрийн үр нөлөөг эх сурвалжууд батлаагүй. Жишээ дасгал нь редакцын таамаглал; онош, эмчилгээ биш.",
+      "english_topic": "confidence",
+      "practice_phrase": "Би оролдож үзэж болно"
+    },
+    {
+      "topic_id": "RECON-FRIEND",
+      "name": "Найзтайгаа харилцах",
+      "min_age": 3,
+      "max_age": 5,
+      "objective": "Ээлжлэх, хамт тоглох, татгалзлыг хүндэтгэх",
+      "source_ids": [
+        "SRC-CDC-PRE-2026",
+        "SRC-UNICEF-MN-2024",
+        "SRC-TAKACS-2015"
+      ],
+      "claim_ids": [
+        "CLAIM-CDC-PRE-2026",
+        "CLAIM-UNICEF-MN-2024",
+        "CLAIM-TAKACS-2015"
+      ],
+      "claims": [
+        "Ерөнхий насны зөвлөмж нь эерэг харилцаа, сонголт, тоглох болон асуудал шийдэхэд дэмжлэг өгөхийг онцолдог.",
+        "Зураг ба өгүүлэмж уялдаатай байх нь уншлагын дизайны үндэслэл."
+      ],
+      "visual_rule": "Хоёр хүүхдийн харилцан үйлдэл, аюулгүй зайг харуул. Нэг гол үйл явдал; илүүдэл чимэглэлгүй.",
+      "story_rule": "Мэдрэмжийг зөвшөөр; ичээхгүй, албадахгүй. Ээлжлэх, хамт тоглох, татгалзлыг хүндэтгэх.",
+      "parent_guidance": [
+        "Хүүхэдтэй хамт уншиж дүрийн мэдрэмж, сонголтын талаар ярилц.",
+        "Хүүхэд хүсвэл тайван үед “Хамт тоглох уу” гэж хэлэхийг хамт турш.",
+        "Хүүхдийн хариулт, татгалзлыг хүндэтгэж, өөр боломж санал болго."
+      ],
+      "evidence_grade": "INDIRECT_GUIDANCE_EDITORIAL_APPLICATION",
+      "review_status": "NOT_REVIEWED",
+      "limitations": "Энэ сэдвийн тусгай үлгэрийн үр нөлөөг эх сурвалжууд батлаагүй. Жишээ дасгал нь редакцын таамаглал; онош, эмчилгээ биш.",
+      "english_topic": "friendship",
+      "practice_phrase": "Хамт тоглох уу"
+    },
+    {
+      "topic_id": "RECON-HABIT",
+      "name": "Өдөр тутмын эерэг дадал",
+      "min_age": 3,
+      "max_age": 5,
+      "objective": "Танил нэг жижиг дарааллыг хамт турших",
+      "source_ids": [
+        "SRC-CDC-PRE-2026",
+        "SRC-UNICEF-MN-2024",
+        "SRC-TAKACS-2015"
+      ],
+      "claim_ids": [
+        "CLAIM-CDC-PRE-2026",
+        "CLAIM-UNICEF-MN-2024",
+        "CLAIM-TAKACS-2015"
+      ],
+      "claims": [
+        "Ерөнхий насны зөвлөмж нь эерэг харилцаа, сонголт, тоглох болон асуудал шийдэхэд дэмжлэг өгөхийг онцолдог.",
+        "Зураг ба өгүүлэмж уялдаатай байх нь уншлагын дизайны үндэслэл."
+      ],
+      "visual_rule": "Нэг танил үйлдэл, ойлгомжтой дараалал. Нэг гол үйл явдал; илүүдэл чимэглэлгүй.",
+      "story_rule": "Мэдрэмжийг зөвшөөр; ичээхгүй, албадахгүй. Танил нэг жижиг дарааллыг хамт турших.",
+      "parent_guidance": [
+        "Хүүхэдтэй хамт уншиж дүрийн мэдрэмж, сонголтын талаар ярилц.",
+        "Хүүхэд хүсвэл тайван үед “Эхлээд нэг жижиг алхам” гэж хэлэхийг хамт турш.",
+        "Хүүхдийн хариулт, татгалзлыг хүндэтгэж, өөр боломж санал болго."
+      ],
+      "evidence_grade": "INDIRECT_GUIDANCE_EDITORIAL_APPLICATION",
+      "review_status": "NOT_REVIEWED",
+      "limitations": "Энэ сэдвийн тусгай үлгэрийн үр нөлөөг эх сурвалжууд батлаагүй. Жишээ дасгал нь редакцын таамаглал; онош, эмчилгээ биш.",
+      "english_topic": "routine",
+      "practice_phrase": "Эхлээд нэг жижиг алхам"
+    }
+  ],
+  "provenance": "RECONSTRUCTED_KNOWLEDGE_BASE; original registries not available; not a recovery of 160 topics",
+  "scope": "New cards 3-5 years; original seed 3-6 years; editorial hypotheses, not clinical guidance.",
+  "claims": [
+    {
+      "claim_id": "CLAIM-DOWDALL-2020",
+      "source_id": "SRC-DOWDALL-2020",
+      "claim": "19 trials, children aged 1–6 on average; small language benefits from shared-reading interventions",
+      "limitation": "Not a test of personalized AI stories or behavior transfer"
+    },
+    {
+      "claim_id": "CLAIM-TAKACS-2015",
+      "source_id": "SRC-TAKACS-2015",
+      "claim": "43 studies of young children; congruent multimedia may help, distracting interaction can hinder",
+      "limitation": "Does not rank 2D, watercolor or 3D styles"
+    },
+    {
+      "claim_id": "CLAIM-WHO-2023",
+      "source_id": "SRC-WHO-2023",
+      "claim": "Parenting interventions for ages 0–17; supports non-violent caregiver relationships",
+      "limitation": "Does not validate this product or these scripts; no guideline text reproduced; commercial rights review pending"
+    },
+    {
+      "claim_id": "CLAIM-CDC-PRE-2026",
+      "source_id": "SRC-CDC-PRE-2026",
+      "claim": "Preschool play, simple choices, supported problem solving, language and chores.",
+      "limitation": "General guidance, not evidence that a specific story changes behavior."
+    },
+    {
+      "claim_id": "CLAIM-UNICEF-MN-2024",
+      "source_id": "SRC-UNICEF-MN-2024",
+      "claim": "Preschool social play, understandable choices, supportive adult response to emotions.",
+      "limitation": "General advice; specific book scenarios are original editorial applications."
+    }
+  ]
+}

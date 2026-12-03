@@ -1,0 +1,15 @@
+# Local-only compose. Not a production deployment and not verified in this sandbox
+# unless `docker compose config` succeeds. SQLite stays the tested database.
+services:
+  story:
+    build: .
+    ports:
+      - "127.0.0.1:8770:8770"
+    environment:
+      STORY_ENABLE_AI: "0"
+      STORY_PAYMENT_SANDBOX: "0"
+      STORY_DATA_DIR: /app/data
+    volumes:
+      - storydata:/app/data
+volumes:
+  storydata:

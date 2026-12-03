@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "checks": [
+    "actual server startup and health",
+    "AI/real-photo/payment disabled",
+    "no demo admin password exposed",
+    "HTTP asset /",
+    "HTTP asset /site.js",
+    "HTTP asset /site.css",
+    "HTTP asset /media/style-a.png",
+    "HTTP asset /media/style-b.png",
+    "HTTP asset /media/style-c.png",
+    "HTTP asset /studio",
+    "fresh isolated SQLite database created"
+  ],
+  "passed": 11,
+  "scope": "local subprocess and HTTP, not browser visual QA or AI",
+  "live_ai_calls": 0
+}

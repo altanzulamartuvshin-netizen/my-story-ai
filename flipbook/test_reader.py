@@ -1,0 +1,20 @@
+import argparse, pathlib, time
+from playwright.sync_api import sync_playwright, expect
+
+def run(html, evidence):
+    evidence=pathlib.Path(evidence);evidence.mkdir(parents=True,exist_ok=True)
+    content=pathlib.Path(html).read_text(encoding="utf-8")
+    with sync_playwright() as p:
+        browser=p.chromium.launch(executable_path='/usr/bin/chromium',headless=True,args=['--no-sandbox','--disable-dev-shm-usage'])
+        page=browser.new_page(viewport={'width':1280,'height':900});errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
+        page.set_content(content,wait_until='load');expect(page.locator('#position')).to_have_text('1 / 10');expect(page.locator('#prev')).to_be_disabled();page.screenshot(path=str(evidence/'desktop_cover.png'))
+        page.locator('#next').click();expect(page.locator('.flip')).to_have_count(1);expect(page.locator('#position')).to_have_text('2–3 / 10');expect(page.locator('.flip')).to_have_count(0,timeout=2000);page.screenshot(path=str(evidence/'desktop_spread.png'))
+        page.keyboard.press('ArrowRight');expect(page.locator('#position')).to_have_text('4–5 / 10');expect(page.locator('.flip')).to_have_count(0,timeout=2000);page.keyboard.press('ArrowLeft');expect(page.locator('#position')).to_have_text('2–3 / 10');expect(page.locator('.flip')).to_have_count(0,timeout=2000)
+        page.locator('[data-page="3"]').click();expect(page.locator('#zoomDialog')).to_be_visible();expect(page.locator('#zoomTitle')).to_have_text('Хуудас 3 / 10');page.locator('#zPlus').click();expect(page.locator('#zLevel')).to_have_text('125%');page.locator('#zPlus').click();expect(page.locator('#zLevel')).to_have_text('150%');assert page.locator('#zoomArea').evaluate('(el)=>el.scrollHeight>el.clientHeight');page.screenshot(path=str(evidence/'desktop_zoom.png'));page.locator('#zFit').click();expect(page.locator('#zLevel')).to_have_text('100%');page.locator('#zClose').click();expect(page.locator('#zoomDialog')).not_to_be_visible()
+        page.locator('#toc').click();expect(page.locator('#thumbs')).to_be_visible();page.locator('[data-index="9"]').click();expect(page.locator('#position')).to_have_text('10 / 10');expect(page.locator('#next')).to_be_disabled();page.keyboard.press('Home');expect(page.locator('#position')).to_have_text('1 / 10');assert not errors,errors
+        mobile=browser.new_page(viewport={'width':390,'height':844},is_mobile=True,has_touch=True,device_scale_factor=1);mobile.on('pageerror',lambda e:errors.append(str(e)));mobile.set_content(content,wait_until='load');expect(mobile.locator('#position')).to_have_text('1 / 10');expect(mobile.locator('#book .slot')).to_have_count(1);mobile.screenshot(path=str(evidence/'mobile_cover.png'));mobile.locator('#next').click();expect(mobile.locator('#position')).to_have_text('2 / 10');expect(mobile.locator('.flip')).to_have_count(0,timeout=2000)
+        mobile.locator('#book').evaluate("""el=>{let t=new Touch({identifier:1,target:el,clientX:300,clientY:300});el.dispatchEvent(new TouchEvent('touchstart',{touches:[t],bubbles:true}));let end=new Touch({identifier:1,target:el,clientX:120,clientY:306});el.dispatchEvent(new TouchEvent('touchend',{changedTouches:[end],bubbles:true}));}""");expect(mobile.locator('#position')).to_have_text('3 / 10');expect(mobile.locator('.flip')).to_have_count(0,timeout=2000);mobile.wait_for_timeout(450);mobile.locator('[data-page="3"]').tap();expect(mobile.locator('#zoomDialog')).to_be_visible();mobile.locator('#zPlus').tap();expect(mobile.locator('#zLevel')).to_have_text('125%');mobile.screenshot(path=str(evidence/'mobile_zoom.png'));mobile.locator('#zClose').tap();assert mobile.evaluate('document.documentElement.scrollWidth <= innerWidth');assert not errors,errors
+        print('PASS: desktop cover, animated next, spread, previous, keyboard, zoom, reset, thumbnail jump, end boundary; mobile single page, next, simulated swipe, tap zoom, viewport fit; no JS errors.')
+        browser.close()
+if __name__=='__main__':
+    p=argparse.ArgumentParser();p.add_argument('html');p.add_argument('evidence');a=p.parse_args();run(a.html,a.evidence)

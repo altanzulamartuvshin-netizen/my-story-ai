@@ -1,0 +1,988 @@
+{
+  "version": "EXEC09-EVIDENCE-REVIEW-1",
+  "built_on": "2026-12-03",
+  "input_archive_sha256": "d0550103fb01f3bfc7880b69d591f1a9aed0a3fc4ad7c78ab0c5551c3a673dfd",
+  "status": "STAGED_NOT_PROMOTED",
+  "clinical_review": "NOT_REVIEWED",
+  "commercial_readiness": "NO_GO",
+  "active_seed_changed": false,
+  "sources": [
+    {
+      "source_id": "SRC-DOWDALL-2020",
+      "title": "Shared Picture Book Reading Interventions for Child Language Development: A Systematic Review and Meta-Analysis",
+      "authors": "Dowdall et al.",
+      "year": 2020,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30737957/",
+      "doi": "10.1111/cdev.13225",
+      "evidence_type": "META_ANALYSIS_RCT",
+      "content_locator": "Abstract; 19 RCT, 2594 participants; mean child ages 1–6 years",
+      "registry_alias_ids": [
+        "SRC-DOWDALL-2020",
+        "CAND-0403",
+        "LANG-REF-01"
+      ],
+      "source_content_status": "CONTENT_CHECKED",
+      "checked_on": "2026-12-03",
+      "professional_review": "NOT_REVIEWED",
+      "commercial_reuse_status": "REVIEW_PENDING"
+    },
+    {
+      "source_id": "SRC-TAKACS-2015",
+      "title": "Benefits and Pitfalls of Multimedia and Interactive Features in Technology-Enhanced Storybooks: A Meta-Analysis",
+      "authors": "Takacs, Swart, Bus",
+      "year": 2015,
+      "url": "https://journals.sagepub.com/doi/full/10.3102/0034654314566989",
+      "doi": "10.3102/0034654314566989",
+      "evidence_type": "META_ANALYSIS",
+      "content_locator": "Abstract and Preliminary Analyses; 2147 children age 3–10, 43 studies",
+      "registry_alias_ids": [
+        "SRC-TAKACS-2015",
+        "CAND-0387"
+      ],
+      "source_content_status": "CONTENT_CHECKED",
+      "checked_on": "2026-12-03",
+      "professional_review": "NOT_REVIEWED",
+      "commercial_reuse_status": "NONCOMMERCIAL_FULLTEXT_LICENSE_REVIEW_PENDING"
+    },
+    {
+      "source_id": "SRC-WHO-2023",
+      "title": "WHO guidelines on parenting interventions to prevent maltreatment and enhance parent–child relationships with children aged 0–17 years",
+      "authors": "WHO",
+      "year": 2023,
+      "url": "https://www.who.int/publications/i/item/9789240065505",
+      "doi": null,
+      "evidence_type": "GUIDELINE_OVERVIEW",
+      "content_locator": "Overview, scope 0–17 years",
+      "registry_alias_ids": [
+        "SRC-WHO-2023"
+      ],
+      "source_content_status": "CONTENT_CHECKED",
+      "checked_on": "2026-12-03",
+      "professional_review": "NOT_REVIEWED",
+      "commercial_reuse_status": "REVIEW_PENDING"
+    },
+    {
+      "source_id": "SRC-CDC-PRE-2026",
+      "title": "Positive Parenting Tips: Preschoolers (3–5 years old)",
+      "authors": "CDC",
+      "year": 2026,
+      "url": "https://www.cdc.gov/child-development/positive-parenting-tips/preschooler-3-5-years.html",
+      "doi": null,
+      "evidence_type": "PUBLIC_HEALTH_GUIDANCE",
+      "content_locator": "Positive parenting tips, February 20 2026",
+      "registry_alias_ids": [
+        "SRC-CDC-PRE-2026"
+      ],
+      "source_content_status": "CONTENT_CHECKED",
+      "checked_on": "2026-12-03",
+      "professional_review": "NOT_REVIEWED",
+      "commercial_reuse_status": "REVIEW_PENDING"
+    },
+    {
+      "source_id": "SRC-UNICEF-MN-2024",
+      "title": "How to talk to your child about mental health",
+      "authors": "UNICEF Mongolia",
+      "year": 2024,
+      "url": "https://www.unicef.org/mongolia/stories/how-talk-your-child-about-mental-health",
+      "doi": null,
+      "evidence_type": "PUBLIC_PARENT_GUIDANCE",
+      "content_locator": "Sections: 0–5 years and 6–10 years; July 4 2024",
+      "registry_alias_ids": [
+        "SRC-UNICEF-MN-2024",
+        "CAND-0641"
+      ],
+      "source_content_status": "CONTENT_CHECKED",
+      "checked_on": "2026-12-03",
+      "professional_review": "NOT_REVIEWED",
+      "commercial_reuse_status": "REVIEW_PENDING"
+    },
+    {
+      "source_id": "EXEC09-CDC-INFANT",
+      "title": "Positive Parenting Tips: Infants (0–1 years)",
+      "authors": "CDC",
+      "year": 2026,
+      "url": "https://www.cdc.gov/child-development/positive-parenting-tips/infants.html",
+      "doi": null,
+      "evidence_type": "PUBLIC_HEALTH_GUIDANCE",
+      "content_locator": "Positive parenting tips, February 20 2026",
+      "registry_alias_ids": [],
+      "source_content_status": "CONTENT_CHECKED",
+      "checked_on": "2026-12-03",
+      "professional_review": "NOT_REVIEWED",
+      "commercial_reuse_status": "REVIEW_PENDING"
+    },
+    {
+      "source_id": "EXEC09-CDC-TODDLER1",
+      "title": "Positive Parenting Tips: Toddlers (1–2 years old)",
+      "authors": "CDC",
+      "year": 2026,
+      "url": "https://www.cdc.gov/child-development/positive-parenting-tips/toddlers-1-2-years.html",
+      "doi": null,
+      "evidence_type": "PUBLIC_HEALTH_GUIDANCE",
+      "content_locator": "Positive parenting tips, February 20 2026",
+      "registry_alias_ids": [],
+      "source_content_status": "CONTENT_CHECKED",
+      "checked_on": "2026-12-03",
+      "professional_review": "NOT_REVIEWED",
+      "commercial_reuse_status": "REVIEW_PENDING"
+    },
+    {
+      "source_id": "EXEC09-CDC-TODDLER2",
+      "title": "Positive Parenting Tips: Toddlers (2–3 years old)",
+      "authors": "CDC",
+      "year": 2026,
+      "url": "https://www.cdc.gov/child-development/positive-parenting-tips/toddlers-2-3-years.html",
+      "doi": null,
+      "evidence_type": "PUBLIC_HEALTH_GUIDANCE",
+      "content_locator": "Positive parenting tips, January 29 2026",
+      "registry_alias_ids": [],
+      "source_content_status": "CONTENT_CHECKED",
+      "checked_on": "2026-12-03",
+      "professional_review": "NOT_REVIEWED",
+      "commercial_reuse_status": "REVIEW_PENDING"
+    },
+    {
+      "source_id": "EXEC09-WHO-ECD",
+      "title": "Improving early childhood development: WHO guideline",
+      "authors": "WHO",
+      "year": 2020,
+      "url": "https://www.who.int/publications/i/item/97892400020986",
+      "doi": null,
+      "evidence_type": "GUIDELINE_OVERVIEW",
+      "content_locator": "Overview; responsive caregiving and early learning during the first 3 years",
+      "registry_alias_ids": [
+        "CAND-0654"
+      ],
+      "source_content_status": "CONTENT_CHECKED",
+      "checked_on": "2026-12-03",
+      "professional_review": "NOT_REVIEWED",
+      "commercial_reuse_status": "NONCOMMERCIAL_FULLTEXT_LICENSE_REVIEW_PENDING"
+    },
+    {
+      "source_id": "EXEC09-ENG-2020",
+      "title": "Keep it simple: streamlining book illustrations improves attention and comprehension in beginning readers",
+      "authors": "Eng, Godwin, Fisher",
+      "year": 2020,
+      "url": "https://www.nature.com/articles/s41539-020-00073-5",
+      "doi": "10.1038/s41539-020-00073-5",
+      "evidence_type": "CONTROLLED_EXPERIMENT",
+      "content_locator": "Abstract; 60 first/second-grade readers and follow-up control experiment",
+      "registry_alias_ids": [
+        "CAND-0413"
+      ],
+      "source_content_status": "CONTENT_CHECKED",
+      "checked_on": "2026-12-03",
+      "professional_review": "NOT_REVIEWED",
+      "commercial_reuse_status": "CC_BY_4_0_ARTICLE_ATTRIBUTION_REQUIRED"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "C-SHARED",
+      "source_id": "SRC-DOWDALL-2020",
+      "source_summary_mn": "19 санамсаргүй хуваарилалттай туршилтыг нэгтгэсэн судалгаанд эцэг эхийг хамтран ном уншихад сургах нь хүүхдийн ойлгох ба илэрхийлэх хэлэнд бага хэмжээний эерэг нөлөөтэй байв.",
+      "limitations": "Судалгааны бүлгүүдийн дундаж нас 1–6 жил; нарийн нас бүрийн босго, хувийн AI номын үр нөлөөг тогтоогоогүй.",
+      "age_scope_months": null,
+      "reading_stage": null,
+      "content_check": "SOURCE_CONTENT_CHECKED",
+      "human_review": "NOT_REVIEWED"
+    },
+    {
+      "claim_id": "C-MULTIMEDIA",
+      "source_id": "SRC-TAKACS-2015",
+      "source_summary_mn": "3–10 насны 2147 хүүхдийн 43 судалгаанд зарим мультимедиа элемент ойлголт ба үгийн санд тусалсан боловч холбоогүй интерактив элемент анхаарал сарниулж байв.",
+      "limitations": "2D, 3D, усан будгийг эрэмбэлээгүй; бүх интерактив боломжид ижил нөлөө амлахгүй.",
+      "age_scope_months": [
+        36,
+        131
+      ],
+      "reading_stage": null,
+      "content_check": "SOURCE_CONTENT_CHECKED",
+      "human_review": "NOT_REVIEWED"
+    },
+    {
+      "claim_id": "C-NONVIOLENT",
+      "source_id": "SRC-WHO-2023",
+      "source_summary_mn": "0–17 насны хүүхэдтэй гэр бүлийн хүмүүжлийн хөтөлбөрийг хүчирхийлэл, хатуу шийтгэлийг бууруулж, хүүхэд-эцэг эхийн харилцааг дэмжихэд чиглүүлсэн.",
+      "limitations": "Зөвлөмжийн тойм. Нэг үлгэрийн эмчилгээний үр нөлөө биш.",
+      "age_scope_months": [
+        0,
+        131
+      ],
+      "reading_stage": null,
+      "content_check": "SOURCE_CONTENT_CHECKED",
+      "human_review": "NOT_REVIEWED"
+    },
+    {
+      "claim_id": "C-EARLY",
+      "source_id": "EXEC09-WHO-ECD",
+      "source_summary_mn": "Амьдралын эхний гурван жилд хүүхдийн дохионд хариу өгөх халамж болон асран хамгаалагчтай хамт суралцах үйл ажиллагааг дэмжихийг зөвлөсөн.",
+      "limitations": "Энэ нь дижитал номын давуу тал эсвэл насны норматив биш.",
+      "age_scope_months": [
+        0,
+        35
+      ],
+      "reading_stage": null,
+      "content_check": "SOURCE_CONTENT_CHECKED",
+      "human_review": "NOT_REVIEWED"
+    },
+    {
+      "claim_id": "C-SOUND",
+      "source_id": "EXEC09-CDC-INFANT",
+      "source_summary_mn": "Хүүхдийн гаргасан авианд хариулж, авиа дээр нь үг нэмэхийг зөвлөсөн.",
+      "limitations": "Нялх хүүхдээс үг давтуулах, заавал хариу шаардах үндэслэл биш.",
+      "age_scope_months": [
+        0,
+        11
+      ],
+      "reading_stage": null,
+      "content_check": "SOURCE_CONTENT_CHECKED",
+      "human_review": "NOT_REVIEWED"
+    },
+    {
+      "claim_id": "C-READ-INF",
+      "source_id": "EXEC09-CDC-INFANT",
+      "source_summary_mn": "Нялх хүүхэдтэй ярилцах, ном уншиж өгөх, дуулахыг санал болгодог.",
+      "limitations": "Хүүхэд бие даан унших эсвэл дэлгэц ашиглах шаардлагагүй.",
+      "age_scope_months": [
+        0,
+        11
+      ],
+      "reading_stage": null,
+      "content_check": "SOURCE_CONTENT_CHECKED",
+      "human_review": "NOT_REVIEWED"
+    },
+    {
+      "claim_id": "C-BREAK",
+      "source_id": "EXEC09-CDC-INFANT",
+      "source_summary_mn": "Хүүхэд сэргэлэн, тайван үед тоглож, ядарсан эсвэл тавгүй болсон дохиог анзааран завсарлахыг зөвлөсөн.",
+      "limitations": "Үйл ажиллагааны хугацааны хатуу тоон стандарт тогтоогоогүй.",
+      "age_scope_months": [
+        0,
+        11
+      ],
+      "reading_stage": null,
+      "content_check": "SOURCE_CONTENT_CHECKED",
+      "human_review": "NOT_REVIEWED"
+    },
+    {
+      "claim_id": "C-NAME",
+      "source_id": "EXEC09-CDC-TODDLER1",
+      "source_summary_mn": "Танил эд зүйл олох, биеийн хэсэг болон юмсын нэрийг хэлүүлэх тоглоомыг санал болгосон.",
+      "limitations": "Нэрлэж чадах эсэхээр оношлохгүй.",
+      "age_scope_months": [
+        12,
+        23
+      ],
+      "reading_stage": null,
+      "content_check": "SOURCE_CONTENT_CHECKED",
+      "human_review": "NOT_REVIEWED"
+    },
+    {
+      "claim_id": "C-EXPAND",
+      "source_id": "EXEC09-CDC-TODDLER1",
+      "source_summary_mn": "Хүүхдийн эхэлж хэлсэн үгийг том хүн үргэлжлүүлэн дэлгэрүүлж ярьж хэлний хөгжлийг дэмжихийг зөвлөсөн.",
+      "limitations": "Тодорхой өгүүлбэрийн урт нь шинжлэх ухааны насны норм биш.",
+      "age_scope_months": [
+        12,
+        23
+      ],
+      "reading_stage": null,
+      "content_check": "SOURCE_CONTENT_CHECKED",
+      "human_review": "NOT_REVIEWED"
+    },
+    {
+      "claim_id": "C-EXPLORE",
+      "source_id": "EXEC09-CDC-TODDLER1",
+      "source_summary_mn": "Шинэ зүйл сонирхож турших болон хувцаслах зэрэг өдөр тутмын бие даасан үйлдэлд оролцуулахыг зөвлөсөн.",
+      "limitations": "Аюулгүй, хүүхэд хүссэн нөхцөлд оролцуулах; чадварыг шаардахгүй.",
+      "age_scope_months": [
+        12,
+        23
+      ],
+      "reading_stage": null,
+      "content_check": "SOURCE_CONTENT_CHECKED",
+      "human_review": "NOT_REVIEWED"
+    },
+    {
+      "claim_id": "C-PRETEND",
+      "source_id": "EXEC09-CDC-TODDLER2",
+      "source_summary_mn": "2–3 настай хүүхдэд дүрд тоглох, төсөөллийн тоглоомыг дэмжихийг зөвлөсөн.",
+      "limitations": "Зохиомол дүрээр бодит зан үйл заавал өөрчлөгдөнө гэж батлаагүй.",
+      "age_scope_months": [
+        24,
+        35
+      ],
+      "reading_stage": null,
+      "content_check": "SOURCE_CONTENT_CHECKED",
+      "human_review": "NOT_REVIEWED"
+    },
+    {
+      "claim_id": "C-READ-TOD",
+      "source_id": "EXEC09-CDC-TODDLER2",
+      "source_summary_mn": "Хамт ном унших тусгай цаг гаргахыг санал болгодог.",
+      "limitations": "Тогтсон минут, давтамжийн заавал биелүүлэх норм биш.",
+      "age_scope_months": [
+        24,
+        35
+      ],
+      "reading_stage": null,
+      "content_check": "SOURCE_CONTENT_CHECKED",
+      "human_review": "NOT_REVIEWED"
+    },
+    {
+      "claim_id": "C-RHYME",
+      "source_id": "EXEC09-CDC-TODDLER2",
+      "source_summary_mn": "Хүүхдийн энгийн дуу, уламжлалт холбоо үг, ойр орчноо таних үйл ажиллагааг дэмжихийг зөвлөсөн.",
+      "limitations": "Монгол хэлний үгийн насны норм болон нарийн дууны сонголтыг нотлоогүй.",
+      "age_scope_months": [
+        24,
+        35
+      ],
+      "reading_stage": null,
+      "content_check": "SOURCE_CONTENT_CHECKED",
+      "human_review": "NOT_REVIEWED"
+    },
+    {
+      "claim_id": "C-PRE-READ",
+      "source_id": "SRC-CDC-PRE-2026",
+      "source_summary_mn": "Сургуулийн өмнөх насанд үргэлжлүүлэн ном уншиж өгөхийг зөвлөсөн.",
+      "limitations": "Хувийн AI номын үр нөлөөг тусад нь туршаагүй.",
+      "age_scope_months": [
+        36,
+        71
+      ],
+      "reading_stage": null,
+      "content_check": "SOURCE_CONTENT_CHECKED",
+      "human_review": "NOT_REVIEWED"
+    },
+    {
+      "claim_id": "C-PRE-CHOICE",
+      "source_id": "SRC-CDC-PRE-2026",
+      "source_summary_mn": "Хувцас, тоглоом зэрэг өдөр тутмын зүйлээс цөөн, энгийн сонголт өгөхийг зөвлөсөн.",
+      "limitations": "Хоёр сонголт гэдэг нь бүтээгдэхүүний санал, хатуу насны норм биш.",
+      "age_scope_months": [
+        36,
+        71
+      ],
+      "reading_stage": null,
+      "content_check": "SOURCE_CONTENT_CHECKED",
+      "human_review": "NOT_REVIEWED"
+    },
+    {
+      "claim_id": "C-PRE-PROBLEM",
+      "source_id": "SRC-CDC-PRE-2026",
+      "source_summary_mn": "Бухимдсан үед хүүхдэд асуудлыг алхам алхмаар шийдэхэд туслахыг зөвлөсөн.",
+      "limitations": "Тусламж хүсэх яг тодорхой өгүүлбэрийг эх сурвалж туршаагүй.",
+      "age_scope_months": [
+        36,
+        71
+      ],
+      "reading_stage": null,
+      "content_check": "SOURCE_CONTENT_CHECKED",
+      "human_review": "NOT_REVIEWED"
+    },
+    {
+      "claim_id": "C-PRE-CHORES",
+      "source_id": "SRC-CDC-PRE-2026",
+      "source_summary_mn": "Хүүхдийг энгийн гэрийн ажилд оролцуулахыг зөвлөсөн.",
+      "limitations": "Аюултай багаж болон хүнд ажлыг санал болгохгүй.",
+      "age_scope_months": [
+        36,
+        71
+      ],
+      "reading_stage": null,
+      "content_check": "SOURCE_CONTENT_CHECKED",
+      "human_review": "NOT_REVIEWED"
+    },
+    {
+      "claim_id": "C-PRE-PEERS",
+      "source_id": "SRC-CDC-PRE-2026",
+      "source_summary_mn": "Бусад хүүхэдтэй тоглох боломжийг хуваалцах, найз нөхдийн харилцаанд дэмжлэг гэж үзсэн.",
+      "limitations": "Тодорхой нөхцөлд хуваалцахыг хүчээр шаардахгүй.",
+      "age_scope_months": [
+        36,
+        71
+      ],
+      "reading_stage": null,
+      "content_check": "SOURCE_CONTENT_CHECKED",
+      "human_review": "NOT_REVIEWED"
+    },
+    {
+      "claim_id": "C-REASSURE",
+      "source_id": "SRC-UNICEF-MN-2024",
+      "source_summary_mn": "Бага насны хүүхэд хэрэгцээгээ илэрхийлж чадахгүй бухимдахад тайвшруулж, мэдрэмжээ зохицуулахад нь том хүн дэмжлэг үзүүлэх хэрэгтэйг тайлбарласан.",
+      "limitations": "Оношилгоо, эмчилгээ эсвэл нэг зөв арга гэж үзэхгүй.",
+      "age_scope_months": [
+        0,
+        71
+      ],
+      "reading_stage": null,
+      "content_check": "SOURCE_CONTENT_CHECKED",
+      "human_review": "NOT_REVIEWED"
+    },
+    {
+      "claim_id": "C-SCHOOL",
+      "source_id": "SRC-UNICEF-MN-2024",
+      "source_summary_mn": "6–10 настай хүүхэдтэй сургууль, найзууд, сонирхол болон хэцүү санагдсан зүйлсийн тухай ярилцахыг зөвлөсөн.",
+      "limitations": "Зохиолын дасгалын үр нөлөөг туршаагүй.",
+      "age_scope_months": [
+        72,
+        131
+      ],
+      "reading_stage": null,
+      "content_check": "SOURCE_CONTENT_CHECKED",
+      "human_review": "NOT_REVIEWED"
+    },
+    {
+      "claim_id": "C-SCHOOL-EMOTION",
+      "source_id": "SRC-UNICEF-MN-2024",
+      "source_summary_mn": "Өдөр тутмын амжилт, бүтэлгүйтэлтэй холбоотой мэдрэмжийг ярилцах боломж болгон ашиглахыг санал болгосон.",
+      "limitations": "Хүүхдэд хүчээр яриулах эсвэл онош тавихгүй.",
+      "age_scope_months": [
+        72,
+        131
+      ],
+      "reading_stage": null,
+      "content_check": "SOURCE_CONTENT_CHECKED",
+      "human_review": "NOT_REVIEWED"
+    },
+    {
+      "claim_id": "C-EFFORT",
+      "source_id": "SRC-UNICEF-MN-2024",
+      "source_summary_mn": "Хүүхдийн хийсэн үйлдэл, гаргасан хичээл зүтгэлд анхаарсан магтаалыг санал болгосон.",
+      "limitations": "Өөртөө итгэх итгэл баталгаатай нэмэгдэнэ гэсэн амлалт биш.",
+      "age_scope_months": [
+        72,
+        131
+      ],
+      "reading_stage": null,
+      "content_check": "SOURCE_CONTENT_CHECKED",
+      "human_review": "NOT_REVIEWED"
+    },
+    {
+      "claim_id": "C-FAMILY",
+      "source_id": "SRC-UNICEF-MN-2024",
+      "source_summary_mn": "Хүүхдийг гэр бүлийн өдөр тутмын шийдвэрт оролцуулж, яриаг нь сонирхон сонсохыг зөвлөсөн.",
+      "limitations": "Бүх гэр бүлийн шийдвэрийг хүүхэд хариуцах ёстой гэсэн үг биш.",
+      "age_scope_months": [
+        72,
+        131
+      ],
+      "reading_stage": null,
+      "content_check": "SOURCE_CONTENT_CHECKED",
+      "human_review": "NOT_REVIEWED"
+    },
+    {
+      "claim_id": "C-MISTAKE",
+      "source_id": "SRC-UNICEF-MN-2024",
+      "source_summary_mn": "Алдаа гаргасан үед ч хайртай гэдгээ хүүхдэд мэдрүүлэхийг зөвлөсөн.",
+      "limitations": "Энэ нь бүх үйлдлийг зөвшөөрөх эсвэл хил хязгааргүй байхыг хэлэхгүй.",
+      "age_scope_months": [
+        72,
+        131
+      ],
+      "reading_stage": null,
+      "content_check": "SOURCE_CONTENT_CHECKED",
+      "human_review": "NOT_REVIEWED"
+    },
+    {
+      "claim_id": "C-CLUTTER",
+      "source_id": "EXEC09-ENG-2020",
+      "source_summary_mn": "Нэг, хоёрдугаар ангийн эхлэн уншигчдад хамааралгүй зурган деталиудыг хасахад унших үеийн анхаарал ба ойлголт сайжирсан.",
+      "limitations": "Анги, унших түвшний судалгаа; насны бүх бүлэг, ой тогтоолт, зургийн хэв маягт шууд ерөнхийлөхгүй.",
+      "age_scope_months": null,
+      "reading_stage": "GRADE_1_OR_2",
+      "content_check": "SOURCE_CONTENT_CHECKED",
+      "human_review": "NOT_REVIEWED"
+    }
+  ],
+  "cards": [
+    {
+      "card_id": "E09-INF-SOUND",
+      "min_months": 0,
+      "max_months": 11,
+      "name": "Авиагаар харилцах",
+      "learning_objective": "Том хүн хүүхдийн дохионд хариу үзүүлэх",
+      "claim_ids": [
+        "C-SOUND",
+        "C-EARLY"
+      ],
+      "story_application": "Хүүхэд авиа гаргахад дэргэдэх асран хамгаалагч намуухан хариулна.",
+      "caregiver_prompt": "Хүүхэд авиа гаргавал хариу өгөөд, хариу өгөх хугацаа үлдээгээрэй.",
+      "visual_application": "Нүүр, харц, нэг танил эд зүйл; асран хамгаалагчийн хариу үйлдэл.",
+      "reading_mode": "CAREGIVER_PRINT_OR_REAL_WORLD",
+      "application_status": "EDITORIAL_APPLICATION_NOT_TESTED",
+      "professional_review": "NOT_REVIEWED",
+      "commercial_status": "NO_GO",
+      "promotion_allowed": false
+    },
+    {
+      "card_id": "E09-INF-READ",
+      "min_months": 0,
+      "max_months": 11,
+      "name": "Хамт ном харах",
+      "learning_objective": "Танил дүрсийг том хүн нэрлэж ярилцах",
+      "claim_ids": [
+        "C-READ-INF",
+        "C-EARLY"
+      ],
+      "story_application": "Том хүн цаасан номын бөмбөгийг зааж нэрлэнэ.",
+      "caregiver_prompt": "Хүүхдийн харц, дохиог дагаад танил зүйлийг нэрлээрэй.",
+      "visual_application": "Нэг том дүрс; энгийн арын дэвсгэр.",
+      "reading_mode": "CAREGIVER_PRINT_OR_REAL_WORLD",
+      "application_status": "EDITORIAL_APPLICATION_NOT_TESTED",
+      "professional_review": "NOT_REVIEWED",
+      "commercial_status": "NO_GO",
+      "promotion_allowed": false
+    },
+    {
+      "card_id": "E09-INF-BREAK",
+      "min_months": 0,
+      "max_months": 11,
+      "name": "Амрах дохио",
+      "learning_objective": "Тавгүй үед хүүхдийн дохиог хүндэтгэх",
+      "claim_ids": [
+        "C-BREAK",
+        "C-REASSURE"
+      ],
+      "story_application": "Хүүхэд цааш харахаа болиход том хүн номоо хааж амраана.",
+      "caregiver_prompt": "Хүүхэд тавгүйтэхэд үргэлжлүүлэхийг шаардахгүй.",
+      "visual_application": "Тайван орчин; амралт, халамж.",
+      "reading_mode": "CAREGIVER_PRINT_OR_REAL_WORLD",
+      "application_status": "EDITORIAL_APPLICATION_NOT_TESTED",
+      "professional_review": "NOT_REVIEWED",
+      "commercial_status": "NO_GO",
+      "promotion_allowed": false
+    },
+    {
+      "card_id": "E09-TOD1-NAME",
+      "min_months": 12,
+      "max_months": 23,
+      "name": "Танил зүйлээ нэрлэх",
+      "learning_objective": "Танил эд зүйлийг нэрлэх эсвэл заах",
+      "claim_ids": [
+        "C-NAME"
+      ],
+      "story_application": "Хүүхэд дуртай бөмбөгөө том хүнтэйгээ олно.",
+      "caregiver_prompt": "Бөмбөг хаана байна? Зааж болно.",
+      "visual_application": "Нэг танил зүйл, нэг үндсэн үйлдэл.",
+      "reading_mode": "CAREGIVER_PRINT_OR_REAL_WORLD",
+      "application_status": "EDITORIAL_APPLICATION_NOT_TESTED",
+      "professional_review": "NOT_REVIEWED",
+      "commercial_status": "NO_GO",
+      "promotion_allowed": false
+    },
+    {
+      "card_id": "E09-TOD1-WORD",
+      "min_months": 12,
+      "max_months": 23,
+      "name": "Үгээ дэлгэрүүлэх",
+      "learning_objective": "Хүүхдийн авиа, үгэнд хариулах",
+      "claim_ids": [
+        "C-EXPAND"
+      ],
+      "story_application": "Хүүхэд «машин» гэхэд том хүн «улаан машин» гэж хариулна.",
+      "caregiver_prompt": "Хүүхдийн хэлсэн үгийг өөрийн богино өгүүлбэрээр үргэлжлүүлээрэй.",
+      "visual_application": "Нэг объект, тод ялгарал.",
+      "reading_mode": "CAREGIVER_PRINT_OR_REAL_WORLD",
+      "application_status": "EDITORIAL_APPLICATION_NOT_TESTED",
+      "professional_review": "NOT_REVIEWED",
+      "commercial_status": "NO_GO",
+      "promotion_allowed": false
+    },
+    {
+      "card_id": "E09-TOD1-EXPLORE",
+      "min_months": 12,
+      "max_months": 23,
+      "name": "Шинэ зүйл сонирхох",
+      "learning_objective": "Аюулгүй танил орчинд шинэ зүйлийг ажиглах",
+      "claim_ids": [
+        "C-EXPLORE"
+      ],
+      "story_application": "Хүүхэд том хүнтэй хамт навч ажиглана.",
+      "caregiver_prompt": "Хүүхэд сонирхож байгаа бол хамт ажиглаарай.",
+      "visual_application": "Бодит мэт танил эд зүйл; аюулгүй орчин.",
+      "reading_mode": "CAREGIVER_PRINT_OR_REAL_WORLD",
+      "application_status": "EDITORIAL_APPLICATION_NOT_TESTED",
+      "professional_review": "NOT_REVIEWED",
+      "commercial_status": "NO_GO",
+      "promotion_allowed": false
+    },
+    {
+      "card_id": "E09-TOD1-DRESS",
+      "min_months": 12,
+      "max_months": 23,
+      "name": "Хувцсаа хамт өмсөх",
+      "learning_objective": "Өдөр тутмын үйлдэлд хүссэнээрээ оролцох",
+      "claim_ids": [
+        "C-EXPLORE"
+      ],
+      "story_application": "Хүүхэд том хүний дэмжлэгтэй малгайгаа өмсөж үзнэ.",
+      "caregiver_prompt": "Тусламж хэрэгтэй бол хамт хийгээрэй.",
+      "visual_application": "Нэг хувцас, нэг үйлдэл; биеийн тав тух.",
+      "reading_mode": "CAREGIVER_PRINT_OR_REAL_WORLD",
+      "application_status": "EDITORIAL_APPLICATION_NOT_TESTED",
+      "professional_review": "NOT_REVIEWED",
+      "commercial_status": "NO_GO",
+      "promotion_allowed": false
+    },
+    {
+      "card_id": "E09-TOD2-PRETEND",
+      "min_months": 24,
+      "max_months": 35,
+      "name": "Төсөөлөн тоглох",
+      "learning_objective": "Танил үйлдлийг тоглоомоор дүрслэх",
+      "claim_ids": [
+        "C-PRETEND"
+      ],
+      "story_application": "Хүүхэд тоглоомон аягаар туулайндаа цай өгч байгаа мэт тоглоно.",
+      "caregiver_prompt": "Туулай одоо юу хийх бол? Хүсвэл хамт тоглоорой.",
+      "visual_application": "Танил тоглоом, ойлгомжтой хөдөлгөөн.",
+      "reading_mode": "SHARED_READING",
+      "application_status": "EDITORIAL_APPLICATION_NOT_TESTED",
+      "professional_review": "NOT_REVIEWED",
+      "commercial_status": "NO_GO",
+      "promotion_allowed": false
+    },
+    {
+      "card_id": "E09-TOD2-READ",
+      "min_months": 24,
+      "max_months": 35,
+      "name": "Номоо хамт унших",
+      "learning_objective": "Зурагтай номын тухай энгийн яриа эхлүүлэх",
+      "claim_ids": [
+        "C-READ-TOD"
+      ],
+      "story_application": "Хүүхэд дуртай номоо сонгож, том хүн хамт уншина.",
+      "caregiver_prompt": "Энэ зурган дээр юу байна? Хариулахгүй байж болно.",
+      "visual_application": "Зураг ба үйл явдал нийцнэ.",
+      "reading_mode": "SHARED_READING",
+      "application_status": "EDITORIAL_APPLICATION_NOT_TESTED",
+      "professional_review": "NOT_REVIEWED",
+      "commercial_status": "NO_GO",
+      "promotion_allowed": false
+    },
+    {
+      "card_id": "E09-TOD2-RHYME",
+      "min_months": 24,
+      "max_months": 35,
+      "name": "Хэмнэлтэй тоглоом",
+      "learning_objective": "Танил авиа, энгийн хэмнэлээр хамт тоглох",
+      "claim_ids": [
+        "C-RHYME"
+      ],
+      "story_application": "Хүүхэд асран хамгаалагчтайгаа аяархан алга ташна.",
+      "caregiver_prompt": "Хүүхэд хүсвэл нэг энгийн хэмнэл давтаж үзээрэй.",
+      "visual_application": "Нэг хөдөлгөөн, давтагдах танил дүр.",
+      "reading_mode": "SHARED_READING",
+      "application_status": "EDITORIAL_APPLICATION_NOT_TESTED",
+      "professional_review": "NOT_REVIEWED",
+      "commercial_status": "NO_GO",
+      "promotion_allowed": false
+    },
+    {
+      "card_id": "E09-PRE-READ",
+      "min_months": 36,
+      "max_months": 71,
+      "name": "Хамт унших",
+      "learning_objective": "Үйл явдлыг хамтдаа ярилцах",
+      "claim_ids": [
+        "C-PRE-READ"
+      ],
+      "story_application": "Хүүхэд номын дүрийн юу хийснийг том хүнтэй ярилцана.",
+      "caregiver_prompt": "Дүр юу хийсэн бэ? Хүүхдийн хариуг сонсоорой.",
+      "visual_application": "Нэг гол үйл явдал, бичвэртэй нийцнэ.",
+      "reading_mode": "SHARED_READING",
+      "application_status": "EDITORIAL_APPLICATION_NOT_TESTED",
+      "professional_review": "NOT_REVIEWED",
+      "commercial_status": "NO_GO",
+      "promotion_allowed": false
+    },
+    {
+      "card_id": "E09-PRE-CHOICE",
+      "min_months": 36,
+      "max_months": 71,
+      "name": "Өөрөө сонгох",
+      "learning_objective": "Өдөр тутмын боломжит сонголтыг илэрхийлэх",
+      "claim_ids": [
+        "C-PRE-CHOICE"
+      ],
+      "story_application": "Хүүхэд даашинз ба өмднөөс тухтайг нь сонгоно.",
+      "caregiver_prompt": "Боломжтой хоёр хувилбарыг санал болгоод сонголтыг нь хүндэтгэ.",
+      "visual_application": "Хоёр бодит боломж; аль нэгийг муухайгаар дүрслэхгүй.",
+      "reading_mode": "SHARED_READING",
+      "application_status": "EDITORIAL_APPLICATION_NOT_TESTED",
+      "professional_review": "NOT_REVIEWED",
+      "commercial_status": "NO_GO",
+      "promotion_allowed": false
+    },
+    {
+      "card_id": "E09-PRE-HELP",
+      "min_months": 36,
+      "max_months": 71,
+      "name": "Тусламж хүсэх",
+      "learning_objective": "Хэцүү нөхцөлд том хүний дэмжлэгийг хүлээн авах",
+      "claim_ids": [
+        "C-PRE-PROBLEM",
+        "C-REASSURE"
+      ],
+      "story_application": "Туулай хүрэхгүй байхад хүүхэд том хүнээс тусламж хүснэ.",
+      "caregiver_prompt": "«Надад туслаач» гэдэг нь энэ номын туршилтын хэллэг; эх сурвалжийн шууд заалт биш.",
+      "visual_application": "Тоглоом, хүүхдийн дохио, сонсож буй том хүн.",
+      "reading_mode": "SHARED_READING",
+      "application_status": "EDITORIAL_APPLICATION_NOT_TESTED",
+      "professional_review": "NOT_REVIEWED",
+      "commercial_status": "NO_GO",
+      "promotion_allowed": false
+    },
+    {
+      "card_id": "E09-PRE-CHORES",
+      "min_months": 36,
+      "max_months": 71,
+      "name": "Хамтдаа жижиг ажил хийх",
+      "learning_objective": "Өдөр тутмын энгийн үйлдэлд оролцох",
+      "claim_ids": [
+        "C-PRE-CHORES"
+      ],
+      "story_application": "Хүүхэд том хүнтэйгээ номоо тавиурын намхан хэсэгт тавина.",
+      "caregiver_prompt": "Хүүхэд хүсвэл жижиг аюулгүй ажил санал болгоорой.",
+      "visual_application": "Намхан аюулгүй тавиур, нэг үйлдэл.",
+      "reading_mode": "SHARED_READING",
+      "application_status": "EDITORIAL_APPLICATION_NOT_TESTED",
+      "professional_review": "NOT_REVIEWED",
+      "commercial_status": "NO_GO",
+      "promotion_allowed": false
+    },
+    {
+      "card_id": "E09-PRE-FRIEND",
+      "min_months": 36,
+      "max_months": 71,
+      "name": "Найзтайгаа тоглох",
+      "learning_objective": "Хамт тоглох боломжийг дэмжих",
+      "claim_ids": [
+        "C-PRE-PEERS"
+      ],
+      "story_application": "Хоёр хүүхэд тоглоомоо ээлжлэн ашиглах талаар ярилцана.",
+      "caregiver_prompt": "Найз нь татгалзвал ямар өөр тоглоом сонгож болох вэ?",
+      "visual_application": "Хоёр дүр, нэг тоглоом; албадахгүй.",
+      "reading_mode": "SHARED_READING",
+      "application_status": "EDITORIAL_APPLICATION_NOT_TESTED",
+      "professional_review": "NOT_REVIEWED",
+      "commercial_status": "NO_GO",
+      "promotion_allowed": false
+    },
+    {
+      "card_id": "E09-SCHOOL-TALK",
+      "min_months": 72,
+      "max_months": 131,
+      "name": "Сургуулийн өдрийн яриа",
+      "learning_objective": "Сонирхол, хэцүү санагдсан зүйлээ хуваалцах",
+      "claim_ids": [
+        "C-SCHOOL"
+      ],
+      "story_application": "Хүүхэд сургууль дээр сонирхсон зүйлээ гэртээ ярьж өгнө.",
+      "caregiver_prompt": "Өнөөдөр юу сонирхолтой байв? Ярихыг хүсэхгүй бол дараа ярьж болно.",
+      "visual_application": "Танил орчин, яриаг сонсож буй том хүн.",
+      "reading_mode": "SHARED_READING",
+      "application_status": "EDITORIAL_APPLICATION_NOT_TESTED",
+      "professional_review": "NOT_REVIEWED",
+      "commercial_status": "NO_GO",
+      "promotion_allowed": false
+    },
+    {
+      "card_id": "E09-SCHOOL-EMOTION",
+      "min_months": 72,
+      "max_months": 131,
+      "name": "Мэдрэмжийн тухай ярилцах",
+      "learning_objective": "Амжилт ба бүтэлгүйтлийн үеийн мэдрэмжийг хэлэлцэх",
+      "claim_ids": [
+        "C-SCHOOL-EMOTION"
+      ],
+      "story_application": "Багийн тоглоом санаснаар болоогүй ч хүүхэд мэдрэмжээ хуваалцана.",
+      "caregiver_prompt": "Тэр үед юу мэдэрсэн бэ? Ямар дэмжлэг хэрэгтэй вэ?",
+      "visual_application": "Үр дүнг буруутгахгүй; нүүр, байрлал, нөхцөл.",
+      "reading_mode": "SHARED_READING",
+      "application_status": "EDITORIAL_APPLICATION_NOT_TESTED",
+      "professional_review": "NOT_REVIEWED",
+      "commercial_status": "NO_GO",
+      "promotion_allowed": false
+    },
+    {
+      "card_id": "E09-SCHOOL-EFFORT",
+      "min_months": 72,
+      "max_months": 131,
+      "name": "Хичээл зүтгэлээ анзаарах",
+      "learning_objective": "Хийсэн оролдлогыг үнэлэх",
+      "claim_ids": [
+        "C-EFFORT"
+      ],
+      "story_application": "Хүүхэд цаасан бүтээлээ дахин эвлүүлж үзнэ.",
+      "caregiver_prompt": "Ямар алхам хийснийг нь тодорхой хэлж анзаараарай.",
+      "visual_application": "Анхны оролдлого ба дараагийн үйлдлийн уялдаа.",
+      "reading_mode": "SHARED_READING",
+      "application_status": "EDITORIAL_APPLICATION_NOT_TESTED",
+      "professional_review": "NOT_REVIEWED",
+      "commercial_status": "NO_GO",
+      "promotion_allowed": false
+    },
+    {
+      "card_id": "E09-SCHOOL-CHOICE",
+      "min_months": 72,
+      "max_months": 131,
+      "name": "Гэр бүлийн сонголт",
+      "learning_objective": "Өдөр тутмын шийдвэрт санал бодлоо хэлэх",
+      "claim_ids": [
+        "C-FAMILY"
+      ],
+      "story_application": "Гэр бүл оройн хоолоо хамт төлөвлөнө. Хүүхдийн саналыг сонсоно.",
+      "caregiver_prompt": "Чи ямар саналтай байна? Бусдын саналыг ч хамт сонсоорой.",
+      "visual_application": "Оролцож буй хүүхэд, сонсож буй гэр бүл.",
+      "reading_mode": "SHARED_READING",
+      "application_status": "EDITORIAL_APPLICATION_NOT_TESTED",
+      "professional_review": "NOT_REVIEWED",
+      "commercial_status": "NO_GO",
+      "promotion_allowed": false
+    },
+    {
+      "card_id": "E09-SCHOOL-MISTAKE",
+      "min_months": 72,
+      "max_months": 131,
+      "name": "Алдаа гаргасан ч хайртай",
+      "learning_objective": "Алдааны дараа дэмжлэгтэй харилцах",
+      "claim_ids": [
+        "C-MISTAKE"
+      ],
+      "story_application": "Хүүхэд зураг зурж байгаад алдаа гаргана. Том хүн хамт шийдэл хайна.",
+      "caregiver_prompt": "Алдаа гаргасан үед ч хайртай гэдгээ мэдрүүлээрэй.",
+      "visual_application": "Алдааг аймшиг, ичгүүр болгон дүрслэхгүй.",
+      "reading_mode": "SHARED_READING",
+      "application_status": "EDITORIAL_APPLICATION_NOT_TESTED",
+      "professional_review": "NOT_REVIEWED",
+      "commercial_status": "NO_GO",
+      "promotion_allowed": false
+    }
+  ],
+  "age_bands": [
+    {
+      "id": "AGE-R01",
+      "label": "0–2 сар",
+      "min_months": 0,
+      "max_months": 2
+    },
+    {
+      "id": "AGE-R02",
+      "label": "3–5 сар",
+      "min_months": 3,
+      "max_months": 5
+    },
+    {
+      "id": "AGE-R03",
+      "label": "6–8 сар",
+      "min_months": 6,
+      "max_months": 8
+    },
+    {
+      "id": "AGE-R04",
+      "label": "9–11 сар",
+      "min_months": 9,
+      "max_months": 11
+    },
+    {
+      "id": "AGE-R05",
+      "label": "12–17 сар",
+      "min_months": 12,
+      "max_months": 17
+    },
+    {
+      "id": "AGE-R06",
+      "label": "18–23 сар",
+      "min_months": 18,
+      "max_months": 23
+    },
+    {
+      "id": "AGE-R07",
+      "label": "24–29 сар",
+      "min_months": 24,
+      "max_months": 29
+    },
+    {
+      "id": "AGE-R08",
+      "label": "30–35 сар",
+      "min_months": 30,
+      "max_months": 35
+    },
+    {
+      "id": "AGE-R09",
+      "label": "36–47 сар",
+      "min_months": 36,
+      "max_months": 47
+    },
+    {
+      "id": "AGE-R10",
+      "label": "48–59 сар",
+      "min_months": 48,
+      "max_months": 59
+    },
+    {
+      "id": "AGE-R11",
+      "label": "60–71 сар",
+      "min_months": 60,
+      "max_months": 71
+    },
+    {
+      "id": "AGE-R12",
+      "label": "72–83 сар",
+      "min_months": 72,
+      "max_months": 83
+    },
+    {
+      "id": "AGE-R13",
+      "label": "84–95 сар",
+      "min_months": 84,
+      "max_months": 95
+    },
+    {
+      "id": "AGE-R14",
+      "label": "96–107 сар",
+      "min_months": 96,
+      "max_months": 107
+    },
+    {
+      "id": "AGE-R15",
+      "label": "108–131 сар",
+      "min_months": 108,
+      "max_months": 131
+    }
+  ],
+  "design_rules": [
+    {
+      "rule_id": "E09-VIS-MEDIA",
+      "claim_id": "C-MULTIMEDIA",
+      "min_months": 36,
+      "max_months": 131,
+      "reading_stage": null,
+      "application": "Үлгэртэй хамааралгүй hotspot, тоглоомыг default off; дуу, хөдөлгөөн бол нэмэлт сонголт.",
+      "status": "EDITORIAL_APPLICATION_NOT_TESTED"
+    },
+    {
+      "rule_id": "E09-VIS-CLUTTER",
+      "claim_id": "C-CLUTTER",
+      "min_months": 60,
+      "max_months": 131,
+      "reading_stage": "GRADE_1_OR_2",
+      "application": "Нэгдүгээр эсвэл хоёрдугаар ангид эхлэн уншиж буй хүүхдийн бичвэртэй өрсөлдөх хамааралгүй деталиудыг багасгах. Ангийг оператор тусад нь тогтоосон үед л хэрэглэнэ. 60–131 сарын хязгаар нь энэ бүтээгдэхүүний routing сонголт, судалгааны насны норматив биш.",
+      "status": "EDITORIAL_APPLICATION_NOT_TESTED"
+    }
+  ],
+  "general_context_claim_ids": [
+    "C-NONVIOLENT",
+    "C-SHARED"
+  ],
+  "limitations": [
+    "Original summaries and editorial applications, not copied programs or clinical recommendations.",
+    "Verified content checks are limited to cited public page sections/abstracts, not full scientific quality or rights review.",
+    "No real-child inputs, no provider calls; source registry not fully verified; original canonical topic mapping remains pending.",
+    "Age bands are product routing, not child development cutoffs. Style A/B/C remain design hypotheses."
+  ]
+}

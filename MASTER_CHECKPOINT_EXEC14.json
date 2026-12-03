@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "version": 14,
+  "created_at": "2026-12-03T13:10:26.975303+08:00",
+  "supersedes": "EXEC13 cloud runtime evidence; prior EXEC12 checkpoint retained separately",
+  "project": "MY STORY AI",
+  "goal": "Private browser-based synthetic pilot, then authorized live AI with zero additional cost",
+  "role": "Execution engineer",
+  "workstream_owner": "Current assistant; remote provisioning requires authorized browser or owner",
+  "invariants": [
+    "Preserve fb039d0 owner working tree; source is isolated EXEC12 archived candidate",
+    "No paid services, public deployment, real payments, real child data or changes to DUBMN/ANUFLIX"
+  ],
+  "unknowns": [
+    "owner source HEAD",
+    "remaining Codespaces quota",
+    "remote Codespace/private port",
+    "Cloudflare credentials and quota"
+  ],
+  "canonical_source": {
+    "sources": [
+      {
+        "id": "S01",
+        "locator": "MY_STORY_AI_EXEC12_CONSOLIDATED_LOCAL.zip",
+        "sha256": "1f1c5cf296a63799c8487defcf214a8b7f5a88a9471949af49a6f8d73a6599cf",
+        "scope": "LOCAL_SNAPSHOT source, read in this turn"
+      },
+      {
+        "id": "S02",
+        "locator": "MY_STORY_AI_EXEC13_CLOUD_TEST_EVIDENCE.zip",
+        "scope": "historical local HTTP result, reported in prior turn"
+      },
+      {
+        "id": "S03",
+        "locator": "EVIDENCE/CLOUD_SECURITY_TESTS.log and EVIDENCE/LOCAL_SMOKE.json",
+        "scope": "current local verification"
+      }
+    ],
+    "conflicts": [
+      "fb039d0 current owner code not supplied; not merged"
+    ],
+    "stopping_point": {
+      "last_completed": "Created Codespaces-specific safe starter and tested local proxy header contract",
+      "interrupted_or_pending": "Remote private repository and Codespace creation",
+      "observed_outcome": "No matching installed repo and connector lacks provisioning actions",
+      "next_action": "Verify personal included quota and budget, create separate private repo via authorized browser, import this bundle and start private Codespace"
+    },
+    "execution_state": {
+      "workspace_host": "ephemeral tool container",
+      "branch_base_head": "EXEC12 archived snapshot; no owner Git HEAD verified",
+      "pending_changes": "EXEC14 source bundle, no remote publication",
+      "active_jobs": [],
+      "active_jobs_status": "Local test processes terminated; remote unknown",
+      "resume_locator": "README_CLOUD_MN.md"
+    }
+  },
+  "closed_do_not_repeat": [
+    "EXEC12/13 prior full regression and fixture tests are historical; do not rerun except impacted tests",
+    "Do not re-search old research archives or overwrite owner code"
+  ],
+  "verified_evidence": [
+    {
+      "claim": "Codespace security tests 6/6",
+      "status": "VERIFIED PASS",
+      "evidence": "S03",
+      "limits": "local mock headers and actual loopback HTTP, not GitHub proxy"
+    },
+    {
+      "claim": "Local smoke 11/11",
+      "status": "VERIFIED PASS",
+      "evidence": "S03",
+      "limits": "no real AI or browser E2E"
+    },
+    {
+      "claim": "Remote GitHub Codespace",
+      "status": "BLOCKED",
+      "evidence": "connected GitHub authenticated, no MY STORY AI matching installed repo and no provisioning action"
+    },
+    {
+      "claim": "Live AI calls 0",
+      "status": "VERIFIED",
+      "evidence": "S03"
+    }
+  ],
+  "blocker": [
+    {
+      "reason": "Repo creation and Codespace provisioning unavailable through connector; no CLI runtime token",
+      "affected_action": "remote launch",
+      "minimal_resolving_step": "authorized Work Cloud Browser or owner creates private workspace after confirming quota"
+    },
+    {
+      "reason": "Cloudflare live credentials missing",
+      "affected_action": "actual image/text generation",
+      "minimal_resolving_step": "verify free account and quota; use secret settings, not chat"
+    }
+  ],
+  "owner_approval": {
+    "status": "RECORDED",
+    "entries": [
+      {
+        "action": "Private isolated cloud pilot setup",
+        "scope": "MY STORY AI only",
+        "cap": "$0 additional cost",
+        "source": "2026-12-03 user asked to work online and said you do it",
+        "constraints": "No public deployment, no real child data, no payment, no billing upgrade"
+      }
+    ]
+  },
+  "safety_boundary": {
+    "constraints": [
+      "Exact forwarded HTTPS origin, loopback binding, Secure cookies, no preview bypass",
+      "Start only after private repo and private port check; sandbox only; runtime data excluded from Git"
+    ],
+    "access": "GitHub connector read/write existing repo actions only; no create repository or Codespaces provisioning, browser read only",
+    "resource_limits": "$0 additional external spend; no free quota verified"
+  },
+  "next_bounded_objective": {
+    "objective": "Owner-accessible private HTTPS fixture pilot in Codespaces",
+    "inputs": [
+      "EXEC14 bundle",
+      "S01"
+    ],
+    "first_action": "In authorized browser verify personal Codespaces remaining quota and no billable overage; create separate personal private MY STORY AI repository",
+    "allowed_actions": [
+      "Upload source-only bundle to private repo",
+      "Create 2-core Codespace if free quota confirmed",
+      "Verify port 8770 private",
+      "Run smoke and browser fixture acceptance with fictional profile"
+    ],
+    "acceptance": [
+      "Actual private repository URL and HEAD",
+      "Codespace running and private port read-back",
+      "Actual browser login and isolated synthetic book flow",
+      "No additional charge"
+    ],
+    "stop_conditions": [
+      "No access, no quota, paid overage, nonprivate repo/port, unsafe real-child processing"
+    ],
+    "deliverables": [
+      "Private URL if actually created",
+      "Actual remote receipt and browser results",
+      "Updated checkpoint"
+    ],
+    "then": "Only after actual free AI credentials/terms/quota verification, enable separate authorized live synthetic trial."
+  }
+}

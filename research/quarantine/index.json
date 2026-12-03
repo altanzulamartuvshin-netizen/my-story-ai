@@ -1,0 +1,568 @@
+{
+  "status": "RECONSTRUCTED_PARTIAL_RESEARCH_GAPS",
+  "promotion_allowed": false,
+  "human_review": "NOT_REVIEWED",
+  "external_source_verification": "NOT_RUN",
+  "live_provider": "NOT_RUN",
+  "image_generation": "NOT_RUN",
+  "scientific_acceptance": false,
+  "active_topic_ids": [
+    "SEED-FEELINGS-01",
+    "RECON-FEELING",
+    "RECON-HELP",
+    "RECON-UPSET",
+    "RECON-WAIT",
+    "RECON-CHOICE",
+    "RECON-CLOTHES",
+    "RECON-HAIR",
+    "RECON-CONFIDENCE",
+    "RECON-FRIEND",
+    "RECON-HABIT"
+  ],
+  "active_topics": 11,
+  "active_sources": 5,
+  "coverage": {
+    "EVIDENCE_GAP": 268,
+    "LOCAL_SEED_EDITORIAL_MATCH": 32
+  },
+  "coverage_note": "300 cells are routing coverage, not 300 evidence topics.",
+  "age_bands": [
+    {
+      "id": "AGE-R01",
+      "label": "0–2 сар",
+      "review_status": "NOT_REVIEWED",
+      "canonical_age_id": "PENDING_MAPPING"
+    },
+    {
+      "id": "AGE-R02",
+      "label": "3–5 сар",
+      "review_status": "NOT_REVIEWED",
+      "canonical_age_id": "PENDING_MAPPING"
+    },
+    {
+      "id": "AGE-R03",
+      "label": "6–8 сар",
+      "review_status": "NOT_REVIEWED",
+      "canonical_age_id": "PENDING_MAPPING"
+    },
+    {
+      "id": "AGE-R04",
+      "label": "9–11 сар",
+      "review_status": "NOT_REVIEWED",
+      "canonical_age_id": "PENDING_MAPPING"
+    },
+    {
+      "id": "AGE-R05",
+      "label": "12–17 сар",
+      "review_status": "NOT_REVIEWED",
+      "canonical_age_id": "PENDING_MAPPING"
+    },
+    {
+      "id": "AGE-R06",
+      "label": "18–23 сар",
+      "review_status": "NOT_REVIEWED",
+      "canonical_age_id": "PENDING_MAPPING"
+    },
+    {
+      "id": "AGE-R07",
+      "label": "24–29 сар",
+      "review_status": "NOT_REVIEWED",
+      "canonical_age_id": "PENDING_MAPPING"
+    },
+    {
+      "id": "AGE-R08",
+      "label": "30–35 сар",
+      "review_status": "NOT_REVIEWED",
+      "canonical_age_id": "PENDING_MAPPING"
+    },
+    {
+      "id": "AGE-R09",
+      "label": "36–47 сар",
+      "review_status": "NOT_REVIEWED",
+      "canonical_age_id": "PENDING_MAPPING"
+    },
+    {
+      "id": "AGE-R10",
+      "label": "48–59 сар",
+      "review_status": "NOT_REVIEWED",
+      "canonical_age_id": "PENDING_MAPPING"
+    },
+    {
+      "id": "AGE-R11",
+      "label": "60–71 сар",
+      "review_status": "NOT_REVIEWED",
+      "canonical_age_id": "PENDING_MAPPING"
+    },
+    {
+      "id": "AGE-R12",
+      "label": "72–83 сар",
+      "review_status": "NOT_REVIEWED",
+      "canonical_age_id": "PENDING_MAPPING"
+    },
+    {
+      "id": "AGE-R13",
+      "label": "84–95 сар",
+      "review_status": "NOT_REVIEWED",
+      "canonical_age_id": "PENDING_MAPPING"
+    },
+    {
+      "id": "AGE-R14",
+      "label": "96–107 сар",
+      "review_status": "NOT_REVIEWED",
+      "canonical_age_id": "PENDING_MAPPING"
+    },
+    {
+      "id": "AGE-R15",
+      "label": "108–131 сар",
+      "review_status": "NOT_REVIEWED",
+      "canonical_age_id": "PENDING_MAPPING"
+    }
+  ],
+  "domains": [
+    {
+      "id": "DOM-R01",
+      "name": "Биеийн том хөдөлгөөн",
+      "review_status": "NOT_REVIEWED",
+      "canonical_domain_id": "PENDING_MAPPING"
+    },
+    {
+      "id": "DOM-R02",
+      "name": "Гарын жижиг хөдөлгөөн",
+      "review_status": "NOT_REVIEWED",
+      "canonical_domain_id": "PENDING_MAPPING"
+    },
+    {
+      "id": "DOM-R03",
+      "name": "Танин мэдэхүй",
+      "review_status": "NOT_REVIEWED",
+      "canonical_domain_id": "PENDING_MAPPING"
+    },
+    {
+      "id": "DOM-R04",
+      "name": "Анхаарал",
+      "review_status": "NOT_REVIEWED",
+      "canonical_domain_id": "PENDING_MAPPING"
+    },
+    {
+      "id": "DOM-R05",
+      "name": "Ой тогтоолт",
+      "review_status": "NOT_REVIEWED",
+      "canonical_domain_id": "PENDING_MAPPING"
+    },
+    {
+      "id": "DOM-R06",
+      "name": "Хэл ойлголт",
+      "review_status": "NOT_REVIEWED",
+      "canonical_domain_id": "PENDING_MAPPING"
+    },
+    {
+      "id": "DOM-R07",
+      "name": "Үгээр илэрхийлэх",
+      "review_status": "NOT_REVIEWED",
+      "canonical_domain_id": "PENDING_MAPPING"
+    },
+    {
+      "id": "DOM-R08",
+      "name": "Сэтгэл хөдлөл",
+      "review_status": "NOT_REVIEWED",
+      "canonical_domain_id": "PENDING_MAPPING"
+    },
+    {
+      "id": "DOM-R09",
+      "name": "Өөрийгөө зохицуулах оролдлого",
+      "review_status": "NOT_REVIEWED",
+      "canonical_domain_id": "PENDING_MAPPING"
+    },
+    {
+      "id": "DOM-R10",
+      "name": "Нийгмийн харилцаа",
+      "review_status": "NOT_REVIEWED",
+      "canonical_domain_id": "PENDING_MAPPING"
+    },
+    {
+      "id": "DOM-R11",
+      "name": "Тоглоом",
+      "review_status": "NOT_REVIEWED",
+      "canonical_domain_id": "PENDING_MAPPING"
+    },
+    {
+      "id": "DOM-R12",
+      "name": "Сонголт ба бие даах",
+      "review_status": "NOT_REVIEWED",
+      "canonical_domain_id": "PENDING_MAPPING"
+    },
+    {
+      "id": "DOM-R13",
+      "name": "Өдөр тутмын дадал",
+      "review_status": "NOT_REVIEWED",
+      "canonical_domain_id": "PENDING_MAPPING"
+    },
+    {
+      "id": "DOM-R14",
+      "name": "Хувцас, өөртөө үйлчлэх",
+      "review_status": "NOT_REVIEWED",
+      "canonical_domain_id": "PENDING_MAPPING"
+    },
+    {
+      "id": "DOM-R15",
+      "name": "Хувийн хил хязгаар",
+      "review_status": "NOT_REVIEWED",
+      "canonical_domain_id": "PENDING_MAPPING"
+    },
+    {
+      "id": "DOM-R16",
+      "name": "Аюулгүй байдал",
+      "review_status": "NOT_REVIEWED",
+      "canonical_domain_id": "PENDING_MAPPING"
+    },
+    {
+      "id": "DOM-R17",
+      "name": "Асуудал шийдэх",
+      "review_status": "NOT_REVIEWED",
+      "canonical_domain_id": "PENDING_MAPPING"
+    },
+    {
+      "id": "DOM-R18",
+      "name": "Бүтээлч байдал",
+      "review_status": "NOT_REVIEWED",
+      "canonical_domain_id": "PENDING_MAPPING"
+    },
+    {
+      "id": "DOM-R19",
+      "name": "Өөртөө итгэх",
+      "review_status": "NOT_REVIEWED",
+      "canonical_domain_id": "PENDING_MAPPING"
+    },
+    {
+      "id": "DOM-R20",
+      "name": "Гэр бүл, соёл, хамтын оролцоо",
+      "review_status": "NOT_REVIEWED",
+      "canonical_domain_id": "PENDING_MAPPING"
+    }
+  ],
+  "visual_styles": [
+    {
+      "id": "STYLE-R01",
+      "code": "CLEAR_2D",
+      "name": "Тод 2D",
+      "customer_preview": true,
+      "ranking": "NOT_ESTABLISHED",
+      "review_status": "NOT_REVIEWED",
+      "image_status": "NOT_RUN"
+    },
+    {
+      "id": "STYLE-R02",
+      "code": "SOFT_WATERCOLOR",
+      "name": "Усан будаг",
+      "customer_preview": true,
+      "ranking": "NOT_ESTABLISHED",
+      "review_status": "NOT_REVIEWED",
+      "image_status": "NOT_RUN"
+    },
+    {
+      "id": "STYLE-R03",
+      "code": "WARM_3D",
+      "name": "3D хүүхэлдэй",
+      "customer_preview": true,
+      "ranking": "NOT_ESTABLISHED",
+      "review_status": "NOT_REVIEWED",
+      "image_status": "NOT_RUN"
+    },
+    {
+      "id": "STYLE-R04",
+      "code": "GENTLE_REALISTIC",
+      "name": "Зөөлөн бодитой",
+      "customer_preview": false,
+      "ranking": "NOT_ESTABLISHED",
+      "review_status": "NOT_REVIEWED",
+      "image_status": "NOT_RUN"
+    },
+    {
+      "id": "STYLE-R05",
+      "code": "GOUACHE",
+      "name": "Гуаш",
+      "customer_preview": false,
+      "ranking": "NOT_ESTABLISHED",
+      "review_status": "NOT_REVIEWED",
+      "image_status": "NOT_RUN"
+    },
+    {
+      "id": "STYLE-R06",
+      "code": "PAPER_COLLAGE",
+      "name": "Цаасан наамал",
+      "customer_preview": false,
+      "ranking": "NOT_ESTABLISHED",
+      "review_status": "NOT_REVIEWED",
+      "image_status": "NOT_RUN"
+    },
+    {
+      "id": "STYLE-R07",
+      "code": "PENCIL_COLOR",
+      "name": "Өнгөт харандаа",
+      "customer_preview": false,
+      "ranking": "NOT_ESTABLISHED",
+      "review_status": "NOT_REVIEWED",
+      "image_status": "NOT_RUN"
+    },
+    {
+      "id": "STYLE-R08",
+      "code": "INK_WASH",
+      "name": "Бэхэн угаалга",
+      "customer_preview": false,
+      "ranking": "NOT_ESTABLISHED",
+      "review_status": "NOT_REVIEWED",
+      "image_status": "NOT_RUN"
+    }
+  ],
+  "visual_prompt_count": 64,
+  "language_topics": [
+    {
+      "id": "LT-R01",
+      "name": "Мэдрэмжээ нэрлэх, тусламж хүсэх",
+      "status": "EDITORIAL_ROUTE_FROM_EXISTING_SEED",
+      "review_status": "NOT_REVIEWED",
+      "local_seed_topic_id": "SEED-FEELINGS-01",
+      "canonical_mapping": "PENDING_MAPPING"
+    },
+    {
+      "id": "LT-R02",
+      "name": "Мэдрэмжээ илэрхийлэх",
+      "status": "EDITORIAL_ROUTE_FROM_EXISTING_SEED",
+      "review_status": "NOT_REVIEWED",
+      "local_seed_topic_id": "RECON-FEELING",
+      "canonical_mapping": "PENDING_MAPPING"
+    },
+    {
+      "id": "LT-R03",
+      "name": "Тусламж хүсэх",
+      "status": "EDITORIAL_ROUTE_FROM_EXISTING_SEED",
+      "review_status": "NOT_REVIEWED",
+      "local_seed_topic_id": "RECON-HELP",
+      "canonical_mapping": "PENDING_MAPPING"
+    },
+    {
+      "id": "LT-R04",
+      "name": "Уйлж бухимдах",
+      "status": "EDITORIAL_ROUTE_FROM_EXISTING_SEED",
+      "review_status": "NOT_REVIEWED",
+      "local_seed_topic_id": "RECON-UPSET",
+      "canonical_mapping": "PENDING_MAPPING"
+    },
+    {
+      "id": "LT-R05",
+      "name": "Хүлээж сурах",
+      "status": "EDITORIAL_ROUTE_FROM_EXISTING_SEED",
+      "review_status": "NOT_REVIEWED",
+      "local_seed_topic_id": "RECON-WAIT",
+      "canonical_mapping": "PENDING_MAPPING"
+    },
+    {
+      "id": "LT-R06",
+      "name": "Өөр сонголт турших",
+      "status": "EDITORIAL_ROUTE_FROM_EXISTING_SEED",
+      "review_status": "NOT_REVIEWED",
+      "local_seed_topic_id": "RECON-CHOICE",
+      "canonical_mapping": "PENDING_MAPPING"
+    },
+    {
+      "id": "LT-R07",
+      "name": "Хувцасны сонголт",
+      "status": "EDITORIAL_ROUTE_FROM_EXISTING_SEED",
+      "review_status": "NOT_REVIEWED",
+      "local_seed_topic_id": "RECON-CLOTHES",
+      "canonical_mapping": "PENDING_MAPPING"
+    },
+    {
+      "id": "LT-R08",
+      "name": "Үсний засалтын сонголт",
+      "status": "EDITORIAL_ROUTE_FROM_EXISTING_SEED",
+      "review_status": "NOT_REVIEWED",
+      "local_seed_topic_id": "RECON-HAIR",
+      "canonical_mapping": "PENDING_MAPPING"
+    },
+    {
+      "id": "LT-R09",
+      "name": "Өөртөө итгэх",
+      "status": "EDITORIAL_ROUTE_FROM_EXISTING_SEED",
+      "review_status": "NOT_REVIEWED",
+      "local_seed_topic_id": "RECON-CONFIDENCE",
+      "canonical_mapping": "PENDING_MAPPING"
+    },
+    {
+      "id": "LT-R10",
+      "name": "Найзтайгаа харилцах",
+      "status": "EDITORIAL_ROUTE_FROM_EXISTING_SEED",
+      "review_status": "NOT_REVIEWED",
+      "local_seed_topic_id": "RECON-FRIEND",
+      "canonical_mapping": "PENDING_MAPPING"
+    },
+    {
+      "id": "LT-R11",
+      "name": "Өдөр тутмын эерэг дадал",
+      "status": "EDITORIAL_ROUTE_FROM_EXISTING_SEED",
+      "review_status": "NOT_REVIEWED",
+      "local_seed_topic_id": "RECON-HABIT",
+      "canonical_mapping": "PENDING_MAPPING"
+    },
+    {
+      "id": "LT-R12",
+      "name": "Мэндлэх",
+      "status": "NEW_RESEARCH_GAP_CANDIDATE",
+      "review_status": "NOT_REVIEWED",
+      "local_seed_topic_id": null,
+      "canonical_mapping": "PENDING_MAPPING"
+    },
+    {
+      "id": "LT-R13",
+      "name": "Үлгэр дахин ярих",
+      "status": "NEW_RESEARCH_GAP_CANDIDATE",
+      "review_status": "NOT_REVIEWED",
+      "local_seed_topic_id": null,
+      "canonical_mapping": "PENDING_MAPPING"
+    },
+    {
+      "id": "LT-R14",
+      "name": "Шинэ үг таних",
+      "status": "NEW_RESEARCH_GAP_CANDIDATE",
+      "review_status": "NOT_REVIEWED",
+      "local_seed_topic_id": null,
+      "canonical_mapping": "PENDING_MAPPING"
+    },
+    {
+      "id": "LT-R15",
+      "name": "Асуулт асуух",
+      "status": "NEW_RESEARCH_GAP_CANDIDATE",
+      "review_status": "NOT_REVIEWED",
+      "local_seed_topic_id": null,
+      "canonical_mapping": "PENDING_MAPPING"
+    },
+    {
+      "id": "LT-R16",
+      "name": "Үйл явдлын дараалал",
+      "status": "NEW_RESEARCH_GAP_CANDIDATE",
+      "review_status": "NOT_REVIEWED",
+      "local_seed_topic_id": null,
+      "canonical_mapping": "PENDING_MAPPING"
+    },
+    {
+      "id": "LT-R17",
+      "name": "Өгүүлбэрээр сонголтоо хэлэх",
+      "status": "NEW_RESEARCH_GAP_CANDIDATE",
+      "review_status": "NOT_REVIEWED",
+      "local_seed_topic_id": null,
+      "canonical_mapping": "PENDING_MAPPING"
+    },
+    {
+      "id": "LT-R18",
+      "name": "Энгийн шалтгаан хэлэх",
+      "status": "NEW_RESEARCH_GAP_CANDIDATE",
+      "review_status": "NOT_REVIEWED",
+      "local_seed_topic_id": null,
+      "canonical_mapping": "PENDING_MAPPING"
+    }
+  ],
+  "vocabulary_count": 584,
+  "vocabulary_age_norms": "UNSET",
+  "sentence_templates": 40,
+  "sentence_examples": 320,
+  "genres": 25,
+  "synthetic_stories": 10,
+  "synthetic_story_images": "NOT_RUN",
+  "providers": [
+    {
+      "id": "AI-R01",
+      "name": "Cloudflare FLUX.2 Klein 4B",
+      "runtime_status": "NOT_RUN",
+      "real_child_photo": "DENIED",
+      "review_status": "CURRENT_TERMS_RECHECK_REQUIRED"
+    },
+    {
+      "id": "AI-R02",
+      "name": "Qwen Image Edit",
+      "runtime_status": "BLOCKED_HARDWARE",
+      "real_child_photo": "OFF_UNTIL_VERIFIED_LOCAL_PRIVACY_AND_RIGHTS",
+      "review_status": "CURRENT_TERMS_RECHECK_REQUIRED"
+    },
+    {
+      "id": "AI-R03",
+      "name": "Cloudflare GPT-OSS",
+      "runtime_status": "NOT_RUN",
+      "real_child_photo": "DENIED",
+      "review_status": "CURRENT_TERMS_RECHECK_REQUIRED"
+    },
+    {
+      "id": "AI-R04",
+      "name": "Gemini",
+      "runtime_status": "NOT_RUN",
+      "real_child_photo": "DENIED",
+      "review_status": "CURRENT_TERMS_RECHECK_REQUIRED"
+    }
+  ],
+  "product_scores": [
+    {
+      "id": "PROD-R01",
+      "product": "Хүүхдийн төрхтэй зурагт үлгэр",
+      "reported_score": 90,
+      "score_status": "REPORTED_HYPOTHESIS_NOT_SURVEY"
+    },
+    {
+      "id": "PROD-R02",
+      "product": "Төрсөн өдрийн хувийн ном",
+      "reported_score": 87,
+      "score_status": "REPORTED_HYPOTHESIS_NOT_SURVEY"
+    },
+    {
+      "id": "PROD-R03",
+      "product": "Монгол ахуй, соёлын үлгэр",
+      "reported_score": 87,
+      "score_status": "REPORTED_HYPOTHESIS_NOT_SURVEY"
+    },
+    {
+      "id": "PROD-R04",
+      "product": "Цэцэрлэг төгсөлтийн ном",
+      "reported_score": 87,
+      "score_status": "REPORTED_HYPOTHESIS_NOT_SURVEY"
+    },
+    {
+      "id": "PROD-R05",
+      "product": "Байгууллагын хүүхдийн бэлгийн багц",
+      "reported_score": 86,
+      "score_status": "REPORTED_HYPOTHESIS_NOT_SURVEY"
+    }
+  ],
+  "competitors": [
+    {
+      "id": "COMP-R01",
+      "name": "Amiya Publishing",
+      "pricing": "UNKNOWN",
+      "review_status": "NOT_INDEPENDENTLY_VERIFIED"
+    },
+    {
+      "id": "COMP-R02",
+      "name": "Childbook Studio",
+      "pricing": "UNKNOWN",
+      "review_status": "NOT_INDEPENDENTLY_VERIFIED"
+    },
+    {
+      "id": "COMP-R03",
+      "name": "Storykins",
+      "pricing": "UNKNOWN",
+      "review_status": "NOT_INDEPENDENTLY_VERIFIED"
+    },
+    {
+      "id": "COMP-R04",
+      "name": "ReadKidz",
+      "pricing": "UNKNOWN",
+      "review_status": "NOT_INDEPENDENTLY_VERIFIED"
+    },
+    {
+      "id": "COMP-R05",
+      "name": "StoryBloom",
+      "pricing": "UNKNOWN",
+      "review_status": "NOT_INDEPENDENTLY_VERIFIED"
+    }
+  ],
+  "source_registry_records": 689,
+  "canonical_mapping": "PENDING_MAPPING",
+  "raw_exports_imported": false
+}
