@@ -4,7 +4,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from http.cookies import SimpleCookie
 from urllib.parse import urlsplit,parse_qs
 from pathlib import Path
-import config, engine, knowledge, live_drafts, personalization, payments, provider_usage, ratelimit, research_quarantine, studio_pipeline as pipe
+import character_qa, config, engine, knowledge, live_drafts, personalization, payments, provider_usage, ratelimit, research_quarantine, studio_pipeline as pipe
 import codespace_security
 ROOT=Path(__file__).resolve().parent
 PORT=8770
@@ -140,7 +140,10 @@ def make_draft(u,ch,b):
     if u['role']!='customer':raise PermissionError('Customer only')
     ch=child(u,ch['id'])
     with db() as c:profile=personalization.get(c,ch['id'])
-    if profile and not profile['fictional']:raise ValueError('Real child data stays local; external draft generation disabled')
+    if profile and not profile['fictional']:
+        raise ValueError('Real child data stays local; external draft generation disabled')
+    if profile and profile['answers'].get('pages')==13:
+        raise ValueError('Энэ үлгэрийн эхийг локал загвараар үүсгэнэ.')
     topic=knowledge.topic_for(ch['age'],b.get('topic_id'));interest=b.get('interest','art')
     if interest not in live_drafts.INTERESTS:raise ValueError('Invalid interest')
     if b.get('external_consent') is not True or b.get('confirm_api_calls') is not True or not config.ready('FREE_CF_BOOK'):raise ValueError('Live provider disabled or explicit adult consent missing')
@@ -148,7 +151,10 @@ def make_draft(u,ch,b):
         # Re-read under the same lock as profile withdrawal/photo deletion. Do not
         # spend text quota for a photo order with no authorized reference image.
         child(u,ch['id']);profile=personalization.get(c,ch['id'])
-        if profile and not profile['fictional']:raise ValueError('Real child data stays local; external draft generation disabled')
+        if profile and not profile['fictional']:
+            raise ValueError('Real child data stays local; external draft generation disabled')
+        if profile and profile['answers'].get('pages')==13:
+            raise ValueError('Энэ үлгэрийн эхийг локал загвараар үүсгэнэ.')
         if not 3<=ch['age']<=10:raise ValueError('Current book production supports ages 3-10')
         refs=personalization.photos(c,ch['id'],True) if profile else []
         personalization.gate(profile,'FREE_CF_BOOK',refs)
@@ -177,6 +183,9 @@ def order_add(u,b):
     with db() as c:profile=personalization.get(c,ch['id'])
     if profile and not profile['fictional'] and mode in config.CLOUD_MODES:raise ValueError('Real child data cannot be sent to cloud')
     if type(idea)!=int or not 0<=idea<3:raise ValueError('Invalid idea')
+    count = profile['answers'].get('pages', 10) if profile else 10
+    if count == 13 and mode in config.CLOUD_MODES:
+        raise ValueError('12 хуудаст үлгэрт локал загварын горим сонгоно уу.')
     plan=None;draft=None
     if mode=='FREE_CF_BOOK':
         with db() as c:draft=c.execute("SELECT * FROM live_drafts WHERE id=? AND child_id=? AND topic_id=? AND kb_version=? AND state='READY'",(b.get('draft_id'),ch['id'],topic['topic_id'],knowledge.KB['version'])).fetchone()
@@ -185,7 +194,7 @@ def order_add(u,b):
     else:
         interest=b.get('interest',profile['answers']['interest'] if profile else None)
         if interest is not None and interest not in personalization.INTERESTS:raise ValueError('Invalid interest')
-        plan=knowledge.plan(ch['nickname'],ch['age'],topic['topic_id'],idea,interest=interest)
+        plan=knowledge.plan(ch['nickname'],ch['age'],topic['topic_id'],idea,interest=interest,interior_pages=count-1)
     idem=b.get('idempotency','')
     if not re.fullmatch(r'[a-zA-Z0-9_-]{16,80}',idem):raise ValueError('Idempotency key required')
     mode=b.get('mode','DEMO_FIXTURE')
@@ -203,7 +212,7 @@ def order_add(u,b):
             if prior:
                 if prior['idea']!=idea:raise ValueError('This draft already has a selected idea')
                 return order_view(u,prior['order_id'])
-        if mode!='DEMO_FIXTURE':engine.capacity({'id':'draft-'+ch['id'],'mode':mode},16 if is_photo else 15)
+        if mode!='DEMO_FIXTURE':engine.capacity({'id':'draft-'+ch['id'],'mode':mode},15+int(is_photo)+count-10)
         o=engine.new({'mode':mode,'nickname':ch['nickname'],'age':ch['age'],'theme':topic['name'],'outfit':'Preserve original reference outfit' if is_photo else 'Fictional teal outfit','theme_code':'forest','consent':True,'synthetic_only':not profile or profile['fictional'],'external_consent':mode in config.CLOUD_MODES,'adult_operator':True});i,t=o['id'],o['token']
         try:
             if is_photo:
@@ -227,7 +236,7 @@ def order_add(u,b):
 def order_view(u,i):
     r=get_order(u,i);o=engine.load(i,r['engine_token']);p=engine.public(o)
     with db() as c:j=c.execute('SELECT id,action,state,error FROM jobs WHERE order_id=? ORDER BY rowid DESC LIMIT 1',(i,)).fetchone()
-    return {'id':i,'title':o['plan']['title'],'state':o['state'],'style':o.get('style_lock',{}).get('id'),'mode':o['mode'],'payment_state':r['payment_state'],'price_mnt':r['price_mnt'],'review_state':r['review_state'],'assets':p['assets'],'progress':p['progress'],'revision':p['revision'],'quality':o.get('quality'),'review_digest':o.get('review_digest'),'job':dict(j) if j else None,'guide':pipe.guide(i,r['engine_token'],r['topic_id']),'release_class':p['release_class'],'plan':o['plan'],'story_origin':o.get('story_origin','TEMPLATE_NON_AI'),'image_receipts':o.get('image_receipts',[]),'draft_receipt':o.get('draft_receipt'),'preview_phase':o.get('preview_phase'),'strict_character':bool(o.get('strict_character')),'character_lock':o.get('character_lock'),'personalization_mode':o.get('personalization',{}).get('mode'),'print_preflight':o.get('assets',{}).get('print',{}).get('preflight')}
+    return {'id':i,'title':o['plan']['title'],'state':o['state'],'style':o.get('style_lock',{}).get('id'),'mode':o['mode'],'payment_state':r['payment_state'],'price_mnt':r['price_mnt'],'review_state':r['review_state'],'assets':p['assets'],'progress':p['progress'],'revision':p['revision'],'quality':o.get('quality'),'review_digest':o.get('review_digest'),'job':dict(j) if j else None,'guide':pipe.guide(i,r['engine_token'],r['topic_id']),'release_class':p['release_class'],'plan':o['plan'],'story_sha256':engine.story_digest(o),'story_ready':engine.story_ready(o),'book_preview_ready':engine.book_preview_ready(o),'preview_sha256':o['assets'].get('preview',{}).get('sha256'),'story_origin':o.get('story_origin','TEMPLATE_NON_AI'),'image_receipts':o.get('image_receipts',[]),'draft_receipt':o.get('draft_receipt'),'preview_phase':o.get('preview_phase'),'strict_character':bool(o.get('strict_character')),'character_lock':o.get('character_lock'),'character_bible_ready':bool(o.get('character_bible')),'personalization_mode':o.get('personalization',{}).get('mode'),'print_preflight':o.get('assets',{}).get('print',{}).get('preflight')}
 
 def orders(u):
     with db() as c:
@@ -243,8 +252,19 @@ def _queue(u,i,action,b):
     if o['mode']!='DEMO_FIXTURE' and b.get('confirm_api_calls') is not True:raise ValueError('Explicit live generation confirmation required')
     if action=='styles' and (state not in ('PHOTO_UPLOADED','PREVIEW_FAILED') or o.get('preview_phase')=='select'):raise ValueError('Preview not available')
     if action.startswith('style:') and (action[-1] not in pipe.STYLES or not (state=='STYLE_PREVIEW' or (state=='PREVIEW_FAILED' and o.get('preview_phase')=='select' and o.get('style_lock',{}).get('id')==action[-1]))):raise ValueError('Choose one available style')
-    if action=='build' and (state not in ('APPROVED','BUILD_FAILED') or r['payment_state'] not in payments.BUILD_OK):raise ValueError('Approved master and verified payment (or admin pilot authorization) required')
-    if action not in ('styles','style:A','style:B','style:C','build'):raise ValueError('Unknown job')
+    if action.startswith('style:') and len(o['plan']['pages'])==12 and o.get('strict_character') and not o.get('character_bible'):
+        raise ValueError('Эхлээд дүрийн дэлгэрэнгүй мэдээллийг батална уу.')
+    if action in ('build','preview_book') and state not in ('APPROVED','BUILD_FAILED'):
+        raise ValueError('Эхлээд дүрээ батална уу.')
+    if action=='build' and r['payment_state'] not in payments.BUILD_OK:
+        raise ValueError('Төлбөр эсвэл туршилтын зөвшөөрөл баталгаажаагүй.')
+    if action=='preview_book' and r['payment_state']=='REFUNDED':
+        raise ValueError('Төлбөр буцаагдсан захиалга.')
+    if action in ('build','preview_book') and not engine.story_ready(o):raise ValueError('Эхлээд үлгэрийн эхийг батална уу.')
+    if action=='preview_book' and (len(o['plan']['pages']) != 12 or engine.book_preview_ready(o)):
+        raise ValueError('Урьдчилсан хувилбар үүсгэх боломжгүй.')
+    if action=='build' and not engine.book_preview_ready(o):raise ValueError('Эхлээд урьдчилсан номыг батална уу.')
+    if action not in ('styles','style:A','style:B','style:C','preview_book','build'):raise ValueError('Unknown job')
     with WRITE,db() as c:
         try:
             j=uid();c.execute('INSERT INTO jobs(id,order_id,action,state,created,updated) VALUES (?,?,?,?,?,?)',(j,i,action,'QUEUED',now(),now()));audit(c,u['id'],i,'QUEUE:'+action)
@@ -260,7 +280,7 @@ def work_one():
     try:
         if action=='styles':pipe.prepare_styles(i,t)
         elif action.startswith('style:'):pipe.select_style(i,t,action[-1])
-        elif action=='build':pipe.build_book(i,t)
+        elif action in ('build','preview_book'):pipe.build_book(i,t,preview=action=='preview_book')
         else:raise ValueError('Unknown job')
         status,error='DONE',''
     except Exception as e:status,error='FAILED',str(e)[:150] if isinstance(e,(ValueError,RuntimeError)) else 'Job failed; explicit retry required'
@@ -285,8 +305,37 @@ def _action(u,i,b):
             if u['id']!=r['user_id']:raise PermissionError('Owner only')
             if b.get('approve') is not True:raise ValueError('Explicit approval required')
             if o['mode']!='DEMO_FIXTURE':
-                for k in ('styleA','styleB','styleC','master','angle','cover','page01')+ (('sheet',) if o.get('strict_character') else ()):pipe.validated_asset(o,k)
+                preview = ('cover','page01') if len(o['plan']['pages']) == 9 else ()
+                for k in ('styleA','styleB','styleC','master','angle') + preview + (('sheet',) if o.get('strict_character') else ()):pipe.validated_asset(o,k)
             engine.approve(i,t,{'revision':b.get('revision'),'approve':True,'preview_review':b.get('preview_review'),'sheet_review':b.get('sheet_review')})
+        elif a=='approve_character_bible':
+            if u['id']!=r['user_id']:raise PermissionError('Owner only')
+            if o['state']!='STYLE_PREVIEW' or not o.get('strict_character') or len(o['plan']['pages'])!=12 or o.get('character_bible'):
+                raise ValueError('Энэ шатанд дүрийн мэдээллийг батлах боломжгүй.')
+            fields = {'hair':140,'eyes':100,'mark':100,'outfit':200}
+            submitted = b.get('details')
+            if not isinstance(submitted,dict) or set(submitted)!=set(fields):
+                raise ValueError('Дүрийн бүх мэдээллийг бөглөнө үү.')
+            bible = {key:engine.safe_str(submitted[key],limit) for key,limit in fields.items()}
+            bible.update(name=o['profile']['nickname'],age=o['profile']['age'])
+            o['character_bible']=bible
+            engine.save(o)
+        elif a=='approve_story':
+            if u['id']!=r['user_id']:raise PermissionError('Owner only')
+            if o['state']!='APPROVED' or b.get('story_sha256')!=engine.story_digest(o):
+                raise ValueError('Үлгэрийн одоогийн эхийг батална уу.')
+            o['story_approval_sha256']=b['story_sha256']
+            engine.save(o)
+        elif a=='approve_book_preview':
+            if u['id']!=r['user_id']:raise PermissionError('Owner only')
+            if o['state']!='BOOK_PREVIEW_READY' or not engine.story_ready(o):
+                raise ValueError('Урьдчилсан ном бэлэн болоогүй.')
+            preview = engine.asset(o,'preview')
+            if b.get('preview_sha256') != engine.digest(preview.read_bytes()):
+                raise ValueError('Урьдчилсан номын одоогийн хувилбарыг батална уу.')
+            o['preview_approval_sha256']=b['preview_sha256']
+            o['state']='APPROVED'
+            engine.save(o)
         elif a=='authorize_pilot':
             if u['role']!='admin':raise PermissionError('Admin only')
             if o['state']!='APPROVED' or b.get('confirm_test_only') is not True:raise ValueError('Approve master first; no payment transaction')
@@ -305,7 +354,7 @@ def _action(u,i,b):
             if u['role']!='admin':raise PermissionError('Admin only')
             if o['mode']=='DEMO_FIXTURE' or b.get('confirm_pilot_only') is not True:raise ValueError('Explicit synthetic pilot review required')
             for k in ('flipbook','guide'):engine.asset(o,k)
-            for k in ('cover',)+tuple(f'page{x:02d}' for x in range(1,10)):pipe.validated_asset(o,k)
+            for k in character_qa.page_keys(len(o['plan']['pages'])):pipe.validated_asset(o,k)
             engine.finish(i,t,{'approve_book':True,'review_digest':b.get('review_digest'),'review':b.get('review'),'character_review':b.get('character_review')})
             with db() as c:c.execute("UPDATE orders SET review_state='OPERATOR_PILOT_REVIEW_ONLY' WHERE id=?",(i,))
         elif a=='delete':
@@ -504,15 +553,21 @@ class Handler(BaseHTTPRequestHandler):
                 b=self.body();return self.j(202,queue(u,i,b.get('action',''),b))
             if method=='POST' and a=='action':return self.j(200,action(u,i,self.body()))
             if method=='GET' and a=='asset':
-                if not re.fullmatch(r'style[ABC]|master|angle|sheet|cover|page0[1-9]|book|print|flipbook|guide',key):raise PermissionError('Invalid asset')
+                if not re.fullmatch(r'style[ABC]|master|angle|sheet|cover|page(?:0[1-9]|1[0-2])|book|print|flipbook|guide|preview',key):raise PermissionError('Invalid asset')
                 if key in ('book','print','flipbook','guide') and o['state']!='READY' and u['role']!='admin':raise PermissionError('Book review pending')
+                if key=='print' and len(o['plan']['pages'])==12 and u['role']!='admin':
+                    proof = o['assets'].get('print',{}).get('preflight',{})
+                    if not (proof.get('preflight_pass') and proof.get('printer_validated')):
+                        raise PermissionError('Хэвлэлийн баталгаажуулалт хүлээгдэж байна.')
                 if r['payment_state']=='REFUNDED' and u['role']!='admin':raise PermissionError('Refunded order')
                 if key.startswith('page') and key!='page01' and o['state'] not in ('BOOK_REVIEW','READY'):raise PermissionError('Page not ready')
+                if (key=='cover' or key.startswith('page')) and len(o['plan']['pages'])==12 and o['state']!='READY' and u['role']!='admin':
+                    raise PermissionError('Урьдчилсан PDF-ийг үзнэ үү.')
                 raw=engine.asset(o,key).read_bytes()
-                ct='application/pdf' if key in ('book','print','guide') else 'text/html; charset=utf-8' if key=='flipbook' else o['assets'][key].get('content_type','image/png')
-                inline=parse_qs(urlsplit(self.path).query).get('inline',[''])[0]=='1' and key in ('book','print','flipbook','guide')
+                ct='application/pdf' if key in ('book','print','guide','preview') else 'text/html; charset=utf-8' if key=='flipbook' else o['assets'][key].get('content_type','image/png')
+                inline=parse_qs(urlsplit(self.path).query).get('inline',[''])[0]=='1' and key in ('book','print','flipbook','guide','preview')
                 # Offline reader includes script. Default is download. Inline reader is our own generated HTML, not customer HTML.
-                name={'flipbook':'story.html','book':'story.pdf','print':'story-print.pdf','guide':'parent-guide.pdf'}.get(key)
+                name={'flipbook':'story.html','book':'story.pdf','print':'story-print.pdf','preview':'story-preview.pdf','guide':'parent-guide.pdf'}.get(key)
                 return self.respond(200,raw,ct,attachment=None if inline else name,csp=FLIP_CSP if key=='flipbook' and inline else None)
         return self.j(404,{'error':'Not found'})
     def handle_request(self):

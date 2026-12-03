@@ -36,8 +36,11 @@ def _lines(text,font,size,width,limit):
 
 def render_print(plan,cover,scenes,out,mode):
     """Write the print PDF and return the layout report used by `preflight`."""
-    if len(scenes)!=9 or len(plan['pages'])!=9:raise ValueError('Expected 9 scene images and 9 captions')
-    renderer.fonts();F,B=renderer.FONT,renderer.BOLD;W=TRIM-75
+    if len(scenes) not in (9, 12) or len(scenes) != len(plan['pages']):raise ValueError('Scene image and caption counts do not match')
+    page_count = len(scenes) + 1
+    safe_mm = 15 if page_count == 13 else 10
+    footer = 18 if page_count == 13 else 12
+    renderer.fonts();F,B=renderer.FONT,renderer.BOLD;W=TRIM-(2*(safe_mm+1)*mm if page_count==13 else 75)
     c=canvas.Canvas(str(out),pagesize=(PAGE,PAGE),pageCompression=1);c.setTitle(plan['title']);c.setAuthor('MY STORY AI')
     trim=(BLEED,BLEED,BLEED+TRIM,BLEED+TRIM)
     pages=[]
@@ -50,7 +53,7 @@ def render_print(plan,cover,scenes,out,mode):
             x0=x-w/2 if align=='c' else x if align=='l' else x-w
             items.append({'kind':'text','bbox':(x0,y-0.25*size,x0+w,y+0.95*size)})
         c.setFillColor(HexColor('#547b74'));c.setFont(F,10)
-        hdr='МИНИЙ ХҮҮХЭД — МИНИЙ ҮЛГЭР';hy=BLEED+TRIM-14*mm;c.drawCentredString(PAGE/2,hy,hdr);text_item(hdr,PAGE/2,hy,F,10,'c')
+        hdr='МИНИЙ ХҮҮХЭД — МИНИЙ ҮЛГЭР';hy=BLEED+TRIM-(20 if page_count == 13 else 14)*mm;c.drawCentredString(PAGE/2,hy,hdr);text_item(hdr,PAGE/2,hy,F,10,'c')
         with Image.open(img) as im:
             pic=_square_native(im);px=pic.size[0]
         x=BLEED+(TRIM-IMG)/2;y=BLEED+150
@@ -61,11 +64,11 @@ def render_print(plan,cover,scenes,out,mode):
             ly=BLEED+118-k*size*1.28;c.drawCentredString(PAGE/2,ly,line);text_item(line,PAGE/2,ly,font,size,'c')
         c.setFont(F,9);c.setFillColor(HexColor('#65827c'))
         foot='DEMO FIXTURE — AI зураг биш' if mode=='DEMO_FIXTURE' else 'MY STORY AI — '+mode
-        c.drawString(BLEED+12*mm,BLEED+12*mm,foot);text_item(foot,BLEED+12*mm,BLEED+12*mm,F,9,'l')
-        num=f'{i+1} / 10';c.drawRightString(BLEED+TRIM-12*mm,BLEED+12*mm,num);text_item(num,BLEED+TRIM-12*mm,BLEED+12*mm,F,9,'r')
+        c.drawString(BLEED+footer*mm,BLEED+footer*mm,foot);text_item(foot,BLEED+footer*mm,BLEED+footer*mm,F,9,'l')
+        num=f'{i+1} / {page_count}';c.drawRightString(BLEED+TRIM-footer*mm,BLEED+footer*mm,num);text_item(num,BLEED+TRIM-footer*mm,BLEED+footer*mm,F,9,'r')
         pages.append(items);c.showPage()
     c.save()
-    return {'pages':pages,'font_path':renderer.FONT_PATH}
+    return {'pages':pages,'font_path':renderer.FONT_PATH,'page_count':page_count,'safe_mm':safe_mm}
 
 def _walk_fonts(obj,found,depth=0):
     obj=obj.get_object() if hasattr(obj,'get_object') else obj
@@ -112,7 +115,10 @@ def preflight(pdf,layout):
     exp_page=PAGE;exp_trim=(BLEED,BLEED,BLEED+TRIM,BLEED+TRIM)
     boxes_ok=True;fonts_embedded=True
     placements=[];missing_images=[];outside=[]
-    lo,hi=BLEED+SAFE,BLEED+TRIM-SAFE
+    expected = layout.get('page_count', 10)
+    safe_mm = 15 if expected == 13 else 10
+    lo,hi = BLEED+safe_mm*mm,BLEED+TRIM-safe_mm*mm
+    image_lo,image_hi = (lo,hi) if expected == 13 else (BLEED,BLEED+TRIM)
     for page_number,p in enumerate(r.pages,1):
         mb=[float(v) for v in p.mediabox]
         tb=[float(v) for v in p.trimbox];bb=[float(v) for v in p.bleedbox]
@@ -127,13 +133,13 @@ def preflight(pdf,layout):
             missing_images.append(page_number)
         placements.extend(images)
         for _, _, _, (x0,y0,x1,y1) in images:
-            if not (x0>=BLEED-TOL and y0>=BLEED-TOL and x1<=BLEED+TRIM+TOL and y1<=BLEED+TRIM+TOL):
+            if not (x0>=image_lo-TOL and y0>=image_lo-TOL and x1<=image_hi+TOL and y1<=image_hi+TOL):
                 outside.append(page_number)
     for pi,items in enumerate(layout['pages'],1):
         for it in items:
             x0,y0,x1,y1=it['bbox']
             if it['kind']=='text' and not (x0>=lo-TOL and y0>=lo-TOL and x1<=hi+TOL and y1<=hi+TOL):outside.append(pi)
-            if it['kind']=='image' and not (x0>=BLEED-TOL and y0>=BLEED-TOL and x1<=BLEED+TRIM+TOL and y1<=BLEED+TRIM+TOL):outside.append(pi)
+            if it['kind']=='image' and not (x0>=image_lo-TOL and y0>=image_lo-TOL and x1<=image_hi+TOL and y1<=image_hi+TOL):outside.append(pi)
     safe_ok=not outside and len(layout['pages'])==n
     min_px=min((image[0] for image in placements),default=None)
     widest=max((image[1] for image in placements),default=None)
@@ -143,15 +149,15 @@ def preflight(pdf,layout):
     fp=(layout.get('font_path') or '').lower().replace('-','').replace('_','')
     lic=next((name for key,name in OPEN_FONTS if key in Path(fp).name or key in fp),'UNVERIFIED')
     lic_ok=lic!='UNVERIFIED'
-    if n!=10:blockers.append(f'page count {n}, expected 10')
+    if n!=expected:blockers.append(f'page count {n}, expected {expected}')
     if not boxes_ok:blockers.append('MediaBox/TrimBox/BleedBox do not match 210 mm trim + 3 mm bleed')
-    if outside:blockers.append(f'content outside 10 mm safe area on pages {sorted(set(outside))}')
+    if outside:blockers.append(f'content outside {safe_mm} mm safe area on pages {sorted(set(outside))}')
     if len(layout['pages'])!=n:blockers.append('layout report page count does not match the PDF')
     if not fonts_embedded:blockers.append('font not embedded')
     if missing_images:blockers.append(f'no placed illustration on pages {missing_images}')
     if raw_dpi is not None and raw_dpi<TARGET_DPI:blockers.append(f'effective image resolution {dpi} DPI below {TARGET_DPI} DPI target')
     if not lic_ok:blockers.append('font license not verified for commercial print')
-    return {'pages':n,'trim_mm':210,'bleed_mm':3,'safe_mm':10,'boxes_ok':boxes_ok,'safe_area_ok':safe_ok,'fonts_embedded':fonts_embedded,'font_license':lic,
+    return {'pages':n,'trim_mm':210,'bleed_mm':3,'safe_mm':safe_mm,'boxes_ok':boxes_ok,'safe_area_ok':safe_ok,'fonts_embedded':fonts_embedded,'font_license':lic,
             'min_image_pixels':min_px,'placed_image_inches':None if widest is None else round(widest,3),'min_effective_dpi':dpi,'dpi_target':TARGET_DPI,'dpi_ok':dpi_ok,
             'color_space':'DeviceRGB; no CMYK/ICC conversion','artwork_extends_into_bleed':False,'printer_validated':False,
             'preflight_pass':not blockers,'blockers':blockers}

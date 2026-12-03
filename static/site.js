@@ -322,6 +322,12 @@ function schedule(){clearTimeout(timer);timer=setTimeout(()=>{const a=document.a
 async function orderCard(o){
   const d=el('article','','card order');d.dataset.order=o.id;
   d.append(el('h3',o.title||'Ном'),el('span',o.state,'pill'),el('p',(o.mode==='DEMO_FIXTURE'?'AI БИШ · fixture':o.mode)+' · '+o.price_mnt+'₮ · '+(PAY[o.payment_state]||o.payment_state),'muted'));
+  if(o.plan?.pages?.length===12){
+    const studio=el('a','12 хуудаст номоо урланд нээх','secondary');
+    studio.href='/studio#order-'+o.id;
+    d.append(studio);
+    return d;
+  }
   if(o.story_origin)d.append(el('p',o.story_origin==='TEMPLATE_NON_AI'?'Зохиол: template, AI биш':'Зохиол: AI draft · хянагдаагүй','muted'));
   if(o.job)d.append(el('p','Ажил: '+o.job.action+' · '+o.job.state+(o.job.error?' · '+o.job.error:'')+' · бүртгэсэн алхам '+(o.progress??0)+'. Хуурамч хувь харуулахгүй.','muted'));
   const steps=el('div','','steps');

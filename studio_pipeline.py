@@ -140,7 +140,7 @@ def prepare_styles(i,t):
         strict=bool(o.get('strict_character'))
         for s in STYLES:
             if 'style'+s in o['assets']:validated_asset(o,'style'+s)
-        if missing:engine.capacity(o,len(missing)+12+int(strict))
+        if missing:engine.capacity(o,len(missing)+len(o['plan']['pages'])+3+int(strict))
         p=provider(o) if missing else None
         o['state']='PREPARING';o['preview_phase']='styles';o['revision']=1;o['progress']=3-len(missing);engine.save(o)
         try:
@@ -148,10 +148,11 @@ def prepare_styles(i,t):
             if engine.digest(refs[0].read_bytes())!=o['source_hashes'][0]:raise ValueError('Reference changed')
             visual=o.get('topic_snapshot',{}).get('visual_rule','One clear focal event, low clutter')
             same='Identical camera, pose, clothing, hair, toy and event for styles A, B and C. '+IDENTITY
+            sample_scene = o['plan']['pages'][0]['scene'] if len(o['plan']['pages']) == 9 else 'Style sample portrait, neutral background, no story action'
             for style,description in STYLES.items():
                 key='style'+style
                 if key in o['assets']:validated_asset(o,key);continue
-                prompt=strict_character.build(o,'preview',style_clause(description,IDENTITY),o['plan']['pages'][0]['scene'],refs) if strict else f'{style_clause(description,IDENTITY)} {same} Same fictional child from image 0. Visual rule: {visual}. Scene: {o["plan"]["pages"][0]["scene"]}. No text.'
+                prompt=strict_character.build(o,'preview',style_clause(description,IDENTITY),sample_scene,refs) if strict else f'{style_clause(description,IDENTITY)} {same} Same fictional child from image 0. Visual rule: {visual}. Scene: {sample_scene}. No text.'
                 produce(o,key,p,refs,prompt);o['progress']+=1;engine.save(o)
             if len({o['assets']['style'+s]['sha256'] for s in STYLES})!=3:raise ValueError('Duplicate style previews; operator review required')
             o['state']='STYLE_PREVIEW';engine.save(o)
@@ -166,11 +167,16 @@ def select_style(i,t,s):
         if engine.digest(refs0[0].read_bytes())!=o['source_hashes'][0]:raise ValueError('Reference changed')
         lock=style_lock_record(s,engine.digest(sample.read_bytes()))
         if o.get('style_lock') and o['style_lock']!=lock:raise ValueError('Style lock changed')
-        keys=('master','angle','cover','page01')+ (('sheet',) if strict else ())
+        extended = len(o['plan']['pages']) == 12
+        previews = [] if extended else [('cover',o['plan']['cover_scene']),('page01',o['plan']['pages'][0]['scene'])]
+        preview_keys = tuple(key for key, _ in previews)
+        keys = ('master','angle') + preview_keys + (('sheet',) if strict else ())
         for key in keys:
             if key in o['assets']:validated_asset(o,key)
         missing=sum(k not in o['assets'] for k in keys)
-        if missing:engine.capacity(o,missing+sum(f'page{x:02d}' not in o['assets'] for x in range(2,10)))
+        if missing:
+            remaining = set(character_qa.page_keys(len(o['plan']['pages']))) - set(preview_keys) - o['assets'].keys()
+            engine.capacity(o, missing + len(remaining))
         p=provider(o) if missing else None
         o['state']='PREPARING';o['preview_phase']='select';o['style_lock']=lock;engine.save(o)
         def make(key,refs,prompt):return validated_asset(o,key) if key in o['assets'] else produce(o,key,p,refs,prompt)
@@ -181,54 +187,78 @@ def select_style(i,t,s):
                 master=make('master',master_refs,strict_character.build(o,'master',clause,'Front portrait and full body',master_refs))
                 angle=make('angle',[master],strict_character.build(o,'angle',clause,'45-degree second angle',[master]));refs=[master,angle]
                 make('sheet',refs,strict_character.build(o,'sheet',clause,'Front, side, full body, expression reference panels',refs))
-                for key,scene in [('cover',o['plan']['cover_scene']),('page01',o['plan']['pages'][0]['scene'])]:
+                for key,scene in previews:
                     variation=o.get('repair_counts',{}).get(key,0)
                     make(key,refs,strict_character.build(o,'page',clause,scene+f' Repair variation {variation}',refs))
             else:
                 master=make('master',[refs0[0],sample],f'MASTER PORTRAIT. {clause} Keep fictional reference child, same clothing and age. Full body, neutral background, no text.');angle=make('angle',[master],f'{clause} Exact same child, three-quarter view, same face and outfit, no text.');refs=[master,angle]
-                for key,scene in [('cover',o['plan']['cover_scene']),('page01',o['plan']['pages'][0]['scene'])]:make(key,refs,f'{clause} Same child from references, no letters. {o.get("topic_snapshot",{}).get("visual_rule","")} {scene}')
-            o['state']='PREVIEW_READY';o['progress']=4+int(strict);engine.save(o)
+                for key,scene in previews:make(key,refs,f'{clause} Same child from references, no letters. {o.get("topic_snapshot",{}).get("visual_rule","")} {scene}')
+            o['state']='PREVIEW_READY';o['progress']=len(keys);engine.save(o)
         except Exception:
             o['state']='PREVIEW_FAILED';engine.save(o);raise
 
-def build_book(i,t):
+def build_book(i,t,*,preview=False):
     with engine.LOCK:
         o=engine.load(i,t)
         if o['state'] not in ('APPROVED','BUILD_FAILED'):raise ValueError('Approved master and style required')
-        a=o['approval']; desc,ident=locked_style(o); clause=style_clause(desc,ident); style=o['style_lock']['id']; master=validated_asset(o,'master');angle=validated_asset(o,'angle');cover=validated_asset(o,'cover');sample=validated_asset(o,'page01');choice=validated_asset(o,'style'+style)
-        if a['revision']!=o['revision'] or a['master_sha256']!=engine.digest(master.read_bytes()) or a['angle_sha256']!=engine.digest(angle.read_bytes()) or a['cover_sha256']!=engine.digest(cover.read_bytes()) or a['sample_sha256']!=engine.digest(sample.read_bytes()) or a['plan_sha256']!=engine.digest(json.dumps(o['plan'],sort_keys=True,ensure_ascii=False).encode()) or o['style_lock']['sample_sha256']!=engine.digest(choice.read_bytes()):raise ValueError('Locked assets changed')
+        a=o['approval']; desc,ident=locked_style(o); clause=style_clause(desc,ident); style=o['style_lock']['id']
+        master=validated_asset(o,'master');angle=validated_asset(o,'angle');choice=validated_asset(o,'style'+style)
+        count = len(o['plan']['pages'])
+        if not engine.story_ready(o):raise ValueError('Үлгэрийн эх баталгаажаагүй.')
+        if preview and count != 12:raise ValueError('Энэ номд тусдаа урьдчилсан хувилбар байхгүй.')
+        if not preview and not engine.book_preview_ready(o):raise ValueError('Урьдчилсан ном баталгаажаагүй.')
+        if not preview and count == 12:engine.asset(o,'preview')
+        if count == 9:
+            cover = validated_asset(o, 'cover')
+            sample = validated_asset(o, 'page01')
+            if a['cover_sha256']!=engine.digest(cover.read_bytes()) or a['sample_sha256']!=engine.digest(sample.read_bytes()):
+                raise ValueError('Locked preview illustrations changed')
+        if a['revision']!=o['revision'] or a['master_sha256']!=engine.digest(master.read_bytes()) or a['angle_sha256']!=engine.digest(angle.read_bytes()) or a['plan_sha256']!=engine.story_digest(o) or o['style_lock']['sample_sha256']!=engine.digest(choice.read_bytes()):raise ValueError('Locked assets changed')
         strict=bool(o.get('strict_character'))
-        single=single_master_scene(o)
+        single = single_master_scene(o)
         if single:
-            for k in ('cover','page01'):
-                if o['assets'][k].get('reference_sha256')!=[o['assets']['master']['sha256']]:
+            for key in ('cover','page01'):
+                if o['assets'][key].get('reference_sha256') != [o['assets']['master']['sha256']]:
                     raise ValueError('Single-master preview reference mismatch')
         if strict:
             strict_character.assert_lock(o,validated_asset);strict_character.source_paths(o,engine.root(o))
-        missing=sum(f'page{x:02d}' not in o['assets'] for x in range(2,10))
+        keys = character_qa.page_keys(count)
+        if preview:keys = keys[:3]
+        missing = sum(key not in o['assets'] for key in keys)
         # Finalize already generated pages without a provider or additional quota.
-        # No request is made when all ten image assets have completed receipts.
-        for x in range(2,10):
-            key=f'page{x:02d}'
+        # Reuse pages with completed, matching receipts.
+        for key in keys:
             if key in o['assets']:validated_asset(o,key)
         if missing:engine.capacity(o,missing)
         p=provider(o) if missing else None
         o['state']='BUILDING';engine.save(o)
         try:
-            for x,scene in enumerate(o['plan']['pages'],1):
-                key=f'page{x:02d}'
+            refs = [master] if single else [master, angle]
+            if strict and count == 12:
+                refs.append(validated_asset(o, 'sheet'))
+            scenes = [o['plan']['cover_scene'], *(page['scene'] for page in o['plan']['pages'])]
+            for x, (key, scene) in enumerate(zip(keys, scenes)):
                 if key not in o['assets']:
-                    refs=[master] if single else [master,angle]
                     variation=f' Repair variation {o.get("repair_counts",{}).get(key,0)}'
-                    if single:prompt=single_master_prompt(o,scene['scene'])
-                    elif strict:prompt=strict_character.build(o,'page',clause,scene['scene']+variation,refs)
-                    else:prompt=f'{clause} Same fictional child, same clothes, hair, age and toy, no text. {o.get("topic_snapshot",{}).get("visual_rule","")} Scene {x}: {scene["scene"]}.'+variation
+                    if single:prompt=single_master_prompt(o,scene)
+                    elif strict:prompt=strict_character.build(o,'page',clause,scene+variation,refs)
+                    else:prompt=f'{clause} Same fictional child, same clothes, hair, age and toy, no text. {o.get("topic_snapshot",{}).get("visual_rule","")} Scene {x}: {scene}.'+variation
                     produce(o,key,p,refs,prompt)
                 else:validated_asset(o,key)
                 o['progress']=3+x;engine.save(o)
-            root=engine.root(o);renderer.render(o['plan'],cover,[validated_asset(o,f'page{x:02d}') for x in range(1,10)],root/'book.tmp.pdf',o['mode']);os.replace(root/'book.tmp.pdf',root/'book.pdf')
+            cover = validated_asset(o, 'cover')
+            pages = [validated_asset(o, key) for key in keys[1:]]
+            root=engine.root(o)
+            if preview:
+                preview_plan = dict(o['plan'], pages=o['plan']['pages'][:2])
+                renderer.render(preview_plan,cover,pages,root/'preview.tmp.pdf','BOOK_PREVIEW')
+                os.replace(root/'preview.tmp.pdf',root/'preview.pdf')
+                o['assets']['preview']={'file':'preview.pdf','sha256':engine.digest((root/'preview.pdf').read_bytes())}
+                o['state']='BOOK_PREVIEW_READY';engine.save(o)
+                return
+            renderer.render(o['plan'],cover,pages,root/'book.tmp.pdf',o['mode']);os.replace(root/'book.tmp.pdf',root/'book.pdf')
             o['assets']['book']={'file':'book.pdf','sha256':engine.digest((root/'book.pdf').read_bytes())}
-            pages=[validated_asset(o,f'page{x:02d}') for x in range(1,10)];lay=print_pdf.render_print(o['plan'],cover,pages,root/'print.tmp.pdf',o['mode']);os.replace(root/'print.tmp.pdf',root/'print.pdf')
+            lay=print_pdf.render_print(o['plan'],cover,pages,root/'print.tmp.pdf',o['mode']);os.replace(root/'print.tmp.pdf',root/'print.pdf')
             o['assets']['print']={'file':'print.pdf','sha256':engine.digest((root/'print.pdf').read_bytes()),'preflight':print_pdf.preflight(root/'print.pdf',lay)}
             o['quality']=character_qa.inspect(o,engine.asset)
             flipbook(root/'book.pdf',root/'flipbook.html',o['plan']['title']);o['assets']['flipbook']={'file':'flipbook.html','sha256':engine.digest((root/'flipbook.html').read_bytes())}

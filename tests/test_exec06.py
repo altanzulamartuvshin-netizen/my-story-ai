@@ -129,6 +129,57 @@ class Payments(Base):
         self.assertEqual(self.row('SELECT state FROM invoices WHERE id=?',i2['id'])['state'],'CANCELLED')
 
 class PrintMode(Base):
+    def test_twelve_story_pages_require_separate_approvals(self):
+        child = studio.child_add(self.a, {
+            'nickname': 'Наран', 'age': 4, 'fictional': True, 'consent': True,
+            'questionnaire': {'age_months': 48, 'profile_mode': 'description',
+                              'guardian': True, 'local_processing_consent': True, 'pages': 13},
+        })
+        order = studio.order_add(self.a, {
+            'child_id': child['id'], 'topic_id': 'SEED-FEELINGS-01', 'idea': 0,
+            'idempotency': 'extended-book-proof-001',
+        })
+        oid = order['id']
+        self.assertEqual(len(order['plan']['pages']), 12)
+        order = self.step(self.step(order, 'styles'), 'style:B')
+        self.assertNotIn('page01', order['assets'])
+        self.assertNotIn('cover', order['assets'])
+        order = studio.action(self.a, oid, {'action':'approve','approve':True,'revision':order['revision']})
+        self.assertFalse(order['story_ready'])
+        with self.assertRaises(ValueError):
+            studio.queue(self.a, oid, 'preview_book', {})
+        with self.assertRaises(ValueError):
+            studio.action(self.a, oid, {'action':'approve_story','story_sha256':'older text'})
+        order = studio.action(self.a, oid, {'action':'approve_story','story_sha256':order['story_sha256']})
+        self.assertTrue(order['story_ready'])
+        order = self.step(order, 'preview_book')
+        self.assertEqual(order['state'], 'BOOK_PREVIEW_READY')
+        self.assertNotIn('page03', order['assets'])
+        token = studio.get_order(self.a, oid)['engine_token']
+        first = engine.load(oid, token)
+        pdf = PdfReader(str(engine.asset(first, 'preview')))
+        self.assertEqual(len(pdf.pages), 3)
+        for page in pdf.pages:
+            self.assertIn('УРЬДЧИЛСАН ХУВИЛБАР', page.extract_text())
+            images = [x.get_object() for x in page['/Resources']['/XObject'].values()]
+            self.assertEqual([int(img['/Width']) for img in images], [512])
+        with self.assertRaises(ValueError):
+            studio.action(self.a, oid, {'action':'approve_book_preview','preview_sha256':'older preview'})
+        order = studio.action(self.a, oid, {'action':'approve_book_preview','preview_sha256':order['preview_sha256']})
+        with self.assertRaises(ValueError):
+            studio.queue(self.a, oid, 'build', {})
+        studio.action(self.ad, oid, {'action':'authorize_pilot','confirm_test_only':True})
+        order = self.step(order, 'build')
+        self.assertTrue(order['quality']['technical_pass'])
+        self.assertEqual(len(order['quality']['pages']), 13)
+        self.assertEqual(order['print_preflight']['safe_mm'], 15)
+        self.assertTrue(order['print_preflight']['safe_area_ok'])
+        self.assertFalse(order['print_preflight']['preflight_pass'])
+        result = engine.load(oid, token)
+        self.assertEqual(len(PdfReader(str(engine.asset(result, 'book'))).pages), 13)
+        for key in ('cover','page01','page02'):
+            self.assertEqual(first['assets'][key]['sha256'], result['assets'][key]['sha256'])
+
     def render(self,side,mutate=None):
         d=pathlib.Path(self.tmp.name)/f'p{side}';d.mkdir(exist_ok=True);plan=knowledge.plan('Наран',3,'RECON-HELP',0)
         lay=print_pdf.render_print(plan,synth(d/'c.png',side),[synth(d/f'{k}.png',side,k) for k in range(1,10)],d/'p.pdf','DEMO_FIXTURE')

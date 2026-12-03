@@ -107,6 +107,52 @@ class Personalization(unittest.TestCase):
         out=engine.put(raw,'styleA',original,[]);self.assertEqual(out.read_bytes(),original)
         with Image.open(out) as image:self.assertEqual(image.info['synthetic_test_provenance'],'test credential marker')
         self.assertEqual(self.calls,[])
+
+    def test_extended_photo_book_locks_bible_and_uses_illustrated_sheet(self):
+        child = self.create(pages=13)
+        self.refs(child)
+        with self.assertRaises(ValueError):
+            studio.order_add(self.a, self.order_body(child))
+        illustrated_calls = []
+
+        class LocalIllustrator:
+            def edit(self, refs, prompt):
+                sequence = len(illustrated_calls) + 1
+                illustrated_calls.append((list(refs), prompt))
+                stream = io.BytesIO()
+                Image.new('RGB', (800, 800), (sequence * 10, 130, 200)).save(stream, 'PNG')
+                return stream.getvalue()
+
+        with patch.object(config,'local_ready',return_value=True), patch.object(engine,'provider',return_value=LocalIllustrator()):
+            order = studio.order_add(self.a, self.order_body(child,'LOCAL_QWEN'))
+            oid = order['id']
+            order = self.job(order,'styles')
+            with self.assertRaises(ValueError):
+                self.job(order,'style:B')
+            details = {'hair':'Богино хар үс','eyes':'Бор нүд, дугуй шил',
+                       'mark':'Зүүн хацартаа нэг мэнгэтэй','outfit':'Товчтой ногоон цамц, хар гутал'}
+            order = studio.action(self.a,oid,{'action':'approve_character_bible','details':details})
+            self.assertTrue(order['character_bible_ready'])
+            order = self.job(order,'style:B')
+            self.assertEqual(len(illustrated_calls),6)
+            self.assertIn('exactly four views',illustrated_calls[5][1])
+            self.assertIn(details['hair'],illustrated_calls[5][1])
+            order = self.approve(order,sheet_review=True)
+            self.assertIn('character_bible_sha256',order['character_lock'])
+            order = studio.action(self.a,oid,{'action':'approve_story','story_sha256':order['story_sha256']})
+            order = self.job(order,'preview_book')
+            order = studio.action(self.a,oid,{'action':'approve_book_preview','preview_sha256':order['preview_sha256']})
+            studio.action(self.admin,oid,{'action':'authorize_pilot','confirm_test_only':True})
+            order = self.job(order,'build')
+            self.assertTrue(order['quality']['technical_pass'])
+            self.assertEqual(len(illustrated_calls),19)
+            self.assertEqual(self.calls,[])
+            for refs,prompt in illustrated_calls[6:]:
+                self.assertEqual(len(refs),3)
+                self.assertIn('-sheet.',refs[2].name)
+                self.assertTrue(all(not p.name.startswith('photo-') for p in refs))
+                self.assertIn(details['mark'],prompt)
+
     def test_mock_photo_pipeline_strict_reference_lineage_review_repair(self):
         c=self.create();refs=self.refs(c,3);req={'topic_id':'RECON-HELP','interest':'toys','external_consent':True,'confirm_api_calls':True}
         draft=studio.make_draft(self.a,c,req);self.assertEqual(len(draft['ideas']),3)

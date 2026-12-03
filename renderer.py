@@ -39,19 +39,29 @@ def text(c,t,y,font,size,width,limit):
     for i,line in enumerate(lines): c.drawCentredString(297.64,y-i*size*1.28,line)
 
 def render(plan,cover,scenes,out,mode):
-    if len(scenes)!=9: raise ValueError('Expected 9 scene images')
+    preview = mode == 'BOOK_PREVIEW'
+    if len(scenes) not in ((2,) if preview else (9, 12)) or len(scenes) != len(plan['pages']): raise ValueError('Scene image and caption counts do not match')
     fonts(); w=h=210*mm
     c=canvas.Canvas(str(out),pagesize=(w,h),pageCompression=1); c.setTitle(plan['title']); c.setAuthor('MY STORY AI')
     for i,(img,caption) in enumerate([(cover,plan['title'])]+[(p,s['text']) for p,s in zip(scenes,plan['pages'])]):
         c.setFillColor(HexColor('#fff9ef')); c.rect(0,0,w,h,fill=1,stroke=0)
         c.setFillColor(HexColor('#547b74')); c.setFont(FONT,10); c.drawCentredString(w/2,h-23,'МИНИЙ ХҮҮХЭД — МИНИЙ ҮЛГЭР')
         with Image.open(img) as im:
-            picture=ImageOps_fit(im)
+            picture=ImageOps_fit(im, side=512 if preview else 1024)
             c.drawImage(ImageReader(picture),76,126,443,443,mask='auto')
+        if preview:
+            c.saveState()
+            c.setFillColor(HexColor('#254b4b'))
+            c.setFillAlpha(0.7)
+            c.setFont(BOLD, 20)
+            c.translate(w/2, h/2)
+            c.rotate(30)
+            c.drawCentredString(0, 0, 'УРЬДЧИЛСАН ХУВИЛБАР')
+            c.restoreState()
         # image ends at 569, below header baseline 572
         text(c,caption,102,BOLD if i==0 else FONT,25 if i==0 else 19,w-75,3)
-        c.setFont(FONT,9); c.setFillColor(HexColor('#65827c')); c.drawString(25,15,'DEMO FIXTURE — AI зураг биш' if mode=='DEMO_FIXTURE' else 'MY STORY AI — '+mode); c.drawRightString(w-25,15,f'{i+1} / 10'); c.showPage()
+        c.setFont(FONT,9); c.setFillColor(HexColor('#65827c')); c.drawString(25,15,'DEMO FIXTURE — AI зураг биш' if mode=='DEMO_FIXTURE' else 'MY STORY AI — '+mode); c.drawRightString(w-25,15,f'{i+1} / {len(scenes)+1}'); c.showPage()
     c.save()
-def ImageOps_fit(im):
+def ImageOps_fit(im, side=1024):
     from PIL import ImageOps
-    return ImageOps.fit(im.convert('RGB'),(1024,1024),method=Image.Resampling.LANCZOS)
+    return ImageOps.fit(im.convert('RGB'),(side,side),method=Image.Resampling.LANCZOS)
