@@ -1,0 +1,50 @@
+{
+  "stage": "EXEC16",
+  "source": "Owner-pasted Codespace terminal receipt; not independently fetched from the runtime",
+  "source_commit": "bb08548d041458986435a79fb6839e39567f731b",
+  "observed_at": "2026-12-03T10:47:19.414314+00:00",
+  "status": "PROVIDER_SMOKE_PASS_ONLY",
+  "synthetic_only": true,
+  "text": {
+    "state": "VALIDATED_DRAFTS",
+    "draft_count": 3,
+    "requested_model": "@cf/openai/gpt-oss-20b",
+    "actual_model": "@cf/openai/gpt-oss-20b",
+    "request_sha256": "54284f3e768875d1fdad7ffde11a127c4d58f858aa8ec823857e472f2eae8561",
+    "response_sha256": "2200886ef5417400cccbb3ccfde6a051ff2761f8581b71a55b7f9219803e1658",
+    "usage": {
+      "prompt_tokens": 371,
+      "completion_tokens": 5405,
+      "total_tokens": 5776
+    }
+  },
+  "image": {
+    "state": "DECODED_IMAGE",
+    "model": "@cf/black-forest-labs/flux-2-klein-4b",
+    "image_format": "JPEG",
+    "image_size": [
+      1024,
+      1024
+    ],
+    "image_sha256": "2c5512e5f556f21978a4ae2e23385a85823b30d83a46edc4e2fce55a67ed6043",
+    "wire_reference_sha256": [
+      "9b10bf7242e4cb37a2ed2caa4af47a3a71ec2656b20bb74048e3bdba1ec7c618"
+    ],
+    "http_status": 200,
+    "request_id": "a641fe056e5f92ca-BOM",
+    "elapsed_ms": 3423
+  },
+  "ledger": {
+    "image": 1,
+    "text": 1,
+    "cloud_stop": false
+  },
+  "remaining": [
+    "Actual visual and Mongolian-language review",
+    "Full 10-page book and PDF/flipbook QA",
+    "Private browser E2E",
+    "Billing dashboard reconciliation",
+    "Production payment and child-data safety review"
+  ],
+  "production": "NO_GO"
+}
