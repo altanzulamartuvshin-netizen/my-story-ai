@@ -1,0 +1,57 @@
+{
+  "project": "MY STORY AI",
+  "stage": "EXEC15",
+  "date": "2026-12-03",
+  "base_commit": "0cb92fe1cc7a2c0743fe8677cab4f9689ff40922",
+  "connection": {
+    "model_catalog": "PASS",
+    "subscriptions_read": "PASS",
+    "workers_list": "PASS",
+    "workers_scripts_count": 0
+  },
+  "subscriptions": {
+    "observed": [
+      {
+        "plan": "R2 Paid",
+        "listed_price_usd": 0
+      }
+    ],
+    "workers_paid_subscription_seen": false,
+    "remaining_daily_neurons": "NOT_VERIFIED",
+    "billing_upgrade": false
+  },
+  "text_smoke": {
+    "model": "@cf/openai/gpt-oss-20b",
+    "endpoint": "/ai/run/{model}",
+    "request_id": "chatcmpl-133e9f03a3f2426ca56e340a22623d8f",
+    "elapsed_ms": 5800,
+    "http_api_result": "SUCCESS",
+    "finish_reason": "length",
+    "final_content_present": false,
+    "usage": {
+      "prompt_tokens": 152,
+      "completion_tokens": 512,
+      "total_tokens": 664,
+      "neurons": 16.727256
+    },
+    "api_connectivity": "PASS",
+    "story_generation": "FAIL_INCOMPLETE",
+    "automatic_retry": false
+  },
+  "image_smoke": {
+    "model": "@cf/black-forest-labs/flux-2-klein-4b",
+    "model_catalog": "PASS",
+    "model_schema": "PASS",
+    "request_sent": false,
+    "status": "BLOCKED_CONNECTOR_MEDIA_CAPABILITY"
+  },
+  "runtime": {
+    "codespace": "NOT_STARTED_THIS_TURN",
+    "application_integration": "NOT_RUN",
+    "real_child_data": false,
+    "real_payments": false,
+    "public_deployment": false
+  },
+  "next": "Verify remaining free quota and private Codespace budget; restart existing private Codespace; securely bind scoped runtime credential; test actual app text and synthetic reference image flows, without enabling paid fallback.",
+  "production": "NO_GO"
+}
