@@ -1,0 +1,235 @@
+"""Continue the saved EXEC16 synthetic draft; no text regeneration or release."""
+import argparse
+import getpass
+import hashlib
+import json
+import os
+import re
+import secrets
+import sys
+import warnings
+
+from EXEC16_PRIVATE_AI_SMOKE import ROOT, DATA, verify_environment
+
+DRAFT_SHA = '2200886ef5417400cccbb3ccfde6a051ff2761f8581b71a55b7f9219803e1658'
+IMAGE_SHA = '2c5512e5f556f21978a4ae2e23385a85823b30d83a46edc4e2fce55a67ed6043'
+REVIEW = DATA / 'exec17-review'
+STYLE_KEYS = ['styleA','styleB','styleC']
+PREVIEW_KEYS = ['master','angle','cover','page01']
+PAGE_KEYS = ['cover'] + [f'page{x:02d}' for x in range(1,10)]
+MIN_NEURONS = {'styles':2000,'preview':1600,'build':1000}
+BEFORE = {'styles':1,'preview':4,'build':8}
+AFTER = {'styles':4,'preview':8,'build':16}
+
+def sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+def emit(value):
+    print(json.dumps(value,ensure_ascii=False,indent=2),flush=True)
+
+def preflight(a):
+    os.umask(0o077)
+    verify_environment()
+    if not all((DATA/x).is_file() for x in ('receipt.json','orders.sqlite3','studio.sqlite3','generated-image.bin')):
+        raise ValueError('Original EXEC16 data missing. Do not create a new pilot.')
+    if REVIEW.resolve()!=REVIEW:
+        raise ValueError('Unsafe review directory.')
+    live=a.stage in MIN_NEURONS
+    for key in ('GEMINI_API_KEY','GROQ_API_KEY','OPENAI_API_KEY','STORY_QWEN_MODEL_DIR','STORY_FLUX_MODEL_DIR'):
+        os.environ.pop(key,None)
+    os.environ.update(STORY_DATA_DIR=str(DATA),STORY_ENABLE_AI='1' if live else '0',
+        STORY_FREE_PLANS_CONFIRMED='1' if live else '0',STORY_IMAGE_LIMIT='16',STORY_TEXT_LIMIT='1',
+        STORY_PAYMENT_SANDBOX='0',STORY_PREVIEW='0',STORY_PREVIEW_ADMIN_PASSWORD='',STORY_BANK_INSTRUCTIONS='',
+        STORY_PRIVATE_PHOTO_STORAGE_CONFIRMED='0',STORY_LOCAL_CHILD_PHOTO_RIGHTS_CONFIRMED='0',
+        STORY_CLOUD_PRIVACY_REVIEWED='0',STORY_BIND='127.0.0.1')
+    if not live:
+        os.environ.pop('CLOUDFLARE_API_TOKEN',None)
+        return
+    if not (a.confirmed_zero_cost and a.confirmed_free_ai_quota):
+        raise ValueError('Confirm Workers Free, Codespaces included quota and no overage.')
+    if a.remaining_neurons is None or not MIN_NEURONS[a.stage]<=a.remaining_neurons<=10000:
+        raise ValueError('Actual dashboard remaining neurons required; insufficient quota.')
+    account=os.getenv('CLOUDFLARE_ACCOUNT_ID') or input('Cloudflare Account ID: ').strip()
+    if not re.fullmatch(r'[a-fA-F0-9]{32}',account):
+        raise ValueError('Invalid account ID.')
+    token=os.getenv('CLOUDFLARE_API_TOKEN','')
+    if not token:
+        if not sys.stdin.isatty(): raise ValueError('Use a terminal or a scoped secret.')
+        with warnings.catch_warnings():
+            warnings.simplefilter('error',getpass.GetPassWarning)
+            token=getpass.getpass('Scoped Workers AI API token (hidden): ')
+    if not token or any(c.isspace() for c in token):
+        raise ValueError('Missing or invalid API token.')
+    os.environ.update(CLOUDFLARE_ACCOUNT_ID=account,CLOUDFLARE_API_TOKEN=token)
+
+def saved():
+    import studio,live_drafts,config
+    from provider_usage import collect
+    receipt=json.loads((DATA/'receipt.json').read_text(encoding='utf8'))
+    if (receipt.get('status')!='PROVIDER_SMOKE_PASS_ONLY' or receipt.get('synthetic_only') is not True
+        or receipt.get('image_sha256')!=IMAGE_SHA or sha(DATA/'generated-image.bin')!=IMAGE_SHA):
+        raise ValueError('EXEC16 receipt or image hash mismatch.')
+    with studio.db() as c:
+        users=c.execute("SELECT id,role FROM users WHERE username='exec16_synthetic' AND role='customer'").fetchall()
+        if len(users)!=1: raise ValueError('Expected one original synthetic customer.')
+        u=dict(users[0])
+        children=c.execute('SELECT * FROM children WHERE user_id=?',(u['id'],)).fetchall()
+        if len(children)!=1: raise ValueError('Unexpected child profiles.')
+        ch=dict(children[0])
+        if ch['nickname']!='Туршилт' or ch['age']!=3: raise ValueError('Unexpected synthetic profile.')
+        if c.execute('SELECT 1 FROM child_questionnaires WHERE child_id=?',(ch['id'],)).fetchone():
+            raise ValueError('Unexpected personalized profile; synthetic-only pilot.')
+        rows=c.execute("SELECT * FROM live_drafts WHERE child_id=? AND state='READY' AND topic_id='RECON-HELP' AND interest='art'",(ch['id'],)).fetchall()
+        if len(rows)!=1: raise ValueError('Expected one saved READY draft.')
+        d=dict(rows[0]); plans=json.loads(d['plans']); dr=json.loads(d['receipt'])
+        if (dr.get('status')!='RESPONSE_VALIDATED' or dr.get('actual_model')!=config.CF_TEXT_MODEL
+            or dr.get('response_sha256')!=DRAFT_SHA or live_drafts.digest(plans)!=DRAFT_SHA):
+            raise ValueError('Original draft provenance mismatch.')
+        live_drafts.validate({'ideas':plans})
+        link=c.execute('SELECT order_id,idea FROM live_order_drafts WHERE draft_id=?',(d['id'],)).fetchone()
+        if c.execute('SELECT count(*) FROM orders WHERE user_id=?',(u['id'],)).fetchone()[0]!=int(link is not None):
+            raise ValueError('Unexpected orders.')
+        if c.execute("SELECT 1 FROM jobs WHERE state IN ('QUEUED','RUNNING')").fetchone():
+            raise ValueError('Active or interrupted job; reconcile first.')
+    ledger=collect(DATA)
+    if ledger['attempts'].get('text')!=1 or not 1<=ledger['attempts'].get('image',0)<=16:
+        raise ValueError('Provider ledger mismatch.')
+    return u,ch,d,plans,dict(link) if link else None,ledger
+
+def order(u,oid):
+    import studio,engine
+    r=studio.get_order(u,oid); o=engine.load(oid,r['engine_token'])
+    if o['mode']!='FREE_CF_BOOK' or o.get('synthetic_only') is not True or o.get('strict_character'):
+        raise ValueError('Expected a fictional description-only book.')
+    if r['payment_state'] not in ('UNPAID','PILOT_AUTHORIZED'):
+        raise ValueError('Unexpected payment state.')
+    return r,o
+
+def sheet(o,keys,name):
+    from PIL import Image,ImageDraw
+    import studio_pipeline as pipe
+    REVIEW.mkdir(mode=0o700,parents=True,exist_ok=True)
+    canvas=Image.new('RGB',(900,((len(keys)+2)//3)*340),'white')
+    draw=ImageDraw.Draw(canvas)
+    for i,key in enumerate(keys):
+        x,y=(i%3)*300,(i//3)*340
+        with Image.open(pipe.validated_asset(o,key)) as raw:
+            im=raw.convert('RGB'); im.thumbnail((288,306))
+            canvas.paste(im,(x+(300-im.width)//2,y+10))
+        draw.text((x+12,y+320),key,fill='black')
+    dest=REVIEW/name; canvas.save(dest,'JPEG',quality=92)
+    return str(dest.relative_to(ROOT))
+
+def preview_digest(o):
+    import studio_pipeline as pipe
+    v={k:sha(pipe.validated_asset(o,k)) for k in PREVIEW_KEYS}
+    v['plan']=o['plan']
+    return hashlib.sha256(json.dumps(v,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
+
+def reserve_stage(stage):
+    REVIEW.mkdir(mode=0o700,parents=True,exist_ok=True)
+    with (REVIEW/(stage+'.attempt')).open('x',encoding='utf8') as f:
+        f.write('Stage reserved once. Reconcile before retry.\n'); f.flush(); os.fsync(f.fileno())
+
+def job(u,i,action):
+    import studio
+    studio.queue(u,i,action,{'confirm_api_calls':True})
+    if not studio.work_one(): raise RuntimeError('No queued job processed.')
+    v=studio.order_view(u,i)
+    if not v.get('job') or v['job']['action']!=action or v['job']['state']!='DONE':
+        raise RuntimeError('Job failed; reconcile before retry.')
+    return v
+
+def result(o,ledger):
+    import engine
+    v={'stage':'EXEC17','state':o['state'] if o else 'NOT_CREATED','ledger':ledger['attempts'],
+       'cloud_stop':ledger['cloud_stop'],'production':'NO_GO'}
+    if o:
+        v.update(title=o['plan']['title'],style=o.get('style_lock',{}).get('id'),assets=sorted(o['assets']))
+        if o['state']=='STYLE_PREVIEW':
+            v['style_sheet']=sheet(o,STYLE_KEYS,'styles.jpg')
+        elif o['state']=='PREVIEW_READY':
+            v['preview_sheet']=sheet(o,PREVIEW_KEYS,'preview.jpg');v['preview_digest']=preview_digest(o)
+        elif o['state']=='BOOK_REVIEW':
+            from pypdf import PdfReader
+            pages=len(PdfReader(str(engine.asset(o,'book'))).pages)
+            v.update(book_pages=pages,technical_pass=pages==10 and o['quality']['technical_pass'],
+                print_preflight=o['assets']['print'].get('preflight'),
+                book_sheet=sheet(o,PAGE_KEYS,'book-review.jpg'),visual_review='REQUIRED',
+                files={k:{'path':str(engine.asset(o,k).relative_to(ROOT)),'sha256':sha(engine.asset(o,k))}
+                       for k in ('book','print','flipbook','guide')})
+    emit(v)
+
+def run(a):
+    import studio,engine,config,live_drafts
+    from instance_lock import exclusive
+    from provider_usage import collect
+    from PIL import Image
+    with exclusive(DATA):
+        u,ch,d,plans,link,ledger=saved()
+        r,o=order(u,link['order_id']) if link else (None,None)
+        if a.stage=='inspect':
+            REVIEW.mkdir(mode=0o700,parents=True,exist_ok=True)
+            with Image.open(DATA/'generated-image.bin') as im:
+                im.convert('RGB').save(REVIEW/'exec16-generated.jpg','JPEG',quality=95)
+            emit({'stage':'EXEC17_INSPECT','draft_count':len(plans),
+                'ideas':[{'idea':i+1,'summary':p['summary'].replace(live_drafts.HERO,ch['nickname']),
+                          **live_drafts.localize(p,ch['nickname'])} for i,p in enumerate(plans)],
+                'smoke_image':str((REVIEW/'exec16-generated.jpg').relative_to(ROOT)),
+                'ledger':ledger['attempts'],'book_state':o['state'] if o else 'NOT_CREATED','production':'NO_GO'})
+            return
+        if a.stage=='status':
+            result(o,ledger);return
+        if not config.ready('FREE_CF_BOOK') or ledger['cloud_stop']:
+            raise ValueError('Live provider unavailable or stopped.')
+        engine.check_cloud_stop()
+        if ledger['attempts'].get('image')!=BEFORE[a.stage]:
+            raise ValueError('Unexpected image attempts; inspect status and do not reset the ledger.')
+        if a.stage=='styles':
+            if link or a.idea not in (1,2,3):
+                raise ValueError('Choose one reviewed saved idea; no existing order allowed.')
+            reserve_stage('styles')
+            v=studio.order_add(u,{'child_id':ch['id'],'topic_id':d['topic_id'],'interest':d['interest'],
+                'draft_id':d['id'],'idea':a.idea-1,'mode':'FREE_CF_BOOK','idempotency':'exec17-synthetic-book-v1',
+                'external_consent':True,'confirm_api_calls':True})
+            i=v['id'];job(u,i,'styles');expect='STYLE_PREVIEW'
+        elif a.stage=='preview':
+            if not o or o['state']!='STYLE_PREVIEW' or a.style not in ('A','B','C'):
+                raise ValueError('Review the style sheet and choose A/B/C first.')
+            reserve_stage('preview')
+            i=r['id'];job(u,i,'style:'+a.style);expect='PREVIEW_READY'
+        else:
+            if not o or o['state']!='PREVIEW_READY' or a.preview_digest!=preview_digest(o):
+                raise ValueError('Review current preview and supply exact preview digest.')
+            if not sys.stdin.isatty() or input('After reviewing source match, character consistency, safety and story sample, type APPROVE-PREVIEW: ')!='APPROVE-PREVIEW':
+                raise ValueError('Human approval required.')
+            reserve_stage('build')
+            i=r['id']
+            studio.action(u,i,{'action':'approve','approve':True,'revision':o['revision'],
+                'preview_review':{'source_match':True,'same_character':True,'safe':True,'story_sample':True}})
+            admin={'id':studio.create_user('exec17_synthetic_admin',secrets.token_urlsafe(24),'admin'),'role':'admin'}
+            studio.action(admin,i,{'action':'authorize_pilot','confirm_test_only':True})
+            job(u,i,'build');expect='BOOK_REVIEW'
+        r,o=order(u,i);ledger=collect(DATA)
+        if o['state']!=expect or ledger['attempts']!={'image':AFTER[a.stage],'text':1}:
+            raise RuntimeError('Unexpected stage state or ledger. Reconcile before continuing.')
+        result(o,ledger)
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('stage',choices=['inspect','status','styles','preview','build'])
+    p.add_argument('--idea',type=int,choices=[1,2,3]);p.add_argument('--style',choices=['A','B','C'])
+    p.add_argument('--preview-digest');p.add_argument('--confirmed-zero-cost',action='store_true')
+    p.add_argument('--confirmed-free-ai-quota',action='store_true');p.add_argument('--remaining-neurons',type=int)
+    a=p.parse_args()
+    try:
+        preflight(a);run(a);return 0
+    except (ValueError,RuntimeError,PermissionError) as exc:
+        print('STOP: '+str(exc)+'; no automatic retry.',file=sys.stderr);return 1
+    except Exception as exc:
+        print('STOP: '+type(exc).__name__+'; use status and reconcile.',file=sys.stderr);return 1
+    finally:
+        os.environ.pop('CLOUDFLARE_API_TOKEN',None)
+
+if __name__=='__main__':
+    sys.exit(main())
