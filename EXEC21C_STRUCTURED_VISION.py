@@ -257,10 +257,92 @@ def verify_auth(account,token):
     except Exception:
         return {'status':'AUTH_METADATA_UNVERIFIED','new_vision_calls':0}
 
+def export_review():
+    """Local-only visual audit of exact, already transmitted synthetic JPEGs.
+    No new model requests. No labels or verdicts are altered.
+    """
+    import base64, io
+    from PIL import Image, ImageDraw, ImageFont
+    evidence=auth_rejected_receipt()
+    need(evidence['previous_auth_receipt_sha256']=='654c07df19d8190229c4bc8f98b1dc94386d36b03f74ca201712e73ded97b102',
+         'unexpected auth receipt')
+    prior()
+    current=status()
+    p=RUN/'report.json'
+    need(p.resolve()==p,'unsafe completed report')
+    raw=safe_read(p);report=json.loads(raw)
+    need(report.get('auth_recovery')==evidence and
+         all(report.get(k)==v for k,v in current.items()),'saved report does not match individual receipts')
+    need(current['status']=='FOCUSED_CALIBRATION_FAIL' and current['matched']==4 and
+         current['completed']==6 and current['vision_reservations']==10 and
+         current['unresolved_calls']==0 and current['image_generation_calls']==0,'unexpected calibration result')
+    images=focused.verified_images()
+    rows={r['case']:r for r in current['rows']}
+    need({k for k,v in rows.items() if not v['matched']}=={'E01','E02'},'unexpected failed cases')
+    calls=current['call_receipts']
+    def call(cid,phase):
+        found=[c for c in calls if c.get('case')==cid and c.get('phase')==phase]
+        need(len(found)==1,'missing/duplicate receipt')
+        c=found[0]
+        need(c.get('state')=='COMPLETE' and c.get('outcome')=='VALID_OBSERVATION' and
+             c.get('http_status')==200 and c.get('response_agreement')=='SEMANTIC_JSON_EQUIVALENT','unverified observation receipt')
+        return c
+    def wire(im,c):
+        url,h=focused.jpeg(im)
+        need(h==c['wire_sha256'] and list(im.size)==c['image_size'],'wire reconstruction mismatch')
+        b=base64.b64decode(url.split(',',1)[1],validate=True)
+        need(sha(b)==h,'wire digest mismatch')
+        with Image.open(io.BytesIO(b)) as f:
+            return f.convert('RGB').copy()
+    width,cell,row_h=1344,620,678
+    sheet=Image.new('RGB',(width,4*row_h+90),'#ffffff')
+    draw=ImageDraw.Draw(sheet)
+    font=ImageFont.load_default(size=23)
+    title=ImageFont.load_default(size=30)
+    draw.text((30,12),'EXEC21C - synthetic visual evidence',fill='#111111',font=title)
+    draw.text((30,52),'Left: full transmitted image and crop box | Right: transmitted crop',fill='#333333',font=font)
+    verified=[]
+    for i,(cid,key,kind,_) in enumerate(c for c in CASES if c[2] in ('face','paper')):
+        loc,obs=call(cid,'locate'),call(cid,'observe')
+        im=images[key]
+        box=focused.crop_box(loc['observation'],im.size)
+        need(box is not None and list(box)==rows[cid]['crop_box'] and
+             obs['observation']==rows[cid]['observation'],'crop receipt mismatch')
+        full=wire(im,loc)
+        crop=im.crop(box)
+        crop.thumbnail((768,768),Image.Resampling.LANCZOS)
+        if max(crop.size)<480:
+            factor=480/max(crop.size)
+            crop=crop.resize(tuple(round(x*factor) for x in crop.size),Image.Resampling.LANCZOS)
+        detail=wire(crop,obs)
+        y=90+i*row_h
+        draw.text((30,y+6),cid+' / '+kind+' / full input',fill='#111111',font=font)
+        draw.text((width//2+24,y+6),'Exact transmitted crop (scaled for review)',fill='#111111',font=font)
+        full.thumbnail((cell,cell),Image.Resampling.LANCZOS)
+        xy=(30,y+40);sheet.paste(full,xy)
+        sx,sy=full.width/im.width,full.height/im.height
+        x1,y1,x2,y2=box
+        draw.rectangle((xy[0]+round(x1*sx),xy[1]+round(y1*sy),xy[0]+round(x2*sx),xy[1]+round(y2*sy)),
+                       outline='#dd2626',width=4)
+        detail.thumbnail((cell,cell),Image.Resampling.LANCZOS)
+        sheet.paste(detail,(width//2+24+(cell-detail.width)//2,y+40+(cell-detail.height)//2))
+        verified.append({'case':cid,'full_wire_sha256':loc['wire_sha256'],'crop_wire_sha256':obs['wire_sha256'],
+                         'crop_box':list(box),'wire_reconstruction':'PASS'})
+    buf=io.BytesIO();sheet.save(buf,format='PNG');data=buf.getvalue()
+    dest=RUN/'EXEC21C_VISUAL_REVIEW.png'
+    need(not dest.is_symlink() and dest.parent.resolve()==RUN,'unsafe output')
+    if dest.exists():need(safe_read(dest)==data,'existing review export differs; preserve it')
+    else:
+        with dest.open('xb') as f:
+            f.write(data);f.flush();os.fsync(f.fileno())
+    emit({'status':'VISUAL_REVIEW_EXPORTED','review_file':str(dest.relative_to(focused.ROOT)) if hasattr(focused,'ROOT') else str(dest.relative_to(focused.old.ROOT)),
+          'sha256':sha(data),'source_report_sha256':sha(raw),'verified_wire_images':len(verified)*2,'verified':verified,
+          'new_api_calls':0,'image_generation_calls':0,'calibration_status_unchanged':'FOCUSED_CALIBRATION_FAIL','production':'NO_GO'})
+
 def main():
     global RUN
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('stage',choices=('self-test','inspect','diagnose','calibrate','status','resume-auth','status-auth'))
+    p.add_argument('stage',choices=('self-test','inspect','diagnose','calibrate','status','resume-auth','status-auth','export-review'))
     p.add_argument('--remaining-neurons',type=int)
     p.add_argument('--confirmed-zero-cost',action='store_true')
     p.add_argument('--confirmed-free-ai-quota',action='store_true')
@@ -268,12 +350,13 @@ def main():
     a=p.parse_args()
     if a.stage=='self-test':self_test();return
     os.umask(0o077)
-    auth_recovery=a.stage in ('resume-auth','status-auth')
+    auth_recovery=a.stage in ('resume-auth','status-auth','export-review')
     recovery_evidence=None
     if auth_recovery:
         recovery_evidence=auth_rejected_receipt()
         RUN=AUTH_REJECTED_RUN/'auth-recovery'
     if a.stage in ('status','status-auth'):emit(status());return
+    if a.stage=='export-review':export_review();return
     if a.stage=='diagnose':
         emit(gate_report(a));return
     previous=prior();images=focused.verified_images()
