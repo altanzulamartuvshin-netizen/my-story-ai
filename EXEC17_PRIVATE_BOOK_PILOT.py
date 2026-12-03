@@ -17,9 +17,11 @@ REVIEW = DATA / 'exec17-review'
 STYLE_KEYS = ['styleA','styleB','styleC']
 PREVIEW_KEYS = ['master','angle','cover','page01']
 PAGE_KEYS = ['cover'] + [f'page{x:02d}' for x in range(1,10)]
-MIN_NEURONS = {'styles':2000,'preview':1600,'build':1000}
-BEFORE = {'styles':1,'preview':4,'build':8}
-AFTER = {'styles':4,'preview':8,'build':16}
+MIN_NEURONS = {'styles':2000,'preview':1600,'repair-page':1000,'build':1000}
+BEFORE = {'styles':1,'preview':4,'repair-page':8,'build':8}
+AFTER = {'styles':4,'preview':8,'repair-page':9,'build':16}
+FAILED_PREVIEW_DIGEST = '94c550395bf5a5f34bc3618de981be3925f053f7e22596087e280e9c2a6b3153'
+SCENE_FIX_POLICY = 'EXEC17_SINGLE_MASTER_SCENE_V1'
 
 # This is a separately authored editorial adaptation of saved idea 1, not raw AI output.
 # The original READY draft and its receipt are never rewritten.
@@ -182,6 +184,61 @@ def preview_digest(o):
     v['plan']=o['plan']
     return hashlib.sha256(json.dumps(v,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
 
+def scene_prompt(o, scene):
+    """Identity is locked, but pose, framing, environment and action must change."""
+    import studio_pipeline as pipe
+    desc,_=pipe.locked_style(o)
+    return (
+        "Create ONE NEW complete storybook illustration, not a portrait or a reference sheet. "
+        "SCENE AND ACTION FIRST: "+scene+" "
+        "Show a small table, a child sitting at it and actually drawing a round yellow sun on paper with crayons, "
+        "with a kind adult seated nearby. The drawing is on the paper, not floating in the background. "
+        "Use the single supplied master image ONLY as the fictional child's identity and clothing reference: "
+        "same curly brown hair, rounded face, apparent age, teal/green coat, mustard scarf, trousers and shoes. "
+        "Change pose, facial expression, camera, composition and environment to match the action. "
+        "Do not copy the standing pose, plain background, floating sun, framing or layout of the reference. "
+        "One continuous cozy indoor scene, no split screen, collage, diptych, duplicate child, text, labels or logos. "
+        +desc
+    )
+
+def repair_page(u,r,o):
+    import engine,studio,studio_pipeline as pipe
+    if (not o or o['state']!='PREVIEW_READY' or o.get('style_lock',{}).get('id')!='C'
+        or o.get('scene_repair') or o.get('approval') is not None or o['revision']!=1
+        or r['payment_state']!='UNPAID' or preview_digest(o)!=FAILED_PREVIEW_DIGEST):
+        raise ValueError('Expected exact unapproved rejected EXEC17 preview; no request sent.')
+    for key in STYLE_KEYS+PREVIEW_KEYS:pipe.validated_asset(o,key)
+    engine.capacity(o,1)
+    master=pipe.validated_asset(o,'master')
+    previous=pipe.validated_asset(o,'page01')
+    old=dict(o['assets']['page01'])
+    prompt=scene_prompt(o,o['plan']['pages'][0]['scene'])
+    reserve_stage('repair-page')
+    # Keep original bytes and all previous receipts; revision 2 writes a new filename.
+    o['scene_repair']={'policy':SCENE_FIX_POLICY,'status':'RESERVED_UNKNOWN',
+        'failed_preview_digest':FAILED_PREVIEW_DIGEST,'prior_page01':old,
+        'master_sha256':sha(master),'prompt_sha256':hashlib.sha256(prompt.encode()).hexdigest(),
+        'reference_strategy':'single_master','cover_still_rejected':True,'visual_review':'REQUIRED'}
+    o['assets'].pop('page01');o['revision']=2;o['state']='PREPARING'
+    engine.save(o)
+    try:
+        provider=pipe.provider(o)
+        new=pipe.produce(o,'page01',provider,[master],prompt)
+        if sha(previous)!=old['sha256'] or sha(master)!=o['scene_repair']['master_sha256']:
+            raise ValueError('Preserved source changed.')
+        if sha(new)==old['sha256']:
+            raise ValueError('Repair produced identical bytes; no retry.')
+        o['scene_repair'].update(status='CANDIDATE_READY',new_page01_sha256=sha(new),
+            transport=getattr(provider,'last_request_meta',{}))
+        o['state']='PREVIEW_READY';engine.save(o)
+    except Exception:
+        o['scene_repair']['status']='STOPPED_NO_RETRY';o['state']='PREVIEW_FAILED';engine.save(o)
+        raise
+    finally:
+        with studio.db() as c:
+            c.execute('UPDATE orders SET state=? WHERE id=?',(o['state'],r['id']))
+    return o
+
 def reserve_stage(stage):
     REVIEW.mkdir(mode=0o700,parents=True,exist_ok=True)
     with (REVIEW/(stage+'.attempt')).open('x',encoding='utf8') as f:
@@ -203,6 +260,15 @@ def result(o,ledger):
     if o:
         v.update(title=o['plan']['title'],style=o.get('style_lock',{}).get('id'),assets=sorted(o['assets']),
                  story_origin=o['story_origin'],editorial_review=o['editorial_review'])
+        if o.get('scene_repair'):
+            v['scene_repair']=o['scene_repair']
+            if o['scene_repair']['status']=='CANDIDATE_READY':
+                v['corrected_page']=str(engine.asset(o,'page01').relative_to(ROOT))
+                old_path=engine.root(o)/o['scene_repair']['prior_page01']['file']
+                if sha(old_path)!=o['scene_repair']['prior_page01']['sha256']:
+                    raise ValueError('Original failed image no longer matches.')
+                v['original_page']=str(old_path.relative_to(ROOT))
+                v['build_gate']='BLOCKED_PENDING_SCENE_REVIEW_AND_COVER_REPAIR'
         if o['state']=='STYLE_PREVIEW':
             v['style_sheet']=sheet(o,STYLE_KEYS,'styles.jpg')
         elif o['state']=='PREVIEW_READY':
@@ -244,6 +310,8 @@ def run(a):
             return
         if a.stage=='status':
             result(o,ledger);return
+        if a.stage=='build':
+            raise ValueError('Known scene quality failure: build blocked until repaired preview and reviewed scene policy are integrated.')
         if not config.ready('FREE_CF_BOOK') or ledger['cloud_stop']:
             raise ValueError('Live provider unavailable or stopped.')
         engine.check_cloud_stop()
@@ -275,6 +343,9 @@ def run(a):
                 raise ValueError('Review the style sheet and choose A/B/C first.')
             reserve_stage('preview')
             i=r['id'];job(u,i,'style:'+a.style);expect='PREVIEW_READY'
+        elif a.stage=='repair-page':
+            if not o or not r:raise ValueError('Existing pilot order missing.')
+            i=r['id'];repair_page(u,r,o);expect='PREVIEW_READY'
         else:
             if not o or o['state']!='PREVIEW_READY' or a.preview_digest!=preview_digest(o):
                 raise ValueError('Review current preview and supply exact preview digest.')
@@ -294,7 +365,7 @@ def run(a):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('stage',choices=['inspect','review-story','status','styles','preview','build'])
+    p.add_argument('stage',choices=['inspect','review-story','status','styles','preview','repair-page','build'])
     p.add_argument('--idea',type=int,choices=[1,2,3]);p.add_argument('--style',choices=['A','B','C'])
     p.add_argument('--editorial-digest');p.add_argument('--preview-digest');p.add_argument('--confirmed-zero-cost',action='store_true')
     p.add_argument('--confirmed-free-ai-quota',action='store_true');p.add_argument('--remaining-neurons',type=int)
