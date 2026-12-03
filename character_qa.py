@@ -8,15 +8,21 @@ WEIGHTS={'likeness':25,'consistency':25,'aesthetics':15,'scene':15,'safety':10,'
 def review_digest(o):
     record={'revision':o['revision'],'models':o['models'],'assets':o['assets'],'plan':o['plan'],'approval':o['approval']}
     if o.get('strict_character'):record['character_lock']=o.get('character_lock')
+    if o.get('scene_reference_policy') is not None:record['scene_reference_policy']=o['scene_reference_policy']
     return hashlib.sha256(json.dumps(record,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
 def inspect(o,asset):
     master=o['assets']['master']['sha256'];angle=o['assets']['angle']['sha256']
     asset(o,'master');asset(o,'angle');asset(o,'book')
+    expected_refs=[master,angle]
+    if o.get('scene_reference_policy') is not None:
+        from studio_pipeline import single_master_scene
+        if not single_master_scene(o):raise ValueError('Invalid scene policy')
+        expected_refs=[master]
     rows={};hashes=[]
     for k in KEYS:
         p=asset(o,k);meta=o['assets'][k];hashes.append(meta['sha256'])
         with Image.open(p) as im:w,h=im.size;im.verify()
-        rows[k]={'width':w,'height':h,'reference_match':meta['reference_sha256']==[master,angle],'resolution_ok':min(w,h)>=768,'sha256':meta['sha256']}
+        rows[k]={'width':w,'height':h,'reference_match':meta['reference_sha256']==expected_refs,'resolution_ok':min(w,h)>=768,'sha256':meta['sha256']}
     dup=len(set(hashes))!=len(hashes)
     reference_ok=(o['assets']['angle']['reference_sha256']==[master] and all(v['reference_match'] for v in rows.values()))
     if o.get('strict_character'):
