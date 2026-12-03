@@ -193,9 +193,40 @@ def status():
       'unresolved_calls':sum(c.get('state')!='COMPLETE' for c in calls),
       'call_receipts':calls,'image_generation_calls':0,'full_11_check_calibration':'NOT_PROVEN','production':'NO_GO','rows':rows}
 
+def gate_report(a):
+    """Read-only preflight: never expose account/token values or send requests."""
+    account=os.getenv('CLOUDFLARE_ACCOUNT_ID','')
+    token=os.getenv('CLOUDFLARE_API_TOKEN','')
+    report={
+        'zero_cost_confirmed':a.confirmed_zero_cost is True,
+        'free_quota_confirmed':a.confirmed_free_ai_quota is True,
+        'unresolved_reservation_acknowledged':a.acknowledge_unresolved_reservation is True,
+        'quota_gate_pass':type(a.remaining_neurons) is int and MIN_REMAINING<=a.remaining_neurons<=10000,
+        'run_exists':RUN.exists() or RUN.is_symlink(),
+        'global_kill_switch':os.getenv('MY_STORY_AI_KILL_SWITCH')=='1',
+        'data_kill_switch':(DATA/'KILL_SWITCH').exists(),
+        'exec21_kill_switch':(focused.RUN/'KILL_SWITCH').exists(),
+        'exec21b_kill_switch':(diagnostic.RUN/'KILL_SWITCH').exists(),
+        'account_env_present':bool(account),
+        'account_env_format_valid':not account or bool(re.fullmatch(r'[a-fA-F0-9]{32}',account)),
+        'token_env_present':bool(token),
+        'token_env_format_valid':not token or not any(c.isspace() for c in token),
+        'interactive_terminal':sys.stdin.isatty(),
+        'new_api_calls':0,
+    }
+    blockers=[]
+    for k in ('zero_cost_confirmed','free_quota_confirmed','unresolved_reservation_acknowledged','quota_gate_pass',
+              'account_env_format_valid','token_env_format_valid','interactive_terminal'):
+        if not report[k]:blockers.append(k.upper())
+    for k in ('run_exists','global_kill_switch','data_kill_switch','exec21_kill_switch','exec21b_kill_switch'):
+        if report[k]:blockers.append(k.upper())
+    report['blockers']=blockers
+    report['status']='PREFLIGHT_BLOCKED' if blockers else 'PREFLIGHT_READY'
+    return report
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('stage',choices=('self-test','inspect','calibrate','status'))
+    p.add_argument('stage',choices=('self-test','inspect','diagnose','calibrate','status'))
     p.add_argument('--remaining-neurons',type=int)
     p.add_argument('--confirmed-zero-cost',action='store_true')
     p.add_argument('--confirmed-free-ai-quota',action='store_true')
@@ -204,12 +235,16 @@ def main():
     if a.stage=='self-test':self_test();return
     os.umask(0o077)
     if a.stage=='status':emit(status());return
+    if a.stage=='diagnose':
+        emit(gate_report(a));return
     previous=prior();images=focused.verified_images()
     if a.stage=='inspect':
         emit({'status':'READY_FOR_STRUCTURED_TEST','prior':previous,'verified_original_images':4,
               'cases':len(CASES),'max_vision_calls':CAP,'minimum_remaining_neurons':MIN_REMAINING,
               'new_api_calls':0,'production':'NO_GO'});return
     self_test()
+    gates=gate_report(a);emit(gates)
+    if gates['blockers']:return
     need(a.confirmed_zero_cost and a.confirmed_free_ai_quota and a.acknowledge_unresolved_reservation
          and type(a.remaining_neurons) is int and MIN_REMAINING<=a.remaining_neurons<=10000,
          'confirm current free quota and free runtime; retain unknown prior spend')
@@ -222,6 +257,10 @@ def main():
         with warnings.catch_warnings():
             warnings.simplefilter('error',getpass.GetPassWarning)
             token=getpass.getpass('Scoped Workers AI API token (hidden): ')
+    if not re.fullmatch(r'[a-fA-F0-9]{32}',account):
+        emit({'status':'PREFLIGHT_BLOCKED','blockers':['ACCOUNT_FORMAT_INVALID'],'new_api_calls':0});return
+    if not token or any(c.isspace() for c in token):
+        emit({'status':'PREFLIGHT_BLOCKED','blockers':['TOKEN_FORMAT_INVALID'],'new_api_calls':0});return
     observer=Observer(account,token,a.remaining_neurons)
     need(sys.stdin.isatty() and input('New schema-based evaluation, max ten vision calls. Preserve prior unknown spend. Type APPROVE-STRUCTURED-VISION: ')=='APPROVE-STRUCTURED-VISION','approval required')
     from instance_lock import exclusive
