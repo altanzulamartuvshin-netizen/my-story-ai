@@ -27,8 +27,10 @@ def parse(b):
     interest=q.get('interest','art')
     if interest not in INTERESTS:raise ValueError('Invalid interest')
     a['interest']=interest
-    if q.get('language','mn')!='mn' or type(q.get('pages',10)) is not int or q.get('pages',10)!=10:raise ValueError('This pilot supports Mongolian and 10 pages including cover only')
-    a.update(language='mn',pages=10)
+    pages = q.get('pages', 10)
+    if q.get('language','mn') != 'mn' or type(pages) is not int or pages not in (10, 13):
+        raise ValueError('Ном монгол хэлээр, хавтастайгаа 10 эсвэл 13 хуудастай байна.')
+    a.update(language='mn', pages=pages)
     topic=q.get('goal_topic','')
     if topic:knowledge.topic_for(m//12,topic);a['goal_topic']=topic
     return m//12,{'fictional':int(fictional),'profile_mode':mode,'age_months':m,'answers':a,'consent_version':CONSENT_VERSION,'guardian_consent_at':int(time.time()),'local_processing_consent':1}

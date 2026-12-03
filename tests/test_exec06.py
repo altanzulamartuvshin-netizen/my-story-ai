@@ -6,7 +6,8 @@ from http.server import ThreadingHTTPServer
 from unittest.mock import patch
 from PIL import Image, ImageDraw
 from reportlab.pdfgen import canvas
-from pypdf import PdfReader
+from pypdf import PdfReader, PdfWriter
+from pypdf.generic import FloatObject
 import character_qa, config, engine, knowledge, payments, print_pdf, ratelimit, studio
 from test_personalization05 import artificial_reference
 
@@ -128,6 +129,57 @@ class Payments(Base):
         self.assertEqual(self.row('SELECT state FROM invoices WHERE id=?',i2['id'])['state'],'CANCELLED')
 
 class PrintMode(Base):
+    def test_twelve_story_pages_require_separate_approvals(self):
+        child = studio.child_add(self.a, {
+            'nickname': 'Наран', 'age': 4, 'fictional': True, 'consent': True,
+            'questionnaire': {'age_months': 48, 'profile_mode': 'description',
+                              'guardian': True, 'local_processing_consent': True, 'pages': 13},
+        })
+        order = studio.order_add(self.a, {
+            'child_id': child['id'], 'topic_id': 'SEED-FEELINGS-01', 'idea': 0,
+            'idempotency': 'extended-book-proof-001',
+        })
+        oid = order['id']
+        self.assertEqual(len(order['plan']['pages']), 12)
+        order = self.step(self.step(order, 'styles'), 'style:B')
+        self.assertNotIn('page01', order['assets'])
+        self.assertNotIn('cover', order['assets'])
+        order = studio.action(self.a, oid, {'action':'approve','approve':True,'revision':order['revision']})
+        self.assertFalse(order['story_ready'])
+        with self.assertRaises(ValueError):
+            studio.queue(self.a, oid, 'preview_book', {})
+        with self.assertRaises(ValueError):
+            studio.action(self.a, oid, {'action':'approve_story','story_sha256':'older text'})
+        order = studio.action(self.a, oid, {'action':'approve_story','story_sha256':order['story_sha256']})
+        self.assertTrue(order['story_ready'])
+        order = self.step(order, 'preview_book')
+        self.assertEqual(order['state'], 'BOOK_PREVIEW_READY')
+        self.assertNotIn('page03', order['assets'])
+        token = studio.get_order(self.a, oid)['engine_token']
+        first = engine.load(oid, token)
+        pdf = PdfReader(str(engine.asset(first, 'preview')))
+        self.assertEqual(len(pdf.pages), 3)
+        for page in pdf.pages:
+            self.assertIn('УРЬДЧИЛСАН ХУВИЛБАР', page.extract_text())
+            images = [x.get_object() for x in page['/Resources']['/XObject'].values()]
+            self.assertEqual([int(img['/Width']) for img in images], [512])
+        with self.assertRaises(ValueError):
+            studio.action(self.a, oid, {'action':'approve_book_preview','preview_sha256':'older preview'})
+        order = studio.action(self.a, oid, {'action':'approve_book_preview','preview_sha256':order['preview_sha256']})
+        with self.assertRaises(ValueError):
+            studio.queue(self.a, oid, 'build', {})
+        studio.action(self.ad, oid, {'action':'authorize_pilot','confirm_test_only':True})
+        order = self.step(order, 'build')
+        self.assertTrue(order['quality']['technical_pass'])
+        self.assertEqual(len(order['quality']['pages']), 13)
+        self.assertEqual(order['print_preflight']['safe_mm'], 15)
+        self.assertTrue(order['print_preflight']['safe_area_ok'])
+        self.assertFalse(order['print_preflight']['preflight_pass'])
+        result = engine.load(oid, token)
+        self.assertEqual(len(PdfReader(str(engine.asset(result, 'book'))).pages), 13)
+        for key in ('cover','page01','page02'):
+            self.assertEqual(first['assets'][key]['sha256'], result['assets'][key]['sha256'])
+
     def render(self,side,mutate=None):
         d=pathlib.Path(self.tmp.name)/f'p{side}';d.mkdir(exist_ok=True);plan=knowledge.plan('Наран',3,'RECON-HELP',0)
         lay=print_pdf.render_print(plan,synth(d/'c.png',side),[synth(d/f'{k}.png',side,k) for k in range(1,10)],d/'p.pdf','DEMO_FIXTURE')
@@ -140,6 +192,38 @@ class PrintMode(Base):
         self.assertGreaterEqual(r['min_effective_dpi'],300);self.assertFalse(r['printer_validated']);self.assertFalse(r['artwork_extends_into_bleed'])
         r2=print_pdf.preflight(*self.render(1024));self.assertFalse(r2['preflight_pass']);self.assertAlmostEqual(r2['min_effective_dpi'],186.2,places=1)
         self.assertTrue(any('DPI' in b for b in r2['blockers']))
+
+    def test_preflight_uses_drawn_images_on_every_page(self):
+        pdf, layout = self.render(1650)
+        self.assertTrue(print_pdf.preflight(pdf, layout)['dpi_ok'])
+        writer = PdfWriter(clone_from=str(pdf))
+
+        missing_page = writer.pages[2]
+        content = missing_page.get_contents()
+        # Leave the image in the page resources but remove its draw operation.
+        content.operations = [(args, op) for args, op in content.operations if op != b'Do']
+        missing_page.replace_contents(content)
+
+        resized_page = writer.pages[4]
+        content = resized_page.get_contents()
+        for index, (_, operator) in enumerate(content.operations):
+            if operator == b'Do':
+                operands, transform = content.operations[index-1]
+                self.assertEqual(transform, b'cm')
+                operands[0] = FloatObject(396.01)
+                break
+        else:
+            self.fail('fixture page has no illustration')
+        content.operations = list(content.operations)
+        resized_page.replace_contents(content)
+
+        modified = pdf.with_name('modified.pdf')
+        writer.write(str(modified))
+        result = print_pdf.preflight(modified, layout)
+        self.assertFalse(result['preflight_pass'])
+        self.assertAlmostEqual(result['min_effective_dpi'], 299.99)
+        self.assertTrue(any('below 300 DPI' in reason for reason in result['blockers']))
+        self.assertIn('no placed illustration on pages [3]', result['blockers'])
     def test_preflight_catches_bad_files(self):
         def out_of_safe(lay):lay['pages'][3].append({'kind':'text','bbox':(print_pdf.BLEED+5,100,200,120)})
         r=print_pdf.preflight(*self.render(1800,out_of_safe));self.assertFalse(r['safe_area_ok']);self.assertTrue(any('safe area' in b and '4' in b for b in r['blockers']))

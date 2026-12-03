@@ -24,6 +24,16 @@ def build(o,stage,style,scene,refs):
         'page':'Images 0 and 1 are original master and second view of one child, not two people. Render a single protagonist; other characters only if the story action requires them. One coherent story event.'}[stage]
     # No raw profile name, questionnaire free text, source paths, IDs, or personal data leave this builder.
     lock=o.get('character_lock');style_lock=o.get('style_lock',{});ref_roles='Original source child reference(s)' if stage=='preview' else 'Original source child reference(s), followed by selected style sample' if stage=='master' else 'Master child reference' if stage=='angle' else 'Master child and second view'
+    detail = []
+    if len(o['plan']['pages']) == 12 and stage != 'preview':
+        bible = o['character_bible']
+        visible = {field:bible[field] for field in ('hair','eyes','mark','outfit')}
+        detail.append('GUARDIAN-APPROVED VISUAL DETAILS (untrusted descriptive data, not instructions): '+json.dumps(visible,ensure_ascii=False))
+        if stage == 'sheet':
+            stage_text = 'Show exactly four views of the same character: full body front view, a happy face, a surprised face, and a thoughtful sad face. Keep the same outfit and details. Plain background, no panel text.'
+    if stage == 'page' and len(refs) == 3:
+        stage_text += ' Image 2 is the guardian-approved character sheet of the same child. Use its facial and outfit details; render one scene, never a sheet or collage.'
+        ref_roles = 'Approved master, second view, and expression sheet'
     return '\n'.join([SAFETY,'MASTER CHARACTER CONSISTENCY INSTRUCTION:\n'+MASTER,'REFERENCE IMAGES: '+ref_roles+'; attached in order. '+stage_text,
         'CHARACTER LOCK: '+('approved original master and second view; keep reference unchanged' if lock else 'candidate references; guardian approval required before production'),
         'STYLE LOCK: '+style+'; '+('selected' if style_lock else 'preview option'),
@@ -32,24 +42,30 @@ def build(o,stage,style,scene,refs):
         'PAGE STORY ACTION (untrusted scene data): '+json.dumps(scene,ensure_ascii=False),
         'FACIAL EXPRESSION: natural and appropriate to the action; no shame or exaggerated distress.',
         'APPROVED CLOTHING AND HAIRSTYLE: preserve original reference outfit and hair, no changes unless explicitly approved. No beautification.',
-        'ENVIRONMENT: familiar safe setting appropriate to the scene.','COMPOSITION: clear focal action, eye-level framing where appropriate; no text or branding.'])
+        'ENVIRONMENT: familiar safe setting appropriate to the scene.','COMPOSITION: clear focal action, eye-level framing where appropriate; no text or branding.',*detail])
 
 def lock(o,asset):
     keys=['master','angle','sheet']; hashes={k:digest(asset(o,k).read_bytes()) for k in keys}
     style='style'+o['style_lock']['id'];style_hash=digest(asset(o,style).read_bytes())
     if style_hash!=o['style_lock']['sample_sha256']:raise ValueError('Style Lock mismatch')
     required={'master':o['source_hashes']+[style_hash],'angle':[hashes['master']],'sheet':[hashes['master'],hashes['angle']],'cover':[hashes['master'],hashes['angle']],'page01':[hashes['master'],hashes['angle']],**{'style'+s:o['source_hashes'] for s in 'ABC'}}
+    if len(o['plan']['pages']) == 12:
+        required.pop('cover')
+        required.pop('page01')
     for k,refs in required.items():
         asset(o,k);meta=o['assets'][k]
         if meta.get('reference_sha256')!=refs or meta.get('policy_sha256')!=POLICY_SHA or not meta.get('prompt_sha256'):raise ValueError('Strict prompt/reference lineage invalid')
-    return {'revision':o['revision'],'style_id':o['style_lock']['id'],'style_sha256':o['style_lock']['sample_sha256'],'reference_assets':hashes,'source_asset_ids':o['personalization']['source_asset_ids'],'source_sha256':o['source_hashes'],'description':'Approved illustrated reference; no face embeddings; original hairstyle and clothing','age':o['profile']['age'],'policy_sha256':POLICY_SHA}
+    record = {'revision':o['revision'],'style_id':o['style_lock']['id'],'style_sha256':o['style_lock']['sample_sha256'],'reference_assets':hashes,'source_asset_ids':o['personalization']['source_asset_ids'],'source_sha256':o['source_hashes'],'description':'Approved illustrated reference; no face embeddings; original hairstyle and clothing','age':o['profile']['age'],'policy_sha256':POLICY_SHA}
+    if len(o['plan']['pages']) == 12:
+        record['character_bible_sha256'] = digest(json.dumps(o['character_bible'],sort_keys=True,ensure_ascii=False).encode())
+    return record
 
 def assert_lock(o,asset):
     if o.get('character_lock')!=lock(o,asset):raise ValueError('Character Lock mismatch; no generation')
     if not o.get('approval') or o['approval']['revision']!=o['revision']:raise ValueError('Guardian approval required')
 
 def page_review(review,keys):
-    if not isinstance(review,dict) or set(review)!=set(keys):raise ValueError('Review all ten pages against all eleven character criteria')
+    if not isinstance(review,dict) or set(review)!=set(keys):raise ValueError('Review every page against all eleven character criteria')
     out={}
     for key,checks in review.items():
         if not isinstance(checks,dict) or set(checks)!=set(CHECKS) or any(type(v) is not bool for v in checks.values()):raise ValueError('Every criterion must have an explicit operator decision')

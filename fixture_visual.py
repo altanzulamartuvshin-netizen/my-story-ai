@@ -47,7 +47,7 @@ def art(prompt,styles):
     im=Image.new('RGB',(1024,1024),'#f7e7d0');d=ImageDraw.Draw(im)
     wall,window,wood,teal='#f7e7d0','#d5ebe3','#e2b184','#2f7f86'
     p=prompt.lower();master='master portrait' in p;angle='three-quarter view' in p or '45-degree' in p
-    scenes=['child begins favorite activity','child pauses near difficult object','child names a feeling','caregiver sits nearby','child asks caregiver','child and caregiver try','child tries again','caregiver offers a choice','child smiles gently']
+    scenes=['child begins favorite activity','child pauses near difficult object','child names a feeling','caregiver sits nearby','child asks caregiver','child and caregiver try','child tries again','caregiver offers a choice','child smiles gently','child takes a quiet pause','child stands and reaches','child shows the result']
     idx=next((i+1 for i,x in enumerate(scenes) if x in p),0)
     cover='cozy setting' in p
     if master or angle:
@@ -86,11 +86,11 @@ def art(prompt,styles):
         person(512,390,1.29,turn=angle,reach=angle)
     else:
         emotion={2:'sad',3:'talk',5:'talk',7:'thoughtful',8:'thoughtful'}.get(idx,'smile')
-        with_adult=cover or idx in (4,5,6,8,9)
-        cx=315 if with_adult else 440;cy=431 if idx!=3 else 394
-        person(cx,cy,1.05,emotion=emotion,reach=idx in (1,5,6,7,9),raise_hand=idx==3)
+        with_adult=cover or idx in (4,5,6,8,9,12)
+        cx=315 if with_adult else 440;cy={3:394,10:495,11:405}.get(idx,431)
+        person(cx,cy,1.05,emotion=emotion,reach=idx in (1,5,6,7,9,11,12),raise_hand=idx in (3,12))
         if with_adult:person(733,345,1.25,adult=True,emotion='talk' if idx in (4,8) else 'smile',reach=idx in (6,8),turn=True)
-        if idx in (0,1,2,5,6,7,9):
+        if idx in (0,1,2,5,6,7,9,11,12):
             d.rounded_rectangle((124,720,900,795),28,fill=wood);d.rounded_rectangle((150,785,188,950),9,fill='#b88964');d.rounded_rectangle((836,785,874,950),9,fill='#b88964')
             if 'усны сав' in prompt or 'цэцэг' in prompt:
                 d.polygon([(500,700),(555,700),(545,756),(512,756)],fill='#ba765b');d.line((528,702,528,640),fill='#65906d',width=12);d.ellipse((488,610,562,670),fill='#e9aa54');d.ellipse((513,630,540,656),fill='#fff0b6');d.rounded_rectangle((625,691,705,751),16,fill='#86afb0');d.arc((690,680,750,748),250,110,fill='#65989c',width=12)

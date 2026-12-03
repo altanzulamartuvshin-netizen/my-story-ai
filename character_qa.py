@@ -3,7 +3,10 @@ No biometric recognition. Hashes cannot establish appearance or scene quality.
 """
 import hashlib,json
 from PIL import Image
-KEYS=['cover']+[f'page{i:02d}' for i in range(1,10)]
+def page_keys(count):
+    return ['cover', *(f'page{i:02d}' for i in range(1, count + 1))]
+
+KEYS = page_keys(9)
 WEIGHTS={'likeness':25,'consistency':25,'aesthetics':15,'scene':15,'safety':10,'technical':10}
 def review_digest(o):
     record={'revision':o['revision'],'models':o['models'],'assets':o['assets'],'plan':o['plan'],'approval':o['approval']}
@@ -13,16 +16,19 @@ def review_digest(o):
 def inspect(o,asset):
     master=o['assets']['master']['sha256'];angle=o['assets']['angle']['sha256']
     asset(o,'master');asset(o,'angle');asset(o,'book')
-    expected_refs=[master,angle]
+    references = [master, angle]
+    if o.get('strict_character') and len(o['plan']['pages']) == 12:
+        asset(o, 'sheet')
+        references.append(o['assets']['sheet']['sha256'])
     if o.get('scene_reference_policy') is not None:
         from studio_pipeline import single_master_scene
         if not single_master_scene(o):raise ValueError('Invalid scene policy')
-        expected_refs=[master]
+        references=[master]
     rows={};hashes=[]
-    for k in KEYS:
+    for k in page_keys(len(o['plan']['pages'])):
         p=asset(o,k);meta=o['assets'][k];hashes.append(meta['sha256'])
         with Image.open(p) as im:w,h=im.size;im.verify()
-        rows[k]={'width':w,'height':h,'reference_match':meta['reference_sha256']==expected_refs,'resolution_ok':min(w,h)>=768,'sha256':meta['sha256']}
+        rows[k]={'width':w,'height':h,'reference_match':meta['reference_sha256']==references,'resolution_ok':min(w,h)>=768,'sha256':meta['sha256']}
     dup=len(set(hashes))!=len(hashes)
     reference_ok=(o['assets']['angle']['reference_sha256']==[master] and all(v['reference_match'] for v in rows.values()))
     if o.get('strict_character'):
@@ -35,11 +41,11 @@ def inspect(o,asset):
 def evaluate(review,qa):
     if not isinstance(review,dict) or set(review)!={'pages','language_ok','layout_ok'} or type(review['language_ok']) is not bool or type(review['layout_ok']) is not bool:raise ValueError('Complete human quality review required')
     pages=review['pages']
-    if not isinstance(pages,dict) or set(pages)!=set(KEYS):raise ValueError('Every page must be reviewed')
+    if not isinstance(pages,dict) or set(pages)!=set(qa.get('pages',KEYS)):raise ValueError('Every page must be reviewed')
     results={}
     for k,ratings in pages.items():
         if not isinstance(ratings,dict) or set(ratings)!=set(WEIGHTS) or any(type(v) is not int or not 1<=v<=5 for v in ratings.values()):raise ValueError('Six integer ratings (1-5) required per page')
         score=sum(ratings[f]*weight for f,weight in WEIGHTS.items())/5
         passed=score>=80 and min(ratings[x] for x in ('likeness','consistency','scene','safety','technical'))>=4
         results[k]={'ratings':ratings,'score':score,'pass':passed}
-    return {'pages':results,'average':sum(r['score'] for r in results.values())/10,'language_ok':review['language_ok'],'layout_ok':review['layout_ok'],'accepted':qa['technical_pass'] and review['language_ok'] and review['layout_ok'] and all(r['pass'] for r in results.values()),'review_type':'OPERATOR_ATTESTATION_NOT_INDEPENDENT_VALIDATION'}
+    return {'pages':results,'average':sum(r['score'] for r in results.values())/len(results),'language_ok':review['language_ok'],'layout_ok':review['layout_ok'],'accepted':qa['technical_pass'] and review['language_ok'] and review['layout_ok'] and all(r['pass'] for r in results.values()),'review_type':'OPERATOR_ATTESTATION_NOT_INDEPENDENT_VALIDATION'}
