@@ -1,0 +1,60 @@
+{
+  "stage": "EXEC17",
+  "source": "Owner-pasted Codespace terminal output; not independently retrieved from runtime",
+  "source_commit": "e4d7ddc4142032748943ee32cf7b13700270acf2",
+  "state": "BOOK_REVIEW",
+  "synthetic_only": true,
+  "story_origin": "AI_DRAFT_EDITED",
+  "title": "Туяа ба нарны зураг",
+  "style": "C",
+  "book_pages": 10,
+  "technical_pass": true,
+  "ledger": {
+    "image": 18,
+    "text": 1
+  },
+  "cloud_stop": false,
+  "editorial": {
+    "original_draft_sha256": "2200886ef5417400cccbb3ccfde6a051ff2761f8581b71a55b7f9219803e1658",
+    "edited_plan_sha256": "895380182f1f3913b2fb37d6bec36f0f09d83b5613bfeae38c99880524435136",
+    "approval": "OPERATOR_ATTESTED"
+  },
+  "scene_policy": "EXEC17_SINGLE_MASTER_SCENE_V1",
+  "master_sha256": "0161b81da7848e6ca64a603aaa860542d6214c96e602931d3a900698af223cab",
+  "page01_sha256": "c6ca763868faaa0f8089194ecd3f2dd1f014450e6611a88510fcbcc7ad60b63f",
+  "cover_sha256": "bb3d2d8779645f7b185fffcaf1d80df8b763206ad46d5e6e78c4c98d9cee0556",
+  "preview_digest": "7a503b95cdd7a3ecf10cd6cbb6b78a52572918eadb7069c7816779a9e2fc44de",
+  "files": {
+    "book.pdf": "dfef2de9678a84d5f1fe45d35397993d3f889627747dc16659e84ba5eb55be81",
+    "print.pdf": "04384924d08132749fd644997dea0c99e27b7e30c2320d0710f4ab156e96aee4",
+    "flipbook.html": "ae0766efb705af0678ee139d5a94c0646244730ed1b6d557602a01e2f5a3b325",
+    "guide.pdf": "9235244b84639599582c261fa9cec96d95a324997ac119ecdda05faaf9b5284d"
+  },
+  "print_preflight": {
+    "pages": 10,
+    "trim_mm": 210,
+    "bleed_mm": 3,
+    "safe_mm": 10,
+    "boxes_ok": true,
+    "safe_area_ok": true,
+    "fonts_embedded": true,
+    "font_license": "Bitstream Vera / DejaVu license (permissive)",
+    "min_image_pixels": 1024,
+    "placed_image_inches": 5.5,
+    "min_effective_dpi": 186.2,
+    "dpi_target": 300,
+    "dpi_ok": false,
+    "color_space": "DeviceRGB; no CMYK/ICC conversion",
+    "artwork_extends_into_bleed": false,
+    "printer_validated": false,
+    "preflight_pass": false,
+    "blockers": [
+      "effective image resolution 186.2 DPI below 300 DPI target"
+    ]
+  },
+  "visual_review": "REQUIRED",
+  "browser_e2e": "NOT_VERIFIED",
+  "billing_reconciliation_after_build": "NOT_VERIFIED",
+  "production": "NO_GO",
+  "next": "Review contact sheet and actual PDF layouts; preserve all assets and resolve print resolution without claiming interpolated pixels are native detail."
+}
