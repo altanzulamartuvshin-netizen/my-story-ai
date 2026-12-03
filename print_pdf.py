@@ -5,9 +5,10 @@ The preflight measures the finished PDF. It does not assume the output is print-
 Known limits (stated, not hidden): RGB output (no CMYK/ICC conversion), artwork is not
 extended into the bleed (only the page background is), and no printer has validated the file.
 """
+from math import hypot, isfinite
 from pathlib import Path
 from PIL import Image
-from pypdf import PdfReader
+from pypdf import PdfReader, Transformation
 from reportlab.lib.colors import HexColor
 from reportlab.lib.units import mm
 from reportlab.lib.utils import ImageReader
@@ -35,7 +36,7 @@ def _lines(text,font,size,width,limit):
 
 def render_print(plan,cover,scenes,out,mode):
     """Write the print PDF and return the layout report used by `preflight`."""
-    if len(scenes)!=9:raise ValueError('Expected 9 scene images')
+    if len(scenes)!=9 or len(plan['pages'])!=9:raise ValueError('Expected 9 scene images and 9 captions')
     renderer.fonts();F,B=renderer.FONT,renderer.BOLD;W=TRIM-75
     c=canvas.Canvas(str(out),pagesize=(PAGE,PAGE),pageCompression=1);c.setTitle(plan['title']);c.setAuthor('MY STORY AI')
     trim=(BLEED,BLEED,BLEED+TRIM,BLEED+TRIM)
@@ -74,43 +75,83 @@ def _walk_fonts(obj,found,depth=0):
         fd=fd.get_object();found.append(any(k in fd for k in ('/FontFile','/FontFile2','/FontFile3')))
     for d in obj.get('/DescendantFonts',[]) or []:_walk_fonts(d,found,depth+1)
 
+def _placed_images(page, resources):
+    """Measure the image draw operations emitted by render_print."""
+    objects = resources.get('/XObject')
+    objects = objects.get_object() if objects is not None else {}
+    content = page.get_contents()
+    if content is None:
+        return
+    matrix = Transformation()
+    stack = []
+    points_per_unit = float(page.user_unit)
+    for operands, operator in content.operations:
+        if operator == b'q':
+            stack.append(matrix)
+        elif operator == b'Q':
+            matrix = stack.pop() if stack else Transformation()
+        elif operator == b'cm':
+            matrix = Transformation(tuple(map(float, operands))).transform(matrix)
+        elif operator == b'Do' and operands[0] in objects:
+            image = objects[operands[0]].get_object()
+            if image.get('/Subtype') != '/Image':
+                continue
+            a, b, c, d, _, _ = matrix.ctm
+            width = hypot(a, b) * points_per_unit
+            height = hypot(c, d) * points_per_unit
+            pixels = int(image['/Width']), int(image['/Height'])
+            if min(pixels) <= 0 or not all(isfinite(v) and v > 0 for v in (width, height)) or a*d == b*c:
+                continue
+            corners = [matrix.apply_on(point) for point in ((0, 0), (1, 0), (0, 1), (1, 1))]
+            xs, ys = zip(*corners)
+            yield min(pixels), width / 72, min(pixels[0]*72/width, pixels[1]*72/height), (min(xs), min(ys), max(xs), max(ys))
+
 def preflight(pdf,layout):
     """Inspect the written PDF; every figure below is measured from the file or the layout it was drawn from."""
     r=PdfReader(str(pdf));blockers=[];n=len(r.pages)
     exp_page=PAGE;exp_trim=(BLEED,BLEED,BLEED+TRIM,BLEED+TRIM)
-    boxes_ok=True;fonts_embedded=True;min_px=None;font_seen=0
-    for p in r.pages:
+    boxes_ok=True;fonts_embedded=True
+    placements=[];missing_images=[];outside=[]
+    lo,hi=BLEED+SAFE,BLEED+TRIM-SAFE
+    for page_number,p in enumerate(r.pages,1):
         mb=[float(v) for v in p.mediabox]
         tb=[float(v) for v in p.trimbox];bb=[float(v) for v in p.bleedbox]
-        if abs(mb[2]-mb[0]-exp_page)>TOL or abs(mb[3]-mb[1]-exp_page)>TOL:boxes_ok=False
+        if p.user_unit != 1 or any(abs(a-b)>TOL for a,b in zip(mb,(0,0,exp_page,exp_page))):boxes_ok=False
         if any(abs(a-b)>TOL for a,b in zip(tb,exp_trim)) or any(abs(a-b)>TOL for a,b in zip(bb,(0,0,exp_page,exp_page))):boxes_ok=False
         res=p.get('/Resources');res=res.get_object() if res is not None else {}
         found=[]
         for f in (res.get('/Font') or {}).values():_walk_fonts(f,found)
-        font_seen+=len(found);fonts_embedded=fonts_embedded and bool(found) and all(found)
-        for x in (res.get('/XObject') or {}).values():
-            x=x.get_object()
-            if x.get('/Subtype')=='/Image':
-                m=min(int(x['/Width']),int(x['/Height']));min_px=m if min_px is None else min(min_px,m)
-    lo,hi=BLEED+SAFE,BLEED+TRIM-SAFE
-    safe_ok=True;outside=[]
+        fonts_embedded=fonts_embedded and bool(found) and all(found)
+        images=list(_placed_images(p,res))
+        if not images:
+            missing_images.append(page_number)
+        placements.extend(images)
+        for _, _, _, (x0,y0,x1,y1) in images:
+            if not (x0>=BLEED-TOL and y0>=BLEED-TOL and x1<=BLEED+TRIM+TOL and y1<=BLEED+TRIM+TOL):
+                outside.append(page_number)
     for pi,items in enumerate(layout['pages'],1):
         for it in items:
             x0,y0,x1,y1=it['bbox']
-            if it['kind']=='text' and not (x0>=lo-TOL and y0>=lo-TOL and x1<=hi+TOL and y1<=hi+TOL):safe_ok=False;outside.append(pi)
-            if it['kind']=='image' and not (x0>=BLEED-TOL and y0>=BLEED-TOL and x1<=BLEED+TRIM+TOL and y1<=BLEED+TRIM+TOL):safe_ok=False;outside.append(pi)
-    dpi=None if min_px is None else round(min_px/(IMG/72),1)
-    dpi_ok=dpi is not None and dpi>=TARGET_DPI
+            if it['kind']=='text' and not (x0>=lo-TOL and y0>=lo-TOL and x1<=hi+TOL and y1<=hi+TOL):outside.append(pi)
+            if it['kind']=='image' and not (x0>=BLEED-TOL and y0>=BLEED-TOL and x1<=BLEED+TRIM+TOL and y1<=BLEED+TRIM+TOL):outside.append(pi)
+    safe_ok=not outside and len(layout['pages'])==n
+    min_px=min((image[0] for image in placements),default=None)
+    widest=max((image[1] for image in placements),default=None)
+    raw_dpi=min((image[2] for image in placements),default=None)
+    dpi=None if raw_dpi is None else round(raw_dpi,2)
+    dpi_ok=not missing_images and raw_dpi is not None and raw_dpi>=TARGET_DPI
     fp=(layout.get('font_path') or '').lower().replace('-','').replace('_','')
     lic=next((name for key,name in OPEN_FONTS if key in Path(fp).name or key in fp),'UNVERIFIED')
     lic_ok=lic!='UNVERIFIED'
     if n!=10:blockers.append(f'page count {n}, expected 10')
     if not boxes_ok:blockers.append('MediaBox/TrimBox/BleedBox do not match 210 mm trim + 3 mm bleed')
-    if not safe_ok:blockers.append(f'content outside 10 mm safe area on pages {sorted(set(outside))}')
+    if outside:blockers.append(f'content outside 10 mm safe area on pages {sorted(set(outside))}')
+    if len(layout['pages'])!=n:blockers.append('layout report page count does not match the PDF')
     if not fonts_embedded:blockers.append('font not embedded')
-    if not dpi_ok:blockers.append(f'effective image resolution {dpi} DPI below {TARGET_DPI} DPI target')
+    if missing_images:blockers.append(f'no placed illustration on pages {missing_images}')
+    if raw_dpi is not None and raw_dpi<TARGET_DPI:blockers.append(f'effective image resolution {dpi} DPI below {TARGET_DPI} DPI target')
     if not lic_ok:blockers.append('font license not verified for commercial print')
     return {'pages':n,'trim_mm':210,'bleed_mm':3,'safe_mm':10,'boxes_ok':boxes_ok,'safe_area_ok':safe_ok,'fonts_embedded':fonts_embedded,'font_license':lic,
-            'min_image_pixels':min_px,'placed_image_inches':round(IMG/72,3),'min_effective_dpi':dpi,'dpi_target':TARGET_DPI,'dpi_ok':dpi_ok,
+            'min_image_pixels':min_px,'placed_image_inches':None if widest is None else round(widest,3),'min_effective_dpi':dpi,'dpi_target':TARGET_DPI,'dpi_ok':dpi_ok,
             'color_space':'DeviceRGB; no CMYK/ICC conversion','artwork_extends_into_bleed':False,'printer_validated':False,
             'preflight_pass':not blockers,'blockers':blockers}
