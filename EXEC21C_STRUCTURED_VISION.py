@@ -484,8 +484,60 @@ def face_status():
             'call_receipts':calls,'rows':rows,'full_11_check_calibration':'NOT_PROVEN',
             'image_generation_calls':0,'production':'NO_GO'}
 
+def export_face_review():
+    """Give the reviewer the exact JPEG sent for the unmatched face case."""
+    import base64
+
+    source_sha, parts = face_prior()
+    current = face_status()
+    need(current['status'] == 'FACE_SAMPLE_FAIL', 'a complete failed sample is required')
+    report_raw = safe_read(FACE_RUN/'report.json')
+    need(json.loads(report_raw) == current, 'saved face report differs from its receipts')
+    run = json.loads(safe_read(FACE_RUN/'run.json'))
+    need(run['source_report_sha256'] == source_sha, 'source calibration changed')
+
+    prepared = []
+    for part in parts:
+        case = part['case']
+        rows = [row for row in current['rows'] if row['case'] == case]
+        calls = [call for call in current['call_receipts'] if call['case'] == case]
+        need(len(rows) == len(calls) == 1, 'missing or duplicate face receipt')
+        row, call = rows[0], calls[0]
+        observed = face_classify(face_observation(call['observation']))
+        expected = FACE_EXPECTED[case]
+        need(call['state'] == 'COMPLETE' and call['http_status'] == 200 and
+             call['wire_sha256'] == row['wire_sha256'] == part['wire_sha256'] and
+             call['expanded_crop_box'] == part['expanded_crop_box'] and
+             call['image_size'] == part['image_size'] and
+             call['observation'] == row['observation'] and
+             observed == row['observed'] and expected == row['expected'] and
+             row['matched'] is (observed == expected), 'face receipt mismatch')
+        if row['matched']:
+            continue
+        jpeg = base64.b64decode(part['url'].split(',', 1)[1], validate=True)
+        need(sha(jpeg) == part['wire_sha256'], 'face JPEG hash mismatch')
+        target = FACE_RUN/f'EXEC21C_{case}_REVIEW.jpg'
+        need(not target.is_symlink(), 'unsafe review output')
+        if target.exists():
+            need(safe_read(target) == jpeg, 'existing review image differs')
+        prepared.append((target, jpeg, row))
+
+    exported = []
+    for target, jpeg, row in prepared:
+        if not target.exists():
+            with target.open('xb') as f:
+                f.write(jpeg)
+                f.flush()
+                os.fsync(f.fileno())
+        exported.append({'case':row['case'],'review_file':str(target.relative_to(focused.old.ROOT)),
+                         'wire_sha256':row['wire_sha256'],'observed':row['observed'],
+                         'expected':row['expected']})
+    emit({'status':'FACE_REVIEW_EXPORTED','exports':exported,'face_report_sha256':sha(report_raw),
+          'new_api_calls':0,'image_generation_calls':0,'production':current['production']})
+
 def face_followup(a):
     if a.stage=='face-status':emit(face_status());return
+    if a.stage=='face-export-review':export_face_review();return
     face_self_test()
     source_sha,parts=face_prior()
     summary={'status':'FACE_FOLLOWUP_READY','source_report_sha256':source_sha,
@@ -559,7 +611,7 @@ def face_followup(a):
 def main():
     global RUN
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('stage',choices=('self-test','inspect','diagnose','calibrate','status','resume-auth','status-auth','export-review','face-inspect','face-calibrate','face-status'))
+    p.add_argument('stage',choices=('self-test','inspect','diagnose','calibrate','status','resume-auth','status-auth','export-review','face-inspect','face-calibrate','face-status','face-export-review'))
     p.add_argument('--remaining-neurons',type=int)
     p.add_argument('--confirmed-zero-cost',action='store_true')
     p.add_argument('--confirmed-free-ai-quota',action='store_true')
