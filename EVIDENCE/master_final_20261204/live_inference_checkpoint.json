@@ -1,0 +1,38 @@
+{
+  "checked_at_utc": "2026-12-04T10:44:17Z",
+  "status": "HOLD_RUNTIME_CREDENTIALS_AND_MANUSCRIPT",
+  "resumed_from_commit": "591330f6ca9b264c93876e8798d75b084125f2c7",
+  "prior_preflight_status": "READ_VERIFIED",
+  "model": "@cf/black-forest-labs/flux-2-klein-4b",
+  "runtime": {
+    "cloudflare_account_env_present": false,
+    "cloudflare_token_env_present": false,
+    "connector_image_inference": "UNSUPPORTED_PER_PRIOR_CHECKPOINT",
+    "user_manuscript_in_workspace_or_pilot_db": false,
+    "studio_on_port_8770_reachable": false,
+    "private_book_link": null
+  },
+  "quota": {
+    "source": "Cloudflare GraphQL aiInferenceAdaptiveGroups, 2026-12-04 UTC",
+    "account_calls": 2,
+    "account_neurons_today": 480.54959004062505,
+    "daily_free_remaining": 9519.45,
+    "pilot_remaining": 4519.45,
+    "nominal_18_image_estimate_neurons": 2036.7,
+    "estimate_source": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
+    "new_inference_requests": 0,
+    "new_inference_neurons": 0,
+    "additional_inference_cost_usd": 0,
+    "application_guard": "Fresh account usage checked before each private FLUX image request. Prior local reservations are counted conservatively to allow for analytics lag.",
+    "guard_regression": "PASS_MOCKED_ACCOUNT_USAGE"
+  },
+  "live_deliverables": {
+    "master": null,
+    "angle": null,
+    "preview_pdf": null,
+    "visual_qa": "PENDING_LIVE_ART",
+    "book_pdf": null,
+    "flipbook": null,
+    "authenticated_read_and_download": "PENDING_LIVE_BOOK"
+  }
+}

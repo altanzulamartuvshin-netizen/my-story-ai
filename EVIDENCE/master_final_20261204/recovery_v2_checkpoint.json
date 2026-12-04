@@ -1,0 +1,22 @@
+{
+  "status": "PARTIAL",
+  "source_head": "b1d0566dff65429b597b3ddb18b508168d181bd0",
+  "remote_head_at_check": "d9b87f31b7d1a229e301b050bfd1a893f02bea66",
+  "browser": {
+    "signup": "PASS",
+    "login": "PASS",
+    "refresh": "PASS",
+    "logout": "PASS",
+    "security_negative": "UNIT_PASS_BROWSER_CROSS_ORIGIN_PENDING"
+  },
+  "tests": {
+    "codespace_security": "8 passed",
+    "cloudflare_preflight": "6 passed"
+  },
+  "ai": {
+    "new_inference_requests": 0,
+    "status": "HOLD_CREDENTIALS_QUOTA_NOT_VERIFIED"
+  },
+  "github_sync": "HOLD_REMOTE_CREDENTIALS_403",
+  "notes": "Private proxy rewrites origin; exact loopback origin requires same-origin Fetch Metadata and custom header. No untrusted forwarded headers used."
+}

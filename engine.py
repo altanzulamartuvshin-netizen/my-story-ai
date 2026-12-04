@@ -1,8 +1,9 @@
 import base64, hashlib, hmac, io, json, os, re, secrets, sqlite3, threading, time
+from datetime import datetime, timezone
 from pathlib import Path
 from contextlib import contextmanager
 from PIL import Image, ImageOps, UnidentifiedImageError
-import config, providers, renderer, character_qa, story_language
+import config, providers, renderer, character_qa, story_language, provider_usage
 
 Image.MAX_IMAGE_PIXELS=18_000_000
 LOCK=threading.RLock()
@@ -169,13 +170,23 @@ def reserve(o,kind):
     # Persist call reservation before transmission. Counts attempts, including errors/timeouts.
     cap=config.IMAGE_LIMIT if kind=='image' else config.TEXT_LIMIT
     ordercap=config.MAX_ORDER_IMAGES if kind=='image' else config.MAX_ORDER_TEXT
+    quota=None
     with db() as c:
         c.execute('BEGIN IMMEDIATE')
         total=c.execute('SELECT count(*) FROM usage WHERE kind=?',(kind,)).fetchone()[0]
         count=c.execute('SELECT count(*) FROM usage WHERE order_id=? AND kind=?',(o['id'],kind)).fetchone()[0]
         if total>=cap or count>=ordercap:raise ValueError('Configured API call limit reached; no request sent')
+        if config.PRIVATE_FLUX_PILOT and o['mode']=='FREE_CF_BOOK' and kind=='image':
+            now=datetime.now(timezone.utc)
+            midnight=now.replace(hour=0,minute=0,second=0,microsecond=0)
+            today=c.execute("SELECT count(*) FROM usage WHERE kind='image' AND created>=?",
+                            (midnight.timestamp(),)).fetchone()[0]
+            max_image_neurons=providers.flux_image_neurons(4)
+            quota=provider_usage.check_flux_quota(now,round(today*max_image_neurons,2),max_image_neurons)
         c.execute('INSERT INTO usage(order_id,kind,created) VALUES (?,?,?)',(o['id'],kind,time.time()))
         o['cost_attempts'][kind]=count+1;c.execute('UPDATE orders SET data=? WHERE id=?',(json.dumps(o,ensure_ascii=False),o['id']))
+
+    return quota
 
 def capacity(o,images,text=0):
     if o['mode']=='DEMO_FIXTURE':return

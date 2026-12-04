@@ -82,6 +82,31 @@ class FreeProviders(unittest.TestCase):
             with self.assertRaises(RuntimeError):engine.prepare(i,t,{'confirm_api_calls':True})
             self.assertEqual(len(self.calls),2)
             self.assertEqual(engine.load(i,t)['cost_attempts'],{'image':1,'text':1})
+    def test_private_flux_checks_quota_before_each_image_and_keeps_local_margin(self):
+        usage = {'data': {'viewer': {'accounts': [{'today': [{'sum': {'totalNeurons': 4760}}]}]}}}
+        calls = []
+
+        def post(url, **kwargs):
+            if url.endswith('/graphql'):
+                calls.append('usage')
+                return Resp(usage)
+            calls.append('image')
+            return Resp({'success': True, 'result': {'image': base64.b64encode(self.raw).decode()}})
+
+        with patch.multiple(config, PRIVATE_FLUX_PILOT=True, IMAGE_LIMIT=20), patch('providers.requests.post', post):
+            order_id, token = self.order(mode='FREE_CF_BOOK')
+            order = engine.load(order_id, token)
+            provider = providers.FreeCloudProvider(
+                lambda kind: engine.reserve(order, kind), engine.stop_cloud, mode='FREE_CF_BOOK')
+            self.assertEqual(provider.generate('a fictional child'), self.raw)
+            self.assertEqual(provider.last_request_meta['quota']['account_neurons_today'], 4760)
+            with self.assertRaisesRegex(ValueError, 'quota insufficient'):
+                provider.generate('same fictional child')
+            usage['errors'] = [{'message': 'Analytics unavailable'}]
+            with self.assertRaisesRegex(ValueError, 'quota unavailable'):
+                provider.generate('same fictional child')
+            self.assertEqual(engine.load(order_id, token)['cost_attempts']['image'], 1)
+        self.assertEqual(calls, ['usage', 'image', 'usage', 'usage'])
     def test_global_cap_persists_after_deletion(self):
         with patch('providers.requests.post',self.mock),patch.object(config,'IMAGE_LIMIT',4):
             i,t,p=self.preview();engine.approve(i,t,{'revision':1,'approve':True,'preview_review':{'source_match':True,'same_character':True,'safe':True,'story_sample':True}})

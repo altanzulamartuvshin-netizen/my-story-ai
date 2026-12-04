@@ -58,7 +58,9 @@ THEMES={'forest':'enchanted forest and kindness','space':'space adventure and fr
 STORY_SCHEMA={'type':'object','properties':{'title':{'type':'string'},'cover_scene':{'type':'string'},'pages':{'type':'array','minItems':9,'maxItems':9,'items':{'type':'object','properties':{'text':{'type':'string'},'scene':{'type':'string'}},'required':['text','scene']}}},'required':['title','cover_scene','pages']}
 
 def call_remote(post,url,headers,kind,reserve,stop,receipt=None,**kwargs):
-    reserve(kind)
+    quota=reserve(kind)
+    if receipt is not None and quota is not None:
+        receipt['quota']=quota
     started=time.monotonic()
     try:
         r=post(url,headers=headers,timeout=(15,180),allow_redirects=False,**kwargs)
@@ -77,6 +79,11 @@ def call_remote(post,url,headers,kind,reserve,stop,receipt=None,**kwargs):
     finally:
         if receipt is not None:
             receipt['elapsed_ms']=round((time.monotonic()-started)*1000)
+
+def flux_image_neurons(reference_count):
+    # Four output tiles at 1024×1024 and at most one tile per resized reference.
+    return round(4 * 26.05 + reference_count * 5.37, 2)
+
 
 class FreeCloudProvider:
     mode='FREE_CLOUD'
@@ -117,7 +124,7 @@ class FreeCloudProvider:
                 im=im.convert('RGB');im.thumbnail((511,511),Image.Resampling.LANCZOS);b=io.BytesIO();im.save(b,'PNG')
             files[f'input_image_{i}']=(f'ref{i}.png',b.getvalue(),'image/png')
         self.last_request_meta={'wire_reference_sha256':[hashlib.sha256(f[1]).hexdigest() for f in files.values()],'width':1024,'height':1024,'http_status':None,'request_id':None,'elapsed_ms':None,'usage':None,
-                                'estimated_neurons':round(4*26.05+len(references)*5.37,2)}
+                                'estimated_neurons':flux_image_neurons(len(references))}
         fields={'prompt':prompt,'width':'1024','height':'1024'}
         # requests uses URL encoding when no files are attached. FLUX requires
         # multipart even for an original image without a reference.

@@ -14,16 +14,21 @@ def origin(port):
         raise PermissionError('Invalid Codespaces environment')
     return f'https://{name}-{port}.{domain}'
 
-def guard(host, request_origin, method, peer, local_header, port):
+def guard(host, request_origin, method, peer, local_header, port, fetch_site=None, fetch_mode=None, fetch_dest=None):
     expected=origin(port)
     if peer not in ('127.0.0.1','::1'):
         raise PermissionError('Loopback proxy only')
     allowed_hosts={expected.removeprefix('https://'),f'localhost:{port}',f'127.0.0.1:{port}','localhost','127.0.0.1'}
     if host not in allowed_hosts:
         raise PermissionError('Host denied')
-    if request_origin is not None and request_origin!=expected:
+    # Codespaces rewrites same-origin browser requests to the exact loopback origin.
+    # Require browser Fetch Metadata and a non-simple custom header as CSRF controls.
+    rewritten=(host=='localhost:8770' and request_origin=='https://localhost:8770' and
+               fetch_site=='same-origin' and fetch_mode in ('cors','same-origin') and
+               fetch_dest=='empty' and local_header=='1')
+    if request_origin is not None and request_origin!=expected and not rewritten:
         raise PermissionError('Origin denied')
-    if method=='POST' and (request_origin!=expected or local_header!='1'):
+    if method=='POST' and ((request_origin!=expected and not rewritten) or local_header!='1'):
         raise PermissionError('Same-origin HTTPS POST required')
 
 def startup(bind, port):

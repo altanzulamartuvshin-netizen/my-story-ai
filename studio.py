@@ -543,7 +543,7 @@ class Handler(BaseHTTPRequestHandler):
     def guard(self):
         host=(self.headers.get('Host') or '').strip().lower()
         if codespace_security.active():
-            return codespace_security.guard(host,self.headers.get('Origin'),self.command,self.client_address[0],self.headers.get('X-Story-Local'),PORT)
+            return codespace_security.guard(host,self.headers.get('Origin'),self.command,self.client_address[0],self.headers.get('X-Story-Local'),PORT,self.headers.get('Sec-Fetch-Site'),self.headers.get('Sec-Fetch-Mode'),self.headers.get('Sec-Fetch-Dest'))
         local={f'127.0.0.1:{PORT}',f'localhost:{PORT}','127.0.0.1','localhost',f'[::1]:{PORT}','::1'}
         preview=os.getenv('STORY_PREVIEW')=='1'
         loopback=self.client_address[0] in ('127.0.0.1','::1')
