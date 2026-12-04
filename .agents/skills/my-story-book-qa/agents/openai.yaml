@@ -1,0 +1,4 @@
+interface:
+  display_name: "MY STORY AI Book QA"
+  short_description: "Verify character, preview, PDF, and reader"
+  default_prompt: "Use $my-story-book-qa to validate the MY STORY AI book pipeline."
