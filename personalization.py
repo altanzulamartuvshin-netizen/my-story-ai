@@ -4,6 +4,7 @@ Real photo cloud transfer is deliberately denied; offline Qwen is a separately g
 import hashlib, io, json, re, time, uuid
 from PIL import Image, ImageStat, ImageFilter
 import config, engine, knowledge
+import cast_policy
 CONSENT_VERSION='local-photo-consent-v1-20261201'
 FIELDS={'toy':80,'animal':50,'color':40,'clothing':80,'goal':220,'daily_context':350,'practice':180,'setting':100,'interests':120,'appearance':120}
 INTERESTS={'art','garden','toys','animals','music'}
@@ -56,6 +57,8 @@ def parse(b):
     if q.get('language','mn') != 'mn' or type(pages) is not int or pages not in (10, 13):
         raise ValueError('Ном монгол хэлээр, хавтастайгаа 10 эсвэл 13 хуудастай байна.')
     a.update(language='mn', pages=pages)
+    companion=cast_policy.parse(q.get('companion'),fictional=fictional,mode=mode,pages=pages)
+    if companion:a['companion']=companion
     topic=q.get('goal_topic','')
     if topic:knowledge.topic_for(m//12,topic);a['goal_topic']=topic
     return m//12,{'fictional':int(fictional),'profile_mode':mode,'age_months':m,'answers':a,'consent_version':CONSENT_VERSION,'guardian_consent_at':int(time.time()),'local_processing_consent':1}
@@ -104,6 +107,7 @@ def gate(p,mode,rows):
     if config.DESCRIPTION_ONLY and p and (not p['fictional'] or p['profile_mode']!='description' or rows):
         raise ValueError('Зурагтай эсвэл бодит хүүхдийн үйлдвэрлэл хаалттай.')
     if not p:return
+    cast_policy.gate(cast_policy.from_profile(p),mode)
     if not p['local_processing_consent']:raise ValueError('Consent missing')
     if p['profile_mode']=='photo' and (not rows or mode=='DEMO_FIXTURE'):raise ValueError('Upload 1–3 references and choose a reference-based AI provider; no fixture substitution')
     if not p['fictional']:

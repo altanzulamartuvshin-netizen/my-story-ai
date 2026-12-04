@@ -1,0 +1,38 @@
+{
+  "base": "7fcb80354a93994339c24418562c92b37bb1d219",
+  "scope": "Reconstructed isolated local runtime; changed core files hash matched; synthetic fixture only.",
+  "tested_blobs": {
+    "cast_policy.py": "cbf0e4135181cf32f71356a0a07391e9179b5bc0",
+    "personalization.py": "c1a6b5848639ce07361e78a2d22c3900b5830792",
+    "studio.py": "d23aace6bac23db9c5328828f37962df6eba4436",
+    "studio_pipeline.py": "0548dbed34736ab369bfc9d27241284d99d6f915",
+    "fixture_visual.py": "1c3e652b2983b7311da9c237d70a62f61bc6b815",
+    "static/site.js": "eb329f9512a114bd0b08e9c60468d5391730fb80",
+    "static/studio.html": "52ff673ca41dc855ae8335edf358c8883865fa75",
+    "static/studio.js": "dac2f15ac2e794d7f70bbe38c65813f411ff3e59",
+    "tests/test_cast_policy.py": "1a54babcd801c79f905ab03c7273d5c46fc07f7f",
+    "tests/test_customer_live_contract.mjs": "7c9a449bcff4d2c3098a672a67447b15698404d2"
+  },
+  "http": {
+    "passed": 28,
+    "failed": 0,
+    "elapsed_s": 19.95
+  },
+  "python": {
+    "passed": 4,
+    "failed": 0
+  },
+  "javascript": {
+    "passed": 13,
+    "failed": 0,
+    "scope": "Node VM contract; no browser acceptance"
+  },
+  "provider_attempts": 0,
+  "production": "NO_GO",
+  "limitations": [
+    "One optional general character in a single scene, generic fixture illustration only.",
+    "Personalized cast stored but no generation.",
+    "Commercial prices and live quotas unverified.",
+    "No automatic deletion or live deployment."
+  ]
+}

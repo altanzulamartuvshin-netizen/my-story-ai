@@ -56,11 +56,11 @@ def art(prompt,styles):
         d.rectangle((0,0,1024,700),fill=wall);d.rectangle((0,700,1024,1024),fill='#e8c7a4')
         d.rounded_rectangle((720,88,960,388),24,fill='#b58d65');d.rounded_rectangle((739,107,941,369),15,fill=window);d.line((840,108,840,368),fill='#fff7df',width=9);d.line((740,240,940,240),fill='#fff7df',width=9)
         d.ellipse((60,835,960,1000),fill='#d1a681');d.rounded_rectangle((64,95,342,222),18,fill='#fff7e7');d.rectangle((88,120,318,194),fill='#e8cda0');d.ellipse((120,130,171,181),fill='#e6a457');d.polygon([(186,181),(227,126),(282,181)],fill='#7faca2')
-    def person(x,y,s,adult=False,emotion='smile',reach=False,raise_hand=False,turn=False):
+    def person(x,y,s,adult=False,emotion='smile',reach=False,raise_hand=False,turn=False,coat_override=None):
         def box(a,b,c,e):return (int(x+a*s),int(y+b*s),int(x+c*s),int(y+e*s))
         def ell(a,b,c,e,fill):d.ellipse(box(a,b,c,e),fill=fill)
         def rnd(a,b,c,e,r,fill):d.rounded_rectangle(box(a,b,c,e),radius=max(1,int(r*s)),fill=fill)
-        skin='#f2c49f';hair='#473934';coat='#9a6d8f' if adult else teal;pants='#546d73' if adult else '#344c65'
+        skin='#f2c49f';hair='#473934';coat=coat_override or ('#9a6d8f' if adult else teal);pants='#546d73' if adult else '#344c65'
         ell(-118,320,118,351,'#c2a58e')
         rnd(-84,170,-12,322,24,pants);rnd(12,170,84,322,24,pants);rnd(-91,297,-12,333,14,'#725143');rnd(12,297,91,333,14,'#725143')
         rnd(-112,72,112,235,40,coat)
@@ -103,5 +103,24 @@ def art(prompt,styles):
                 else:d.line((647,733,676,714),fill='#d27d61',width=13);d.line((693,702,720,685),fill='#d27d61',width=13)
         elif idx==8:
             d.rounded_rectangle((405,753,620,865),18,fill='#d4b58e');d.rounded_rectangle((450,721,575,760),16,fill='#f9e5c7')
+        # Optional generic supporting character on the single planned scene only.
+        if 'cast_pilot_' in p:
+            import re
+            match=re.search(r'cast_pilot_([a-z]+)\b',p)
+            role=match.group(1) if match else ''
+            if role in ('cat','dog','rabbit'):
+                fur='#ad805f'; x,y=130,870
+                d.ellipse((x-42,y-12,x+55,y+65),fill=fur)
+                if role=='rabbit':
+                    d.ellipse((x-32,y-85,x-9,y-20),fill=fur);d.ellipse((x+6,y-85,x+28,y-20),fill=fur)
+                elif role=='cat':
+                    d.polygon([(x-38,y-18),(x-31,y-61),(x-2,y-35)],fill=fur);d.polygon([(x+5,y-35),(x+35,y-61),(x+40,y-18)],fill=fur)
+                else:
+                    d.ellipse((x-58,y-43,x-20,y+14),fill='#886049');d.ellipse((x+20,y-43,x+58,y+14),fill='#886049')
+                d.ellipse((x-39,y-43,x+39,y+22),fill=fur)
+                for ex in (-16,16):d.ellipse((x+ex-4,y-18,x+ex+4,y-10),fill='#493329')
+                d.ellipse((x-5,y-4,x+5,y+5),fill='#493329')
+            elif role in ('mother','father','sister','brother','grandmother','grandfather','friend'):
+                person(106,742,.44,adult=role in ('mother','father','grandmother','grandfather'),coat_override='#b47642',turn=True)
     im=finish(im, style)
     b=io.BytesIO();im.save(b,'PNG');return b.getvalue()

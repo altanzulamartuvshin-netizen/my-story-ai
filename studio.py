@@ -8,6 +8,7 @@ import character_qa, config, engine, knowledge, live_drafts, personalization, pa
 import codespace_security
 import reader_access
 import character_revision
+import cast_policy
 ROOT=Path(__file__).resolve().parent
 PORT=8770
 WRITE=threading.RLock()
@@ -142,6 +143,7 @@ def make_draft(u,ch,b):
     if u['role']!='customer':raise PermissionError('Customer only')
     ch=child(u,ch['id'])
     with db() as c:profile=personalization.get(c,ch['id'])
+    cast_policy.gate(cast_policy.from_profile(profile),'FREE_CF_BOOK')
     if profile and not profile['fictional']:
         raise ValueError('Real child data stays local; external draft generation disabled')
     if profile and profile['answers'].get('pages')==13:
@@ -183,6 +185,7 @@ def order_add(u,b):
     ch=child(u,b.get('child_id'));topic=knowledge.topic_for(ch['age'],b.get('topic_id'))
     idea=b.get('idea');mode=b.get('mode','DEMO_FIXTURE')
     with db() as c:profile=personalization.get(c,ch['id'])
+    cast_policy.gate(cast_policy.from_profile(profile),mode)
     if profile and not profile['fictional'] and mode in config.CLOUD_MODES:raise ValueError('Real child data cannot be sent to cloud')
     if type(idea)!=int or not 0<=idea<3:raise ValueError('Invalid idea')
     count = profile['answers'].get('pages', 10) if profile else 10
@@ -208,6 +211,8 @@ def order_add(u,b):
             if old:return order_view(u,old['id'])
             child(u,ch['id']);profile=personalization.get(c,ch['id']);refs=personalization.photos(c,ch['id'],True) if profile else []
         personalization.gate(profile,mode,refs)
+        companion=cast_policy.from_profile(profile)
+        if companion:plan=cast_policy.apply(plan,companion)
         is_photo=bool(profile and profile['profile_mode']=='photo')
         if draft:
             with db() as c:prior=c.execute('SELECT order_id,idea FROM live_order_drafts WHERE draft_id=?',(draft['id'],)).fetchone()
@@ -229,6 +234,7 @@ def order_add(u,b):
                 if is_photo:
                     if rec['source_hashes']!=[r['sha256'] for r in refs]:raise ValueError('Reference snapshot mismatch')
                     rec['strict_character']=True
+            if companion:rec['companion']=companion
             rec['plan']=engine.validate_plan(plan);rec['title']=plan['title'];rec['kb_version']=knowledge.KB['version'];rec['topic_id']=topic['topic_id'];rec['topic_snapshot']=topic;rec['source_snapshot']=[knowledge.SOURCES[x] for x in topic['source_ids']];rec['story_origin']='AI_DRAFT' if draft else 'TEMPLATE_NON_AI';rec['draft_receipt']=json.loads(draft['receipt']) if draft else None;engine.save(rec)
             with db() as c:
                 c.execute('INSERT INTO orders(id,user_id,child_id,engine_token,topic_id,idea,state,idempotency,price_mnt) VALUES (?,?,?,?,?,?,?,?,?)',(i,u['id'],ch['id'],t,topic['topic_id'],b['idea'],rec['state'],idem,payments.get_price(c)));audit(c,u['id'],i,'CREATE')
@@ -240,7 +246,7 @@ def order_add(u,b):
 def order_view(u,i):
     r=get_order(u,i);o=engine.load(i,r['engine_token']);p=engine.public(o)
     with db() as c:j=c.execute('SELECT id,action,state,error FROM jobs WHERE order_id=? ORDER BY rowid DESC LIMIT 1',(i,)).fetchone()
-    return {'id':i,'title':o['plan']['title'],'state':o['state'],'style':o.get('style_lock',{}).get('id'),'mode':o['mode'],'payment_state':r['payment_state'],'price_mnt':r['price_mnt'],'review_state':r['review_state'],'assets':p['assets'],'progress':p['progress'],'revision':p['revision'],'quality':o.get('quality'),'review_digest':o.get('review_digest'),'job':dict(j) if j else None,'guide':pipe.guide(i,r['engine_token'],r['topic_id']),'release_class':p['release_class'],'plan':o['plan'],'story_sha256':engine.story_digest(o),'story_ready':engine.story_ready(o),'book_preview_ready':engine.book_preview_ready(o),'preview_sha256':o['assets'].get('preview',{}).get('sha256'),'story_origin':o.get('story_origin','TEMPLATE_NON_AI'),'image_receipts':o.get('image_receipts',[]),'draft_receipt':o.get('draft_receipt'),'preview_phase':o.get('preview_phase'),'strict_character':bool(o.get('strict_character')),'character_lock':o.get('character_lock'),'character_bible_ready':bool(o.get('character_bible')),'personalization_mode':o.get('personalization',{}).get('mode'),'print_preflight':o.get('assets',{}).get('print',{}).get('preflight'),'character_revision':character_revision.view(o,r)}
+    return {'id':i,'title':o['plan']['title'],'state':o['state'],'style':o.get('style_lock',{}).get('id'),'mode':o['mode'],'payment_state':r['payment_state'],'price_mnt':r['price_mnt'],'review_state':r['review_state'],'assets':p['assets'],'progress':p['progress'],'revision':p['revision'],'quality':o.get('quality'),'review_digest':o.get('review_digest'),'job':dict(j) if j else None,'guide':pipe.guide(i,r['engine_token'],r['topic_id']),'release_class':p['release_class'],'plan':o['plan'],'story_sha256':engine.story_digest(o),'story_ready':engine.story_ready(o),'book_preview_ready':engine.book_preview_ready(o),'preview_sha256':o['assets'].get('preview',{}).get('sha256'),'story_origin':o.get('story_origin','TEMPLATE_NON_AI'),'image_receipts':o.get('image_receipts',[]),'draft_receipt':o.get('draft_receipt'),'preview_phase':o.get('preview_phase'),'strict_character':bool(o.get('strict_character')),'character_lock':o.get('character_lock'),'character_bible_ready':bool(o.get('character_bible')),'personalization_mode':o.get('personalization',{}).get('mode'),'print_preflight':o.get('assets',{}).get('print',{}).get('preflight'),'character_revision':character_revision.view(o,r),'companion':o.get('companion'),'budget':cast_policy.budget(o,revision_available=character_revision.available(o,r))}
 
 def orders(u):
     with db() as c:
@@ -255,6 +261,7 @@ def _queue(u,i,action,b):
     if u['role']!='customer' or r['user_id']!=u['id']:raise PermissionError('Customer only')
     if config.DESCRIPTION_ONLY and (not o.get('synthetic_only') or o.get('personalization',{}).get('mode')=='photo'):
         raise ValueError('Зурагтай эсвэл бодит хүүхдийн үйлдвэрлэл хаалттай.')
+    cast_policy.gate(o.get('companion'),o['mode'])
     if o['mode']!='DEMO_FIXTURE' and b.get('confirm_api_calls') is not True:raise ValueError('Explicit live generation confirmation required')
     if action=='styles' and (state not in ('PHOTO_UPLOADED','PREVIEW_FAILED') or o.get('preview_phase')=='select'):raise ValueError('Preview not available')
     if action.startswith('style:') and (action[-1] not in pipe.STYLES or not (state=='STYLE_PREVIEW' or (state in ('PREVIEW_FAILED','CHARACTER_REVISION_PENDING') and o.get('preview_phase')=='select' and o.get('style_lock',{}).get('id')==action[-1]))):raise ValueError('Choose one available style')

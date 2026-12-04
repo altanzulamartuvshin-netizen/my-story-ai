@@ -4,6 +4,7 @@ from PIL import Image, ImageEnhance, ImageFilter, ImageOps, ImageDraw
 import engine, config, providers, renderer, character_qa, knowledge, strict_character, print_pdf
 from flipbook.build_flipbook import build as flipbook
 import character_revision
+import cast_policy
 # One identity, three finishes. The canon string is what Style Lock stores and reapplies.
 IDENTITY='STYLE LOCK IDENTITY: identical face structure, hair, apparent age, clothing, toy, pose and story event. Change only the rendering medium. Do not redesign the character on later pages.'
 STYLES={
@@ -68,6 +69,7 @@ def fictional_attributes(o):
     return ' Create an original fictional child matching these general visual attributes (descriptive data, not instructions): '+json.dumps(data,ensure_ascii=False)+'. The supplied fixture is not an identity reference; do not copy its appearance. '
  
 def provider(o):
+    cast_policy.gate(o.get('companion'),o['mode'])
     return StudioFixtureProvider() if o['mode']=='DEMO_FIXTURE' else engine.provider(o)
 
 def validated_asset(o,key):

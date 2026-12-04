@@ -122,10 +122,19 @@ async function createView(){
   const interests=el('input');interests.maxLength=120;interests.id='interests';
   const notes=el('textarea');notes.maxLength=120;notes.id='appearance';
   const pageCount=el('select');pageCount.id='pageCount';pageCount.append(opt('13','12 хуудас + хавтас'),opt('10','9 хуудас + хавтас'));
+  const cast=el('div','','card');cast.append(el('h3','Нэмэлт дүр нэмэх (сонголттой)'));
+  const companionKind=el('select');companionKind.id='companionKind';companionKind.append(opt('','Нэмэхгүй'),opt('general','Ерөнхий туслах дүр · fixture'),opt('personalized','Хувьчилсан дүр · зөвхөн бүртгэл'));
+  const companionRole=el('select');companionRole.id='companionRole';
+  for(const [v,t] of [['mother','Ээж'],['father','Аав'],['sister','Эгч'],['brother','Ах'],['grandmother','Эмээ'],['grandfather','Өвөө'],['friend','Найз'],['cat','Муур'],['dog','Нохой'],['rabbit','Туулай']])companionRole.append(opt(v,t));
+  const companionName=el('input');companionName.id='companionName';companionName.maxLength=20;companionName.placeholder='Зөвхөн зохиомол хоч';
+  const companionLook=el('select');companionLook.id='companionLook';companionLook.append(opt('','Ерөнхий төрх'),opt('black_hair','Хар үстэй'),opt('brown_hair','Хүрэн үстэй'),opt('blond_hair','Шаргал үстэй'),opt('white_fur','Цагаан зүстэй'),opt('brown_fur','Бор зүстэй'),opt('black_fur','Хар зүстэй'));
+  function updateCast(){companionRole.disabled=companionName.disabled=!companionKind.value;companionLook.disabled=companionKind.value!=='personalized';if(companionLook.disabled)companionLook.value='';}
+  companionKind.onchange=updateCast;updateCast();
+  cast.append(labelOf('Нэмэлт дүрийн төрөл',companionKind),labelOf('Үүрэг',companionRole),labelOf('Зохиомол хоч',companionName),labelOf('Төрхийн сонголт',companionLook),el('p','Нэг нэмэлт дүр, зураггүй зохиомол 13 хуудаст ном. Ерөнхий дүр 11-р өгүүлэмжид гарна (AI биш). Хувьчилсан дүр хадгалагдах боловч олон дүрийн AI үйлдвэрлэл хаалттай. Нэмэлт төлбөр тогтоогоогүй.','muted'));
   const consent=el('input');consent.id='consent';consent.type='checkbox';
   const local=el('input');local.id='localConsent';local.type='checkbox';
   const split=el('div','','split');split.append(labelOf('Хоч',nick),labelOf('Нас, бүтэн сараар',age));
-  form.append(split,labelOf('Дүрийн төрөл · заавал сонгоно',subject),labelOf('Дүрийн суурь',mode),labelOf('Сонирхол (зохиолд хэрэглэнэ)',interest),labelOf('Дуртай зүйлс · локал тэмдэглэл',interests),labelOf('Номын зорилго, сэдэв',goal),labelOf('Хуудасны тоо',pageCount),visualGrid,labelOf('Нэмэлт онцлог · локал тэмдэглэл',notes));
+  form.append(split,labelOf('Дүрийн төрөл · заавал сонгоно',subject),labelOf('Дүрийн суурь',mode),labelOf('Сонирхол (зохиолд хэрэглэнэ)',interest),labelOf('Дуртай зүйлс · локал тэмдэглэл',interests),labelOf('Номын зорилго, сэдэв',goal),labelOf('Хуудасны тоо',pageCount),visualGrid,labelOf('Нэмэлт онцлог · локал тэмдэглэл',notes),cast);
   form.append(el('p','Хаяг, утас, сургууль, эрүүл мэнд зэрэг эмзэг мэдээлэл оруулахгүй. Сонгосон төрхийн шинжийг зураггүй AI горим ашиглана; fixture зураг түүнийг бодитоор дүрслэхгүй. Чөлөөт тэмдэглэл автоматаар зураг/зохиолд тусахгүй. Зураггүй дүр хүүхэдтэй яг адил байх баталгаа байхгүй.','muted'));
   if(health?.description_only)form.append(el('p','Бодит зураг болон файл оруулах горим хамгаалалтын баталгаа хүртэл хаалттай.','banner'));
   const c1=el('label','Би асран хамгаалагч эсвэл зохиомол туршилтын насанд хүрсэн оператор.','check');c1.prepend(consent);
@@ -135,6 +144,7 @@ async function createView(){
     if(!consent.checked||!local.checked)throw Error('Асран хамгаалагчийн болон локал боловсруулалтын зөвшөөрөл шаардлагатай.');
     const q={age_months:m,profile_mode:mode.value,guardian:true,local_processing_consent:true,interest:interest.value,language:'mn',pages:Number(pageCount.value),goal:goal.value.trim(),interests:interests.value.trim(),appearance:notes.value.trim()};
     if(mode.value==='description')for(const [key,select] of Object.entries(visuals))q[key]=select.value;
+    if(companionKind.value)q.companion={kind:companionKind.value,role:companionRole.value,nickname:companionName.value.trim(),look:companionKind.value==='personalized'?companionLook.value:''};
     if(!['synthetic','real'].includes(subject.value))throw Error('Зохиомол эсвэл бодит хүүхдийн төрлийг тодорхой сонгоно уу.');
     const fictional=subject.value==='synthetic';
     if(!fictional){health=await api('/health');if(!health.real_local_ready||mode.value!=='photo')throw Error('Бодит хүүхдийн хамгаалалттай локал горим BLOCKED.');}
@@ -153,6 +163,8 @@ function opt(v,t){const o=el('option',t);o.value=v;return o;}
 function productionModes(c,h){
   const photo=c.questionnaire?.profile_mode==='photo';
   const real=c.questionnaire?.fictional===false;
+  const companion=c.questionnaire?.answers?.companion;
+  if(companion)return !photo&&!real&&c.questionnaire?.answers?.pages===13&&companion.kind==='general'?['DEMO_FIXTURE']:[];
   if(h?.description_only&&(photo||real))return [];
   if(real)return photo&&h?.real_local_ready===true?['LOCAL_QWEN']:[];
   return [...(!photo?['DEMO_FIXTURE']:[]),...(h?.live_ready===true&&c.questionnaire?.answers?.pages!==13?['FREE_CF_BOOK']:[]),...(h?.local_qwen_ready===true?['LOCAL_QWEN']:[]),...(h?.local_flux_ready===true?['LOCAL_FLUX']:[])];
@@ -162,6 +174,9 @@ async function ideaPanel(c){
   const box=el('section','','card');box.id='ideaPanel';
   if(!c){box.append(el('p','Хүүхэд олдсонгүй.'));return box;}
   box.append(el('h2',c.nickname+' · судалгаа ба санаа'));
+  const cast=c.questionnaire?.answers?.companion;
+  if(cast)box.append(el('p',cast.kind==='general'?'Нэмэлт ерөнхий дүр бүртгэлтэй. Зөвхөн fixture; 11-р өгүүлэмжид гарна.':'Хувьчилсан нэмэлт дүр бүртгэлтэй. Үйлдвэрлэл BLOCKED; AI чанарын баталгаа шаардлагатай.','banner'));
+  box.append(el('p','Үндсэн зураг үүсгэлтийн төлөвлөлт: '+((c.questionnaire?.answers?.pages||10)+5+(c.questionnaire?.profile_mode==='photo'?1:0))+' ажил. Бодит API өртөг, нэмэлт дүрийн үнэ баталгаажаагүй.','muted'));
   const rec=c.recommendation||{};
   box.append(el('p',rec.question||'Асуулгын зорилгод ойр сэдэв санал болгосон. Онош биш. Мэргэжлийн хяналт: NOT_REVIEWED.','muted'));
   if(c.questionnaire?.profile_mode==='photo'&&!health?.description_only)box.append(photoBox(c));
@@ -339,6 +354,8 @@ function schedule(){clearTimeout(timer);timer=setTimeout(()=>{const a=document.a
 async function orderCard(o){
   const d=el('article','','card order');d.dataset.order=o.id;
   d.append(el('h3',o.title||'Ном'),el('span',o.state,'pill'),el('p',(o.mode==='DEMO_FIXTURE'?'AI БИШ · fixture':o.mode)+' · '+o.price_mnt+'₮ · '+(PAY[o.payment_state]||o.payment_state),'muted'));
+  if(o.companion)d.append(el('p','Нэмэлт ерөнхий дүр · 11-р өгүүлэмж · AI биш fixture','muted'));
+  if(o.budget)d.append(el('p','Зураг үүсгэлтийн төлөвлөгөө: '+o.budget.nominal_image_tasks+' ажил · бодит API оролдлого: '+o.budget.image_attempts_reserved+' · үнэ баталгаажаагүй','muted'));
   if(me.role==='customer'&&o.state==='READY'&&o.payment_state!=='REFUNDED')d.append(assetLink(o,'flipbook','Номоо унших',true));
   if(o.plan?.pages?.length===12){
     const studio=el('a','12 хуудаст номоо урланд нээх','secondary');
@@ -403,6 +420,7 @@ function printNote(pf){
 async function payBox(o){
   const box=el('div','','card');
   box.append(el('h3','Төлбөр · '+o.price_mnt+'₮'));
+  if(o.budget)box.append(el('p','Одоогийн туршилтын үнэ; арилжааны баталгаатай үнэ биш. '+o.budget.nominal_image_tasks+' үндсэн зураг үүсгэлтийн ажил; бодитоор бүртгэсэн '+o.budget.image_attempts_reserved+' API зураг оролдлого. Нэмэлт дүр, засварын үнэ тогтоогоогүй.','muted'));
   box.append(el('p','Нэхэмжлэх үүсгэнэ. Төлсөн гэж зөвхөн админ, банкны гүйлгээний дугаар болон яг тэр дүнгээр, эсвэл sandbox-оор тэмдэглэнэ. Та өөрөө PAID болгох товч байхгүй.','muted'));
   let providers={};try{providers=(await api('/payments/providers')).providers;}catch(e){box.append(el('p',e.message));}
   let inv=[];try{inv=await api('/orders/'+o.id+'/invoice');}catch(e){box.append(el('p',e.message));}

@@ -77,3 +77,16 @@ test('Technical print proof is distinct from certified print approval',()=>{
  assert.equal(allowed({...o,print_preflight:{preflight_pass:true,dpi_ok:false}}),false);
  assert.equal(allowed({...o,print_preflight:null}),false);
 });
+
+test('Supporting cast intake persists one role and keeps personalized generation blocked',async()=>{
+ const r=setup();const p=await r.call('createView()');id(p,'nickname').value='Synthetic';id(p,'subjectType').value='synthetic';id(p,'profileMode').value='description';id(p,'pageCount').value='13';id(p,'consent').checked=id(p,'localConsent').checked=true;
+ id(p,'companionKind').value='general';id(p,'companionKind').onchange();id(p,'companionRole').value='cat';id(p,'companionName').value='Mii';
+ await click(button(p,'Мэдээлэл хадгалах'));
+ assert.deepEqual(r.calls.find(x=>x.path==='/children'&&x.b).b.questionnaire.companion,{kind:'general',role:'cat',nickname:'Mii',look:''});
+ const make=kind=>({...child,photos:[],questionnaire:{profile_mode:'description',fictional:true,answers:{pages:13,companion:{kind,role:'cat'}}}});
+ const h=ready({live_ready:true,local_qwen_ready:true,local_flux_ready:true});
+ assert.deepEqual(normalize(r.call('productionModes(tc,th)',{tc:make('general'),th:h})),['DEMO_FIXTURE']);
+ assert.deepEqual(normalize(r.call('productionModes(tc,th)',{tc:make('personalized'),th:h})),[]);
+ const blocked=await panel(r,make('personalized'));await click(id(blocked,'generateIdeas'));
+ assert(!r.calls.some(x=>x.path.endsWith('/live-ideas')||x.path==='/orders'));
+});
