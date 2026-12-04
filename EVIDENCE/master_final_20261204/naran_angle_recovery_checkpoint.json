@@ -21,8 +21,12 @@
   "reference_review": "HOLD: head is visibly angled, but torso rotation of 45–60 degrees cannot be established visually. Character Lock not approved.",
   "original_five_asset_zip_sha256": "85036d8bc6dd12b3302bfdf8402e998d46f3132c20446ca3238c6ffac093bcaa",
   "repaired_angle_zip_sha256": "ba1454f425c3842c005f701a1119eb25798b86f371d019049ec8822800db5908",
-  "offline_tests": {"initial_suite": "13/13 PASS", "final_suite": "10/10 PASS", "provider": "fixture only"},
-  "private_proxy": "HOLD: localhost HTTP 200, port 8770 private, browser navigation returned ERR_HTTP_RESPONSE_CODE_FAILURE; underlying cause not established",
+  "offline_tests": {
+    "initial_suite": "13/13 PASS",
+    "final_suite": "10/10 PASS",
+    "provider": "fixture only"
+  },
+  "private_proxy": "HOLD: localhost HTTP 200; forwarded 127.0.0.1:8770 as Private again; browser HTTP 404; cause not established.",
   "preview": "NOT_CREATED",
   "book_pdf": "NOT_CREATED",
   "ebook": "NOT_CREATED",
