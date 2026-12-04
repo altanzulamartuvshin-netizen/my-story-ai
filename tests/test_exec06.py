@@ -213,7 +213,9 @@ class PrintMode(Base):
         self.assertEqual(len(order['quality']['pages']), 13)
         self.assertEqual(order['print_preflight']['safe_mm'], 15)
         self.assertTrue(order['print_preflight']['safe_area_ok'])
-        self.assertFalse(order['print_preflight']['preflight_pass'])
+        self.assertGreaterEqual(order['print_preflight']['min_effective_dpi'],300)
+        self.assertTrue(order['print_preflight']['preflight_pass'])
+        self.assertFalse(order['print_preflight']['printer_validated'])
         result = engine.load(oid, token)
         self.assertEqual(len(PdfReader(str(engine.asset(result, 'book'))).pages), 13)
         for key in ('cover','page01','page02'):
@@ -229,8 +231,9 @@ class PrintMode(Base):
         pg=PdfReader(str(pdf)).pages[0];mm=72/25.4
         self.assertAlmostEqual(float(pg.mediabox.width)/mm,216,places=2);self.assertAlmostEqual(float(pg.trimbox.width)/mm,210,places=2);self.assertAlmostEqual(float(pg.trimbox.left)/mm,3,places=2)
         self.assertGreaterEqual(r['min_effective_dpi'],300);self.assertFalse(r['printer_validated']);self.assertFalse(r['artwork_extends_into_bleed'])
-        r2=print_pdf.preflight(*self.render(1024));self.assertFalse(r2['preflight_pass']);self.assertAlmostEqual(r2['min_effective_dpi'],186.2,places=1)
-        self.assertTrue(any('DPI' in b for b in r2['blockers']))
+        r2=print_pdf.preflight(*self.render(1024));self.assertTrue(r2['preflight_pass']);self.assertGreaterEqual(r2['min_effective_dpi'],300)
+        self.assertEqual(r2['min_image_pixels'],1024);self.assertLessEqual(r2['placed_image_inches'],1024/300)
+        self.assertFalse(r2['printer_validated'])
 
     def test_preflight_uses_drawn_images_on_every_page(self):
         pdf, layout = self.render(1650)
@@ -274,7 +277,9 @@ class PrintMode(Base):
     def test_build_produces_print_asset_with_honest_preflight(self):
         c,o=self.approved();studio.action(self.ad,o['id'],{'action':'authorize_pilot','confirm_test_only':True});o=self.step(o,'build')
         pre=o['print_preflight'];self.assertIn('print',o['assets']);self.assertEqual(pre['pages'],10);self.assertTrue(pre['boxes_ok'] and pre['safe_area_ok'] and pre['fonts_embedded'])
-        self.assertFalse(pre['preflight_pass'],'fixture art is 1024 px, which must not pass a 300 DPI check')
+        self.assertTrue(pre['preflight_pass'],'1024 px artwork is placed at a smaller native-resolution size')
+        self.assertEqual(pre['min_image_pixels'],1024);self.assertGreaterEqual(pre['min_effective_dpi'],300)
+        self.assertFalse(pre['printer_validated'])
         rec=engine.load(o['id'],studio.get_order(self.a,o['id'])['engine_token']);self.assertEqual(len(PdfReader(str(engine.asset(rec,'print'))).pages),10)
         self.assertIn('print',rec['assets']);self.assertEqual(rec['review_digest'],character_qa.review_digest(rec),'print asset is part of the review digest')
         self.assertTrue({'book','print','flipbook','guide'}<=set(rec['assets']))

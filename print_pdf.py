@@ -56,8 +56,11 @@ def render_print(plan,cover,scenes,out,mode):
         hdr='МИНИЙ ХҮҮХЭД — МИНИЙ ҮЛГЭР';hy=BLEED+TRIM-(20 if page_count == 13 else 14)*mm;c.drawCentredString(PAGE/2,hy,hdr);text_item(hdr,PAGE/2,hy,F,10,'c')
         with Image.open(img) as im:
             pic=_square_native(im);px=pic.size[0]
-        x=BLEED+(TRIM-IMG)/2;y=BLEED+150
-        c.drawImage(ImageReader(pic),x,y,IMG,IMG,mask='auto');items.append({'kind':'image','bbox':(x,y,x+IMG,y+IMG),'pixels':px})
+        # Native pixels only: retain the original 5.5-inch maximum, shrink
+        # lower-resolution artwork enough to achieve at least 300 DPI.
+        side=min(IMG, px * 72.0 / TARGET_DPI * 0.9999)
+        x=BLEED+(TRIM-side)/2;y=BLEED+150+(IMG-side)/2
+        c.drawImage(ImageReader(pic),x,y,side,side,mask='auto');items.append({'kind':'image','bbox':(x,y,x+side,y+side),'pixels':px})
         size,lines=_lines(caption,B if i==0 else F,25 if i==0 else 19,W,3)
         c.setFillColor(HexColor('#254b4b'));font=B if i==0 else F;c.setFont(font,size)
         for k,line in enumerate(lines):
@@ -114,7 +117,7 @@ def preflight(pdf,layout):
     r=PdfReader(str(pdf));blockers=[];n=len(r.pages)
     exp_page=PAGE;exp_trim=(BLEED,BLEED,BLEED+TRIM,BLEED+TRIM)
     boxes_ok=True;fonts_embedded=True
-    placements=[];missing_images=[];outside=[]
+    placements=[];missing_images=[];outside=[];page_dpi=[]
     expected = layout.get('page_count', 10)
     safe_mm = 15 if expected == 13 else 10
     lo,hi = BLEED+safe_mm*mm,BLEED+TRIM-safe_mm*mm
@@ -129,6 +132,7 @@ def preflight(pdf,layout):
         for f in (res.get('/Font') or {}).values():_walk_fonts(f,found)
         fonts_embedded=fonts_embedded and bool(found) and all(found)
         images=list(_placed_images(p,res))
+        page_dpi.append({'page':page_number,'effective_dpi':[round(image[2],2) for image in images]})
         if not images:
             missing_images.append(page_number)
         placements.extend(images)
@@ -159,5 +163,5 @@ def preflight(pdf,layout):
     if not lic_ok:blockers.append('font license not verified for commercial print')
     return {'pages':n,'trim_mm':210,'bleed_mm':3,'safe_mm':safe_mm,'boxes_ok':boxes_ok,'safe_area_ok':safe_ok,'fonts_embedded':fonts_embedded,'font_license':lic,
             'min_image_pixels':min_px,'placed_image_inches':None if widest is None else round(widest,3),'min_effective_dpi':dpi,'dpi_target':TARGET_DPI,'dpi_ok':dpi_ok,
-            'color_space':'DeviceRGB; no CMYK/ICC conversion','artwork_extends_into_bleed':False,'printer_validated':False,
+            'page_dpi':page_dpi,'color_space':'DeviceRGB; no CMYK/ICC conversion','artwork_extends_into_bleed':False,'printer_validated':False,
             'preflight_pass':not blockers,'blockers':blockers}
