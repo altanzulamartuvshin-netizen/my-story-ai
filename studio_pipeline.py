@@ -69,6 +69,7 @@ def fictional_attributes(o):
     return ' Create an original fictional child matching these general visual attributes (descriptive data, not instructions): '+json.dumps(data,ensure_ascii=False)+'. The supplied fixture is not an identity reference; do not copy its appearance. '
  
 def provider(o):
+    engine.generation_guard(o)
     cast_policy.gate(o.get('companion'),o['mode'])
     return StudioFixtureProvider() if o['mode']=='DEMO_FIXTURE' else engine.provider(o)
 
@@ -147,6 +148,7 @@ def produce(o,key,p,refs,prompt):
 def prepare_styles(i,t):
     with engine.LOCK:
         o=engine.load(i,t)
+        engine.generation_guard(o)
         if o['state'] not in ('PHOTO_UPLOADED','PREVIEW_FAILED') or o.get('preview_phase')=='select':raise ValueError('Style preview unavailable in current state')
         missing=[s for s in STYLES if 'style'+s not in o['assets']]
         strict=bool(o.get('strict_character'))
@@ -176,6 +178,7 @@ def prepare_styles(i,t):
 def select_style(i,t,s):
     with engine.LOCK:
         o=engine.load(i,t)
+        engine.generation_guard(o)
         if s not in STYLES or not (o['state']=='STYLE_PREVIEW' or (o['state'] in ('PREVIEW_FAILED','CHARACTER_REVISION_PENDING') and o.get('preview_phase')=='select' and o.get('style_lock',{}).get('id')==s)):raise ValueError('Choose available style')
         sample=validated_asset(o,'style'+s);strict=bool(o.get('strict_character'));refs0=strict_character.source_paths(o,engine.root(o)) if strict else [engine.root(o)/'photo-1.png']
         if engine.digest(refs0[0].read_bytes())!=o['source_hashes'][0]:raise ValueError('Reference changed')
@@ -221,6 +224,7 @@ def select_style(i,t,s):
 def build_book(i,t,*,preview=False):
     with engine.LOCK:
         o=engine.load(i,t)
+        engine.generation_guard(o)
         if o['state'] not in ('APPROVED','BUILD_FAILED'):raise ValueError('Approved master and style required')
         a=o['approval']; desc,ident=locked_style(o); clause=style_clause(desc,ident); style=o['style_lock']['id']
         master=validated_asset(o,'master');angle=validated_asset(o,'angle');choice=validated_asset(o,'style'+style)

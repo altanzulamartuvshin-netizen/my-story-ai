@@ -49,6 +49,9 @@ def new(body):
     if mode in config.CLOUD_MODES: check_cloud_stop()
     if mode in config.CLOUD_MODES and body.get('synthetic_only') is not True:raise ValueError('Cloud pilot accepts only fictional synthetic references until privacy review')
     reference_kind=body.get('reference_kind')
+    synthetic=body.get('synthetic_only',mode=='DEMO_FIXTURE') is True
+    if config.DESCRIPTION_ONLY and (reference_kind not in (None,'description') or not synthetic):
+        raise ValueError('Description-only pilot; real children and uploaded images are disabled')
     if reference_kind is not None:
         if reference_kind not in ('photo','description'):raise ValueError('Invalid reference kind')
         if reference_kind=='photo' and (mode!='LOCAL_QWEN' or body.get('synthetic_only') is True or not config.real_local_ready()):raise ValueError('Real photos require verified local privacy and rights gates')
@@ -75,7 +78,7 @@ def new(body):
         profile['appearance']=appearance
     if mode in ('FREE_CLOUD_TEMPLATE','LOCAL_QWEN','LOCAL_FLUX') and profile['theme_code']!='forest':raise ValueError('Template pilot currently supports forest only')
     if not isinstance(profile['theme_code'],str) or profile['theme_code'] not in providers.THEMES:raise ValueError('Invalid public theme code')
-    o={'id':secrets.token_hex(16),'mode':mode,'state':'CONSENT_GRANTED','profile':profile,'reference_kind':reference_kind,'consent_at':time.time(),'external_consent':mode in config.CLOUD_MODES,'synthetic_only':body.get('synthetic_only') is True,'models':list(config.model_identity(mode)),'revision':0,'photo_count':0,'assets':{},'approval':None,'progress':0,'error':'','cost_attempts':{'image':0,'text':0},'release_class':'FIXTURE_ONLY' if mode=='DEMO_FIXTURE' else 'PILOT_ONLY'}
+    o={'id':secrets.token_hex(16),'mode':mode,'state':'CONSENT_GRANTED','profile':profile,'reference_kind':reference_kind,'consent_at':time.time(),'external_consent':mode in config.CLOUD_MODES,'synthetic_only':synthetic,'models':list(config.model_identity(mode)),'revision':0,'photo_count':0,'assets':{},'approval':None,'progress':0,'error':'','cost_attempts':{'image':0,'text':0},'release_class':'FIXTURE_ONLY' if mode=='DEMO_FIXTURE' else 'PILOT_ONLY'}
     token=secrets.token_urlsafe(32)
     with LOCK:
         root(o).mkdir(parents=True,exist_ok=False,mode=0o700)
@@ -95,9 +98,33 @@ def normalized(raw,limit=config.MAX_UPLOAD):
 def atomic(path,raw):
     tmp=path.with_suffix(path.suffix+'.tmp');tmp.write_bytes(raw);os.replace(tmp,path)
 
+def generation_guard(o, *, allow_empty=False):
+    """Current pilot accepts only original server-generated fixture references.
+    Legacy orders are never rewritten. Unknown or external reference bytes fail closed.
+    """
+    if not config.DESCRIPTION_ONLY:return
+    p=o.get('personalization') or {}
+    if (o.get('synthetic_only') is not True or o.get('reference_kind') not in (None,'description')
+            or o.get('strict_character') or p.get('mode') not in (None,'description')
+            or p.get('fictional',True) is not True or p.get('source_asset_ids')):
+        raise ValueError('Description-only pilot; photo or real-child generation disabled')
+    count=o.get('photo_count');hashes=o.get('source_hashes',[])
+    if type(count) is not int or not (0 if allow_empty else 1)<=count<=3 or not isinstance(hashes,list) or len(hashes)!=count:
+        raise ValueError('Missing or invalid fixture reference manifest')
+    if not count:return
+    expected=digest(normalized(providers.fixture_art('master',0)))
+    for i,h in enumerate(hashes,1):
+        path=root(o)/f'photo-{i}.png'
+        if h!=expected or not path.is_file() or path.is_symlink() or digest(path.read_bytes())!=expected:
+            raise ValueError('Unknown or external reference; generation disabled')
+
+
 def upload(id,token,body):
     with LOCK:
         o=load(id,token)
+        if config.DESCRIPTION_ONLY:
+            generation_guard(o,allow_empty=True)
+            if body.get('fixture') is not True or 'data' in body:raise ValueError('Only server-generated fictional reference allowed')
         if o['state'] not in ('CONSENT_GRANTED','PHOTO_UPLOADED'):raise ValueError('Photos locked after preview starts')
         if o.get('reference_kind')=='photo' and body.get('fixture') is True:raise ValueError('Photo reference required')
         if o.get('reference_kind')=='description' and body.get('fixture') is not True:raise ValueError('Description mode accepts fictional reference only')
@@ -144,6 +171,7 @@ def stop_cloud(kind,reason):
     with db() as c:c.execute('INSERT OR IGNORE INTO cloud_stop VALUES (1,?,?)',(kind+': '+reason,time.time()))
 
 def provider(o):
+    generation_guard(o)
     mode=o['mode']
     if mode not in config.MODES or o.get('models')!=list(config.model_identity(mode)) or not config.ready(mode):raise ValueError('Provider mismatch or unavailable; no fallback')
     if mode=='DEMO_FIXTURE':return providers.FixtureProvider()
@@ -244,6 +272,7 @@ def book_preview_ready(order):
 def approve(id,token,body):
     with LOCK:
         o=load(id,token)
+        generation_guard(o)
         if o['state']!='PREVIEW_READY' or type(body.get('revision')) is not int or body['revision']!=o['revision'] or body.get('approve') is not True:raise ValueError('Current preview approval required')
         preview_keys = ('cover','page01') if len(o['plan']['pages']) == 9 else ()
         for k in ('master','angle') + preview_keys:asset(o,k)
@@ -308,6 +337,7 @@ def repair(id,token,body):
 def finish(id,token,body):
     with LOCK:
         o=load(id,token)
+        generation_guard(o)
         if o['state']!='BOOK_REVIEW' or body.get('approve_book') is not True:raise ValueError('Full book review required')
         asset(o,'book');quality=character_qa.inspect(o,asset)
         if character_qa.review_digest(o)!=o.get('review_digest'):raise ValueError('Review assets changed')

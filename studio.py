@@ -262,8 +262,7 @@ def queue(u,i,action,b):
 def _queue(u,i,action,b):
     r=get_order(u,i);o=engine.load(i,r['engine_token']);state=o['state'];t=r['engine_token']
     if u['role']!='customer' or r['user_id']!=u['id']:raise PermissionError('Customer only')
-    if config.DESCRIPTION_ONLY and (not o.get('synthetic_only') or o.get('personalization',{}).get('mode')=='photo'):
-        raise ValueError('Зурагтай эсвэл бодит хүүхдийн үйлдвэрлэл хаалттай.')
+    engine.generation_guard(o)
     cast_policy.gate(o.get('companion'),o['mode'])
     if o['mode']!='DEMO_FIXTURE' and b.get('confirm_api_calls') is not True:raise ValueError('Explicit live generation confirmation required')
     if action=='styles' and (state not in ('PHOTO_UPLOADED','PREVIEW_FAILED') or o.get('preview_phase')=='select'):raise ValueError('Preview not available')
@@ -294,6 +293,7 @@ def work_one():
         c.execute("UPDATE jobs SET state='RUNNING',updated=? WHERE id=?",(now(),j['id']));r=c.execute('SELECT * FROM orders WHERE id=?',(j['order_id'],)).fetchone()
     i,t,action=r['id'],r['engine_token'],j['action']
     try:
+        engine.generation_guard(engine.load(i,t))
         if action=='styles':pipe.prepare_styles(i,t)
         elif action.startswith('style:'):pipe.select_style(i,t,action[-1])
         elif action in ('build','preview_book'):pipe.build_book(i,t,preview=action=='preview_book')
@@ -327,7 +327,9 @@ def _action(u,i,b):
             engine.approve(i,t,{'revision':b.get('revision'),'approve':True,'preview_review':b.get('preview_review'),'sheet_review':b.get('sheet_review')})
         elif a in ('request_character_revision','restore_character_original'):
             if u['role']!='customer' or u['id']!=r['user_id']:raise PermissionError('Owner only')
-            if a=='request_character_revision':character_revision.stage(o,r,b,pipe.validated_asset)
+            if a=='request_character_revision':
+                engine.generation_guard(o)
+                character_revision.stage(o,r,b,pipe.validated_asset)
             else:character_revision.restore(o,b,pipe.validated_asset)
         elif a=='approve_character_bible':
             if u['id']!=r['user_id']:raise PermissionError('Owner only')

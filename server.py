@@ -1,9 +1,20 @@
-import argparse, json, re
+import argparse, json, re, sqlite3
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlsplit
 import config, engine
 PORT=8768
 STATIC={'/':('index.html','text/html; charset=utf-8'),'/app.js':('app.js','text/javascript; charset=utf-8'),'/style.css':('style.css','text/css; charset=utf-8')}
+def standalone_order_guard(id):
+    """Legacy token API must not mutate or serve Studio-owned orders."""
+    db=config.DATA/'studio.sqlite3'
+    if not db.exists():return
+    try:
+        c=sqlite3.connect(db.resolve().as_uri()+'?mode=ro',uri=True)
+        try:owned=c.execute('SELECT 1 FROM orders WHERE id=?',(id,)).fetchone()
+        finally:c.close()
+    except sqlite3.Error:raise PermissionError('Studio order ownership cannot be verified') from None
+    if owned:raise PermissionError('Use the authenticated Studio API')
+
 class Handler(BaseHTTPRequestHandler):
     def log_message(self,*args):pass
     def send(self,status,body,mime):
@@ -23,16 +34,22 @@ class Handler(BaseHTTPRequestHandler):
         self.guard();path=urlsplit(self.path).path
         if method=='GET' and path in STATIC:
             f,m=STATIC[path];return self.send(200,(config.ROOT/'static'/f).read_bytes(),m)
-        if method=='GET' and path=='/api/config':return self.j(200,{'live_ready':config.live_ready(),'modes':{m:config.ready(m) for m in config.MODES},'cloud_real_photos':config.CLOUD_REAL_PHOTOS,'image_limit':config.IMAGE_LIMIT,'text_limit':config.TEXT_LIMIT})
-        if method=='POST' and path=='/api/orders':return self.j(201,engine.new(self.body()))
+        if method=='GET' and path=='/api/config':return self.j(200,{'live_ready':False,'modes':{m:m=='DEMO_FIXTURE' for m in config.MODES},'cloud_real_photos':False,'description_only':True,'image_limit':config.IMAGE_LIMIT,'text_limit':config.TEXT_LIMIT})
+        if method=='POST' and path=='/api/orders':
+            b=self.body()
+            if b.get('mode','DEMO_FIXTURE')!='DEMO_FIXTURE':raise PermissionError('Use Studio for AI generation')
+            return self.j(201,engine.new(b))
         match=re.fullmatch(r'/api/orders/([a-f0-9]{32})(?:/([a-z0-9]+))?',path)
         if match:
             id,action=match.groups();token=self.headers.get('X-Order-Token','')
+            standalone_order_guard(id)
             if method=='GET' and action is None:return self.j(200,engine.public(engine.load(id,token)))
             if method=='GET' and action:
                 return self.send(200,engine.get_asset(id,token,action),'application/pdf' if action=='book' else 'image/png')
             fn={'upload':engine.upload,'preview':engine.prepare,'approve':engine.approve,'build':engine.build,'finish':engine.finish,'repair':engine.repair,'delete':lambda i,t,b:engine.erase(i,t)}.get(action)
-            if method=='POST' and fn:return self.j(200,fn(id,token,self.body()))
+            if method=='POST' and fn:
+                if action!='delete' and engine.load(id,token)['mode']!='DEMO_FIXTURE':raise PermissionError('Use Studio for AI generation')
+                return self.j(200,fn(id,token,self.body()))
         return self.j(404,{'error':'Not found'})
     def handle_request(self,method):
         try:self.route(method)

@@ -21,8 +21,9 @@ MAX_ORDER_IMAGES=20
 MAX_ORDER_TEXT=2
 MAX_UPLOAD=5*1024*1024
 CLOUD_REAL_PHOTOS=os.getenv('STORY_CLOUD_PRIVACY_REVIEWED')=='1'
-# The private release launcher enables this fail-closed pilot policy.
-DESCRIPTION_ONLY=os.getenv('STORY_DESCRIPTION_ONLY')=='1'
+# Current pilot is description-only in every launcher. Environment flags cannot reopen photo mode.
+# Photo-enabled regression tests may explicitly patch this constant in an isolated synthetic harness.
+DESCRIPTION_ONLY=True
 CLOUD_MODES=('FREE_CLOUD','FREE_CLOUD_TEMPLATE','FREE_CF_BOOK')
 def cloud_ready(mode='FREE_CLOUD'):
     return bool(LIVE and FREE_CONFIRMED and re.fullmatch(r'[a-fA-F0-9]{32}',CF_ACCOUNT) and CF_TOKEN and (mode in ('FREE_CLOUD_TEMPLATE','FREE_CF_BOOK') or GEMINI_KEY) and 0<IMAGE_LIMIT<=40 and 0<TEXT_LIMIT<=5 and (mode!='FREE_CF_BOOK' or IMAGE_LIMIT>=15))
