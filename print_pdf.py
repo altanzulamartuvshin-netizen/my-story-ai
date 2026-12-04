@@ -29,7 +29,7 @@ def _square_native(im):
 
 def _lines(text,font,size,width,limit):
     lines=renderer.wrap(text,font,size,width)
-    while len(lines)>limit and size>15:
+    while len(lines)>limit and size>(26 if font==renderer.BOLD else 18):
         size-=1;lines=renderer.wrap(text,font,size,width)
     if len(lines)>limit:raise ValueError('PDF text does not fit')
     return size,lines
@@ -61,7 +61,7 @@ def render_print(plan,cover,scenes,out,mode):
         side=min(IMG, px * 72.0 / TARGET_DPI * 0.9999)
         x=BLEED+(TRIM-side)/2;y=BLEED+150+(IMG-side)/2
         c.drawImage(ImageReader(pic),x,y,side,side,mask='auto');items.append({'kind':'image','bbox':(x,y,x+side,y+side),'pixels':px})
-        size,lines=_lines(caption,B if i==0 else F,25 if i==0 else 19,W,3)
+        size,lines=_lines(caption,B if i==0 else F,28 if i==0 else 20,W,3)
         c.setFillColor(HexColor('#254b4b'));font=B if i==0 else F;c.setFont(font,size)
         for k,line in enumerate(lines):
             ly=BLEED+118-k*size*1.28;c.drawCentredString(PAGE/2,ly,line);text_item(line,PAGE/2,ly,font,size,'c')
@@ -165,3 +165,4 @@ def preflight(pdf,layout):
             'min_image_pixels':min_px,'placed_image_inches':None if widest is None else round(widest,3),'min_effective_dpi':dpi,'dpi_target':TARGET_DPI,'dpi_ok':dpi_ok,
             'page_dpi':page_dpi,'color_space':'DeviceRGB; no CMYK/ICC conversion','artwork_extends_into_bleed':False,'printer_validated':False,
             'preflight_pass':not blockers,'blockers':blockers}
+

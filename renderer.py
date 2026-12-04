@@ -32,7 +32,7 @@ def wrap(text,font,size,width):
 
 def text(c,t,y,font,size,width,limit):
     lines=wrap(t,font,size,width)
-    while len(lines)>limit and size>15:
+    while len(lines)>limit and size>(26 if font==BOLD else 18):
         size-=1; lines=wrap(t,font,size,width)
     if len(lines)>limit: raise ValueError('PDF text does not fit')
     c.setFillColor(HexColor('#254b4b')); c.setFont(font,size)
@@ -59,9 +59,10 @@ def render(plan,cover,scenes,out,mode):
             c.drawCentredString(0, 0, 'УРЬДЧИЛСАН ХУВИЛБАР')
             c.restoreState()
         # image ends at 569, below header baseline 572
-        text(c,caption,102,BOLD if i==0 else FONT,25 if i==0 else 19,w-75,3)
+        text(c,caption,102,BOLD if i==0 else FONT,28 if i==0 else 20,w-75,3)
         c.setFont(FONT,9); c.setFillColor(HexColor('#65827c')); c.drawString(25,15,'DEMO FIXTURE — AI зураг биш' if mode=='DEMO_FIXTURE' else 'MY STORY AI — '+mode); c.drawRightString(w-25,15,f'{i+1} / {len(scenes)+1}'); c.showPage()
     c.save()
 def ImageOps_fit(im, side=1024):
     from PIL import ImageOps
     return ImageOps.fit(im.convert('RGB'),(side,side),method=Image.Resampling.LANCZOS)
+
