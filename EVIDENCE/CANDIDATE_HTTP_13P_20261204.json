@@ -1,0 +1,72 @@
+{
+  "date": "2026-12-04",
+  "runtime_base": "729b1d6980490b1f7534e00c2826ed6e3d2ae434",
+  "scope": "Actual localhost HTTP requests against reconstructed hash-matched core application files; not a full git checkout or Codespace; synthetic fixture only.",
+  "runtime_checks": {
+    "passed": 18,
+    "failed": 0,
+    "elapsed_s": 18.05,
+    "checks": [
+      "01_OFFLINE_HEALTH",
+      "02_AUTHENTICATION",
+      "03_CONSENT_REQUIRED",
+      "04_INVALID_INPUT",
+      "05_PHOTO_AND_REAL_PROFILE_BLOCKED",
+      "06_INTAKE_PERSISTED",
+      "07_IDEMPOTENT_13_PAGE_ORDER",
+      "08_THREE_STYLES_PRE_BUILD_DENIED",
+      "09_MASTER_AND_STORY_GATE",
+      "10_STORY_REVISION_AND_STALE_APPROVAL",
+      "11_PREVIEW_HASH_APPROVAL",
+      "12_PAYMENT_FAIL_CLOSED",
+      "13_SANDBOX_BUILD_PREVIEW_PRESERVED",
+      "14_ADMIN_REVIEW_GATE",
+      "15_DOWNLOADS_PRINT_REVIEW_GATE",
+      "16_ACCOUNT_ISOLATION",
+      "17_ONLINE_READER_HTTP",
+      "18_RESTART_PERSISTENCE"
+    ]
+  },
+  "runtime_core_blobs": {
+    "engine.py": "a6c7d159a300d5b519dac0684d65bf7afcc553c3",
+    "studio.py": "067a541ab4b6f5ca1871f4dd158f68359969fdb3",
+    "studio_pipeline.py": "b9227e9eefdc996312e275597c0d1f2a247c9dd3",
+    "config.py": "a0300c6b1f75daba0306da25b1782e130e79a980",
+    "personalization.py": "5daab232fabddd49ec71da1bab9fdf4a5de9d8e6",
+    "character_qa.py": "21473d189aeb5fcce44bfa4d659346c4cc4471dc",
+    "print_pdf.py": "b62bc5e1483534e1cfbe3c8e1cec5b49bc6ec780",
+    "renderer.py": "4583d2e3fb7b0a0bf054a5a6cb3bc33834a6ea4a"
+  },
+  "fixture_artifacts_sha256": {
+    "screen_pdf": "b42f3211eeb83e5025295353f6921ee03e5574b9b922581815e296f881deb5e3",
+    "preview_pdf": "2a87f8cfbaf88d53962bfb832658eaf6fb0297b907221b0bedb45da1974ef00d",
+    "print_pdf": "dcce50a5d0408d16726d28c1dd6db370444c72caa0f4ddee747092430a06e6e1"
+  },
+  "print_preflight": {
+    "page_count": 13,
+    "min_effective_dpi": 300.03,
+    "native_pixels": 1024,
+    "trim_mm": 210,
+    "bleed_mm": 3,
+    "safe_mm": 15,
+    "fonts_embedded": true,
+    "preflight_pass": true,
+    "printer_validated": false
+  },
+  "ui_contract": {
+    "passed": 11,
+    "failed": 0,
+    "test": "node --test tests/test_customer_live_contract.mjs",
+    "tested_site_blob": "488f209222977d57b1a26438ce902409a00dd413",
+    "tested_test_blob": "8ed1c8a6767958302f68c36f84eb3000e478f245",
+    "scope": "JS VM contract, not browser rendering"
+  },
+  "browser": {
+    "status": "BLOCKED",
+    "reason": "Chromium navigation ERR_BLOCKED_BY_ADMINISTRATOR; no bypass attempted"
+  },
+  "provider_attempts": 0,
+  "real_payment": "BLOCKED",
+  "production": "NO_GO",
+  "runtime_data_committed": false
+}

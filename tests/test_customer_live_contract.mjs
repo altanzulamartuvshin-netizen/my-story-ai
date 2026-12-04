@@ -52,3 +52,16 @@ test('Stored style previews are actual order assets even when provider is now un
 test('Strict master approval requires each actual operator checkbox and sheet approval',async()=>{const r=setup();const p=r.call('previewApproval(order)',{order:{id:'order-1',mode:'LOCAL_QWEN',strict_character:true,revision:3}});await click(button(p,'Мастер дүр ба загварыг батлах'));assert(!r.calls.some(x=>x.path.endsWith('/action')));const checks=all(p,x=>x.type==='checkbox');assert.equal(checks.length,5);for(const c of checks)c.checked=true;await click(button(p,'Мастер дүр ба загварыг батлах'));assert.deepEqual(r.calls.find(x=>x.path.endsWith('/action')).b,{action:'approve',approve:true,revision:3,preview_review:{source_match:true,same_character:true,safe:true,story_sample:true},sheet_review:true});});
 test('Canceled AI confirmation sends no job',async()=>{const r=setup();r.ctx.confirm=()=>false;await r.call('job(order,"build")',{order:{id:'order-1',mode:'FREE_CF_BOOK'}});assert.equal(r.calls.length,0);});
 test('Profile form refuses implicit fictional classification and blocks real profile without local gate',async()=>{const r=setup();const p=await r.call('createView()');id(p,'nickname').value='Synthetic';id(p,'consent').checked=id(p,'localConsent').checked=true;await click(button(p,'Мэдээлэл хадгалах'));assert(!r.calls.some(x=>x.path==='/children'&&x.b));assert.equal(id(p,'subjectType').options[2].disabled,true);id(p,'subjectType').value='real';id(p,'profileMode').value='photo';await click(button(p,'Мэдээлэл хадгалах'));assert(!r.calls.some(x=>x.path==='/children'&&x.b));id(p,'subjectType').value='synthetic';await click(button(p,'Мэдээлэл хадгалах'));assert.equal(r.calls.find(x=>x.path==='/children'&&x.b).b.fictional,true);});
+
+test('Library print download matches extended-book server approval gate',()=>{
+ const r=setup();
+ const o={state:'READY',payment_state:'SANDBOX_PAID',plan:{pages:Array(12).fill({})},print_preflight:{preflight_pass:true,printer_validated:false}};
+ const allowed=x=>r.call('customerPrintAvailable(order)',{order:x});
+ assert.equal(allowed(o),false);
+ assert.equal(allowed({...o,print_preflight:{preflight_pass:true,printer_validated:true}}),true);
+ assert.equal(allowed({...o,plan:{pages:Array(9).fill({})}}),true);
+ assert.equal(allowed({...o,payment_state:'REFUNDED'}),false);
+ assert.equal(allowed({...o,state:'BOOK_REVIEW'}),false);
+ assert.equal(allowed({...o,plan:{pages:Array(9).fill({})},print_preflight:{preflight_pass:false}}),false);
+ assert.equal(allowed({...o,plan:null}),false);
+});

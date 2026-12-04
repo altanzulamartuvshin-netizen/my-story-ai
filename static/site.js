@@ -59,7 +59,7 @@ function banner(){
   const b=el('div',undefined,'banner');
   const live=(health?.live_ready||health?.local_qwen_ready||health?.local_flux_ready)?'AI горимын тохиргоо байна. Бодит provider, квот, чанарыг тусад нь шалгана.':'Бодит AI BLOCKED. Доорх демо нь зохиомол fixture — AI бүтээгдэхүүн биш.';
   b.append(el('strong',live));
-  b.append(el('p','Хэвлэл: 210×210 мм, 3 мм bleed, 10 мм safe area, 300 DPI. PRINT_COMMERCIAL_READY=false. 1024 px зургийг хэвлэлд бэлэн гэж тэмдэглэхгүй. QPay: LIVE_PAYMENT_BLOCKED. Бодит мөнгө шилжихгүй.'));
+  b.append(el('p','Хэвлэл: 210×210 мм, 3 мм bleed, 10–15 мм аюулгүй зай, 300 DPI. 1024 px зурагт хиймэл пиксел нэмэхгүй, хэвлэх хэмжээг багасгана. Хэвлэлийн газрын баталгаа шаардлагатай. QPay: LIVE_PAYMENT_BLOCKED. Бодит мөнгө шилжихгүй.'));
   return b;
 }
 function home(){
@@ -384,6 +384,11 @@ async function orderCard(o){
   if(o.plan?.pages){const det=el('details');det.append(el('summary','Үлгэрийн эх · хянагдаагүй'));const ol=el('ol');for(const p of o.plan.pages)ol.append(el('li',p.text));det.append(ol);d.append(det);}
   return d;
 }
+function customerPrintAvailable(o){
+  const proof=o.print_preflight;
+  return o.state==='READY'&&o.payment_state!=='REFUNDED'&&!!proof?.preflight_pass&&
+    (o.plan?.pages?.length===9||(o.plan?.pages?.length===12&&proof.printer_validated===true));
+}
 function printNote(pf){
   const p=el('p','','muted');
   p.textContent=pf.preflight_pass
@@ -456,7 +461,7 @@ async function libraryView(){
     const c=el('article','','card');c.append(el('h3',o.title),el('p',PAY[o.payment_state]||o.payment_state,'muted'));
     const acts=el('div','','actions');
     acts.append(assetLink(o,'book','PDF татах'),assetLink(o,'flipbook','Цахим ном унших',true),assetLink(o,'guide','Эцэг эхийн гарын авлага'));
-    if(o.print_preflight?.preflight_pass)acts.append(assetLink(o,'print','Хэвлэлийн PDF'));
+    if(customerPrintAvailable(o))acts.append(assetLink(o,'print',o.print_preflight.printer_validated?'Хэвлэлийн PDF':'Хэвлэлийн техникийн PDF (баталгаажаагүй)'));
     else c.append(printNote(o.print_preflight||{preflight_pass:false,blockers:['хэвлэлийн файл шалгагдаагүй эсвэл 300 DPI-д хүрээгүй']}));
     c.append(acts,linkBtn('Захиалга','#/orders/'+o.id,'ghost'));list.append(c);
   }
