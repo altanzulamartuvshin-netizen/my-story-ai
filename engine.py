@@ -51,6 +51,13 @@ def new(body):
     age=body.get('age')
     if type(age)!=int or not 3<=age<=10: raise ValueError('Age 3-10 required')
     profile={'nickname':safe_str(body.get('nickname'),25),'age':age,'theme':safe_str(body.get('theme'),100),'outfit':safe_str(body.get('outfit'),100),'style':'Original warm watercolor picture book','theme_code':body.get('theme_code','forest')}
+    gender=body.get('gender','')
+    if gender not in ('','girl','boy','other'):raise ValueError('Invalid gender')
+    profile['gender']=gender
+    for field,limit in (('interests',120),('extra',180)):
+        value=body.get(field,'')
+        if not isinstance(value,str):raise ValueError('Invalid '+field)
+        profile[field]=safe_str(value,limit) if value.strip() else ''
     if mode in ('FREE_CLOUD_TEMPLATE','LOCAL_QWEN','LOCAL_FLUX') and profile['theme_code']!='forest':raise ValueError('Template pilot currently supports forest only')
     if not isinstance(profile['theme_code'],str) or profile['theme_code'] not in providers.THEMES:raise ValueError('Invalid public theme code')
     o={'id':secrets.token_hex(16),'mode':mode,'state':'CONSENT_GRANTED','profile':profile,'consent_at':time.time(),'external_consent':mode in config.CLOUD_MODES,'synthetic_only':body.get('synthetic_only') is True,'models':list(config.model_identity(mode)),'revision':0,'photo_count':0,'assets':{},'approval':None,'progress':0,'error':'','cost_attempts':{'image':0,'text':0},'release_class':'FIXTURE_ONLY' if mode=='DEMO_FIXTURE' else 'PILOT_ONLY'}
@@ -319,3 +326,4 @@ def erase(id,token):
         shutil.rmtree(root(o));
         with db() as c:c.execute('DELETE FROM orders WHERE id=?',(id,))
         return {'state':'DELETED'}
+
