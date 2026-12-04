@@ -232,11 +232,51 @@ def select_style(i,t,s):
                     master=make('master',[sample],f'MASTER PORTRAIT. {clause} Preserve the chosen fictional style sample identity and outfit, full body, neutral background, no text.')
                 else:
                     master=make('master',[refs0[0],sample],f'MASTER PORTRAIT. {clause} Keep fictional reference child, same clothing and age. Full body, neutral background, no text.')
-                angle=make('angle',[master],f'{clause} Exact same child, three-quarter view, same face and outfit, no text.');refs=[master,angle]
+                angle=make('angle',[master],angle_prompt(desc));refs=[master,angle]
                 for key,scene in previews:make(key,refs,f'{clause} Same child from references, no letters. {o.get("topic_snapshot",{}).get("visual_rule","")} {scene}')
             o['state']='PREVIEW_READY';o['progress']=len(keys);engine.save(o)
         except Exception:
             o['state']='PREVIEW_FAILED';engine.save(o);raise
+
+def angle_repair_available(o):
+    return (o.get('state') == 'PREVIEW_READY' and o.get('synthetic_only') is True
+            and o.get('reference_kind') == 'description' and not o.get('strict_character')
+            and len(o.get('plan', {}).get('pages', [])) == 12
+            and not o.get('angle_repair') and o.get('revision', 0) < config.MAX_REVISION
+            and character_revision.untouched(o)
+            and all(k in o.get('assets', {}) for k in ('master', 'angle')))
+
+def angle_prompt(style):
+    return (style + ' Create one full-body three-quarter reference view of the fictional child in the supplied master image. '
+            'Rotate BOTH the head and torso 45 to 60 degrees away from the camera; clearly show the side plane of the face '
+            'and body, with a visible far ear or cheek. Do not use a frontal pose. Preserve exactly the master identity: '
+            'face, hair, outfit, apparent age and body proportions. Neutral background, one child, no text.')
+
+def repair_angle(i,t,expected_revision,master_sha256,angle_sha256):
+    with engine.LOCK:
+        o=engine.load(i,t)
+        engine.generation_guard(o)
+        if not angle_repair_available(o):raise ValueError('Angle repair is unavailable')
+        if (type(expected_revision) is not int or expected_revision!=o['revision'] or
+            master_sha256!=o['assets']['master']['sha256'] or angle_sha256!=o['assets']['angle']['sha256']):
+            raise ValueError('Character changed; reload before repair')
+        master=validated_asset(o,'master');validated_asset(o,'angle')
+        style,_=locked_style(o)
+        if any(engine.root(o).glob(f'r{o["revision"]+1}-angle.*')):
+            raise ValueError('Angle revision file already exists; operator reconciliation required')
+        engine.capacity(o,1+len(o['plan']['pages'])+1)
+        p=provider(o)
+        o['angle_repair']={'original':copy.deepcopy(o['assets']['angle']), 'master_sha256':master_sha256,
+                           'status':'IN_PROGRESS','at':time.time()}
+        o['revision']+=1
+        o['assets'].pop('angle')
+        o['state']='ANGLE_REPAIR_PENDING';engine.save(o)
+        try:
+            produce(o,'angle',p,[master],angle_prompt(style))
+            if engine.digest(master.read_bytes())!=master_sha256:raise ValueError('Master image changed')
+            o['angle_repair']['status']='READY_FOR_REVIEW';o['state']='PREVIEW_READY';engine.save(o)
+        except Exception:
+            o['angle_repair']['status']='FAILED_OR_UNKNOWN';o['state']='ANGLE_REPAIR_FAILED';engine.save(o);raise
 
 def manuscript_scene_prompt(o, index, scene):
     """Illustrate the current approved manuscript locally; no text-model call.
