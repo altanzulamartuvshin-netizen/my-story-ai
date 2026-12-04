@@ -99,3 +99,12 @@ test('Ready book requires payment; retention dates remain non-destructive propos
  assert(all(note,x=>x.textContent.includes('автоматаар устгахгүй')).length>0);
  assert(all(note,x=>x.textContent.includes('хянах хугацаа болсон')).length>0);
 });
+
+test('Extended cloud mode needs separate readiness and a fictional description',()=>{
+ const r=setup();const c={...child,photos:[],questionnaire:{profile_mode:'description',fictional:true,answers:{pages:13,hair_color:'brown'}}};
+ const modes=(tc,th)=>normalize(r.call('productionModes(tc,th)',{tc,th}));
+ assert.deepEqual(modes(c,ready({live_ready:true})),['DEMO_FIXTURE']);
+ assert.deepEqual(modes(c,ready({live_ready:true,extended_cloud_ready:true,description_only:true})),['DEMO_FIXTURE','FREE_CF_BOOK']);
+ assert.deepEqual(modes({...c,questionnaire:{...c.questionnaire,answers:{pages:13}}},ready({live_ready:true,extended_cloud_ready:true})),['DEMO_FIXTURE']);
+ assert.deepEqual(modes({...c,questionnaire:{...c.questionnaire,profile_mode:'photo'}},ready({live_ready:true,extended_cloud_ready:true,description_only:true})),[]);
+});

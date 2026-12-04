@@ -25,6 +25,12 @@ CLOUD_REAL_PHOTOS=os.getenv('STORY_CLOUD_PRIVACY_REVIEWED')=='1'
 # Photo-enabled regression tests may explicitly patch this constant in an isolated synthetic harness.
 DESCRIPTION_ONLY=True
 CLOUD_MODES=('FREE_CLOUD','FREE_CLOUD_TEMPLATE','FREE_CF_BOOK')
+# Separate private-pilot operator opt-in. Set only after checking the current
+# free allocation and service terms; a true flag is not provider quota evidence.
+EXTENDED_CLOUD_PILOT=os.getenv('STORY_EXTENDED_CLOUD_PILOT_CONFIRMED')=='1'
+def extended_cloud_ready():
+    return bool(DESCRIPTION_ONLY and EXTENDED_CLOUD_PILOT and cloud_ready('FREE_CF_BOOK')
+                and IMAGE_LIMIT>=18 and MAX_ORDER_IMAGES>=18)
 def cloud_ready(mode='FREE_CLOUD'):
     return bool(LIVE and FREE_CONFIRMED and re.fullmatch(r'[a-fA-F0-9]{32}',CF_ACCOUNT) and CF_TOKEN and (mode in ('FREE_CLOUD_TEMPLATE','FREE_CF_BOOK') or GEMINI_KEY) and 0<IMAGE_LIMIT<=40 and 0<TEXT_LIMIT<=5 and (mode!='FREE_CF_BOOK' or IMAGE_LIMIT>=15))
 def local_ready(mode):

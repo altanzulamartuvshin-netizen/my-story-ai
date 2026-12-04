@@ -135,9 +135,15 @@ def photo_delete(u,i,k):
         if c.execute('DELETE FROM child_photos WHERE child_id=? AND id=?',(i,k)).rowcount!=1:raise PermissionError('Access denied')
     return {'state':'DELETED'}
 
-def draft_view(ch,row):
+def extended_profile_gate(profile):
+    if (not config.extended_cloud_ready() or not profile or profile.get('fictional') is not True
+            or profile.get('profile_mode')!='description' or not profile['answers'].get('hair_color')
+            or cast_policy.from_profile(profile)):
+        raise ValueError('13 хуудаст Cloud AI туршилт хаалттай эсвэл зохиомол төрх баталгаажаагүй.')
+
+def draft_view(ch,row,*,interior_pages=9):
     if row['state']!='READY':raise ValueError('Draft '+row['state']+'; no automatic retry. Operator reconciliation required.')
-    topic=knowledge.topic_for(ch['age'],row['topic_id']);plans=json.loads(row['plans'])
+    topic=knowledge.topic_for(ch['age'],row['topic_id']);plans=live_drafts.validate({'ideas':json.loads(row['plans'])},interior_pages=interior_pages)
     return {'draft_id':row['id'],'mode':'FREE_CF_BOOK','state':'READY','review_status':'NOT_REVIEWED','ideas':[{'id':i,'title':p['title'].replace(live_drafts.HERO,ch['nickname']),'summary':p['summary'].replace(live_drafts.HERO,ch['nickname']),'objective':topic['objective'],'source_ids':topic['source_ids']} for i,p in enumerate(plans)]}
 
 def make_draft(u,ch,b):
@@ -147,8 +153,8 @@ def make_draft(u,ch,b):
     cast_policy.gate(cast_policy.from_profile(profile),'FREE_CF_BOOK')
     if profile and not profile['fictional']:
         raise ValueError('Real child data stays local; external draft generation disabled')
-    if profile and profile['answers'].get('pages')==13:
-        raise ValueError('Энэ үлгэрийн эхийг локал загвараар үүсгэнэ.')
+    interior_pages=(profile['answers'].get('pages',10) if profile else 10)-1
+    if interior_pages==12:extended_profile_gate(profile)
     topic=knowledge.topic_for(ch['age'],b.get('topic_id'));interest=b.get('interest','art')
     if interest not in live_drafts.INTERESTS:raise ValueError('Invalid interest')
     if b.get('external_consent') is not True or b.get('confirm_api_calls') is not True or not config.ready('FREE_CF_BOOK'):raise ValueError('Live provider disabled or explicit adult consent missing')
@@ -158,25 +164,26 @@ def make_draft(u,ch,b):
         child(u,ch['id']);profile=personalization.get(c,ch['id'])
         if profile and not profile['fictional']:
             raise ValueError('Real child data stays local; external draft generation disabled')
-        if profile and profile['answers'].get('pages')==13:
-            raise ValueError('Энэ үлгэрийн эхийг локал загвараар үүсгэнэ.')
+        current_pages=(profile['answers'].get('pages',10) if profile else 10)-1
+        if current_pages!=interior_pages:raise ValueError('Profile page count changed')
+        if interior_pages==12:extended_profile_gate(profile)
         if not 3<=ch['age']<=10:raise ValueError('Current book production supports ages 3-10')
         refs=personalization.photos(c,ch['id'],True) if profile else []
         personalization.gate(profile,'FREE_CF_BOOK',refs)
         old=c.execute('SELECT * FROM live_drafts WHERE child_id=? AND topic_id=? AND interest=? AND kb_version=?',(ch['id'],topic['topic_id'],interest,knowledge.KB['version'])).fetchone()
-        if old:return draft_view(ch,old)
+        if old:return draft_view(ch,old,interior_pages=interior_pages)
         engine.check_cloud_stop()
         # Fail before spending on text if image capacity is clearly insufficient.
-        engine.capacity({'id':'draft-'+ch['id'],'mode':'FREE_CF_BOOK'},16 if profile and profile['profile_mode']=='photo' else 15,1)
+        engine.capacity({'id':'draft-'+ch['id'],'mode':'FREE_CF_BOOK'},interior_pages+6+int(bool(profile and profile['profile_mode']=='photo')),1)
         d=uid();c.execute('INSERT INTO live_drafts(id,child_id,topic_id,interest,kb_version,state,created) VALUES (?,?,?,?,?,?,?)',(d,ch['id'],topic['topic_id'],interest,knowledge.KB['version'],'RUNNING',now()))
     try:
         def save_receipt(receipt):
             with db() as c:c.execute('UPDATE live_drafts SET receipt=? WHERE id=?',(json.dumps(receipt),d))
-        plans,receipt=live_drafts.generate(d,ch['age'],topic['topic_id'],interest,receipt_hook=save_receipt)
+        plans,receipt=live_drafts.generate(d,ch['age'],topic['topic_id'],interest,receipt_hook=save_receipt,interior_pages=interior_pages)
         with WRITE,db() as c:
             c.execute("UPDATE live_drafts SET state='READY',plans=?,receipt=? WHERE id=?",(json.dumps(plans,ensure_ascii=False),json.dumps(receipt),d))
             row=c.execute('SELECT * FROM live_drafts WHERE id=?',(d,)).fetchone()
-        return draft_view(ch,row)
+        return draft_view(ch,row,interior_pages=interior_pages)
     except Exception:
         with WRITE,db() as c:c.execute("UPDATE live_drafts SET state='BLOCKED' WHERE id=? AND state='RUNNING'",(d,))
         raise RuntimeError('Live draft blocked; explicit operator reconciliation required. No fallback.') from None
@@ -191,12 +198,14 @@ def order_add(u,b):
     if type(idea)!=int or not 0<=idea<3:raise ValueError('Invalid idea')
     count = profile['answers'].get('pages', 10) if profile else 10
     if count == 13 and mode in config.CLOUD_MODES:
-        raise ValueError('12 хуудаст үлгэрт локал загварын горим сонгоно уу.')
+        if mode!='FREE_CF_BOOK':raise ValueError('13 хуудаст зөвхөн баталгаажсан AI зохиолын Cloud горим боломжтой.')
+        extended_profile_gate(profile)
     plan=None;draft=None
     if mode=='FREE_CF_BOOK':
         with db() as c:draft=c.execute("SELECT * FROM live_drafts WHERE id=? AND child_id=? AND topic_id=? AND kb_version=? AND state='READY'",(b.get('draft_id'),ch['id'],topic['topic_id'],knowledge.KB['version'])).fetchone()
         if not draft:raise ValueError('Current owned AI draft required')
-        plan=live_drafts.localize(json.loads(draft['plans'])[idea],ch['nickname'])
+        plans=live_drafts.validate({'ideas':json.loads(draft['plans'])},interior_pages=count-1)
+        plan=live_drafts.localize(plans[idea],ch['nickname'])
     else:
         interest=b.get('interest',profile['answers']['interest'] if profile else None)
         if interest is not None and interest not in personalization.INTERESTS:raise ValueError('Invalid interest')
@@ -211,6 +220,8 @@ def order_add(u,b):
             old=c.execute('SELECT id FROM orders WHERE user_id=? AND idempotency=?',(u['id'],idem)).fetchone()
             if old:return order_view(u,old['id'])
             child(u,ch['id']);profile=personalization.get(c,ch['id']);refs=personalization.photos(c,ch['id'],True) if profile else []
+        if (profile['answers'].get('pages',10) if profile else 10)!=count:raise ValueError('Profile page count changed')
+        if count==13 and mode in config.CLOUD_MODES:extended_profile_gate(profile)
         personalization.gate(profile,mode,refs)
         companion=cast_policy.from_profile(profile)
         if companion:plan=cast_policy.apply(plan,companion)
@@ -514,7 +525,7 @@ class Handler(BaseHTTPRequestHandler):
             f,ct=STATIC[p];return self.respond(200,(ROOT/'static'/f).read_bytes(),ct)
         if method=='GET' and p in MEDIA:
             rel=MEDIA[p];return self.respond(200,(ROOT/rel).read_bytes(),'image/png')
-        if method=='GET' and p=='/api/health':return self.j(200,{'status':'ok','release':'EXEC05_PERSONALIZATION_PILOT','site_release':'EXEC07','live_ready':config.ready('FREE_CF_BOOK'),'live_mode':'FREE_CF_BOOK','kb_version':knowledge.KB['version'],'sources':len(knowledge.SOURCES),'topics':len(knowledge.TOPICS),'external_paid_calls':False,'description_only':config.DESCRIPTION_ONLY,'real_photo_storage_ready':not config.DESCRIPTION_ONLY and config.PRIVATE_PHOTO_STORAGE_CONFIRMED,'real_local_ready':config.real_local_ready(),'local_qwen_ready':config.local_ready('LOCAL_QWEN'),'local_flux_ready':config.local_ready('LOCAL_FLUX'),'print_commercial_ready':False,'payment_sandbox':config.PAYMENT_SANDBOX,'bank_configured':bool(config.BANK_INSTRUCTIONS),'demo_admin':({'username':'studio_admin','password':os.getenv('STORY_PREVIEW_ADMIN_PASSWORD',''),'scope':'LOCAL_PREVIEW_ONLY_NOT_PRODUCTION'} if os.getenv('STORY_PREVIEW')=='1' and os.getenv('STORY_PREVIEW_ADMIN_PASSWORD') else None)})
+        if method=='GET' and p=='/api/health':return self.j(200,{'status':'ok','release':'EXEC05_PERSONALIZATION_PILOT','site_release':'EXEC07','live_ready':config.ready('FREE_CF_BOOK'),'live_mode':'FREE_CF_BOOK','extended_cloud_ready':config.extended_cloud_ready(),'kb_version':knowledge.KB['version'],'sources':len(knowledge.SOURCES),'topics':len(knowledge.TOPICS),'external_paid_calls':False,'description_only':config.DESCRIPTION_ONLY,'real_photo_storage_ready':not config.DESCRIPTION_ONLY and config.PRIVATE_PHOTO_STORAGE_CONFIRMED,'real_local_ready':config.real_local_ready(),'local_qwen_ready':config.local_ready('LOCAL_QWEN'),'local_flux_ready':config.local_ready('LOCAL_FLUX'),'print_commercial_ready':False,'payment_sandbox':config.PAYMENT_SANDBOX,'bank_configured':bool(config.BANK_INSTRUCTIONS),'demo_admin':({'username':'studio_admin','password':os.getenv('STORY_PREVIEW_ADMIN_PASSWORD',''),'scope':'LOCAL_PREVIEW_ONLY_NOT_PRODUCTION'} if os.getenv('STORY_PREVIEW')=='1' and os.getenv('STORY_PREVIEW_ADMIN_PASSWORD') else None)})
         if method=='POST' and p=='/api/signup':
             b=self.body();SIGNUP_LIMIT.check('signup');create_user(b.get('username'),b.get('password'));SIGNUP_LIMIT.fail('signup');return self.j(201,{'status':'created'})
         if method=='POST' and p=='/api/login':

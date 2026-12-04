@@ -268,6 +268,11 @@ def build_book(i,t,*,preview=False):
                     if single:prompt=single_master_prompt(o,scene)
                     elif strict:prompt=strict_character.build(o,'page',clause,scene+variation,refs)
                     else:prompt=f'{clause} Same fictional child, same clothes, hair, age and toy, no text. {o.get("topic_snapshot",{}).get("visual_rule","")} Scene {x}: {scene}.'+variation
+                    if count==12 and o['mode']=='FREE_CF_BOOK':
+                        prompt+=' The two reference images depict ONE identical child, not two people. Use the approved master as authoritative identity; second angle is supporting context only. Create a single scene, no collage or text.'
+                        if x:
+                            page=o['plan']['pages'][x-1]
+                            prompt+=' Current scene data: '+json.dumps({k:page[k] for k in ('emotion','location','props')},ensure_ascii=True)+'. Preserve continuity of outfit, location and recurring objects; depict only current action.'
                     produce(o,key,p,refs,prompt)
                 else:validated_asset(o,key)
                 o['progress']=3+x;engine.save(o)

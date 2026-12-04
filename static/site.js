@@ -167,7 +167,7 @@ function productionModes(c,h){
   if(companion)return !photo&&!real&&c.questionnaire?.answers?.pages===13&&companion.kind==='general'?['DEMO_FIXTURE']:[];
   if(h?.description_only&&(photo||real))return [];
   if(real)return photo&&h?.real_local_ready===true?['LOCAL_QWEN']:[];
-  return [...(!photo?['DEMO_FIXTURE']:[]),...(h?.live_ready===true&&c.questionnaire?.answers?.pages!==13?['FREE_CF_BOOK']:[]),...(h?.local_qwen_ready===true?['LOCAL_QWEN']:[]),...(h?.local_flux_ready===true?['LOCAL_FLUX']:[])];
+  return [...(!photo?['DEMO_FIXTURE']:[]),...(h?.live_ready===true&&(c.questionnaire?.answers?.pages!==13||(!photo&&h?.extended_cloud_ready===true&&!!c.questionnaire?.answers?.hair_color))?['FREE_CF_BOOK']:[]),...(h?.local_qwen_ready===true?['LOCAL_QWEN']:[]),...(h?.local_flux_ready===true?['LOCAL_FLUX']:[])];
 }
 function productionModeLabel(mode){return ({DEMO_FIXTURE:'Техникийн fixture · AI биш',FREE_CF_BOOK:'Cloudflare · зохиомол дүр · AI зохиол ба зураг',LOCAL_QWEN:'Offline Qwen · зураг AI, зохиол template',LOCAL_FLUX:'Offline FLUX · зураг AI, зохиол template'})[mode];}
 async function ideaPanel(c){

@@ -102,6 +102,13 @@ def generation_guard(o, *, allow_empty=False):
     """Current pilot accepts only original server-generated fixture references.
     Legacy orders are never rewritten. Unknown or external reference bytes fail closed.
     """
+    if len((o.get('plan') or {}).get('pages',[]))==12 and o.get('mode') in config.CLOUD_MODES:
+        p=o.get('personalization') or {}
+        if (o['mode']!='FREE_CF_BOOK' or not config.extended_cloud_ready()
+                or o.get('reference_kind')!='description' or p.get('mode')!='description'
+                or p.get('fictional') is not True or p.get('source_asset_ids')
+                or o.get('companion') or not o.get('external_consent')):
+            raise ValueError('Extended cloud pilot unavailable or profile not authorized')
     if not config.DESCRIPTION_ONLY:return
     p=o.get('personalization') or {}
     if (o.get('synthetic_only') is not True or o.get('reference_kind') not in (None,'description')
@@ -142,6 +149,8 @@ def upload(id,token,body):
         atomic(root(o)/f'photo-{idx}.png',raw);o.setdefault('source_hashes',[]).append(digest(raw));o['photo_count']=idx;o['state']='PHOTO_UPLOADED';save(o);return public(o)
 
 def reserve(o,kind):
+    if len((o.get('plan') or {}).get('pages',[]))==12 and o.get('mode') in config.CLOUD_MODES:
+        generation_guard(o)
     if not config.ready(o['mode']) or o['mode']=='DEMO_FIXTURE':raise ValueError('Selected AI configuration not active')
     if o['mode'] in config.CLOUD_MODES:check_cloud_stop()
     # Persist call reservation before transmission. Counts attempts, including errors/timeouts.
