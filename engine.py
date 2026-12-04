@@ -38,7 +38,7 @@ def safe_str(s,n):
     if not isinstance(s,str) or not (1<=len(s.strip())<=n) or any(ord(ch)<32 for ch in s) or re.search(r'https?://|www\.|\b\d{8,}\b|\S+@\S+\.\S+',s,re.I):raise ValueError('Invalid text; no contact details, links, or long numbers.')
     return s.strip()
 def public(o):
-    return {k:o[k] for k in ('id','mode','state','profile','revision','photo_count','title','error','approval','progress','cost_attempts','models','synthetic_only','quality','release_class','review_digest') if k in o} | {'assets':sorted(o.get('assets',{})),'live_ready':config.live_ready()}
+    return {k:o[k] for k in ('id','mode','state','profile','reference_kind','revision','photo_count','title','error','approval','progress','cost_attempts','models','synthetic_only','quality','release_class','review_digest','source_deletion') if k in o} | {'assets':sorted(o.get('assets',{})),'live_ready':config.live_ready()}
 
 def new(body):
     mode=body.get('mode','DEMO_FIXTURE')
@@ -269,9 +269,32 @@ def book_preview_ready(order):
     preview = order['assets'].get('preview')
     return bool(preview and order.get('preview_approval_sha256') == preview['sha256'])
 
+def _finish_source_deletion(o):
+    # Only source files created by this application's normalized upload path.
+    # This is a logical local-path deletion, not proof of physical erasure or
+    # deletion from snapshots, backups, clients, logs or external providers.
+    if o.get('state') != 'SOURCE_DELETION_PENDING':
+        raise ValueError('Source deletion is not pending')
+    base = root(o)
+    paths = [base / f'photo-{i}{suffix}' for i in range(1, 4) for suffix in ('.png', '.tmp')]
+    for path in paths:
+        try:
+            path.unlink()
+        except FileNotFoundError:
+            pass
+    if any(p.exists() or p.is_symlink() for p in paths):
+        raise RuntimeError('Local source removal not verified')
+    o['source_deletion'] = {'status':'LOCAL_PATHS_REMOVED', 'at':time.time(),
+        'scope':'known_local_source_paths_only', 'backups_and_external_not_verified':True}
+    o['state'] = 'APPROVED'
+    save(o)
+    return o
+
 def approve(id,token,body):
     with LOCK:
         o=load(id,token)
+        if o['state']=='SOURCE_DELETION_PENDING':
+            return public(_finish_source_deletion(o))
         generation_guard(o)
         if o['state']!='PREVIEW_READY' or type(body.get('revision')) is not int or body['revision']!=o['revision'] or body.get('approve') is not True:raise ValueError('Current preview approval required')
         preview_keys = ('cover','page01') if len(o['plan']['pages']) == 9 else ()
@@ -283,7 +306,15 @@ def approve(id,token,body):
             import strict_character
             if body.get('sheet_review') is not True:raise ValueError('Guardian must review all master sheet views')
             o['character_lock']=strict_character.lock(o,asset)
-        o['approval']={'revision':o['revision'],'master_sha256':o['assets']['master']['sha256'],'angle_sha256':o['assets']['angle']['sha256'], 'preview_review':body.get('preview_review'),'source_sha256':o['source_hashes'],'cover_sha256':o['assets'].get('cover',{}).get('sha256'),'sample_sha256':o['assets'].get('page01',{}).get('sha256'),'plan_sha256':story_digest(o),'at':time.time()};o['state']='APPROVED';save(o);return public(o)
+        o['approval']={'revision':o['revision'],'master_sha256':o['assets']['master']['sha256'],'angle_sha256':o['assets']['angle']['sha256'], 'preview_review':body.get('preview_review'),'source_sha256':o['source_hashes'],'cover_sha256':o['assets'].get('cover',{}).get('sha256'),'sample_sha256':o['assets'].get('page01',{}).get('sha256'),'plan_sha256':story_digest(o),'at':time.time()};o['state']='APPROVED'
+        if o.get('reference_kind')=='photo' and not o.get('synthetic_only'):
+            if body.get('delete_source_confirmed') is not True:
+                raise ValueError('Confirm source photo deletion after approval')
+            o['source_deletion']={'status':'PENDING', 'scope':'known_local_source_paths_only'}
+            o['state']='SOURCE_DELETION_PENDING'
+            save(o)  # Persist decision before irreversible filesystem action.
+            return public(_finish_source_deletion(o))
+        save(o);return public(o)
 
 def build(id,token,body):
     with LOCK:
@@ -358,6 +389,7 @@ def finish(id,token,body):
 def get_asset(id,token,key):
     o=load(id,token)
     if re.fullmatch(r'photo[1-3]',key):
+        if o.get('state')=='SOURCE_DELETION_PENDING' or (o.get('source_deletion') or {}).get('status')=='LOCAL_PATHS_REMOVED':raise PermissionError('Source image removed or pending removal')
         idx=int(key[-1]);p=root(o)/f'photo-{idx}.png'
         if idx>o['photo_count'] or digest(p.read_bytes())!=o['source_hashes'][idx-1]:raise PermissionError('Reference not available')
         return p.read_bytes()
@@ -375,5 +407,6 @@ def erase(id,token):
         shutil.rmtree(root(o));
         with db() as c:c.execute('DELETE FROM orders WHERE id=?',(id,))
         return {'state':'DELETED'}
+
 
 
