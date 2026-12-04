@@ -1,0 +1,26 @@
+{
+  "base_head": "f7dcade7726f59b2c966e1986f81a9394f3c378c",
+  "timestamp_utc": "2026-12-04T11:37:52.297Z",
+  "cross_origin": {
+    "source": "existing private 8870 forwarded origin",
+    "target": "existing private 8770 forwarded origin",
+    "browser_fetch": "CORS blocked; page received network error",
+    "html_form": "iframe refused to connect; server-side status not captured",
+    "test_username_records_after": 0,
+    "limits": "Form status and proxy handling not directly observed; no assertion that server rejected form.",
+    "temporary_server_stopped": true
+  },
+  "cloudflare": {
+    "account_secret_present_in_github": true,
+    "token_secret_present_in_github": true,
+    "secret_repository_access": [
+      "altanzulamartuvshin-netizen/gol-ai-engine"
+    ],
+    "codespace_repository": "altanzulamartuvshin-netizen/gol-ai-workspace",
+    "credential_values_exposed": false,
+    "live_quota": "NOT_VERIFIED",
+    "new_inference": 0
+  },
+  "book": "HOLD",
+  "runtime": "fixture 8770 remains running"
+}
