@@ -65,3 +65,15 @@ test('Library print download matches extended-book server approval gate',()=>{
  assert.equal(allowed({...o,plan:{pages:Array(9).fill({})},print_preflight:{preflight_pass:false}}),false);
  assert.equal(allowed({...o,plan:null}),false);
 });
+
+test('Technical print proof is distinct from certified print approval',()=>{
+ const r=setup();
+ const o={state:'READY',payment_state:'SANDBOX_PAID',plan:{pages:Array(12).fill({})},print_preflight:{preflight_pass:true,dpi_ok:true,printer_validated:false}};
+ const allowed=x=>r.call('customerTechnicalPrintAvailable(order)',{order:x});
+ assert.equal(allowed(o),true);
+ assert.equal(r.call('customerPrintAvailable(order)',{order:o}),false);
+ for(const state of ['UNPAID','OPEN','REFUNDED'])assert.equal(allowed({...o,payment_state:state}),false);
+ assert.equal(allowed({...o,state:'BOOK_REVIEW'}),false);
+ assert.equal(allowed({...o,print_preflight:{preflight_pass:true,dpi_ok:false}}),false);
+ assert.equal(allowed({...o,print_preflight:null}),false);
+});

@@ -339,6 +339,7 @@ function schedule(){clearTimeout(timer);timer=setTimeout(()=>{const a=document.a
 async function orderCard(o){
   const d=el('article','','card order');d.dataset.order=o.id;
   d.append(el('h3',o.title||'Ном'),el('span',o.state,'pill'),el('p',(o.mode==='DEMO_FIXTURE'?'AI БИШ · fixture':o.mode)+' · '+o.price_mnt+'₮ · '+(PAY[o.payment_state]||o.payment_state),'muted'));
+  if(me.role==='customer'&&o.state==='READY'&&o.payment_state!=='REFUNDED')d.append(assetLink(o,'flipbook','Номоо унших',true));
   if(o.plan?.pages?.length===12){
     const studio=el('a','12 хуудаст номоо урланд нээх','secondary');
     studio.href='/studio#order-'+o.id;
@@ -388,6 +389,9 @@ function customerPrintAvailable(o){
   const proof=o.print_preflight;
   return o.state==='READY'&&o.payment_state!=='REFUNDED'&&!!proof?.preflight_pass&&
     (o.plan?.pages?.length===9||(o.plan?.pages?.length===12&&proof.printer_validated===true));
+}
+function customerTechnicalPrintAvailable(o){
+  return o.state==='READY'&&['PAID','SANDBOX_PAID','PILOT_AUTHORIZED','REFUND_REQUESTED'].includes(o.payment_state)&&o.print_preflight?.preflight_pass===true&&o.print_preflight?.dpi_ok===true;
 }
 function printNote(pf){
   const p=el('p','','muted');
@@ -460,9 +464,12 @@ async function libraryView(){
   for(const o of ready){
     const c=el('article','','card');c.append(el('h3',o.title),el('p',PAY[o.payment_state]||o.payment_state,'muted'));
     const acts=el('div','','actions');
-    acts.append(assetLink(o,'book','PDF татах'),assetLink(o,'flipbook','Цахим ном унших',true),assetLink(o,'guide','Эцэг эхийн гарын авлага'));
-    if(customerPrintAvailable(o))acts.append(assetLink(o,'print',o.print_preflight.printer_validated?'Хэвлэлийн PDF':'Хэвлэлийн техникийн PDF (баталгаажаагүй)'));
-    else c.append(printNote(o.print_preflight||{preflight_pass:false,blockers:['хэвлэлийн файл шалгагдаагүй эсвэл 300 DPI-д хүрээгүй']}));
+    acts.append(assetLink(o,'flipbook','Номоо унших',true),assetLink(o,'book','PDF татах'));
+    if(customerTechnicalPrintAvailable(o))acts.append(assetLink(o,'printproof','Хэвлэх PDF татах'));
+    else {const blocked=el('button','Хэвлэх PDF татах','ghost');blocked.disabled=true;acts.append(blocked);}
+    acts.append(assetLink(o,'guide','Эцэг эхийн гарын авлага'));
+    c.append(printNote(o.print_preflight||{preflight_pass:false,blockers:['хэвлэлийн файл шалгагдаагүй эсвэл 300 DPI-д хүрээгүй']}));
+    c.append(el('p','Хэвлэхээс өмнө хэвлэлийн газартай хэмжээ, өнгө, ICC болон bleed-ийг тохирно. Автомат хадгалах хугацаа хараахан тогтоогүй.','muted'));
     c.append(acts,linkBtn('Захиалга','#/orders/'+o.id,'ghost'));list.append(c);
   }
   s.append(list);return s;

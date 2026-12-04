@@ -6,6 +6,7 @@ from urllib.parse import urlsplit,parse_qs
 from pathlib import Path
 import character_qa, config, engine, knowledge, live_drafts, personalization, payments, provider_usage, ratelimit, research_quarantine, studio_pipeline as pipe
 import codespace_security
+import reader_access
 ROOT=Path(__file__).resolve().parent
 PORT=8770
 WRITE=threading.RLock()
@@ -579,9 +580,13 @@ class Handler(BaseHTTPRequestHandler):
                 b=self.body();return self.j(202,queue(u,i,b.get('action',''),b))
             if method=='POST' and a=='action':return self.j(200,action(u,i,self.body()))
             if method=='GET' and a=='asset':
-                if not re.fullmatch(r'style[ABC]|master|angle|sheet|cover|page(?:0[1-9]|1[0-2])|book|print|flipbook|guide|preview',key):raise PermissionError('Invalid asset')
+                if not re.fullmatch(r'style[ABC]|master|angle|sheet|cover|page(?:0[1-9]|1[0-2])|book|print|printproof|flipbook|guide|preview',key):raise PermissionError('Invalid asset')
+                technical_print = key=='printproof'
+                if technical_print:
+                    if not reader_access.print_proof_available(o,r):raise PermissionError('Technical print proof unavailable')
+                    key='print'
                 if key in ('book','print','flipbook','guide') and o['state']!='READY' and u['role']!='admin':raise PermissionError('Book review pending')
-                if key=='print' and len(o['plan']['pages'])==12 and u['role']!='admin':
+                if key=='print' and not technical_print and len(o['plan']['pages'])==12 and u['role']!='admin':
                     proof = o['assets'].get('print',{}).get('preflight',{})
                     if not (proof.get('preflight_pass') and proof.get('printer_validated')):
                         raise PermissionError('Хэвлэлийн баталгаажуулалт хүлээгдэж байна.')
@@ -594,6 +599,10 @@ class Handler(BaseHTTPRequestHandler):
                 inline=parse_qs(urlsplit(self.path).query).get('inline',[''])[0]=='1' and key in ('book','print','flipbook','guide','preview')
                 # Offline reader includes script. Default is download. Inline reader is our own generated HTML, not customer HTML.
                 name={'flipbook':'story.html','book':'story.pdf','print':'story-print.pdf','preview':'story-preview.pdf','guide':'parent-guide.pdf'}.get(key)
+                if key=='flipbook' and inline and o['state']=='READY' and r['payment_state']!='REFUNDED':
+                    raw=reader_access.online_controls(raw,i,o,r)
+                if technical_print:
+                    name='story-print-technical-proof.pdf';inline=False
                 return self.respond(200,raw,ct,attachment=None if inline else name,csp=FLIP_CSP if key=='flipbook' and inline else None)
         return self.j(404,{'error':'Not found'})
     def handle_request(self):

@@ -1,0 +1,57 @@
+{
+  "base": "1a66725d381c67b63d641a932c055094be8ec7ba",
+  "scope": "Reconstructed local runtime; real HTTP synthetic fixture; no live AI, real bank or Codespace.",
+  "tested_blobs": {
+    "reader_access.py": "fdbc2135aa6c8b9839a2e1e7e8fb4a58aead4e8b",
+    "studio.py": "1bb2c5a3f3b7dd53329afcc4f41a09c614594582",
+    "static/site.js": "40cc24c3340e8c5057e63c30400d653155df75d3",
+    "static/studio.js": "7081e01701d07bd81af1b58b020f1ae2de0bc0da",
+    "tests/test_reader_access.py": "b022a8a713b3c0c004588745f91f8edc2adfe388",
+    "tests/test_customer_live_contract.mjs": "798d46fc1584ff2c2f78e2dd0c558a09cacc6890"
+  },
+  "http": {
+    "passed": 20,
+    "failed": 0,
+    "elapsed_s": 18.67,
+    "checks": [
+      "01_OFFLINE_HEALTH",
+      "02_AUTHENTICATION",
+      "03_CONSENT_REQUIRED",
+      "04_INVALID_INPUT",
+      "05_PHOTO_AND_REAL_PROFILE_BLOCKED",
+      "06_INTAKE_PERSISTED",
+      "07_IDEMPOTENT_13_PAGE_ORDER",
+      "08_THREE_STYLES_PRE_BUILD_DENIED",
+      "09_MASTER_AND_STORY_GATE",
+      "10_STORY_REVISION_AND_STALE_APPROVAL",
+      "11_PREVIEW_HASH_APPROVAL",
+      "12_PAYMENT_FAIL_CLOSED",
+      "13_SANDBOX_BUILD_PREVIEW_PRESERVED",
+      "14_ADMIN_REVIEW_GATE",
+      "15_DOWNLOADS_PRINT_REVIEW_GATE",
+      "16_ACCOUNT_ISOLATION",
+      "17_ONLINE_READER_HTTP",
+      "19_OFFLINE_READER_UNCHANGED",
+      "20_TECHNICAL_PRINT_PROOF_OWNER_ONLY",
+      "18_RESTART_PERSISTENCE"
+    ]
+  },
+  "python": {
+    "passed": 5,
+    "failed": 0
+  },
+  "javascript": {
+    "passed": 12,
+    "failed": 0,
+    "scope": "Node VM contract, not browser"
+  },
+  "artifact_sha256": {
+    "offline_html": "2d54007110ebed13e1d87aa7e8d06df68b17cf48c51007b7355df3633501bd25",
+    "print_proof": "d3345f55fc8ad8bde0c944403d6ff554d30aa320b98171fce1ea0bff0b0580cd"
+  },
+  "browser": "Prior localhost navigation blocked by administrator; no new browser acceptance.",
+  "production": "NO_GO",
+  "provider_attempts": 0,
+  "retention": "Not activated; no deletion",
+  "print_certification": false
+}
