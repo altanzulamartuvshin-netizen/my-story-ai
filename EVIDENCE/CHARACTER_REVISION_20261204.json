@@ -1,0 +1,32 @@
+{
+  "base": "630517988bbc3bbeca851003b32436f2926860b4",
+  "scope": "Offline isolated reconstructed runtime; fictional description-only fixture; changed blobs tested locally. No live provider, real children, bank transaction or production deployment.",
+  "tested_blobs": {
+    "character_revision.py": "16f53c77ffb4bb4841d8d68b03940a7cf76c2b5e",
+    "studio.py": "3af1d2bb730c41e8e8cfba26fe9d0ac82b665fe8",
+    "studio_pipeline.py": "c60b7946a1aa51b01ae025d9ec0866202a2d2a36",
+    "static/studio.js": "67e8e62a0a010f79a67915d8a6a921da78d7b878",
+    "tests/test_character_revision.py": "306236a075aa468d7b261c4008bc360bac3921b7"
+  },
+  "unit": {
+    "passed": 4,
+    "failed": 0,
+    "elapsed_s": 10.198
+  },
+  "http": {
+    "passed": 24,
+    "failed": 0,
+    "elapsed_s": 19.28,
+    "new_checks": [
+      "21_REVISION_OWNER_AND_INPUT_GATE",
+      "22_ARCHIVE_AND_PENDING_GATE",
+      "23_REVISED_REFERENCE_LIMIT_STALE_APPROVAL",
+      "24_REVISION_ARCHIVE_RESTART"
+    ]
+  },
+  "javascript": "node --check static/studio.js PASS; actual DOM/browser flow not tested",
+  "provider_attempts": 0,
+  "limits": "One request before character approval, 13-page synthetic description only, consumed on staging; no pricing change. Original restoration does not consume AI calls. Actual AI resemblance and attribute change unverified.",
+  "retention": "Existing assets preserved; no automatic deletion",
+  "production": "NO_GO"
+}

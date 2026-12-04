@@ -9,6 +9,36 @@ function button(text,fn,secondary=false){let b=node('button',text,secondary?'sec
 function section(id,txt){let el=node('div',undefined,'tile');el.dataset.id=id;el.append(node('h3',txt));return el;}
 function image(order,key,label){let d=node('div',undefined,'tile');let img=node('img');img.src=`/api/orders/${order.id}/asset/${key}`;img.alt=label;img.loading='lazy';d.append(img,node('strong',label));return d;}
 function link(order,key,label,inline=false){let a=node('a',label,'download secondary');a.href=`/api/orders/${order.id}/asset/${key}`+(inline?'?inline=1':'');if(inline){a.target='_blank';a.rel='noopener';}else a.download=key==='book'?'story.pdf':key==='guide'?'parent-guide.pdf':key==='preview'?'story-preview.pdf':key==='print'?'story-print.pdf':key==='printproof'?'story-print-technical-proof.pdf':'story.html';return a;}
+function characterRevisionPanel(o, action) {
+    const info=o.character_revision||{}, panel=node('section',undefined,'tile');
+    if(!info.available&&!info.used)return panel;
+    panel.append(node('h4','Дүрийн хувилбар ба засвар'));
+    if(info.available){
+        panel.append(node('p','Туршилтад нэг удаа төрх засна (нийт хоёр хувилбар). Зөвхөн сонгосон төрх өөрчлөгдөнө. Хуучин зураг хадгалагдана. Fixture нь бодит AI төрх биш.','small'));
+        const fields={hair_color:'Үсний өнгө',hair_style:'Үсний засалт',eye_color:'Нүдний өнгө',skin_tone:'Арьсны өнгө',face_shape:'Царай',outfit_style:'Хувцас'};
+        const selects={};
+        for(const [key,label] of Object.entries(fields)){
+            const l=node('label',label),select=node('select'),blank=node('option','Өөрчлөхгүй');blank.value='';select.append(blank);
+            for(const opt of $(key).options)if(opt.value){const choice=node('option',opt.textContent);choice.value=opt.value;select.append(choice);}
+            l.append(select);panel.append(l);selects[key]=select;
+        }
+        panel.append(button('Засвар хүсэх',async()=>{
+            const changes=Object.fromEntries(Object.entries(selects).filter(([,x])=>x.value).map(([k,x])=>[k,x.value]));
+            if(!Object.keys(changes).length)throw Error('Өөрчлөх төрхөө сонгоно уу.');
+            if(!confirm('Нэг засварын оролдлогыг ашиглана. Өмнөх дүр хадгалагдана.'))return;
+            await action('request_character_revision',{changes,revision:o.revision,master_sha256:info.master_sha256,confirm_api_calls:o.mode!=='DEMO_FIXTURE'})();
+        },true));
+    }
+    if(info.used){
+        panel.append(node('p','Засварын оролдлого 1/1 ашигласан. Анхны дүрд буцахад дахин AI дуудлага хийхгүй.','small'));
+        const alternate=info.active==='original'?'revised':'original';
+        const tiles=node('div',undefined,'tiles');
+        for(const key of info.archived?.[alternate]||[])tiles.append(image(o,alternate+key,(alternate==='original'?'Анхны дүр':'Зассан дүр')+' · '+(key==='master'?'мастер':'хоёр дахь өнцөг')));
+        panel.append(tiles);
+        if(info.can_restore)panel.append(button('Анхны дүрдээ буцах',async()=>{if(confirm('Анхны дүрээ сэргээх үү? Зассан зураг хадгалагдана.'))await action('restore_character_original',{revision:o.revision,restore:true})();},true));
+    }
+    return panel;
+}
 function characterBible(approve) {
     const form=node('form',undefined,'tile');
     form.append(node('h4','Дүрийн дэлгэрэнгүй мэдээллийг батлах'));
@@ -114,8 +144,8 @@ if (busy&&['build','preview_book'].includes(o.job.action)) {
     d.append(status);
 }if(o.job)d.append(node('p',`Job: ${o.job.action} · ${o.job.state} · ${o.job.error||''} · Бодит бүртгэсэн алхам ${o.progress}`,'small'));
 let acts=node('div',undefined,'actions');let live=o.mode!=='DEMO_FIXTURE';let job=(a)=>async()=>{if(live&&!confirm('Зөвхөн баталгаажсан үнэгүй API-ийн дуудлага хийхийг зөвшөөрөх үү?'))return;await api(`/orders/${o.id}/job`,{action:a,confirm_api_calls:live});await refresh();};let action=(a,extra={})=>async()=>{await api(`/orders/${o.id}/action`,{action:a,...extra});await refresh();};
-if(me.role==='customer'&&!busy){if(['PHOTO_UPLOADED','PREVIEW_FAILED'].includes(o.state)&&o.preview_phase!=='select')acts.append(button('3 загвар үүсгэх',job('styles')));if(o.state==='PREVIEW_FAILED'&&o.preview_phase==='select')acts.append(button('Сонгосон загварыг үргэлжлүүлэх',job('style:'+o.style)));if(o.state==='STYLE_PREVIEW'){const needsBible=extended&&o.strict_character&&!o.character_bible_ready;if(needsBible)d.append(characterBible(details=>action('approve_character_bible',{details})()));let livePreview=live;d.append(node('p',livePreview?'Гурван загвар нэг үйл явдал. Сонголт Style Lock.':'Энэ захиалгын fixture зураг, таны хүүхдийн preview биш. Style Lock хадгална.','small'));let tiles=node('div',undefined,'tiles');for(let [s,name] of Object.entries(STYLES)){let t=node('div',undefined,'tile');let img=node('img');img.src=`/api/orders/${o.id}/asset/style${s}`;img.alt=livePreview?name+' · AI ноорог':name+' · загварын чиглэл · preview биш';t.append(img,node('strong',name),node('p',livePreview?'Ижил дүр, үс, хувцас, тоглоом, үйл явдал.':'Энэ зургийг хэрэглэгчийн preview гэж үзэхгүй.'));const choose=button('Сонгох '+s,job('style:'+s));choose.disabled=needsBible;t.append(choose);tiles.append(t);}d.append(tiles);}
-if(o.state==='PREVIEW_READY')acts.append(button('Мастер дүр ба загварыг батлах',async()=>{let extra={approve:true,revision:o.revision};if(o.strict_character){if(!confirm(extended?'Бүтэн бие, баяртай, гайхсан, гунигтай дөрвөн дүрслэлийг эх зураг болон баталсан дүрийн мэдээлэлтэй тулгасан уу?':'Урд, 45°, хажуу, бүтэн бие, нүүрний хувирал бүхий master sheet-ийг эх зурагтай харьцуулан үзэж баталсан уу?'))return;extra.sheet_review=true;}if(live){if(!confirm(extended?'Эх лавлагаа, дүрийн ижил төрх, хүүхдэд тохирох дүрслэлийг шалгасан уу?':'Эх лавлагаа, ижил дүр, хүүхдийн аюулгүй байдал, жишээ хуудасны нийцлийг бүгдийг бодитоор шалгаж баталсан уу?'))return;extra.preview_review={source_match:true,same_character:true,safe:true,story_sample:true};}await action('approve',extra)();}));if (extended&&o.state==='APPROVED'&&!o.story_ready) {
+if(me.role==='customer'&&!busy){if(o.character_revision?.available||o.character_revision?.used)d.append(characterRevisionPanel(o,action));if(['PHOTO_UPLOADED','PREVIEW_FAILED'].includes(o.state)&&o.preview_phase!=='select')acts.append(button('3 загвар үүсгэх',job('styles')));if(['PREVIEW_FAILED','CHARACTER_REVISION_PENDING'].includes(o.state)&&o.preview_phase==='select')acts.append(button(o.character_revision?.used?'Зассан дүр үүсгэх':'Сонгосон загварыг үргэлжлүүлэх',job('style:'+o.style)));if(o.state==='STYLE_PREVIEW'){const needsBible=extended&&o.strict_character&&!o.character_bible_ready;if(needsBible)d.append(characterBible(details=>action('approve_character_bible',{details})()));let livePreview=live;d.append(node('p',livePreview?'Гурван загвар нэг үйл явдал. Сонголт Style Lock.':'Энэ захиалгын fixture зураг, таны хүүхдийн preview биш. Style Lock хадгална.','small'));let tiles=node('div',undefined,'tiles');for(let [s,name] of Object.entries(STYLES)){let t=node('div',undefined,'tile');let img=node('img');img.src=`/api/orders/${o.id}/asset/style${s}`;img.alt=livePreview?name+' · AI ноорог':name+' · загварын чиглэл · preview биш';t.append(img,node('strong',name),node('p',livePreview?'Ижил дүр, үс, хувцас, тоглоом, үйл явдал.':'Энэ зургийг хэрэглэгчийн preview гэж үзэхгүй.'));const choose=button('Сонгох '+s,job('style:'+s));choose.disabled=needsBible;t.append(choose);tiles.append(t);}d.append(tiles);}
+if(o.state==='PREVIEW_READY')acts.append(button('Мастер дүр ба загварыг батлах',async()=>{let extra={approve:true,revision:o.revision};if(o.character_revision?.used)Object.assign(extra,{character_choice:o.character_revision.active,master_sha256:o.character_revision.master_sha256,angle_sha256:o.character_revision.angle_sha256});if(o.strict_character){if(!confirm(extended?'Бүтэн бие, баяртай, гайхсан, гунигтай дөрвөн дүрслэлийг эх зураг болон баталсан дүрийн мэдээлэлтэй тулгасан уу?':'Урд, 45°, хажуу, бүтэн бие, нүүрний хувирал бүхий master sheet-ийг эх зурагтай харьцуулан үзэж баталсан уу?'))return;extra.sheet_review=true;}if(live){if(!confirm(extended?'Эх лавлагаа, дүрийн ижил төрх, хүүхдэд тохирох дүрслэлийг шалгасан уу?':'Эх лавлагаа, ижил дүр, хүүхдийн аюулгүй байдал, жишээ хуудасны нийцлийг бүгдийг бодитоор шалгаж баталсан уу?'))return;extra.preview_review={source_match:true,same_character:true,safe:true,story_sample:true};}await action('approve',extra)();}));if (extended&&o.state==='APPROVED'&&!o.story_ready) {
     const story=node('section',undefined,'tile');
     story.append(node('h4','Үлгэрийн эхийг батлах'));
     story.append(node('p','Зөвхөн өгүүлбэрийн найруулгыг засна. Үйл явдал болон зурагны тайлбарыг өөрчлөхгүй. Өмнөх эх хадгалагдана.','small'));

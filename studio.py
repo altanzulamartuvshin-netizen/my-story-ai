@@ -7,6 +7,7 @@ from pathlib import Path
 import character_qa, config, engine, knowledge, live_drafts, personalization, payments, provider_usage, ratelimit, research_quarantine, studio_pipeline as pipe
 import codespace_security
 import reader_access
+import character_revision
 ROOT=Path(__file__).resolve().parent
 PORT=8770
 WRITE=threading.RLock()
@@ -239,7 +240,7 @@ def order_add(u,b):
 def order_view(u,i):
     r=get_order(u,i);o=engine.load(i,r['engine_token']);p=engine.public(o)
     with db() as c:j=c.execute('SELECT id,action,state,error FROM jobs WHERE order_id=? ORDER BY rowid DESC LIMIT 1',(i,)).fetchone()
-    return {'id':i,'title':o['plan']['title'],'state':o['state'],'style':o.get('style_lock',{}).get('id'),'mode':o['mode'],'payment_state':r['payment_state'],'price_mnt':r['price_mnt'],'review_state':r['review_state'],'assets':p['assets'],'progress':p['progress'],'revision':p['revision'],'quality':o.get('quality'),'review_digest':o.get('review_digest'),'job':dict(j) if j else None,'guide':pipe.guide(i,r['engine_token'],r['topic_id']),'release_class':p['release_class'],'plan':o['plan'],'story_sha256':engine.story_digest(o),'story_ready':engine.story_ready(o),'book_preview_ready':engine.book_preview_ready(o),'preview_sha256':o['assets'].get('preview',{}).get('sha256'),'story_origin':o.get('story_origin','TEMPLATE_NON_AI'),'image_receipts':o.get('image_receipts',[]),'draft_receipt':o.get('draft_receipt'),'preview_phase':o.get('preview_phase'),'strict_character':bool(o.get('strict_character')),'character_lock':o.get('character_lock'),'character_bible_ready':bool(o.get('character_bible')),'personalization_mode':o.get('personalization',{}).get('mode'),'print_preflight':o.get('assets',{}).get('print',{}).get('preflight')}
+    return {'id':i,'title':o['plan']['title'],'state':o['state'],'style':o.get('style_lock',{}).get('id'),'mode':o['mode'],'payment_state':r['payment_state'],'price_mnt':r['price_mnt'],'review_state':r['review_state'],'assets':p['assets'],'progress':p['progress'],'revision':p['revision'],'quality':o.get('quality'),'review_digest':o.get('review_digest'),'job':dict(j) if j else None,'guide':pipe.guide(i,r['engine_token'],r['topic_id']),'release_class':p['release_class'],'plan':o['plan'],'story_sha256':engine.story_digest(o),'story_ready':engine.story_ready(o),'book_preview_ready':engine.book_preview_ready(o),'preview_sha256':o['assets'].get('preview',{}).get('sha256'),'story_origin':o.get('story_origin','TEMPLATE_NON_AI'),'image_receipts':o.get('image_receipts',[]),'draft_receipt':o.get('draft_receipt'),'preview_phase':o.get('preview_phase'),'strict_character':bool(o.get('strict_character')),'character_lock':o.get('character_lock'),'character_bible_ready':bool(o.get('character_bible')),'personalization_mode':o.get('personalization',{}).get('mode'),'print_preflight':o.get('assets',{}).get('print',{}).get('preflight'),'character_revision':character_revision.view(o,r)}
 
 def orders(u):
     with db() as c:
@@ -256,7 +257,7 @@ def _queue(u,i,action,b):
         raise ValueError('Зурагтай эсвэл бодит хүүхдийн үйлдвэрлэл хаалттай.')
     if o['mode']!='DEMO_FIXTURE' and b.get('confirm_api_calls') is not True:raise ValueError('Explicit live generation confirmation required')
     if action=='styles' and (state not in ('PHOTO_UPLOADED','PREVIEW_FAILED') or o.get('preview_phase')=='select'):raise ValueError('Preview not available')
-    if action.startswith('style:') and (action[-1] not in pipe.STYLES or not (state=='STYLE_PREVIEW' or (state=='PREVIEW_FAILED' and o.get('preview_phase')=='select' and o.get('style_lock',{}).get('id')==action[-1]))):raise ValueError('Choose one available style')
+    if action.startswith('style:') and (action[-1] not in pipe.STYLES or not (state=='STYLE_PREVIEW' or (state in ('PREVIEW_FAILED','CHARACTER_REVISION_PENDING') and o.get('preview_phase')=='select' and o.get('style_lock',{}).get('id')==action[-1]))):raise ValueError('Choose one available style')
     if action.startswith('style:') and len(o['plan']['pages'])==12 and o.get('strict_character') and not o.get('character_bible'):
         raise ValueError('Эхлээд дүрийн дэлгэрэнгүй мэдээллийг батална уу.')
     if action in ('build','preview_book') and state not in ('APPROVED','BUILD_FAILED'):
@@ -309,10 +310,15 @@ def _action(u,i,b):
         if a=='approve':
             if u['id']!=r['user_id']:raise PermissionError('Owner only')
             if b.get('approve') is not True:raise ValueError('Explicit approval required')
+            character_revision.approval_guard(o,b)
             if o['mode']!='DEMO_FIXTURE':
                 preview = ('cover','page01') if len(o['plan']['pages']) == 9 else ()
                 for k in ('styleA','styleB','styleC','master','angle') + preview + (('sheet',) if o.get('strict_character') else ()):pipe.validated_asset(o,k)
             engine.approve(i,t,{'revision':b.get('revision'),'approve':True,'preview_review':b.get('preview_review'),'sheet_review':b.get('sheet_review')})
+        elif a in ('request_character_revision','restore_character_original'):
+            if u['role']!='customer' or u['id']!=r['user_id']:raise PermissionError('Owner only')
+            if a=='request_character_revision':character_revision.stage(o,r,b,pipe.validated_asset)
+            else:character_revision.restore(o,b,pipe.validated_asset)
         elif a=='approve_character_bible':
             if u['id']!=r['user_id']:raise PermissionError('Owner only')
             if o['state']!='STYLE_PREVIEW' or not o.get('strict_character') or len(o['plan']['pages'])!=12 or o.get('character_bible'):
@@ -580,6 +586,12 @@ class Handler(BaseHTTPRequestHandler):
                 b=self.body();return self.j(202,queue(u,i,b.get('action',''),b))
             if method=='POST' and a=='action':return self.j(200,action(u,i,self.body()))
             if method=='GET' and a=='asset':
+                archived=re.fullmatch(r'(original|revised)(master|angle)',key)
+                if archived:
+                    if r['payment_state']=='REFUNDED' and u['role']!='admin':raise PermissionError('Refunded order')
+                    variant,asset_key=archived.groups();snapshot=character_revision.archived_order(o,variant)
+                    path=pipe.validated_asset(snapshot,asset_key)
+                    return self.respond(200,path.read_bytes(),snapshot['assets'][asset_key].get('content_type','image/png'))
                 if not re.fullmatch(r'style[ABC]|master|angle|sheet|cover|page(?:0[1-9]|1[0-2])|book|print|printproof|flipbook|guide|preview',key):raise PermissionError('Invalid asset')
                 technical_print = key=='printproof'
                 if technical_print:

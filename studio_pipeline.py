@@ -3,6 +3,7 @@ import io, hashlib, json, os, time, copy, uuid, sqlite3
 from PIL import Image, ImageEnhance, ImageFilter, ImageOps, ImageDraw
 import engine, config, providers, renderer, character_qa, knowledge, strict_character, print_pdf
 from flipbook.build_flipbook import build as flipbook
+import character_revision
 # One identity, three finishes. The canon string is what Style Lock stores and reapplies.
 IDENTITY='STYLE LOCK IDENTITY: identical face structure, hair, apparent age, clothing, toy, pose and story event. Change only the rendering medium. Do not redesign the character on later pages.'
 STYLES={
@@ -173,7 +174,7 @@ def prepare_styles(i,t):
 def select_style(i,t,s):
     with engine.LOCK:
         o=engine.load(i,t)
-        if s not in STYLES or not (o['state']=='STYLE_PREVIEW' or (o['state']=='PREVIEW_FAILED' and o.get('preview_phase')=='select' and o.get('style_lock',{}).get('id')==s)):raise ValueError('Choose available style')
+        if s not in STYLES or not (o['state']=='STYLE_PREVIEW' or (o['state'] in ('PREVIEW_FAILED','CHARACTER_REVISION_PENDING') and o.get('preview_phase')=='select' and o.get('style_lock',{}).get('id')==s)):raise ValueError('Choose available style')
         sample=validated_asset(o,'style'+s);strict=bool(o.get('strict_character'));refs0=strict_character.source_paths(o,engine.root(o)) if strict else [engine.root(o)/'photo-1.png']
         if engine.digest(refs0[0].read_bytes())!=o['source_hashes'][0]:raise ValueError('Reference changed')
         lock=style_lock_record(s,engine.digest(sample.read_bytes()))
@@ -202,7 +203,10 @@ def select_style(i,t,s):
                     variation=o.get('repair_counts',{}).get(key,0)
                     make(key,refs,strict_character.build(o,'page',clause,scene+f' Repair variation {variation}',refs))
             else:
-                if o.get('reference_kind')=='description':
+                if o.get('character_revision',{}).get('active')=='revised':
+                    original=character_revision.archived_order(o,'original')
+                    master=make('master',[validated_asset(original,'master')],character_revision.prompt(o,desc))
+                elif o.get('reference_kind')=='description':
                     master=make('master',[sample],f'MASTER PORTRAIT. {clause} Preserve the chosen fictional style sample identity and outfit, full body, neutral background, no text.')
                 else:
                     master=make('master',[refs0[0],sample],f'MASTER PORTRAIT. {clause} Keep fictional reference child, same clothing and age. Full body, neutral background, no text.')
