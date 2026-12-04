@@ -9,6 +9,7 @@ import codespace_security
 import reader_access
 import character_revision
 import cast_policy
+import retention_policy
 ROOT=Path(__file__).resolve().parent
 PORT=8770
 WRITE=threading.RLock()
@@ -245,8 +246,10 @@ def order_add(u,b):
 
 def order_view(u,i):
     r=get_order(u,i);o=engine.load(i,r['engine_token']);p=engine.public(o)
-    with db() as c:j=c.execute('SELECT id,action,state,error FROM jobs WHERE order_id=? ORDER BY rowid DESC LIMIT 1',(i,)).fetchone()
-    return {'id':i,'title':o['plan']['title'],'state':o['state'],'style':o.get('style_lock',{}).get('id'),'mode':o['mode'],'payment_state':r['payment_state'],'price_mnt':r['price_mnt'],'review_state':r['review_state'],'assets':p['assets'],'progress':p['progress'],'revision':p['revision'],'quality':o.get('quality'),'review_digest':o.get('review_digest'),'job':dict(j) if j else None,'guide':pipe.guide(i,r['engine_token'],r['topic_id']),'release_class':p['release_class'],'plan':o['plan'],'story_sha256':engine.story_digest(o),'story_ready':engine.story_ready(o),'book_preview_ready':engine.book_preview_ready(o),'preview_sha256':o['assets'].get('preview',{}).get('sha256'),'story_origin':o.get('story_origin','TEMPLATE_NON_AI'),'image_receipts':o.get('image_receipts',[]),'draft_receipt':o.get('draft_receipt'),'preview_phase':o.get('preview_phase'),'strict_character':bool(o.get('strict_character')),'character_lock':o.get('character_lock'),'character_bible_ready':bool(o.get('character_bible')),'personalization_mode':o.get('personalization',{}).get('mode'),'print_preflight':o.get('assets',{}).get('print',{}).get('preflight'),'character_revision':character_revision.view(o,r),'companion':o.get('companion'),'budget':cast_policy.budget(o,revision_available=character_revision.available(o,r))}
+    with db() as c:
+        j=c.execute('SELECT id,action,state,error FROM jobs WHERE order_id=? ORDER BY rowid DESC LIMIT 1',(i,)).fetchone()
+        retention=retention_policy.view(c,i,o['state'],r['payment_state'],now=now())
+    return {'id':i,'title':o['plan']['title'],'state':o['state'],'style':o.get('style_lock',{}).get('id'),'mode':o['mode'],'payment_state':r['payment_state'],'price_mnt':r['price_mnt'],'review_state':r['review_state'],'assets':p['assets'],'progress':p['progress'],'revision':p['revision'],'quality':o.get('quality'),'review_digest':o.get('review_digest'),'job':dict(j) if j else None,'guide':pipe.guide(i,r['engine_token'],r['topic_id']),'release_class':p['release_class'],'plan':o['plan'],'story_sha256':engine.story_digest(o),'story_ready':engine.story_ready(o),'book_preview_ready':engine.book_preview_ready(o),'preview_sha256':o['assets'].get('preview',{}).get('sha256'),'story_origin':o.get('story_origin','TEMPLATE_NON_AI'),'image_receipts':o.get('image_receipts',[]),'draft_receipt':o.get('draft_receipt'),'preview_phase':o.get('preview_phase'),'strict_character':bool(o.get('strict_character')),'character_lock':o.get('character_lock'),'character_bible_ready':bool(o.get('character_bible')),'personalization_mode':o.get('personalization',{}).get('mode'),'print_preflight':o.get('assets',{}).get('print',{}).get('preflight'),'character_revision':character_revision.view(o,r),'companion':o.get('companion'),'budget':cast_policy.budget(o,revision_available=character_revision.available(o,r)),'retention':retention}
 
 def orders(u):
     with db() as c:
@@ -463,12 +466,13 @@ def admin_overview(u):
         orders=[{'state':r['state'],'payment_state':r['payment_state'],'n':r['n']} for r in c.execute('SELECT state,payment_state,COUNT(*) n FROM orders GROUP BY state,payment_state')]
         invoices=[{'state':r['state'],'amount_mnt':r['amt'],'n':r['n']} for r in c.execute('SELECT state,COALESCE(SUM(amount_mnt),0) amt,COUNT(*) n FROM invoices GROUP BY state')]
         jobs={r['state']:r['n'] for r in c.execute('SELECT state,COUNT(*) n FROM jobs GROUP BY state')}
+        retention=retention_policy.summary(c,now=now())
     usage={'attempts':{},'cloud_stop':False,'draft_states':[],'image_receipt_count':0}
     try:
         raw=provider_usage.collect(config.DATA)
         usage={'attempts':raw.get('attempts') or {},'cloud_stop':bool(raw.get('cloud_stop')),'draft_states':[d.get('state') for d in raw.get('drafts') or []],'image_receipt_count':len(raw.get('images') or [])}
     except Exception:pass
-    return {'users':users,'orders':orders,'invoices':invoices,'jobs':jobs,'usage':usage,'kb':{'version':knowledge.KB['version'],'topics':len(knowledge.TOPICS),'sources':len(knowledge.SOURCES),'claims':len(knowledge.CLAIMS),'review':'NOT_REVIEWED'},'research_quarantine':{'status':research_quarantine.public()['status'],'promotion_allowed':False,'human_review':'NOT_REVIEWED'},'print_commercial_ready':False,'print_spec':{'trim_mm':210,'bleed_mm':3,'safe_mm':10,'target_dpi':300},'live_ready':config.live_ready(),'qpay':'LIVE_PAYMENT_BLOCKED','audio':'BLOCKED','messenger':'NOT_STARTED','pages_20_30':'NOT_SUPPORTED','postgres':'NOT_MIGRATED','tls':'NOT_STARTED','production':'NO-GO','admin_source_photo_access':False}
+    return {'users':users,'orders':orders,'invoices':invoices,'jobs':jobs,'usage':usage,'retention':retention,'kb':{'version':knowledge.KB['version'],'topics':len(knowledge.TOPICS),'sources':len(knowledge.SOURCES),'claims':len(knowledge.CLAIMS),'review':'NOT_REVIEWED'},'research_quarantine':{'status':research_quarantine.public()['status'],'promotion_allowed':False,'human_review':'NOT_REVIEWED'},'print_commercial_ready':False,'print_spec':{'trim_mm':210,'bleed_mm':3,'safe_mm':10,'target_dpi':300},'live_ready':config.live_ready(),'qpay':'LIVE_PAYMENT_BLOCKED','audio':'BLOCKED','messenger':'NOT_STARTED','pages_20_30':'NOT_SUPPORTED','postgres':'NOT_MIGRATED','tls':'NOT_STARTED','production':'NO-GO','admin_source_photo_access':False}
 class Handler(BaseHTTPRequestHandler):
     def log_message(self,*args):pass
     def respond(self,status,body,ct='application/json; charset=utf-8',cookie=None,attachment=None,csp=None):
@@ -604,7 +608,8 @@ class Handler(BaseHTTPRequestHandler):
                 if technical_print:
                     if not reader_access.print_proof_available(o,r):raise PermissionError('Technical print proof unavailable')
                     key='print'
-                if key in ('book','print','flipbook','guide') and o['state']!='READY' and u['role']!='admin':raise PermissionError('Book review pending')
+                final_asset=key in ('book','print','flipbook','guide') or (o['state']=='READY' and (key=='cover' or key.startswith('page')))
+                if final_asset and u['role']!='admin' and not retention_policy.book_available(o['state'],r['payment_state']):raise PermissionError('Book review or payment pending')
                 if key=='print' and not technical_print and len(o['plan']['pages'])==12 and u['role']!='admin':
                     proof = o['assets'].get('print',{}).get('preflight',{})
                     if not (proof.get('preflight_pass') and proof.get('printer_validated')):

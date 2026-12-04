@@ -90,3 +90,12 @@ test('Supporting cast intake persists one role and keeps personalized generation
  const blocked=await panel(r,make('personalized'));await click(id(blocked,'generateIdeas'));
  assert(!r.calls.some(x=>x.path.endsWith('/live-ideas')||x.path==='/orders'));
 });
+
+test('Ready book requires payment; retention dates remain non-destructive proposals',()=>{
+ const r=setup();const allowed=payment_state=>r.call('customerBookAvailable(order)',{order:{state:'READY',payment_state}});
+ for(const state of ['PAID','SANDBOX_PAID','PILOT_AUTHORIZED','REFUND_REQUESTED'])assert.equal(allowed(state),true);
+ for(const state of ['UNPAID','OPEN','REFUNDED'])assert.equal(allowed(state),false);
+ const note=r.call('retentionNote(info)',{info:{book_review_at:1702592000,source_review_at:1700604800,book_review_due:true,source_review_due:true,auto_delete:false}});
+ assert(all(note,x=>x.textContent.includes('автоматаар устгахгүй')).length>0);
+ assert(all(note,x=>x.textContent.includes('хянах хугацаа болсон')).length>0);
+});

@@ -356,7 +356,7 @@ async function orderCard(o){
   d.append(el('h3',o.title||'Ном'),el('span',o.state,'pill'),el('p',(o.mode==='DEMO_FIXTURE'?'AI БИШ · fixture':o.mode)+' · '+o.price_mnt+'₮ · '+(PAY[o.payment_state]||o.payment_state),'muted'));
   if(o.companion)d.append(el('p','Нэмэлт ерөнхий дүр · 11-р өгүүлэмж · AI биш fixture','muted'));
   if(o.budget)d.append(el('p','Зураг үүсгэлтийн төлөвлөгөө: '+o.budget.nominal_image_tasks+' ажил · бодит API оролдлого: '+o.budget.image_attempts_reserved+' · үнэ баталгаажаагүй','muted'));
-  if(me.role==='customer'&&o.state==='READY'&&o.payment_state!=='REFUNDED')d.append(assetLink(o,'flipbook','Номоо унших',true));
+  if(me.role==='customer'&&customerBookAvailable(o))d.append(assetLink(o,'flipbook','Номоо унших',true));
   if(o.plan?.pages?.length===12){
     const studio=el('a','12 хуудаст номоо урланд нээх','secondary');
     studio.href='/studio#order-'+o.id;
@@ -402,9 +402,10 @@ async function orderCard(o){
   if(o.plan?.pages){const det=el('details');det.append(el('summary','Үлгэрийн эх · хянагдаагүй'));const ol=el('ol');for(const p of o.plan.pages)ol.append(el('li',p.text));det.append(ol);d.append(det);}
   return d;
 }
+function customerBookAvailable(o){return o.state==='READY'&&['PAID','SANDBOX_PAID','PILOT_AUTHORIZED','REFUND_REQUESTED'].includes(o.payment_state);}
 function customerPrintAvailable(o){
   const proof=o.print_preflight;
-  return o.state==='READY'&&o.payment_state!=='REFUNDED'&&!!proof?.preflight_pass&&
+  return customerBookAvailable(o)&&!!proof?.preflight_pass&&
     (o.plan?.pages?.length===9||(o.plan?.pages?.length===12&&proof.printer_validated===true));
 }
 function customerTechnicalPrintAvailable(o){
@@ -472,11 +473,21 @@ function adminOrderActions(o){
   const link=el('a','Хуудасны үнэлгээний маягт','ghost');link.href='/studio';box.append(link);
   return box;
 }
+function retentionNote(r){
+  const box=el('div','','card');
+  box.append(el('h4','Хадгалалт · санал'));
+  box.append(el('p','Ном, PDF: 30 хоног. Захиалгын эх ба завсрын зураг: 7 хоног. Энэ нь батлаагүй санал бөгөөд автоматаар устгахгүй.','muted'));
+  if(r?.book_review_at&&r?.source_review_at){
+    const date=t=>new Date(t*1000).toLocaleDateString('mn-MN',{timeZone:'Asia/Ulaanbaatar'});
+    box.append(el('p','Ном: '+date(r.book_review_at)+' · Завсрын материал: '+date(r.source_review_at)+(r.book_review_due||r.source_review_due?' · хянах хугацаа болсон.':''),'muted'));
+  }else box.append(el('p','Баталгаатай дууссан огноо байхгүй тул хугацаа тооцоогүй.','muted'));
+  return box;
+}
 async function libraryView(){
   const s=shell('Миний номын сан','Зөвхөн таны баталгаажсан ном');
   if(!needCustomer(s))return s;
   const rows=await api('/orders');
-  const ready=rows.filter(o=>o.state==='READY'&&o.payment_state!=='REFUNDED');
+  const ready=rows.filter(customerBookAvailable);
   if(!ready.length){s.append(el('p','Татах ном алга. Төлбөр ба чанарын хаалга дуусаагүй, эсвэл буцаалт хийгдсэн байж болно. Баталгаажаагүй ном энд гарахгүй.'));return s;}
   const list=el('div','','cards');
   for(const o of ready){
@@ -487,7 +498,8 @@ async function libraryView(){
     else {const blocked=el('button','Хэвлэх PDF татах','ghost');blocked.disabled=true;acts.append(blocked);}
     acts.append(assetLink(o,'guide','Эцэг эхийн гарын авлага'));
     c.append(printNote(o.print_preflight||{preflight_pass:false,blockers:['хэвлэлийн файл шалгагдаагүй эсвэл 300 DPI-д хүрээгүй']}));
-    c.append(el('p','Хэвлэхээс өмнө хэвлэлийн газартай хэмжээ, өнгө, ICC болон bleed-ийг тохирно. Автомат хадгалах хугацаа хараахан тогтоогүй.','muted'));
+    c.append(el('p','Хэвлэхээс өмнө хэвлэлийн газартай хэмжээ, өнгө, ICC болон bleed-ийг тохирно.','muted'));
+    c.append(retentionNote(o.retention));
     c.append(acts,linkBtn('Захиалга','#/orders/'+o.id,'ghost'));list.append(c);
   }
   s.append(list);return s;
@@ -538,6 +550,7 @@ async function adminView(){
   stat.append(statCard('Хэрэглэгч',JSON.stringify(ov.users)),statCard('AI',ov.live_ready?'нээлттэй':'BLOCKED'),statCard('Хэвлэл','PRINT_COMMERCIAL_READY=false'));
   stat.append(statCard('Судалгаа',ov.kb.topics+' сэдэв / '+ov.kb.sources+' эх · '+ov.kb.review),statCard('QPay',ov.qpay),statCard('Аудио / чат',ov.audio+' / '+ov.messenger));
   s.append(stat);
+  if(ov.retention)s.append(statCard('Хадгалалтын санал · устгалгүй','Ном: '+ov.retention.book_review_due+' · Завсрын материал: '+ov.retention.source_review_due+' захиалга хянах хугацаа болсон.'));
   s.append(el('p','Эх зурагт хандах эрх: хаалттай. Орлого нь нэхэмжлэхийн бүртгэл, бодит мөнгөний баталгаа биш. Зардал: локал оролдлогын тоо, provider invoice биш.','banner'));
   const price=el('input');price.type='number';price.min='0';price.max='1000000';price.id='priceInput';
   const cur=await api('/price');price.value=String(cur.price_mnt);
