@@ -1,0 +1,31 @@
+{
+  "date_utc": "2026-12-04",
+  "status": "PARTIAL_CODESPACE_STOPPED",
+  "book": "Наран ба цаасан шувуу",
+  "provider": "@cf/black-forest-labs/flux-2-klein-4b",
+  "preflight": {
+    "status": "READ_VERIFIED",
+    "checked_at": "2026-12-04T12:41:25Z",
+    "pilot_remaining_before": 4519.450409959375,
+    "account_used_before": 480.54959004062505
+  },
+  "progress": {
+    "ui_state": "PREVIEW_READY",
+    "styles_completed": 3,
+    "selected_style": "A",
+    "master_and_reference_completed": 2,
+    "total_registered_image_attempts": 5,
+    "original_mongolian_story_saved": true,
+    "preview_cover_and_pages": "NOT_GENERATED",
+    "pdf_13_pages": "NOT_GENERATED",
+    "ebook": "NOT_GENERATED"
+  },
+  "quality": {
+    "character_visual": "master and reference have matching general hair and clothing",
+    "reference_angle": "FAIL: second image visually frontal rather than distinct angle",
+    "character_lock": "NOT_ACCEPTED"
+  },
+  "metered_usage_after": "NOT_VERIFIED",
+  "blocking": "Codespace stopped; user instructed not to restart",
+  "notes": "No actual inference cost claimed; no fixture represented as real AI."
+}
