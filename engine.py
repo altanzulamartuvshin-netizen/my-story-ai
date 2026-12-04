@@ -313,7 +313,14 @@ def approve(id,token,body):
         for k in ('master','angle') + preview_keys:asset(o,k)
         for i in range(1,o['photo_count']+1):
             if digest((root(o)/f'photo-{i}.png').read_bytes())!=o['source_hashes'][i-1]:raise ValueError('Source reference changed')
-        if o['mode']!='DEMO_FIXTURE' and body.get('preview_review')!={'source_match':True,'same_character':True,'safe':True,'story_sample':True}:raise ValueError('Explicit source, consistency, safety and sample review required')
+        if o['mode']!='DEMO_FIXTURE':
+            review=body.get('preview_review')
+            expected={'source_match':True,'same_character':True,'safe':True,'story_sample':True}
+            # In a 13-page book, the scene preview does not exist yet and is
+            # reviewed separately in approve_book_preview after generation.
+            if len(o['plan']['pages'])==12 and isinstance(review,dict) and review.get('story_sample') is False:
+                expected['story_sample']=False
+            if review!=expected:raise ValueError('Explicit source, consistency, safety and sample review required')
         if o.get('strict_character'):
             import strict_character
             if body.get('sheet_review') is not True:raise ValueError('Guardian must review all master sheet views')

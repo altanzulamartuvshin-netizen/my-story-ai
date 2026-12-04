@@ -306,6 +306,9 @@ def build_book(i,t,*,preview=False):
         a=o['approval']; desc,ident=locked_style(o); clause=style_clause(desc,ident); style=o['style_lock']['id']
         master=validated_asset(o,'master');angle=validated_asset(o,'angle');choice=validated_asset(o,'style'+style)
         count = len(o['plan']['pages'])
+        if count==12 and o['mode']=='FREE_CF_BOOK':
+            # Preserve visual identity but allow each story scene its own pose and action.
+            clause=style_clause(desc, 'Preserve the same fictional child, face, hair, apparent age, clothing and body proportions. Change pose, gaze and action to match the current story scene.')
         if not engine.story_ready(o):raise ValueError('Үлгэрийн эх баталгаажаагүй.')
         if preview and count != 12:raise ValueError('Энэ номд тусдаа урьдчилсан хувилбар байхгүй.')
         if not preview and not engine.book_preview_ready(o):raise ValueError('Урьдчилсан ном баталгаажаагүй.')
@@ -381,6 +384,49 @@ def build_book(i,t,*,preview=False):
             o['review_digest']=character_qa.review_digest(o);o['state']='BOOK_REVIEW';engine.save(o)
         except Exception:
             o['state']='BUILD_FAILED';engine.save(o);raise
+
+def repair_book_preview_cover(i,t):
+    """One explicit pre-approval repair; retain both original cover and PDF."""
+    with engine.LOCK:
+        o=engine.load(i,t)
+        engine.generation_guard(o)
+        if (o.get('state')!='BOOK_PREVIEW_READY' or o.get('preview_approval_sha256')
+            or o.get('preview_cover_repair') or o.get('mode')!='FREE_CF_BOOK'
+            or o.get('synthetic_only') is not True or len(o['plan']['pages'])!=12
+            or o['plan']['cover_scene']!='A fictional young child holding a handmade paper bird with blue wings beside a sunny window, warm picture book art.'):
+            raise ValueError('Preview cover repair unavailable')
+        master=validated_asset(o,'master')
+        for key in ('cover','page01','page02'):validated_asset(o,key)
+        engine.asset(o,'preview')
+        if (engine.root(o)/f'r{o["revision"]}-cover_candidate.png').exists():
+            raise ValueError('Existing repair candidate requires reconciliation')
+        engine.capacity(o,11)  # repair + remaining ten interior pages
+        p=provider(o); desc,_=locked_style(o)
+        o['preview_cover_repair']={'original_cover':copy.deepcopy(o['assets']['cover']),
+                                   'original_preview':copy.deepcopy(o['assets']['preview']),
+                                   'status':'IN_PROGRESS','at':time.time()}
+        o['state']='PREVIEW_COVER_REPAIR_PENDING';engine.save(o)
+        try:
+            prompt=(desc+' One fictional child matching the reference image, with identical face, hair, clothing, age and body proportions, '
+                    'standing beside a sunny window, holds ONE small handmade origami bird made from folded white paper with blue wings drawn on it. '
+                    'It is a paper craft, not an animal: visible paper folds, no feathers, no living bird, no extra birds, no duplicate objects. '
+                    'One complete illustration, no text, logos or collage.')
+            produce(o,'cover_candidate',p,[master],prompt)
+            candidate=copy.deepcopy(o)
+            meta=candidate['assets'].pop('cover_candidate')
+            receipt=next(r for r in candidate['image_receipts'] if r.get('receipt_id')==meta['receipt_id'])
+            receipt['asset']='cover'
+            candidate['assets']['cover']=meta
+            root=engine.root(candidate); out=root/'preview-cover-repair1.pdf'
+            if out.exists():raise ValueError('Existing preview repair requires reconciliation')
+            renderer.render(dict(candidate['plan'],pages=candidate['plan']['pages'][:2]),
+                            validated_asset(candidate,'cover'),[validated_asset(candidate,'page01'),validated_asset(candidate,'page02')],out,'BOOK_PREVIEW')
+            candidate['assets']['preview']={'file':out.name,'sha256':engine.digest(out.read_bytes())}
+            candidate['preview_cover_repair']['status']='READY_FOR_REVIEW'
+            candidate['state']='BOOK_PREVIEW_READY';engine.save(candidate)
+            o.clear();o.update(candidate)
+        except Exception:
+            o['preview_cover_repair']['status']='FAILED_OR_UNKNOWN';o['state']='PREVIEW_COVER_REPAIR_FAILED';engine.save(o);raise
 
 def guide(i,t,topic_id):
     o=engine.load(i,t);topic=o.get('topic_snapshot') or knowledge.TOPICS[topic_id]

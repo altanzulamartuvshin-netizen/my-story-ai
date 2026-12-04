@@ -295,7 +295,7 @@ def order_view(u,i):
     with db() as c:
         j=c.execute('SELECT id,action,state,error FROM jobs WHERE order_id=? ORDER BY rowid DESC LIMIT 1',(i,)).fetchone()
         retention=retention_policy.view(c,i,o['state'],r['payment_state'],now=now())
-    return {'id':i,'title':o['plan']['title'],'state':o['state'],'style':o.get('style_lock',{}).get('id'),'mode':o['mode'],'payment_state':r['payment_state'],'price_mnt':r['price_mnt'],'review_state':r['review_state'],'assets':p['assets'],'progress':p['progress'],'revision':p['revision'],'quality':o.get('quality'),'review_digest':o.get('review_digest'),'job':dict(j) if j else None,'guide':pipe.guide(i,r['engine_token'],r['topic_id']),'release_class':p['release_class'],'plan':o['plan'],'story_sha256':engine.story_digest(o),'story_ready':engine.story_ready(o),'book_preview_ready':engine.book_preview_ready(o),'preview_sha256':o['assets'].get('preview',{}).get('sha256'),'story_origin':o.get('story_origin','TEMPLATE_NON_AI'),'image_receipts':o.get('image_receipts',[]),'draft_receipt':o.get('draft_receipt'),'preview_phase':o.get('preview_phase'),'strict_character':bool(o.get('strict_character')),'detailed_character_review_required':character_qa.requires_detailed_review(o),'character_lock':o.get('character_lock'),'character_bible_ready':bool(o.get('character_bible')),'personalization_mode':o.get('personalization',{}).get('mode'),'print_preflight':o.get('assets',{}).get('print',{}).get('preflight'),'character_revision':character_revision.view(o,r),'angle_repair':{'available':pipe.angle_repair_available(o),'status':o.get('angle_repair',{}).get('status'),'master_sha256':o.get('assets',{}).get('master',{}).get('sha256'),'angle_sha256':o.get('assets',{}).get('angle',{}).get('sha256')},'companion':o.get('companion'),'budget':cast_policy.budget(o,revision_available=character_revision.available(o,r)),'retention':retention}
+    return {'id':i,'title':o['plan']['title'],'state':o['state'],'style':o.get('style_lock',{}).get('id'),'mode':o['mode'],'payment_state':r['payment_state'],'price_mnt':r['price_mnt'],'review_state':r['review_state'],'assets':p['assets'],'progress':p['progress'],'revision':p['revision'],'quality':o.get('quality'),'review_digest':o.get('review_digest'),'job':dict(j) if j else None,'guide':pipe.guide(i,r['engine_token'],r['topic_id']),'release_class':p['release_class'],'plan':o['plan'],'story_sha256':engine.story_digest(o),'story_ready':engine.story_ready(o),'book_preview_ready':engine.book_preview_ready(o),'preview_sha256':o['assets'].get('preview',{}).get('sha256'),'story_origin':o.get('story_origin','TEMPLATE_NON_AI'),'image_receipts':o.get('image_receipts',[]),'draft_receipt':o.get('draft_receipt'),'preview_phase':o.get('preview_phase'),'strict_character':bool(o.get('strict_character')),'detailed_character_review_required':character_qa.requires_detailed_review(o),'character_lock':o.get('character_lock'),'character_bible_ready':bool(o.get('character_bible')),'personalization_mode':o.get('personalization',{}).get('mode'),'print_preflight':o.get('assets',{}).get('print',{}).get('preflight'),'character_revision':character_revision.view(o,r),'preview_cover_repair_available':o.get('state')=='BOOK_PREVIEW_READY' and not o.get('preview_cover_repair') and o.get('mode')=='FREE_CF_BOOK' and o.get('synthetic_only') is True and o['plan']['cover_scene']=='A fictional young child holding a handmade paper bird with blue wings beside a sunny window, warm picture book art.','angle_repair':{'available':pipe.angle_repair_available(o),'status':o.get('angle_repair',{}).get('status'),'master_sha256':o.get('assets',{}).get('master',{}).get('sha256'),'angle_sha256':o.get('assets',{}).get('angle',{}).get('sha256')},'companion':o.get('companion'),'budget':cast_policy.budget(o,revision_available=character_revision.available(o,r)),'retention':retention}
 
 def orders(u):
     with db() as c:
@@ -315,6 +315,7 @@ def _queue(u,i,action,b):
     if action.startswith('style:') and (action[-1] not in pipe.STYLES or not (state=='STYLE_PREVIEW' or (state in ('PREVIEW_FAILED','CHARACTER_REVISION_PENDING') and o.get('preview_phase')=='select' and o.get('style_lock',{}).get('id')==action[-1]))):raise ValueError('Choose one available style')
     if action.startswith('style:') and len(o['plan']['pages'])==12 and o.get('strict_character') and not o.get('character_bible'):
         raise ValueError('Эхлээд дүрийн дэлгэрэнгүй мэдээллийг батална уу.')
+    if action=='repair_preview_cover' and (state!='BOOK_PREVIEW_READY' or o.get('preview_approval_sha256') or o.get('preview_cover_repair') or o.get('mode')!='FREE_CF_BOOK' or o.get('synthetic_only') is not True):raise ValueError('Preview cover repair unavailable')
     if action=='repair_angle' and (not pipe.angle_repair_available(o) or b.get('revision')!=o['revision'] or b.get('master_sha256')!=o['assets']['master']['sha256'] or b.get('angle_sha256')!=o['assets']['angle']['sha256']):raise ValueError('Angle repair unavailable or character changed')
     if action in ('build','preview_book') and state not in ('APPROVED','BUILD_FAILED'):
         raise ValueError('Эхлээд дүрээ батална уу.')
@@ -326,7 +327,7 @@ def _queue(u,i,action,b):
     if action=='preview_book' and (len(o['plan']['pages']) != 12 or engine.book_preview_ready(o)):
         raise ValueError('Урьдчилсан хувилбар үүсгэх боломжгүй.')
     if action=='build' and not engine.book_preview_ready(o):raise ValueError('Эхлээд урьдчилсан номыг батална уу.')
-    if action not in ('styles','style:A','style:B','style:C','preview_book','build','repair_angle'):raise ValueError('Unknown job')
+    if action not in ('styles','style:A','style:B','style:C','preview_book','build','repair_angle','repair_preview_cover'):raise ValueError('Unknown job')
     with WRITE,db() as c:
         try:
             j=uid();c.execute('INSERT INTO jobs(id,order_id,action,state,created,updated) VALUES (?,?,?,?,?,?)',(j,i,action,'QUEUED',now(),now()));audit(c,u['id'],i,'QUEUE:'+action)
@@ -343,6 +344,7 @@ def work_one():
         engine.generation_guard(engine.load(i,t))
         if action=='styles':pipe.prepare_styles(i,t)
         elif action.startswith('style:'):pipe.select_style(i,t,action[-1])
+        elif action=='repair_preview_cover':pipe.repair_book_preview_cover(i,t)
         elif action=='repair_angle':
             current=engine.load(i,t);pipe.repair_angle(i,t,current['revision'],current['assets']['master']['sha256'],current['assets']['angle']['sha256'])
         elif action in ('build','preview_book'):pipe.build_book(i,t,preview=action=='preview_book')
