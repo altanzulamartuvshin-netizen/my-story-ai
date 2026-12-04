@@ -1,0 +1,151 @@
+{
+  "checked_at_utc": "2026-12-04T14:12:08.189887+00:00",
+  "status": "BOOK_REVIEW_HOLD",
+  "model": "@cf/black-forest-labs/flux-2-klein-4b",
+  "source_parent": "6bf383113dca361a4a91eaf7e3cbf8db4cbe2695",
+  "master_and_angle_owner_approved": true,
+  "angle_degrees_measured": false,
+  "image_attempts": 20,
+  "image_attempt_limit": 20,
+  "new_image_attempts_this_turn": 14,
+  "account_neurons_before": 1132.4948096527464,
+  "account_neurons_after": 2735.7189955582035,
+  "account_neurons_delta": 1603.224185905457,
+  "account_neurons_pilot_remaining": 2264.2810044417965,
+  "usage_attribution": "Account-wide, may include other activity; per-order exact usage unverified; analytics may lag.",
+  "private_site": "Private site rendered in signed-in browser after Codespace and server restart; precise previous 404 cause not determined.",
+  "book_page_count": 13,
+  "manuscript_pages_match": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "technical_pass": false,
+  "technical_issue": "Cover reference metadata contains the master only; existing QA expects master and angle. Guard remains unchanged.",
+  "character_lock": "HOLD: all 13 artwork images visually inspected as contact sheets, but detailed 143-field review and final release not passed.",
+  "visual_findings": {
+    "cover": "Repaired cover shows one origami paper bird; master and outfit broadly consistent.",
+    "page01": "Child folding small object; master and outfit broadly consistent.",
+    "page02": "Paper blowing near window; master and outfit broadly consistent.",
+    "page03": "Child chasing/holding paper; master and outfit broadly consistent.",
+    "page04": "Torn paper visible near child; master and outfit broadly consistent.",
+    "page05": "Sad expression visible; master and outfit broadly consistent.",
+    "page06": "Child calling/gesturing; master and outfit broadly consistent.",
+    "page07": "FAIL: mother and roll of tape are absent.",
+    "page08": "FAIL: mother is absent from joint repair scene.",
+    "page09": "FAIL: drawing is shown but blue wings on bird are not clear.",
+    "page10": "FAIL: bird appears live rather than a paper craft.",
+    "page11": "FAIL: bird appears live rather than a paper craft.",
+    "page12": "FAIL: mother is absent from gratitude scene."
+  },
+  "pdf_sha256": "cccd0dc255e80005d35709fd9cbb83832abc2188245c7162bd0f96c8aa92d64c",
+  "ebook_sha256": "a51c8d8a37172d42aa5080704fb3cc806e83fc7335a90802fecd415e9d4f79c0",
+  "archive_sha256": "fcc97753cb9688c8c8cb8ad0e43efb567a509ba302282f335c821d4cacbd5389",
+  "assets": {
+    "master": {
+      "file": "r1-master.png",
+      "sha256": "85772ecb3c38aff0cd6680509e5ad6935825b11007ac153e181ffc50c85cb8b0",
+      "bytes": 843708
+    },
+    "angle": {
+      "file": "r2-angle.png",
+      "sha256": "bf0f5a3b8fad87149846deb599dc6d83f15b9651eb040791edb0f81a8c13c05d",
+      "bytes": 611884
+    },
+    "cover": {
+      "file": "r2-cover_candidate.png",
+      "sha256": "3b6f5bc13e7d9e7e6cda3d8f3e410049053f65468cee44d3340d992ccaaad9a2",
+      "bytes": 1091183
+    },
+    "page01": {
+      "file": "r2-page01.png",
+      "sha256": "9bf2ea6bec7aaa409fee1151b1f8ac80e2f32fc1994c1a0e25e9f7b66ebf33d8",
+      "bytes": 864853
+    },
+    "page02": {
+      "file": "r2-page02.png",
+      "sha256": "ab331c6f562ae0c41e42fa1d3de3391d8049adc3b87ce9fe45aa6121682709f5",
+      "bytes": 1083586
+    },
+    "page03": {
+      "file": "r2-page03.png",
+      "sha256": "e9981d410fc9e4f95fa3077664754ab7847fec3c49f14649b6843f8bc22a6316",
+      "bytes": 912019
+    },
+    "page04": {
+      "file": "r2-page04.png",
+      "sha256": "2688f15c257f34b88c4fd18bb90a81a4a5b6193b30d9e211d7411c214ad6af6f",
+      "bytes": 865873
+    },
+    "page05": {
+      "file": "r2-page05.png",
+      "sha256": "b942dc48da2f62a7d85c75eeec92abcdba7318a576b35b7f23293eac323dc253",
+      "bytes": 889340
+    },
+    "page06": {
+      "file": "r2-page06.png",
+      "sha256": "caba8945b69b176353665f93522d5077630f28943dfac2078129d83ed3aaa8ae",
+      "bytes": 861059
+    },
+    "page07": {
+      "file": "r2-page07.png",
+      "sha256": "0a8f99c3d989f614b3779a991935b2a74827307cdd9d9e1df273fa1a32adcd77",
+      "bytes": 934665
+    },
+    "page08": {
+      "file": "r2-page08.png",
+      "sha256": "25878e8e6bb0a5bd14a5a64c008f0c05a30b1aedce9e64c13399c4315f225494",
+      "bytes": 960304
+    },
+    "page09": {
+      "file": "r2-page09.png",
+      "sha256": "34067269762281f47c3fc13b28145dd02ba43e529878c080811a97f1c54c674b",
+      "bytes": 971266
+    },
+    "page10": {
+      "file": "r2-page10.png",
+      "sha256": "f4950d5390fc9e91047863f9fa16ccd47d9e26c891729f16922a81e9cc438ab8",
+      "bytes": 1056457
+    },
+    "page11": {
+      "file": "r2-page11.png",
+      "sha256": "b4639728eef5ffd9e1bf96346818a8157bc8e5e1c21858d6fa5cfaa011d53b39",
+      "bytes": 886996
+    },
+    "page12": {
+      "file": "r2-page12.png",
+      "sha256": "0fc13738d4a421537c099b310ba53b4e44ecb2cc4351b9055b09560b088f737b",
+      "bytes": 776531
+    },
+    "preview": {
+      "file": "preview-cover-repair1.pdf",
+      "sha256": "9e2c38f29cbd36fd206394c4c7fcbb95d2d143d0edd067c508b1660c1f58611f",
+      "bytes": 1492671
+    },
+    "book": {
+      "file": "book.pdf",
+      "sha256": "cccd0dc255e80005d35709fd9cbb83832abc2188245c7162bd0f96c8aa92d64c",
+      "bytes": 17816231
+    },
+    "flipbook": {
+      "file": "flipbook.html",
+      "sha256": "a51c8d8a37172d42aa5080704fb3cc806e83fc7335a90802fecd415e9d4f79c0",
+      "bytes": 3854404
+    }
+  },
+  "tests": {
+    "isolated_own_story": "5/5 PASS",
+    "cover_repair_mock": "1/1 PASS"
+  },
+  "release": "NOT_READY; no further inference at 20/20 attempts",
+  "qa_skill_live_release": "NOT_PASSED; no fixture substitution"
+}
