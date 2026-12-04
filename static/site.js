@@ -160,20 +160,22 @@ async function createView(){
 }
 function opt(v,t){const o=el('option',t);o.value=v;return o;}
 // Configuration readiness is not proof of live API success, quota or image quality.
-function productionModes(c,h){
+function productionModes(c,h,illustrationOnly=false){
   const photo=c.questionnaire?.profile_mode==='photo';
   const real=c.questionnaire?.fictional===false;
   const companion=c.questionnaire?.answers?.companion;
   if(companion)return !photo&&!real&&c.questionnaire?.answers?.pages===13&&companion.kind==='general'?['DEMO_FIXTURE']:[];
   if(h?.description_only&&(photo||real))return [];
   if(real)return photo&&h?.real_local_ready===true?['LOCAL_QWEN']:[];
-  return [...(!photo?['DEMO_FIXTURE']:[]),...(h?.live_ready===true&&(c.questionnaire?.answers?.pages!==13||(!photo&&h?.extended_cloud_ready===true&&!!c.questionnaire?.answers?.hair_color))?['FREE_CF_BOOK']:[]),...(h?.local_qwen_ready===true?['LOCAL_QWEN']:[]),...(h?.local_flux_ready===true?['LOCAL_FLUX']:[])];
+  const cloud=h?.live_ready===true&&(!h.cloud_image_only_pilot||illustrationOnly)&&
+    (c.questionnaire?.answers?.pages!==13||(!photo&&h.extended_cloud_ready===true&&!!c.questionnaire?.answers?.hair_color));
+  return [...(!photo?['DEMO_FIXTURE']:[]),...(cloud?['FREE_CF_BOOK']:[]),...(h?.local_qwen_ready===true?['LOCAL_QWEN']:[]),...(h?.local_flux_ready===true?['LOCAL_FLUX']:[])];
 }
 function productionModeLabel(mode){return ({DEMO_FIXTURE:'Техникийн fixture · AI биш',FREE_CF_BOOK:'Cloudflare · зохиомол дүр · AI зохиол ба зураг',LOCAL_QWEN:'Offline Qwen · зураг AI, зохиол template',LOCAL_FLUX:'Offline FLUX · зураг AI, зохиол template'})[mode];}
 function ownStoryModes(c,h){
   const q=c.questionnaire;
   if(q?.fictional!==true||q.profile_mode!=='description'||q.answers?.pages!==13||!q.answers?.hair_color||q.answers?.companion||c.age<3||c.age>10)return [];
-  return productionModes(c,h).filter(m=>['DEMO_FIXTURE','LOCAL_QWEN','LOCAL_FLUX'].includes(m));
+  return productionModes(c,h,true);
 }
 function ownStoryPages(raw){
   // Only group existing sentences/paragraphs. Never rewrite or truncate the text.
@@ -203,24 +205,26 @@ function ownStoryPages(raw){
 function ownStoryPanel(c,topic){
   const box=el('details','','card');box.id='ownStoryPanel';
   box.append(el('summary','Өөрийн зохиолоор ном бүтээх'));
-  box.append(el('p','Хавтас + 12 өгүүлэмж. Зохиолыг дахин найруулахгүй: локал AI өгүүлэмжээр нь зураг бүтээнэ. Зургийн тайлбар сонголттой. Эхийг Cloud AI руу илгээхгүй. Fixture нь зөвхөн техникийн жишээ, зохиолын үйл явдалтай заавал тохирохгүй.','muted'));
+  box.append(el('p','Хавтас + 12 өгүүлэмж. Зохиолын эх серверт хадгалагдана. Cloudflare горимд хавтас ба 12 зургийн англи тайлбарыг тусад нь оруулна.','muted'));
   const title=el('input');title.id='ownTitle';title.maxLength=55;
   const texts=el('textarea');texts.id='ownTexts';texts.rows=12;texts.placeholder='Бүтэн зохиолоо хуулж оруулна уу, эсвэл 12 мөрөөр оруулна уу.';
   const cover=el('input');cover.id='ownCover';cover.maxLength=350;cover.placeholder='Хавтасны зургийн тайлбар';
   const scenes=el('textarea');scenes.id='ownScenes';scenes.rows=8;scenes.placeholder='Хуудас бүрийн зургийн тайлбар, нийт 12 мөр';
   const mode=el('select');mode.id='ownStoryMode';
-  for(const m of ownStoryModes(c,health))mode.append(opt(m,m==='DEMO_FIXTURE'?'Техникийн preview · AI зураг биш':m==='LOCAL_QWEN'?'Offline Qwen · зураг AI':'Offline FLUX · зураг AI'));
+  const labels={DEMO_FIXTURE:'Техникийн fixture',LOCAL_QWEN:'Offline Qwen',LOCAL_FLUX:'Offline FLUX',FREE_CF_BOOK:'Cloudflare FLUX · зөвхөн зураг'};
+  for(const m of ownStoryModes(c,health))mode.append(opt(m,labels[m]));
   const rights=el('input');rights.type='checkbox';rights.id='ownRights';
   const check=el('label','Энэ зохиолыг ашиглах эрхтэй, хувийн нууц мэдээлэл оруулаагүй.','check');check.prepend(rights);
   const lines=v=>v.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
   let last='',key='';
   const save=btn('Зохиолоо хадгалж зураг бүтээх',async()=>{
-    const t=lines(texts.value),sc=lines(scenes.value),m=mode.value;
+    const t=lines(texts.value),sc=lines(scenes.value),m=mode.value,cloud=m==='FREE_CF_BOOK';
     if(!rights.checked||!title.value.trim()||t.length!==12||t.some(x=>x.length>190))throw Error('Номын нэр, 12 өгүүлэмж (тус бүр 190 тэмдэгт хүртэл), эрхийн баталгаа шаардлагатай.');
     if(sc.length!==0&&sc.length!==12)throw Error('Зургийн тайлбар 12 мөр байна.');
-    const current=await api('/health');if(!ownStoryModes(c,current).includes(m))throw Error('Сонгосон локал горим BLOCKED.');
-    if(m!=='DEMO_FIXTURE'&&!confirm('Зохиолыг дахин бичихгүй. Локал AI-аар 3 загварын зураг үүсгэж эхэлнэ. Дүр болон урьдчилсан номыг тусад нь батална. Зохиолыг гадагш илгээхгүй. Үргэлжлүүлэх үү?'))return;
-    const body={child_id:c.id,topic_id:topic.value,idea:0,mode:m,external_consent:false,confirm_api_calls:m!=='DEMO_FIXTURE',own_story:{title:title.value.trim(),texts:t,cover_scene:cover.value.trim(),scenes:sc,rights_confirmed:true}};
+    if(cloud&&(sc.length!==12||!cover.value.trim()||!cloudConsent.checked))throw Error('Хавтас, 12 зургийн англи тайлбар болон Cloudflare зөвшөөрөл шаардлагатай.');
+    const current=await api('/health');if(!ownStoryModes(c,current).includes(m))throw Error('Сонгосон зургийн горим идэвхгүй.');
+    if(m!=='DEMO_FIXTURE'&&!confirm('Сонгосон горимоор гурван загварын зураг үүсгэж эхлэх үү?'))return;
+    const body={child_id:c.id,topic_id:topic.value,idea:0,mode:m,external_consent:cloud,cloud_illustration_consent:cloud,confirm_api_calls:m!=='DEMO_FIXTURE',own_story:{title:title.value.trim(),texts:t,cover_scene:cover.value.trim(),scenes:sc,rights_confirmed:true}};
     const sig=JSON.stringify(body);if(sig!==last){last=sig;key=crypto.randomUUID().replace(/-/g,'');}
     const o=await api('/orders',{...body,idempotency:key});location.hash='#/orders/'+o.id;
     if(m!=='DEMO_FIXTURE'&&o.state==='PHOTO_UPLOADED'&&!['QUEUED','RUNNING'].includes(o.job?.state))await api('/orders/'+o.id+'/job',{action:'styles',confirm_api_calls:true});
@@ -228,7 +232,12 @@ function ownStoryPanel(c,topic){
   });save.id='saveOwnStory';
   const split=btn('Эхийг өөрчлөхгүй 12 хуудсанд хуваах',async()=>{texts.value=ownStoryPages(texts.value).join('\n');},'ghost');split.id='ownSplit';
   const art=el('details','','card');art.append(el('summary','Зургийн тусгай тайлбар · хүсвэл'),labelOf('Хавтасны тайлбар',cover),labelOf('12 зургийн тайлбар · заавал биш',scenes));
-  box.append(labelOf('Номын нэр',title),labelOf('Өөрийн зохиол',texts),split,art,labelOf('Зургийн горим',mode),check,save);
+  const cloudConsent=el('input');cloudConsent.type='checkbox';
+  const cloudLabel=el('label','Зохиомол дүрийн ерөнхий төрх болон зургийн 13 тайлбарыг Cloudflare-д илгээхийг зөвшөөрч байна. Тайлбарт хувийн мэдээлэл оруулахгүй.','check');
+  cloudLabel.prepend(cloudConsent);
+  mode.onchange=()=>{const cloud=mode.value==='FREE_CF_BOOK';cloudConsent.checked=false;cloudLabel.hidden=!cloud;if(cloud)art.open=true;};
+  mode.onchange();
+  box.append(labelOf('Номын нэр',title),labelOf('Өөрийн зохиол',texts),split,labelOf('Зургийн горим',mode),art,cloudLabel,check,save);
   return box;
 }
 async function ideaPanel(c){

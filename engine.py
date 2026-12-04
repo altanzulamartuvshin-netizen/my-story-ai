@@ -98,11 +98,20 @@ def normalized(raw,limit=config.MAX_UPLOAD):
 def atomic(path,raw):
     tmp=path.with_suffix(path.suffix+'.tmp');tmp.write_bytes(raw);os.replace(tmp,path)
 
+def cloud_manuscript(o):
+    return (o.get('story_origin')=='USER_WRITTEN' and o.get('mode')=='FREE_CF_BOOK'
+            and o.get('cloud_illustration_consent') is True)
+
+
 def generation_guard(o, *, allow_empty=False):
     """Current pilot accepts only original server-generated fixture references.
     Legacy orders are never rewritten. Unknown or external reference bytes fail closed.
     """
-    if o.get('story_origin')=='USER_WRITTEN' and o.get('mode') not in ('DEMO_FIXTURE','LOCAL_QWEN','LOCAL_FLUX'):
+    if (config.PRIVATE_FLUX_PILOT and o.get('mode') in config.CLOUD_MODES
+            and not cloud_manuscript(o) and not allow_empty):
+        raise ValueError('Private FLUX pilot requires a consented illustration storyboard')
+    if (o.get('story_origin')=='USER_WRITTEN' and o.get('mode') not in ('DEMO_FIXTURE','LOCAL_QWEN','LOCAL_FLUX')
+            and not cloud_manuscript(o)):
         raise ValueError('User manuscript is local-only; external generation disabled')
     if len((o.get('plan') or {}).get('pages',[]))==12 and o.get('mode') in config.CLOUD_MODES:
         p=o.get('personalization') or {}
@@ -111,7 +120,8 @@ def generation_guard(o, *, allow_empty=False):
                 or p.get('fictional') is not True or p.get('source_asset_ids')
                 or o.get('companion') or not o.get('external_consent')):
             raise ValueError('Extended cloud pilot unavailable or profile not authorized')
-        story_language.require(o['plan'],hero=o.get('profile',{}).get('nickname'))
+        if not cloud_manuscript(o):
+            story_language.require(o['plan'],hero=o.get('profile',{}).get('nickname'))
     if not config.DESCRIPTION_ONLY:return
     p=o.get('personalization') or {}
     if (o.get('synthetic_only') is not True or o.get('reference_kind') not in (None,'description')
@@ -273,7 +283,7 @@ def story_digest(order):
     return digest(json.dumps(order['plan'], sort_keys=True, ensure_ascii=False).encode())
 
 def story_ready(order):
-    if len(order['plan']['pages']) == 12 and order.get('mode') in config.CLOUD_MODES:
+    if len(order['plan']['pages']) == 12 and order.get('mode') in config.CLOUD_MODES and not cloud_manuscript(order):
         if story_language.inspect(order['plan'],hero=order.get('profile',{}).get('nickname')):return False
     return len(order['plan']['pages']) == 9 or order.get('story_approval_sha256') == story_digest(order)
 
@@ -343,6 +353,7 @@ def repair(id,token,body):
         if len(o['plan']['pages']) == 12 and any(k in ('cover','page01','page02') for k in pages):
             o['assets'].pop('preview',None)
             o.pop('preview_approval_sha256',None)
+            o.pop('preview_visual_review_sha256',None)
         if strict and any(k in ('cover','page01') for k in pages):
             o['revision']+=1;o['approval']=None;o.pop('character_lock',None);o['state']='PREVIEW_FAILED';o['preview_phase']='select';o['error']='Selected cover/sample needs new preview and guardian approval. Other pages preserved.'
         else:o['state']='BUILD_FAILED';o['error']='Selected pages queued for repair. Press Build to generate them.'

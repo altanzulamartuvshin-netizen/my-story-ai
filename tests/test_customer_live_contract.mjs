@@ -109,11 +109,11 @@ test('Extended cloud mode needs separate readiness and a fictional description',
  assert.deepEqual(modes({...c,questionnaire:{...c.questionnaire,profile_mode:'photo'}},ready({live_ready:true,extended_cloud_ready:true,description_only:true})),[]);
 });
 
-test('Own manuscript keeps text local, creates one order and no automatic generation',async()=>{
+test('Own manuscript stays local and Cloudflare requires separate storyboard consent',async()=>{
  const r=setup(ready({live_ready:true,extended_cloud_ready:true,local_qwen_ready:true}));
  const c={...child,photos:[],questionnaire:{profile_mode:'description',fictional:true,answers:{pages:13,hair_color:'brown'}}};
  const p=await panel(r,c);assert(id(p,'ownStoryPanel'));
- assert.deepEqual(id(p,'ownStoryMode').options.map(x=>x.value),['DEMO_FIXTURE','LOCAL_QWEN']);
+ assert.deepEqual(id(p,'ownStoryMode').options.map(x=>x.value),['DEMO_FIXTURE','FREE_CF_BOOK','LOCAL_QWEN']);
  const text=Array.from({length:12},(_,i)=>'Наран зураг зурав '+(i+1)+'.');
  id(p,'ownTitle').value='Нарангийн үлгэр';id(p,'ownTexts').value=text.join('\n');
  await click(id(p,'saveOwnStory'));assert(!r.calls.some(x=>x.path==='/orders'));

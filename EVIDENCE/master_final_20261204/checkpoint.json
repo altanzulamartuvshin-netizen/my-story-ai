@@ -1,0 +1,114 @@
+{
+  "checked_at_utc": "2026-12-04T09:45:03.890667+00:00",
+  "checkpoint_zone": "Asia/Ulaanbaatar",
+  "repository": "altanzulamartuvshin-netizen/my-story-ai",
+  "branch": "candidate/my-story-intake-20261204",
+  "reconciled_base": {
+    "local_and_github_head": "15363d5d8a6fb79e9ce740b710513999443c9644",
+    "local_tree": "3ea21739009dc08e8e06bd9b921524945d858d9b",
+    "initial_working_tree_clean": true
+  },
+  "runtime": {
+    "status": "FIXTURE_AVAILABLE",
+    "local_health": 200,
+    "private_url": "https://refactored-capybara-4q7qrw79jwxvfqqq-8770.app.github.dev/",
+    "port_visibility": "private",
+    "anonymous_health": 302,
+    "authenticated_health": 200,
+    "description_only": true
+  },
+  "cloudflare": {
+    "status": "HOLD_MISSING_CODESPACE_SECRETS",
+    "model": "@cf/black-forest-labs/flux-2-klein-4b",
+    "account_id_present": false,
+    "api_token_present": false,
+    "codespace_anonymous_rest_http": 400,
+    "metadata_get_through_connected_account": "MODEL_LISTED",
+    "subscriptions_observed": [
+      "R2 Paid"
+    ],
+    "workers_paid_subscription_seen": false,
+    "usage_source": "Cloudflare GraphQL aiInferenceAdaptiveGroups aggregate, Dec 4 UTC",
+    "existing_account_calls": 2,
+    "existing_account_neurons": 480.54959004062505,
+    "free_daily_allocation_neurons": 10000,
+    "free_daily_remaining_neurons": 9519.450409959374,
+    "pilot_allocation_neurons": 5000,
+    "pilot_remaining_neurons": 4519.450409959375,
+    "new_inference_requests": 0,
+    "new_neurons_spent": 0,
+    "new_inference_cost_usd": 0,
+    "connector_attempt": "EVIDENCE/master_final_20261204/connector_portrait.json",
+    "nominal_18_image_estimated_neurons": 2036.7,
+    "quote_type": "Published tile rates estimate, not metered",
+    "pricing_source": "https://developers.cloudflare.com/workers-ai/platform/pricing/"
+  },
+  "browser": {
+    "desktop_1365x900": "PASS_FIXTURE",
+    "mobile_390x844": "PASS_FIXTURE",
+    "live_ai": "HOLD",
+    "evidence": "EVIDENCE/master_final_20261204/browser-results.json"
+  },
+  "tests": {
+    "extended_cloud_and_character_review": {
+      "passed": 9,
+      "scope": "remote mocked"
+    },
+    "customer_live_js_contract": {
+      "passed": 18
+    },
+    "codespace_http_security_and_backup_restore": {
+      "passed": 9
+    }
+  },
+  "book": {
+    "live_ai": "HOLD",
+    "character_lock_visual": "HOLD",
+    "fixture_pages": 13,
+    "fixture_minimum_effective_dpi": 300.03,
+    "fixture_printer_validated": false,
+    "fixture_artifacts": {
+      "desktop-fixture-book.pdf": {
+        "path": "data/master_final_20261204/desktop-fixture-book.pdf",
+        "sha256": "a7f63ce4335eb637e39991ac91cfcda2e63e77abbf36680eeb33c4f3418318a8"
+      },
+      "desktop-fixture-flipbook.html": {
+        "path": "data/master_final_20261204/desktop-fixture-flipbook.html",
+        "sha256": "a45f08c8d02de672376f49f49e4ee5bc4dbf946f58779da11a4fee09c59e2652"
+      },
+      "desktop-fixture-order.png": {
+        "path": "data/master_final_20261204/desktop-fixture-order.png",
+        "sha256": "588c5c0e14d84d4822eba7584b69be7681808f8c34dd1ecbaf8e019c0e10e2d0"
+      },
+      "desktop-fixture-print.pdf": {
+        "path": "data/master_final_20261204/desktop-fixture-print.pdf",
+        "sha256": "664d9fddb9dcfb850504ffd83d42308b3fb155517e6aa908850b26858da0419d"
+      },
+      "desktop-fixture-reader.png": {
+        "path": "data/master_final_20261204/desktop-fixture-reader.png",
+        "sha256": "0f3ec42e0ff067cb4e3fd958d12e8b6466f566369f234d1e71841ad60693495d"
+      },
+      "mobile-fixture-book.pdf": {
+        "path": "data/master_final_20261204/mobile-fixture-book.pdf",
+        "sha256": "7352737673f573143b99084cf39d737c0b335732632883718b6bbca9e01c2595"
+      },
+      "mobile-fixture-order.png": {
+        "path": "data/master_final_20261204/mobile-fixture-order.png",
+        "sha256": "ca7c0a3ad8d5715855283ceefeea59e2420e25355acf0c199bd259744432a916"
+      },
+      "mobile-fixture-print.pdf": {
+        "path": "data/master_final_20261204/mobile-fixture-print.pdf",
+        "sha256": "c4e4d3602958fe56a12b63417b3e4bfd804abf64bd14a2ed5cd58f6f57e7984e"
+      },
+      "mobile-fixture-reader.png": {
+        "path": "data/master_final_20261204/mobile-fixture-reader.png",
+        "sha256": "93bf633e5452ac32d70f72bcbf7c3435663262b92bb8440db3cb2f3ed94dd093"
+      }
+    }
+  },
+  "payment": {
+    "sandbox": "PASS_BROWSER",
+    "khan_bank_live": "HOLD_MISSING_BANK_CONFIGURATION"
+  },
+  "production": "NOT_RELEASED"
+}

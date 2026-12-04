@@ -1,4 +1,4 @@
-import base64, io, json, os, hashlib, time
+import base64, io, json, os, hashlib, math, time
 from pathlib import Path
 import requests
 from PIL import Image, ImageDraw
@@ -74,6 +74,9 @@ def call_remote(post,url,headers,kind,reserve,stop,receipt=None,**kwargs):
     except (requests.RequestException,ValueError):
         stop(kind,'transport_or_response_unknown')
         raise ProviderStop(f'{kind}: unknown outcome; stopped; no automatic retry.') from None
+    finally:
+        if receipt is not None:
+            receipt['elapsed_ms']=round((time.monotonic()-started)*1000)
 
 class FreeCloudProvider:
     mode='FREE_CLOUD'
@@ -98,18 +101,36 @@ class FreeCloudProvider:
             return p
         except (KeyError,IndexError,TypeError,ValueError,AttributeError):
             self.stop('text','invalid_or_blocked_story');raise ProviderStop('Gemini story invalid or blocked; stopped.') from None
+    def generate(self,prompt):
+        """Generate an original image without injecting a fixture as identity."""
+        return self._image([],prompt)
+
     def edit(self,references,prompt):
         if not 1<=len(references)<=4:raise ValueError('Reference image count')
+        return self._image(references,prompt)
+
+    def _image(self,references,prompt):
+        self.last_request_meta=None
         files={}
         for i,p in enumerate(references):
             with Image.open(p) as im:
                 im=im.convert('RGB');im.thumbnail((511,511),Image.Resampling.LANCZOS);b=io.BytesIO();im.save(b,'PNG')
             files[f'input_image_{i}']=(f'ref{i}.png',b.getvalue(),'image/png')
-        self.last_request_meta={'wire_reference_sha256':[hashlib.sha256(f[1]).hexdigest() for f in files.values()],'width':1024,'height':1024,'http_status':None,'request_id':None,'elapsed_ms':None}
-        data=call_remote(self.post,'https://api.cloudflare.com/client/v4/accounts/'+config.CF_ACCOUNT+'/ai/run/'+config.CF_MODEL,{'Authorization':'Bearer '+config.CF_TOKEN},'image',self.reserve,self.stop,receipt=self.last_request_meta,files=files,data={'prompt':prompt,'width':'1024','height':'1024'})
+        self.last_request_meta={'wire_reference_sha256':[hashlib.sha256(f[1]).hexdigest() for f in files.values()],'width':1024,'height':1024,'http_status':None,'request_id':None,'elapsed_ms':None,'usage':None,
+                                'estimated_neurons':round(4*26.05+len(references)*5.37,2)}
+        fields={'prompt':prompt,'width':'1024','height':'1024'}
+        # requests uses URL encoding when no files are attached. FLUX requires
+        # multipart even for an original image without a reference.
+        payload={'files':files,'data':fields} if files else {'files':{key:(None,value) for key,value in fields.items()}}
+        data=call_remote(self.post,'https://api.cloudflare.com/client/v4/accounts/'+config.CF_ACCOUNT+'/ai/run/'+config.CF_MODEL,{'Authorization':'Bearer '+config.CF_TOKEN},'image',self.reserve,self.stop,receipt=self.last_request_meta,**payload)
         try:
+            result=data.get('result')
+            usage=result.get('usage') if isinstance(result,dict) else None
+            neurons=usage.get('neurons') if isinstance(usage,dict) else None
+            if type(neurons) in (int,float) and 0<=neurons<=1e9 and math.isfinite(neurons):
+                self.last_request_meta['usage']={'neurons':neurons}
             if data.get('success') is not True:raise ValueError('Failed')
-            raw=base64.b64decode(data['result']['image'],validate=True)
+            raw=base64.b64decode(result['image'],validate=True)
             if not 0<len(raw)<=25*1024*1024:raise ValueError('Invalid size')
             return raw
         except (KeyError,TypeError,ValueError):

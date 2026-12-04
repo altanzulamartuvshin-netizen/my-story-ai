@@ -148,6 +148,7 @@ def draft_view(ch,row,*,interior_pages=9):
 
 def make_draft(u,ch,b):
     if u['role']!='customer':raise PermissionError('Customer only')
+    if config.PRIVATE_FLUX_PILOT:raise ValueError('Энэ туршилтад зөвхөн бэлэн зохиолын зураг үүсгэнэ.')
     ch=child(u,ch['id'])
     with db() as c:profile=personalization.get(c,ch['id'])
     cast_policy.gate(cast_policy.from_profile(profile),'FREE_CF_BOOK')
@@ -189,11 +190,12 @@ def make_draft(u,ch,b):
         raise RuntimeError('Live draft blocked; explicit operator reconciliation required. No fallback.') from None
 
 def own_story_plan(b, profile, mode):
-    """Private user-authored manuscript, no external text/image provider."""
+    """Keep the manuscript local. A separately approved storyboard may use Cloudflare."""
+    cloud = mode == 'FREE_CF_BOOK' and b.get('cloud_illustration_consent') is True
     if (not profile or profile['fictional'] is not True or profile['profile_mode']!='description'
             or profile['answers'].get('pages')!=13 or not profile['answers'].get('hair_color')
-            or cast_policy.from_profile(profile) or mode not in ('DEMO_FIXTURE','LOCAL_QWEN','LOCAL_FLUX')):
-        raise ValueError('Өөрийн зохиол: 13 хуудаст, зураггүй зохиомол дүр, локал горим шаардлагатай.')
+            or cast_policy.from_profile(profile) or (mode not in ('DEMO_FIXTURE','LOCAL_QWEN','LOCAL_FLUX') and not cloud)):
+        raise ValueError('Өөрийн зохиолд зураггүй зохиомол дүр, хавтас ба 12 өгүүлэмж, тохирох горим шаардлагатай.')
     story=b.get('own_story')
     if (not isinstance(story,dict) or set(story)!={'title','texts','cover_scene','scenes','rights_confirmed'}
             or story['rights_confirmed'] is not True):raise ValueError('Өөрийн зохиол болон ашиглах эрхээ батална уу.')
@@ -204,6 +206,10 @@ def own_story_plan(b, profile, mode):
     if any(not re.search('[А-Яа-яЁёӨөҮү]',x) for x in [title,*texts]):raise ValueError('Монгол кирилл зохиол шаардлагатай.')
     scenes=story['scenes'];cover=story['cover_scene']
     if not isinstance(scenes,list) or len(scenes) not in (0,12) or not isinstance(cover,str):raise ValueError('Зургийн тайлбарын тоо буруу.')
+    if cloud:
+        if len(scenes)!=12 or any(not isinstance(scene,str) or not scene.isascii() or not re.search('[A-Za-z]',scene)
+                                  for scene in [cover,*scenes]):
+            raise ValueError('Cloudflare-д хавтас болон 12 зургийн тусдаа англи тайлбар шаардлагатай.')
     scenes=[engine.safe_str(x,350) for x in scenes] if scenes else [f'Direct manuscript illustration for page {i+1}' for i in range(12)]
     return engine.validate_plan({'title':title,'cover_scene':engine.safe_str(cover,350) if cover.strip() else 'Direct manuscript cover illustration',
         'pages':[{'text':t,'scene':scene,'emotion':'User review required','location':'As described in scene','props':[]} for t,scene in zip(texts,scenes)]})
@@ -213,6 +219,8 @@ def order_add(u,b):
     ch=child(u,b.get('child_id'));topic=knowledge.topic_for(ch['age'],b.get('topic_id'))
     idea=b.get('idea');mode=b.get('mode','DEMO_FIXTURE')
     own='own_story' in b
+    if config.PRIVATE_FLUX_PILOT and not own and mode in config.CLOUD_MODES:
+        raise ValueError('Энэ туршилтад зөвхөн бэлэн зохиолын зураг үүсгэнэ.')
     with db() as c:profile=personalization.get(c,ch['id'])
     cast_policy.gate(cast_policy.from_profile(profile),mode)
     if profile and not profile['fictional'] and mode in config.CLOUD_MODES:raise ValueError('Real child data cannot be sent to cloud')
@@ -272,7 +280,9 @@ def order_add(u,b):
                     if rec['source_hashes']!=[r['sha256'] for r in refs]:raise ValueError('Reference snapshot mismatch')
                     rec['strict_character']=True
             if companion:rec['companion']=companion
-            rec['plan']=engine.validate_plan(plan);rec['title']=plan['title'];rec['kb_version']=knowledge.KB['version'];rec['topic_id']=topic['topic_id'];rec['topic_snapshot']=topic;rec['source_snapshot']=[knowledge.SOURCES[x] for x in topic['source_ids']];rec['story_origin']='USER_WRITTEN' if own else 'AI_DRAFT' if draft else 'TEMPLATE_NON_AI';rec['draft_receipt']=json.loads(draft['receipt']) if draft else None;engine.save(rec)
+            rec['plan']=engine.validate_plan(plan);rec['title']=plan['title'];rec['kb_version']=knowledge.KB['version'];rec['topic_id']=topic['topic_id'];rec['topic_snapshot']=topic;rec['source_snapshot']=[knowledge.SOURCES[x] for x in topic['source_ids']];rec['story_origin']='USER_WRITTEN' if own else 'AI_DRAFT' if draft else 'TEMPLATE_NON_AI';rec['draft_receipt']=json.loads(draft['receipt']) if draft else None
+            if own and mode=='FREE_CF_BOOK':rec['cloud_illustration_consent']=True
+            engine.save(rec)
             with db() as c:
                 c.execute('INSERT INTO orders(id,user_id,child_id,engine_token,topic_id,idea,state,idempotency,price_mnt) VALUES (?,?,?,?,?,?,?,?,?)',(i,u['id'],ch['id'],t,topic['topic_id'],b['idea'],rec['state'],idem,payments.get_price(c)));audit(c,u['id'],i,'CREATE')
                 if draft:c.execute('INSERT INTO live_order_drafts VALUES (?,?,?)',(draft['id'],i,idea))
@@ -416,6 +426,11 @@ def _action(u,i,b):
             preview = engine.asset(o,'preview')
             if b.get('preview_sha256') != engine.digest(preview.read_bytes()):
                 raise ValueError('Урьдчилсан номын одоогийн хувилбарыг батална уу.')
+            if o['mode']=='FREE_CF_BOOK':
+                if b.get('visual_review') is not True:
+                    raise ValueError('Урьдчилсан гурван зургийн харааны шалгалтыг батална уу.')
+                for key in ('cover','page01','page02'):pipe.validated_asset(o,key)
+                o['preview_visual_review_sha256']=b['preview_sha256']
             o['preview_approval_sha256']=b['preview_sha256']
             o['state']='APPROVED'
             engine.save(o)
@@ -552,7 +567,7 @@ class Handler(BaseHTTPRequestHandler):
             f,ct=STATIC[p];return self.respond(200,(ROOT/'static'/f).read_bytes(),ct)
         if method=='GET' and p in MEDIA:
             rel=MEDIA[p];return self.respond(200,(ROOT/rel).read_bytes(),'image/png')
-        if method=='GET' and p=='/api/health':return self.j(200,{'status':'ok','release':'EXEC05_PERSONALIZATION_PILOT','site_release':'EXEC07','live_ready':config.ready('FREE_CF_BOOK'),'live_mode':'FREE_CF_BOOK','extended_cloud_ready':config.extended_cloud_ready(),'kb_version':knowledge.KB['version'],'sources':len(knowledge.SOURCES),'topics':len(knowledge.TOPICS),'external_paid_calls':False,'description_only':config.DESCRIPTION_ONLY,'real_photo_storage_ready':not config.DESCRIPTION_ONLY and config.PRIVATE_PHOTO_STORAGE_CONFIRMED,'real_local_ready':config.real_local_ready(),'local_qwen_ready':config.local_ready('LOCAL_QWEN'),'local_flux_ready':config.local_ready('LOCAL_FLUX'),'print_commercial_ready':False,'payment_sandbox':config.PAYMENT_SANDBOX,'bank_configured':bool(config.BANK_INSTRUCTIONS),'demo_admin':({'username':'studio_admin','password':os.getenv('STORY_PREVIEW_ADMIN_PASSWORD',''),'scope':'LOCAL_PREVIEW_ONLY_NOT_PRODUCTION'} if os.getenv('STORY_PREVIEW')=='1' and os.getenv('STORY_PREVIEW_ADMIN_PASSWORD') else None)})
+        if method=='GET' and p=='/api/health':return self.j(200,{'status':'ok','release':'EXEC05_PERSONALIZATION_PILOT','site_release':'EXEC07','live_ready':config.ready('FREE_CF_BOOK'),'live_mode':'FREE_CF_BOOK','extended_cloud_ready':config.extended_cloud_ready(),'cloud_image_only_pilot':config.PRIVATE_FLUX_PILOT,'kb_version':knowledge.KB['version'],'sources':len(knowledge.SOURCES),'topics':len(knowledge.TOPICS),'external_paid_calls':False,'description_only':config.DESCRIPTION_ONLY,'real_photo_storage_ready':not config.DESCRIPTION_ONLY and config.PRIVATE_PHOTO_STORAGE_CONFIRMED,'real_local_ready':config.real_local_ready(),'local_qwen_ready':config.local_ready('LOCAL_QWEN'),'local_flux_ready':config.local_ready('LOCAL_FLUX'),'print_commercial_ready':False,'payment_sandbox':config.PAYMENT_SANDBOX,'bank_configured':bool(config.BANK_INSTRUCTIONS),'demo_admin':({'username':'studio_admin','password':os.getenv('STORY_PREVIEW_ADMIN_PASSWORD',''),'scope':'LOCAL_PREVIEW_ONLY_NOT_PRODUCTION'} if os.getenv('STORY_PREVIEW')=='1' and os.getenv('STORY_PREVIEW_ADMIN_PASSWORD') else None)})
         if method=='POST' and p=='/api/signup':
             b=self.body();SIGNUP_LIMIT.check('signup');create_user(b.get('username'),b.get('password'));SIGNUP_LIMIT.fail('signup');return self.j(201,{'status':'created'})
         if method=='POST' and p=='/api/login':
@@ -655,10 +670,14 @@ class Handler(BaseHTTPRequestHandler):
                     if not (proof.get('preflight_pass') and proof.get('printer_validated')):
                         raise PermissionError('Хэвлэлийн баталгаажуулалт хүлээгдэж байна.')
                 if r['payment_state']=='REFUNDED' and u['role']!='admin':raise PermissionError('Refunded order')
-                if key.startswith('page') and key!='page01' and o['state'] not in ('BOOK_REVIEW','READY'):raise PermissionError('Page not ready')
-                if (key=='cover' or key.startswith('page')) and len(o['plan']['pages'])==12 and o['state']!='READY' and u['role']!='admin':
+                preview_image=(o['state']=='BOOK_PREVIEW_READY' and len(o['plan']['pages'])==12
+                               and key in ('cover','page01','page02'))
+                if key.startswith('page') and key!='page01' and not preview_image and o['state'] not in ('BOOK_REVIEW','READY'):
+                    raise PermissionError('Page not ready')
+                if (key=='cover' or key.startswith('page')) and len(o['plan']['pages'])==12 and o['state']!='READY' and u['role']!='admin' and not preview_image:
                     raise PermissionError('Урьдчилсан PDF-ийг үзнэ үү.')
-                raw=engine.asset(o,key).read_bytes()
+                path=pipe.validated_asset(o,key) if preview_image else engine.asset(o,key)
+                raw=path.read_bytes()
                 ct='application/pdf' if key in ('book','print','guide','preview') else 'text/html; charset=utf-8' if key=='flipbook' else o['assets'][key].get('content_type','image/png')
                 inline=parse_qs(urlsplit(self.path).query).get('inline',[''])[0]=='1' and key in ('book','print','flipbook','guide','preview')
                 # Offline reader includes script. Default is download. Inline reader is our own generated HTML, not customer HTML.
@@ -671,6 +690,7 @@ class Handler(BaseHTTPRequestHandler):
         return self.j(404,{'error':'Not found'})
     def handle_request(self):
         try:self.route()
+        except (BrokenPipeError,ConnectionResetError):return
         except ratelimit.RateLimited:self.j(429,{'error':'Too many attempts / түр хүлээгээд дахин оролдоно уу'})
         except PermissionError:self.j(403,{'error':'Access denied / нэвтрэх шаардлагатай'})
         except (ValueError,KeyError,TypeError) as e:self.j(400,{'error':str(e)[:180]})

@@ -111,8 +111,11 @@ def produce(o,key,p,refs,prompt):
     o.setdefault('image_receipts',[]).append(receipt);engine.save(o)
     response_received=False;candidate=None
     try:
-        raw=p.edit(refs,prompt);response_received=True;receipt['response_sha256']=engine.digest(raw)
-        if o.get('strict_character') and getattr(p,'last_request_meta',None):receipt['transport']=p.last_request_meta.copy()
+        raw=p.edit(refs,prompt) if refs else p.generate(prompt)
+        response_received=True;receipt['response_sha256']=engine.digest(raw)
+        if getattr(p,'last_request_meta',None):
+            receipt['transport']=p.last_request_meta.copy()
+            receipt['usage']=receipt['transport'].get('usage')
         # The provider may update cost_attempts on o. Copy AFTER it returns.
         # Write the file, then commit the asset and its completed receipt together.
         # A crash before the DB commit leaves an orphan file, never a usable asset.
@@ -138,7 +141,9 @@ def produce(o,key,p,refs,prompt):
             except (OSError,ValueError,KeyError,RuntimeError,TypeError, sqlite3.Error):
                 pass
         receipt['status']='FAILED_OR_UNKNOWN'
-        if o.get('strict_character') and getattr(p,'last_request_meta',None):receipt['transport']=p.last_request_meta.copy()
+        if getattr(p,'last_request_meta',None):
+            receipt['transport']=p.last_request_meta.copy()
+            receipt['usage']=receipt['transport'].get('usage')
         # A response may have consumed quota even if local validation/commit failed.
         # Never automatically retry a hosted call after such an outcome.
         if response_received and o['mode'] in config.CLOUD_MODES:
@@ -163,13 +168,25 @@ def prepare_styles(i,t):
             visual=o.get('topic_snapshot',{}).get('visual_rule','One clear focal event, low clutter')
             same='Identical camera, pose, clothing, hair, toy and event for styles A, B and C. '+IDENTITY
             sample_scene = o['plan']['pages'][0]['scene'] if len(o['plan']['pages']) == 9 else 'Style sample portrait, neutral background, no story action'
+            # Generate the first Cloudflare sample from the fictional description.
+            # Later styles restyle that actual image to preserve one identity.
+            cloud_description=o.get('reference_kind')=='description' and o['mode'] in config.CLOUD_MODES
             for style,description in STYLES.items():
                 key='style'+style
                 if key in o['assets']:validated_asset(o,key);continue
                 prompt=strict_character.build(o,'preview',style_clause(description,IDENTITY),sample_scene,refs) if strict else f'{style_clause(description,IDENTITY)} {same} Same fictional child from image 0. Visual rule: {visual}. Scene: {sample_scene}. No text.'
                 if o.get('reference_kind')=='description':
                     prompt=f'{style_clause(description,IDENTITY)} One fictional child, neutral background, full body. No letters or personal identifiers. '+fictional_attributes(o)
-                produce(o,key,p,refs,prompt);o['progress']+=1;engine.save(o)
+                image_refs=refs
+                if cloud_description:
+                    image_refs=[] if style=='A' else [validated_asset(o,'styleA')]
+                    prompt=(
+                        f'{description} Create one original fictional child, full body, neutral background, no writing.'
+                        +fictional_attributes(o)
+                        if style=='A'
+                        else f'{description} Restyle the reference, changing only the painting medium. Preserve the exact fictional child, face, hair, outfit, age, pose and plain background. No writing.'
+                    )
+                produce(o,key,p,image_refs,prompt);o['progress']+=1;engine.save(o)
             if len({o['assets']['style'+s]['sha256'] for s in STYLES})!=3:raise ValueError('Duplicate style previews; operator review required')
             o['state']='STYLE_PREVIEW';engine.save(o)
         except Exception:

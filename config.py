@@ -10,6 +10,7 @@ CF_ACCOUNT=os.getenv('CLOUDFLARE_ACCOUNT_ID','')
 CF_TOKEN=os.getenv('CLOUDFLARE_API_TOKEN','')
 GEMINI_KEY=os.getenv('GEMINI_API_KEY','')
 CF_MODEL='@cf/black-forest-labs/flux-2-klein-4b'
+PRIVATE_FLUX_PILOT=os.getenv('STORY_CODESPACE_PILOT')=='1' and os.getenv('STORY_CODESPACE_FLUX_PILOT')=='1'
 GEMINI_MODEL='gemini-2.5-flash-lite'
 CF_TEXT_MODEL='@cf/openai/gpt-oss-20b'
 LOCAL_PATHS={'LOCAL_QWEN':os.getenv('STORY_QWEN_MODEL_DIR',''),'LOCAL_FLUX':os.getenv('STORY_FLUX_MODEL_DIR','')}
@@ -32,6 +33,7 @@ def extended_cloud_ready():
     return bool(DESCRIPTION_ONLY and EXTENDED_CLOUD_PILOT and cloud_ready('FREE_CF_BOOK')
                 and IMAGE_LIMIT>=18 and MAX_ORDER_IMAGES>=18)
 def cloud_ready(mode='FREE_CLOUD'):
+    if PRIVATE_FLUX_PILOT and mode!='FREE_CF_BOOK':return False
     return bool(LIVE and FREE_CONFIRMED and re.fullmatch(r'[a-fA-F0-9]{32}',CF_ACCOUNT) and CF_TOKEN and (mode in ('FREE_CLOUD_TEMPLATE','FREE_CF_BOOK') or GEMINI_KEY) and 0<IMAGE_LIMIT<=40 and 0<TEXT_LIMIT<=5 and (mode!='FREE_CF_BOOK' or IMAGE_LIMIT>=15))
 def local_ready(mode):
     p=LOCAL_PATHS.get(mode,'')

@@ -1,0 +1,10 @@
+{
+  "error": "Cloudflare API request not sent: POST /accounts/[account]/ai/run/%40cf%2Fblack-forest-labs%2Fflux-2-klein-4b.\n\n{\n  \"success\": false,\n  \"errors\": [\n    {\n      \"message\": \"This server does not run Workers AI models that generate images, video, or audio.\"\n    }\n  ],\n  \"messages\": [],\n  \"result\": null\n}",
+  "elapsed_ms": 374,
+  "model": "@cf/black-forest-labs/flux-2-klein-4b",
+  "estimated_neurons": 104.2,
+  "result_asset": null,
+  "status": "NOT_SENT_CONNECTOR_UNSUPPORTED",
+  "provider_inference_requests": 0,
+  "actual_neurons": 0
+}

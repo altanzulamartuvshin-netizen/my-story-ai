@@ -32,6 +32,16 @@ class Guards(unittest.TestCase):
         with self.assertRaises(SystemExit):cs.startup('0.0.0.0',8770)
         for k in ('STORY_PREVIEW','STORY_ENABLE_AI','STORY_FREE_PLANS_CONFIRMED','STORY_PRIVATE_PHOTO_STORAGE_CONFIRMED','STORY_LOCAL_CHILD_PHOTO_RIGHTS_CONFIRMED','STORY_CLOUD_PRIVACY_REVIEWED','STORY_BANK_INSTRUCTIONS','STORY_PREVIEW_ADMIN_PASSWORD'):
             with patch.dict(os.environ,{k:'1'}),self.assertRaises(SystemExit):cs.startup('127.0.0.1',8770)
+    def test_private_flux_requires_verified_budget(self):
+        flags={'STORY_CODESPACE_FLUX_PILOT':'1','STORY_IMAGE_LIMIT':'20',
+               'STORY_ENABLE_AI':'1','STORY_FREE_PLANS_CONFIRMED':'1'}
+        report={'status':'READ_VERIFIED','pilot_remaining_if_all_today_usage_counted':4500}
+        with patch.dict(os.environ,flags),patch('cloudflare_preflight.preflight',return_value=report):
+            cs.startup('127.0.0.1',8770)
+            report['pilot_remaining_if_all_today_usage_counted']=2500
+            with self.assertRaises(SystemExit):cs.startup('127.0.0.1',8770)
+            with patch.dict(os.environ,{'STORY_CLOUD_PRIVACY_REVIEWED':'1'}),self.assertRaises(SystemExit):
+                cs.startup('127.0.0.1',8770)
 
 class ActualHTTP(unittest.TestCase):
     def test_forwarded_http_contract(self):

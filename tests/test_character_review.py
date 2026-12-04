@@ -64,7 +64,7 @@ class DetailedRelease(unittest.TestCase):
             o,_=self.order();i=o['id'];o=self.job(self.job(o,'styles'),'style:B')
             o=studio.action(self.user,i,{'action':'approve','approve':True,'revision':o['revision'],'preview_review':{'source_match':True,'same_character':True,'safe':True,'story_sample':True}})
             o=studio.action(self.user,i,{'action':'approve_story','story_sha256':o['story_sha256']})
-            o=self.job(o,'preview_book');o=studio.action(self.user,i,{'action':'approve_book_preview','preview_sha256':o['preview_sha256']})
+            o=self.job(o,'preview_book');o=studio.action(self.user,i,{'action':'approve_book_preview','preview_sha256':o['preview_sha256'],'visual_review':True})
             studio.action(self.admin,i,{'action':'authorize_pilot','confirm_test_only':True});o=self.job(o,'build')
             self.assertTrue(o['detailed_character_review_required']);self.assertFalse(o['strict_character'])
             keys=character_qa.page_keys(12);ratings={k:dict.fromkeys(character_qa.WEIGHTS,5) for k in keys}

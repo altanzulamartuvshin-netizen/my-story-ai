@@ -6,6 +6,7 @@ from unittest.mock import patch
 from pypdfium2 import PdfDocument
 import config, engine, studio, knowledge, live_drafts, character_qa
 import test_live_book_factory as factory
+from test_own_story import TEXTS
 
 
 # Reuse the isolated setup and helpers without inheriting its test cases.
@@ -71,7 +72,8 @@ class ExtendedCloud(unittest.TestCase):
             o=studio.action(self.user,i,{'action':'approve_story','story_sha256':o['story_sha256']});o=self.job(o,'preview_book');self.assertEqual(o['state'],'BOOK_PREVIEW_READY');self.assertEqual(len(self.calls),9)
             r=studio.get_order(self.user,i);raw=engine.load(i,r['engine_token']);preview={k:raw['assets'][k]['sha256'] for k in ('cover','page01','page02')}
             with self.assertRaises(ValueError):studio.action(self.user,i,{'action':'approve_book_preview','preview_sha256':'wrong'})
-            o=studio.action(self.user,i,{'action':'approve_book_preview','preview_sha256':o['preview_sha256']})
+            with self.assertRaises(ValueError):studio.action(self.user,i,{'action':'approve_book_preview','preview_sha256':o['preview_sha256']})
+            o=studio.action(self.user,i,{'action':'approve_book_preview','preview_sha256':o['preview_sha256'],'visual_review':True})
             with self.assertRaises(ValueError):studio.queue(self.user,i,'build',{'confirm_api_calls':True})
             studio.action(self.admin,i,{'action':'authorize_pilot','confirm_test_only':True});o=self.job(o,'build')
             self.assertEqual(o['state'],'BOOK_REVIEW');self.assertEqual(len(self.calls),19);self.assertEqual(len(o['image_receipts']),18)
@@ -81,11 +83,46 @@ class ExtendedCloud(unittest.TestCase):
             self.assertEqual(len(PdfDocument(engine.root(raw)/'print.pdf')),13)
             self.assertEqual(o['budget']['image_attempt_cap_remaining'],2)
             for _,kw in self.calls[1:]:
-                self.assertNotIn(self.child['nickname'],kw['data']['prompt']);self.assertNotIn('LOCAL NOTE ONLY',kw['data']['prompt'])
+                prompt=kw['data']['prompt'] if 'data' in kw else kw['files']['prompt'][1]
+                self.assertNotIn(self.child['nickname'],prompt);self.assertNotIn('LOCAL NOTE ONLY',prompt)
+            self.assertNotIn('input_image_0',self.calls[1][1]['files'])
+            self.assertEqual(o['image_receipts'][0]['transport']['estimated_neurons'],104.2)
             for _,kw in self.calls[7:]:
                 self.assertIn('Current scene data:',kw['data']['prompt']);self.assertIn('ONE identical child',kw['data']['prompt'])
             with self.assertRaises(ValueError):studio.action(self.admin,i,{'action':'finish_live','confirm_pilot_only':True,'review_digest':o['review_digest'],'review':{}})
             self.assertEqual(studio.order_view(self.user,i)['state'],'BOOK_REVIEW')
+
+    def test_cloud_manuscript_sends_only_opted_in_art_directions(self):
+        self.extended_child()
+        scenes=[f'Fictional child handling a paper bird in scene {i}.' for i in range(1,13)]
+        body=self.req | {'child_id':self.child['id'],'idea':0,'mode':'FREE_CF_BOOK',
+                         'idempotency':'manuscript-cloud-test','own_story':{
+                             'title':'Наран ба цаасан шувуу','texts':TEXTS,
+                             'cover_scene':'The fictional child smiles by a paper bird.',
+                             'scenes':scenes,'rights_confirmed':True}}
+        with patch.object(config,'EXTENDED_CLOUD_PILOT',True):
+            with self.assertRaises(ValueError):studio.order_add(self.user,body)
+            body['cloud_illustration_consent']=True
+            with self.assertRaises(ValueError):
+                studio.order_add(self.user,body | {'own_story':body['own_story'] | {'scenes':TEXTS}})
+            order=studio.order_add(self.user,body)
+            self.assertIsNone(order['draft_receipt'])
+            self.assertEqual(self.calls,[])
+            order=self.job(self.job(order,'styles'),'style:B')
+            order=studio.action(self.user,order['id'],{'action':'approve','approve':True,'revision':order['revision'],
+                'preview_review':{'source_match':True,'same_character':True,'safe':True,'story_sample':True}})
+            order=studio.action(self.user,order['id'],{'action':'approve_story','story_sha256':order['story_sha256']})
+            order=self.job(order,'preview_book')
+            self.assertEqual([page['text'] for page in order['plan']['pages']],TEXTS)
+            self.assertEqual(len(self.calls),8)
+            for url,kwargs in self.calls:
+                self.assertTrue(url.endswith(config.CF_MODEL))
+                prompt=kwargs['data']['prompt'] if 'data' in kwargs else kwargs['files']['prompt'][1]
+                for private in [body['own_story']['title'],self.child['nickname'],*TEXTS]:
+                    self.assertNotIn(private,prompt)
+            self.assertIn(scenes[0],self.calls[-2][1]['data']['prompt'])
+            self.assertIn(scenes[1],self.calls[-1][1]['data']['prompt'])
+            self.assertNotIn(scenes[2],self.calls[-1][1]['data']['prompt'])
 
     def test_revoked_flag_rechecks_queued_job(self):
         self.extended_child()

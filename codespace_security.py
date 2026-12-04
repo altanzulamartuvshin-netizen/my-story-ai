@@ -1,5 +1,6 @@
-"""Opt-in private Codespaces fixture pilot. Never use preview bypass."""
+"""Same-origin and localhost guards for the private Codespaces pilot."""
 import os
+import json
 import re
 
 def active():
@@ -30,7 +31,20 @@ def startup(bind, port):
     origin(port)
     if bind!='127.0.0.1' or os.getenv('STORY_PREVIEW')=='1':
         raise SystemExit('Private pilot requires loopback and no preview bypass')
-    for key in ('STORY_ENABLE_AI','STORY_FREE_PLANS_CONFIRMED','STORY_PRIVATE_PHOTO_STORAGE_CONFIRMED','STORY_LOCAL_CHILD_PHOTO_RIGHTS_CONFIRMED','STORY_CLOUD_PRIVACY_REVIEWED'):
-        if os.getenv(key)=='1': raise SystemExit('Private fixture pilot: live AI and real-child processing disabled')
+    private_flux=os.getenv('STORY_CODESPACE_FLUX_PILOT')=='1'
+    for key in ('STORY_PRIVATE_PHOTO_STORAGE_CONFIRMED','STORY_LOCAL_CHILD_PHOTO_RIGHTS_CONFIRMED','STORY_CLOUD_PRIVACY_REVIEWED'):
+        if os.getenv(key)=='1':raise SystemExit('Private pilot: real-child processing disabled')
+    if not private_flux and any(os.getenv(key)=='1' for key in ('STORY_ENABLE_AI','STORY_FREE_PLANS_CONFIRMED')):
+        raise SystemExit('Private fixture pilot: live AI disabled')
+    if private_flux and (os.getenv('STORY_IMAGE_LIMIT')!='20' or os.getenv('STORY_ENABLE_AI')!='1'
+                         or os.getenv('STORY_FREE_PLANS_CONFIRMED')!='1'):
+        raise SystemExit('Private FLUX pilot requires the verified bounded startup')
     if os.getenv('STORY_BANK_INSTRUCTIONS') or os.getenv('STORY_PREVIEW_ADMIN_PASSWORD'):
-        raise SystemExit('Private fixture pilot: payment and preview credentials prohibited')
+        raise SystemExit('Private pilot: payment and preview credentials prohibited')
+    if private_flux:
+        from cloudflare_preflight import preflight
+        report=preflight()
+        print(json.dumps(report),flush=True)
+        # 20 attempts, each up to four inputs and four output tiles.
+        if report['status']!='READ_VERIFIED' or report['pilot_remaining_if_all_today_usage_counted']<2600:
+            raise SystemExit('Verified Workers Free and at least 2600 pilot neurons required')

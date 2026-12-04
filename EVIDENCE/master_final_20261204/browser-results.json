@@ -1,0 +1,249 @@
+{
+  "provider": "DEMO_FIXTURE",
+  "browser": "159.0.8154.6",
+  "flows": {
+    "desktop": {
+      "viewport": {
+        "width": 1365,
+        "height": 900
+      },
+      "pdf_pages": 13,
+      "pdf_text_preserved": true,
+      "preview_pages": 3,
+      "payment": "SANDBOX_PAID",
+      "reader_pagination": "PASS",
+      "pdf": {
+        "book.pdf": {
+          "name": "desktop-fixture-book.pdf",
+          "sha256": "a7f63ce4335eb637e39991ac91cfcda2e63e77abbf36680eeb33c4f3418318a8"
+        },
+        "print.pdf": {
+          "name": "desktop-fixture-print.pdf",
+          "sha256": "664d9fddb9dcfb850504ffd83d42308b3fb155517e6aa908850b26858da0419d"
+        }
+      },
+      "print_preflight": {
+        "pages": 13,
+        "trim_mm": 210,
+        "bleed_mm": 3,
+        "safe_mm": 15,
+        "boxes_ok": true,
+        "safe_area_ok": true,
+        "fonts_embedded": true,
+        "font_license": "Bitstream Vera / DejaVu license (permissive)",
+        "min_image_pixels": 1024,
+        "placed_image_inches": 3.413,
+        "min_effective_dpi": 300.03,
+        "dpi_target": 300,
+        "dpi_ok": true,
+        "page_dpi": [
+          {
+            "page": 1,
+            "effective_dpi": [
+              300.03
+            ]
+          },
+          {
+            "page": 2,
+            "effective_dpi": [
+              300.03
+            ]
+          },
+          {
+            "page": 3,
+            "effective_dpi": [
+              300.03
+            ]
+          },
+          {
+            "page": 4,
+            "effective_dpi": [
+              300.03
+            ]
+          },
+          {
+            "page": 5,
+            "effective_dpi": [
+              300.03
+            ]
+          },
+          {
+            "page": 6,
+            "effective_dpi": [
+              300.03
+            ]
+          },
+          {
+            "page": 7,
+            "effective_dpi": [
+              300.03
+            ]
+          },
+          {
+            "page": 8,
+            "effective_dpi": [
+              300.03
+            ]
+          },
+          {
+            "page": 9,
+            "effective_dpi": [
+              300.03
+            ]
+          },
+          {
+            "page": 10,
+            "effective_dpi": [
+              300.03
+            ]
+          },
+          {
+            "page": 11,
+            "effective_dpi": [
+              300.03
+            ]
+          },
+          {
+            "page": 12,
+            "effective_dpi": [
+              300.03
+            ]
+          },
+          {
+            "page": 13,
+            "effective_dpi": [
+              300.03
+            ]
+          }
+        ],
+        "color_space": "DeviceRGB; no CMYK/ICC conversion",
+        "artwork_extends_into_bleed": false,
+        "printer_validated": false,
+        "preflight_pass": true,
+        "blockers": []
+      }
+    },
+    "mobile": {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "pdf_pages": 13,
+      "pdf_text_preserved": true,
+      "preview_pages": 3,
+      "payment": "SANDBOX_PAID",
+      "reader_pagination": "PASS",
+      "pdf": {
+        "book.pdf": {
+          "name": "mobile-fixture-book.pdf",
+          "sha256": "7352737673f573143b99084cf39d737c0b335732632883718b6bbca9e01c2595"
+        },
+        "print.pdf": {
+          "name": "mobile-fixture-print.pdf",
+          "sha256": "c4e4d3602958fe56a12b63417b3e4bfd804abf64bd14a2ed5cd58f6f57e7984e"
+        }
+      },
+      "print_preflight": {
+        "pages": 13,
+        "trim_mm": 210,
+        "bleed_mm": 3,
+        "safe_mm": 15,
+        "boxes_ok": true,
+        "safe_area_ok": true,
+        "fonts_embedded": true,
+        "font_license": "Bitstream Vera / DejaVu license (permissive)",
+        "min_image_pixels": 1024,
+        "placed_image_inches": 3.413,
+        "min_effective_dpi": 300.03,
+        "dpi_target": 300,
+        "dpi_ok": true,
+        "page_dpi": [
+          {
+            "page": 1,
+            "effective_dpi": [
+              300.03
+            ]
+          },
+          {
+            "page": 2,
+            "effective_dpi": [
+              300.03
+            ]
+          },
+          {
+            "page": 3,
+            "effective_dpi": [
+              300.03
+            ]
+          },
+          {
+            "page": 4,
+            "effective_dpi": [
+              300.03
+            ]
+          },
+          {
+            "page": 5,
+            "effective_dpi": [
+              300.03
+            ]
+          },
+          {
+            "page": 6,
+            "effective_dpi": [
+              300.03
+            ]
+          },
+          {
+            "page": 7,
+            "effective_dpi": [
+              300.03
+            ]
+          },
+          {
+            "page": 8,
+            "effective_dpi": [
+              300.03
+            ]
+          },
+          {
+            "page": 9,
+            "effective_dpi": [
+              300.03
+            ]
+          },
+          {
+            "page": 10,
+            "effective_dpi": [
+              300.03
+            ]
+          },
+          {
+            "page": 11,
+            "effective_dpi": [
+              300.03
+            ]
+          },
+          {
+            "page": 12,
+            "effective_dpi": [
+              300.03
+            ]
+          },
+          {
+            "page": 13,
+            "effective_dpi": [
+              300.03
+            ]
+          }
+        ],
+        "color_space": "DeviceRGB; no CMYK/ICC conversion",
+        "artwork_extends_into_bleed": false,
+        "printer_validated": false,
+        "preflight_pass": true,
+        "blockers": []
+      }
+    }
+  },
+  "restart_persistence": "PASS"
+}
