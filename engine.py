@@ -48,6 +48,11 @@ def new(body):
     if mode in config.CLOUD_MODES and (body.get('external_consent') is not True or body.get('adult_operator') is not True): raise ValueError('Adult operator and separate Cloudflare/Gemini processing consent required')
     if mode in config.CLOUD_MODES: check_cloud_stop()
     if mode in config.CLOUD_MODES and body.get('synthetic_only') is not True:raise ValueError('Cloud pilot accepts only fictional synthetic references until privacy review')
+    reference_kind=body.get('reference_kind')
+    if reference_kind is not None:
+        if reference_kind not in ('photo','description'):raise ValueError('Invalid reference kind')
+        if reference_kind=='photo' and (mode!='LOCAL_QWEN' or body.get('synthetic_only') is True or not config.real_local_ready()):raise ValueError('Real photos require verified local privacy and rights gates')
+        if reference_kind=='description' and body.get('synthetic_only') is not True:raise ValueError('Description requires fictional reference')
     age=body.get('age')
     if type(age)!=int or not 3<=age<=10: raise ValueError('Age 3-10 required')
     profile={'nickname':safe_str(body.get('nickname'),25),'age':age,'theme':safe_str(body.get('theme'),100),'outfit':safe_str(body.get('outfit'),100),'style':'Original warm watercolor picture book','theme_code':body.get('theme_code','forest')}
@@ -58,9 +63,19 @@ def new(body):
         value=body.get(field,'')
         if not isinstance(value,str):raise ValueError('Invalid '+field)
         profile[field]=safe_str(value,limit) if value.strip() else ''
+    if reference_kind=='description':
+        raw=body.get('appearance')
+        if not isinstance(raw,dict):raise ValueError('Appearance is required')
+        appearance={}
+        for field,limit in (('hair_color',40),('hair_style',60),('eye_color',40),('skin_tone',40),('features',120)):
+            value=raw.get(field,'')
+            if not isinstance(value,str):raise ValueError('Invalid appearance')
+            appearance[field]=safe_str(value,limit) if value.strip() else ''
+        if not appearance['hair_color']:raise ValueError('Hair color required')
+        profile['appearance']=appearance
     if mode in ('FREE_CLOUD_TEMPLATE','LOCAL_QWEN','LOCAL_FLUX') and profile['theme_code']!='forest':raise ValueError('Template pilot currently supports forest only')
     if not isinstance(profile['theme_code'],str) or profile['theme_code'] not in providers.THEMES:raise ValueError('Invalid public theme code')
-    o={'id':secrets.token_hex(16),'mode':mode,'state':'CONSENT_GRANTED','profile':profile,'consent_at':time.time(),'external_consent':mode in config.CLOUD_MODES,'synthetic_only':body.get('synthetic_only') is True,'models':list(config.model_identity(mode)),'revision':0,'photo_count':0,'assets':{},'approval':None,'progress':0,'error':'','cost_attempts':{'image':0,'text':0},'release_class':'FIXTURE_ONLY' if mode=='DEMO_FIXTURE' else 'PILOT_ONLY'}
+    o={'id':secrets.token_hex(16),'mode':mode,'state':'CONSENT_GRANTED','profile':profile,'reference_kind':reference_kind,'consent_at':time.time(),'external_consent':mode in config.CLOUD_MODES,'synthetic_only':body.get('synthetic_only') is True,'models':list(config.model_identity(mode)),'revision':0,'photo_count':0,'assets':{},'approval':None,'progress':0,'error':'','cost_attempts':{'image':0,'text':0},'release_class':'FIXTURE_ONLY' if mode=='DEMO_FIXTURE' else 'PILOT_ONLY'}
     token=secrets.token_urlsafe(32)
     with LOCK:
         root(o).mkdir(parents=True,exist_ok=False,mode=0o700)
@@ -84,6 +99,8 @@ def upload(id,token,body):
     with LOCK:
         o=load(id,token)
         if o['state'] not in ('CONSENT_GRANTED','PHOTO_UPLOADED'):raise ValueError('Photos locked after preview starts')
+        if o.get('reference_kind')=='photo' and body.get('fixture') is True:raise ValueError('Photo reference required')
+        if o.get('reference_kind')=='description' and body.get('fixture') is not True:raise ValueError('Description mode accepts fictional reference only')
         if body.get('fixture') is True:
             if o['mode'] in config.CLOUD_MODES and not o['synthetic_only']:raise ValueError('Use synthetic pilot mode for fictional reference')
             raw=providers.fixture_art('master',0)
@@ -201,6 +218,8 @@ def prepare(id,token,body):
             if [digest(x.read_bytes()) for x in refs]!=o.get('source_hashes'):raise ValueError('Source reference changed')
             if old_master and feedback:refs.append(old_master)
             prompt=MASTER+' Outfit/style data: '+json.dumps({'outfit':o['profile']['outfit'],'style':o['profile']['style']},ensure_ascii=False)+' Guardian feedback: '+json.dumps(feedback,ensure_ascii=False)
+            if o.get('reference_kind')=='description':
+                prompt += ' Reference image is fictional; do not preserve its appearance. Create a new fictional character using these general attributes as data: '+json.dumps(o['profile']['appearance'],ensure_ascii=False)+'.'
             master=put(o,'master',p.edit(refs,prompt),refs);o['progress']=1;save(o)
             angle=put(o,'angle',p.edit([master],ANGLE),[master]);o['progress']=2;save(o)
             refs=[master,angle]
@@ -326,4 +345,5 @@ def erase(id,token):
         shutil.rmtree(root(o));
         with db() as c:c.execute('DELETE FROM orders WHERE id=?',(id,))
         return {'state':'DELETED'}
+
 
