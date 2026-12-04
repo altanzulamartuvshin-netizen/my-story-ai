@@ -188,10 +188,31 @@ def make_draft(u,ch,b):
         with WRITE,db() as c:c.execute("UPDATE live_drafts SET state='BLOCKED' WHERE id=? AND state='RUNNING'",(d,))
         raise RuntimeError('Live draft blocked; explicit operator reconciliation required. No fallback.') from None
 
+def own_story_plan(b, profile, mode):
+    """Private user-authored manuscript, no external text/image provider."""
+    if (not profile or profile['fictional'] is not True or profile['profile_mode']!='description'
+            or profile['answers'].get('pages')!=13 or not profile['answers'].get('hair_color')
+            or cast_policy.from_profile(profile) or mode not in ('DEMO_FIXTURE','LOCAL_QWEN','LOCAL_FLUX')):
+        raise ValueError('Өөрийн зохиол: 13 хуудаст, зураггүй зохиомол дүр, локал горим шаардлагатай.')
+    story=b.get('own_story')
+    if (not isinstance(story,dict) or set(story)!={'title','texts','cover_scene','scenes','rights_confirmed'}
+            or story['rights_confirmed'] is not True):raise ValueError('Өөрийн зохиол болон ашиглах эрхээ батална уу.')
+    if not isinstance(story['texts'],list) or len(story['texts'])!=12:
+        raise ValueError('12 өгүүлэмжийг тусад нь оруулна уу.')
+    title=engine.safe_str(story['title'],55)
+    texts=[engine.safe_str(x,190) for x in story['texts']]
+    if any(not re.search('[А-Яа-яЁёӨөҮү]',x) for x in [title,*texts]):raise ValueError('Монгол кирилл зохиол шаардлагатай.')
+    scenes=story['scenes'];cover=story['cover_scene']
+    if not isinstance(scenes,list) or len(scenes) not in (0,12) or not isinstance(cover,str):raise ValueError('Зургийн тайлбарын тоо буруу.')
+    scenes=[engine.safe_str(x,350) for x in scenes] if scenes else [f'Direct manuscript illustration for page {i+1}' for i in range(12)]
+    return engine.validate_plan({'title':title,'cover_scene':engine.safe_str(cover,350) if cover.strip() else 'Direct manuscript cover illustration',
+        'pages':[{'text':t,'scene':scene,'emotion':'User review required','location':'As described in scene','props':[]} for t,scene in zip(texts,scenes)]})
+
 def order_add(u,b):
     if u['role']!='customer':raise PermissionError('Customer only')
     ch=child(u,b.get('child_id'));topic=knowledge.topic_for(ch['age'],b.get('topic_id'))
     idea=b.get('idea');mode=b.get('mode','DEMO_FIXTURE')
+    own='own_story' in b
     with db() as c:profile=personalization.get(c,ch['id'])
     cast_policy.gate(cast_policy.from_profile(profile),mode)
     if profile and not profile['fictional'] and mode in config.CLOUD_MODES:raise ValueError('Real child data cannot be sent to cloud')
@@ -201,7 +222,10 @@ def order_add(u,b):
         if mode!='FREE_CF_BOOK':raise ValueError('13 хуудаст зөвхөн баталгаажсан AI зохиолын Cloud горим боломжтой.')
         extended_profile_gate(profile)
     plan=None;draft=None
-    if mode=='FREE_CF_BOOK':
+    if own:
+        if idea!=0 or b.get('draft_id') is not None:raise ValueError('Өөрийн зохиол AI draft-тай давхардахгүй.')
+        plan=own_story_plan(b,profile,mode)
+    elif mode=='FREE_CF_BOOK':
         with db() as c:draft=c.execute("SELECT * FROM live_drafts WHERE id=? AND child_id=? AND topic_id=? AND kb_version=? AND state='READY'",(b.get('draft_id'),ch['id'],topic['topic_id'],knowledge.KB['version'])).fetchone()
         if not draft:raise ValueError('Current owned AI draft required')
         plans=live_drafts.validate({'ideas':json.loads(draft['plans'])},interior_pages=count-1)
@@ -222,6 +246,7 @@ def order_add(u,b):
             child(u,ch['id']);profile=personalization.get(c,ch['id']);refs=personalization.photos(c,ch['id'],True) if profile else []
         if (profile['answers'].get('pages',10) if profile else 10)!=count:raise ValueError('Profile page count changed')
         if count==13 and mode in config.CLOUD_MODES:extended_profile_gate(profile)
+        if own:plan=own_story_plan(b,profile,mode)
         personalization.gate(profile,mode,refs)
         companion=cast_policy.from_profile(profile)
         if companion:plan=cast_policy.apply(plan,companion)
@@ -247,7 +272,7 @@ def order_add(u,b):
                     if rec['source_hashes']!=[r['sha256'] for r in refs]:raise ValueError('Reference snapshot mismatch')
                     rec['strict_character']=True
             if companion:rec['companion']=companion
-            rec['plan']=engine.validate_plan(plan);rec['title']=plan['title'];rec['kb_version']=knowledge.KB['version'];rec['topic_id']=topic['topic_id'];rec['topic_snapshot']=topic;rec['source_snapshot']=[knowledge.SOURCES[x] for x in topic['source_ids']];rec['story_origin']='AI_DRAFT' if draft else 'TEMPLATE_NON_AI';rec['draft_receipt']=json.loads(draft['receipt']) if draft else None;engine.save(rec)
+            rec['plan']=engine.validate_plan(plan);rec['title']=plan['title'];rec['kb_version']=knowledge.KB['version'];rec['topic_id']=topic['topic_id'];rec['topic_snapshot']=topic;rec['source_snapshot']=[knowledge.SOURCES[x] for x in topic['source_ids']];rec['story_origin']='USER_WRITTEN' if own else 'AI_DRAFT' if draft else 'TEMPLATE_NON_AI';rec['draft_receipt']=json.loads(draft['receipt']) if draft else None;engine.save(rec)
             with db() as c:
                 c.execute('INSERT INTO orders(id,user_id,child_id,engine_token,topic_id,idea,state,idempotency,price_mnt) VALUES (?,?,?,?,?,?,?,?,?)',(i,u['id'],ch['id'],t,topic['topic_id'],b['idea'],rec['state'],idem,payments.get_price(c)));audit(c,u['id'],i,'CREATE')
                 if draft:c.execute('INSERT INTO live_order_drafts VALUES (?,?,?)',(draft['id'],i,idea))
@@ -380,6 +405,8 @@ def _action(u,i,b):
             if u['id']!=r['user_id']:raise PermissionError('Owner only')
             if o['state']!='APPROVED' or b.get('story_sha256')!=engine.story_digest(o):
                 raise ValueError('Үлгэрийн одоогийн эхийг батална уу.')
+            if len(o['plan']['pages'])==12 and o['mode'] in config.CLOUD_MODES:
+                engine.generation_guard(o)
             o['story_approval_sha256']=b['story_sha256']
             engine.save(o)
         elif a=='approve_book_preview':

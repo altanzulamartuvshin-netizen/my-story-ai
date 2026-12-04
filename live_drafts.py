@@ -4,7 +4,7 @@ A single bounded call produces three alternatives with full storyboards.
 No automatic retry after unknown outcome, no fallback. Output requires human review.
 """
 import json, hashlib, re, time, secrets, copy
-import config, engine, providers, knowledge
+import config, engine, providers, knowledge, story_language
 HERO='БААТАР'
 INTERESTS={'art':'drawing','garden':'gardening','toys':'building blocks','animals':'animals','music':'music'}
 SCHEMA={'type':'object','properties':{'ideas':{'type':'array','minItems':3,'maxItems':3,'items':{'type':'object','properties':{'summary':{'type':'string'},**providers.STORY_SCHEMA['properties']},'required':['summary','title','cover_scene','pages']}}},'required':['ideas']}
@@ -38,6 +38,7 @@ def validate(raw, *, interior_pages=9):
         if interior_pages==12:
             details=[v for p in plan['pages'] for v in [p['emotion'],p['location'],*p['props']]]
             if any(HERO in v or not v.isascii() or not re.search('[A-Za-z]',v) for v in details):raise ValueError('Scene metadata must be generic English')
+            story_language.require(plan)
         # Narrow defense in depth, NOT a complete semantic safety validator.
         if any(re.search(r'\b(зод|зодох|шийтгэ|шийтгэх|онош|эмчилнэ|залхуу|муу хүүхэд)\b',x,re.I) for x in texts):raise ValueError('Draft requires safety review; prohibited wording detected')
         out.append(plan|{'summary':summary})
@@ -53,7 +54,7 @@ def generate(draft_id,age,topic_id,interest,post=None,receipt_hook=None,*,interi
     # Age routing only, synthetic input; topic and interest are server-owned enums.
     payload={'model':config.CF_TEXT_MODEL,'messages':[{'role':'system','content':'Write original, child-safe Mongolian Cyrillic picture-book drafts for adult review. No diagnoses, shame, punishment, therapeutic guarantees or real personal details. Do not invent scientific claims or citations. Use БААТАР as literal hero placeholder. Each idea: title under 40 characters, summary under 140, 9 different narrative pages under 130 characters each and distinct English visual scenes under 250 characters, plus cover scene. One main action per page, no words in images. Return JSON only.'},{'role':'user','content':json.dumps({'age_band':'preschool 3-6','interest':INTERESTS[interest],'objective':topic['objective'],'story_rule':topic['story_rule'],'visual_rule':topic['visual_rule'],'evidence_claims':topic['claims'],'request':'Three distinct plots, each with complete 9-page storyboard.'},ensure_ascii=False)}],'max_tokens':7000 if interior_pages==9 else 9000,'temperature':0.4,'response_format':{'type':'json_schema','json_schema':schema}}
     if interior_pages==12:
-        payload['messages'][0]['content']=payload['messages'][0]['content'].replace('9 different','12 different')+' For every page also provide English emotion, location and props (list of visible objects). Preserve outfit, recurring setting and object continuity.'
+        payload['messages'][0]['content']=payload['messages'][0]['content'].replace('9 different','12 different')+' For every page also provide English emotion, location and props (list of visible objects). Preserve outfit, recurring setting and object continuity. '+story_language.PROMPT
         data=json.loads(payload['messages'][1]['content']);data['request']='Three distinct plots, each with complete 12-page storyboard.'
         payload['messages'][1]['content']=json.dumps(data,ensure_ascii=False)
     shadow={'id':draft_id,'mode':'FREE_CF_BOOK','cost_attempts':{'text':0,'image':0}}
@@ -70,6 +71,11 @@ def generate(draft_id,age,topic_id,interest,post=None,receipt_hook=None,*,interi
         receipt['status']='STOPPED_OR_UNKNOWN'
         if receipt_hook:receipt_hook(receipt)
         raise
+    except story_language.EditorialHold as e:
+        receipt.update(status='EDITORIAL_HOLD',quality_codes=e.codes)
+        if receipt_hook:receipt_hook(receipt)
+        engine.stop_cloud('text','editorial_hold_no_automatic_retry')
+        raise providers.ProviderStop('Story editorial hold; no automatic retry or fallback.') from None
     except (KeyError,IndexError,TypeError,ValueError,AttributeError) as e:
         receipt['status']='REJECTED_OR_NOT_SENT'
         if receipt_hook:receipt_hook(receipt)

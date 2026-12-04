@@ -2,7 +2,7 @@ import base64, hashlib, hmac, io, json, os, re, secrets, sqlite3, threading, tim
 from pathlib import Path
 from contextlib import contextmanager
 from PIL import Image, ImageOps, UnidentifiedImageError
-import config, providers, renderer, character_qa
+import config, providers, renderer, character_qa, story_language
 
 Image.MAX_IMAGE_PIXELS=18_000_000
 LOCK=threading.RLock()
@@ -102,6 +102,8 @@ def generation_guard(o, *, allow_empty=False):
     """Current pilot accepts only original server-generated fixture references.
     Legacy orders are never rewritten. Unknown or external reference bytes fail closed.
     """
+    if o.get('story_origin')=='USER_WRITTEN' and o.get('mode') not in ('DEMO_FIXTURE','LOCAL_QWEN','LOCAL_FLUX'):
+        raise ValueError('User manuscript is local-only; external generation disabled')
     if len((o.get('plan') or {}).get('pages',[]))==12 and o.get('mode') in config.CLOUD_MODES:
         p=o.get('personalization') or {}
         if (o['mode']!='FREE_CF_BOOK' or not config.extended_cloud_ready()
@@ -109,6 +111,7 @@ def generation_guard(o, *, allow_empty=False):
                 or p.get('fictional') is not True or p.get('source_asset_ids')
                 or o.get('companion') or not o.get('external_consent')):
             raise ValueError('Extended cloud pilot unavailable or profile not authorized')
+        story_language.require(o['plan'],hero=o.get('profile',{}).get('nickname'))
     if not config.DESCRIPTION_ONLY:return
     p=o.get('personalization') or {}
     if (o.get('synthetic_only') is not True or o.get('reference_kind') not in (None,'description')
@@ -270,6 +273,8 @@ def story_digest(order):
     return digest(json.dumps(order['plan'], sort_keys=True, ensure_ascii=False).encode())
 
 def story_ready(order):
+    if len(order['plan']['pages']) == 12 and order.get('mode') in config.CLOUD_MODES:
+        if story_language.inspect(order['plan'],hero=order.get('profile',{}).get('nickname')):return False
     return len(order['plan']['pages']) == 9 or order.get('story_approval_sha256') == story_digest(order)
 
 def book_preview_ready(order):

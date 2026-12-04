@@ -108,3 +108,42 @@ test('Extended cloud mode needs separate readiness and a fictional description',
  assert.deepEqual(modes({...c,questionnaire:{...c.questionnaire,answers:{pages:13}}},ready({live_ready:true,extended_cloud_ready:true})),['DEMO_FIXTURE']);
  assert.deepEqual(modes({...c,questionnaire:{...c.questionnaire,profile_mode:'photo'}},ready({live_ready:true,extended_cloud_ready:true,description_only:true})),[]);
 });
+
+test('Own manuscript keeps text local, creates one order and no automatic generation',async()=>{
+ const r=setup(ready({live_ready:true,extended_cloud_ready:true,local_qwen_ready:true}));
+ const c={...child,photos:[],questionnaire:{profile_mode:'description',fictional:true,answers:{pages:13,hair_color:'brown'}}};
+ const p=await panel(r,c);assert(id(p,'ownStoryPanel'));
+ assert.deepEqual(id(p,'ownStoryMode').options.map(x=>x.value),['DEMO_FIXTURE','LOCAL_QWEN']);
+ const text=Array.from({length:12},(_,i)=>'Наран зураг зурав '+(i+1)+'.');
+ id(p,'ownTitle').value='Нарангийн үлгэр';id(p,'ownTexts').value=text.join('\n');
+ await click(id(p,'saveOwnStory'));assert(!r.calls.some(x=>x.path==='/orders'));
+ id(p,'ownRights').checked=true;await click(id(p,'saveOwnStory'));
+ const first=r.calls.find(x=>x.path==='/orders');assert.deepEqual(first.b.own_story.texts,text);assert.equal(first.b.mode,'DEMO_FIXTURE');assert.equal(first.b.external_consent,false);
+ assert(!r.calls.some(x=>x.path.endsWith('/live-ideas')||x.path.endsWith('/job')));
+ await click(id(p,'saveOwnStory'));assert.equal(r.calls.filter(x=>x.path==='/orders')[1].b.idempotency,first.b.idempotency);
+ id(p,'ownStoryMode').value='FREE_CF_BOOK';await click(id(p,'saveOwnStory'));assert.equal(r.calls.filter(x=>x.path==='/orders').length,2);
+});
+
+
+test('Own manuscript goes directly to local image queue without required art directions',async()=>{
+ const r=setup(ready({local_qwen_ready:true,live_ready:true,extended_cloud_ready:true}));
+ const c={...child,photos:[],questionnaire:{profile_mode:'description',fictional:true,answers:{pages:13,hair_color:'brown'}}};
+ const p=await panel(r,c);const text=Array.from({length:12},(_,i)=>'Наран зураг зурав '+(i+1)+'.');
+ id(p,'ownTitle').value='Нарангийн үлгэр';id(p,'ownTexts').value=text.join('\n');id(p,'ownRights').checked=true;id(p,'ownStoryMode').value='LOCAL_QWEN';
+ r.ctx.confirm=()=>false;await click(id(p,'saveOwnStory'));assert(!r.calls.some(x=>x.path==='/orders'));
+ r.ctx.confirm=()=>true;await click(id(p,'saveOwnStory'));
+ const order=r.calls.find(x=>x.path==='/orders');assert.equal(order.b.own_story.cover_scene,'');assert.deepEqual(order.b.own_story.scenes,[]);assert.deepEqual(order.b.own_story.texts,text);assert.equal(order.b.external_consent,false);
+ assert(!r.calls.some(x=>x.path.endsWith('/live-ideas')||x.path.endsWith('/ideas')));
+ assert.deepEqual(r.calls.find(x=>x.path.endsWith('/job')).b,{action:'styles',confirm_api_calls:true});assert.equal(r.ctx.location.href,'/studio#order-order-1');
+});
+
+
+test('Whole manuscript splitting keeps every sentence and requires review before generation',async()=>{
+ const r=setup(ready({local_qwen_ready:true}));
+ const c={...child,photos:[],questionnaire:{profile_mode:'description',fictional:true,answers:{pages:13,hair_color:'brown'}}};
+ const p=await panel(r,c);const original=Array.from({length:15},(_,i)=>'Наран '+(i+1)+' дэх зургаа зурлаа.').join(' ');
+ id(p,'ownTexts').value=original;await click(id(p,'ownSplit'));const rows=id(p,'ownTexts').value.split('\n');
+ assert.equal(rows.length,12);assert.equal(rows.join(' '),original);assert(rows.every(x=>x.length<=190));
+ assert(!r.calls.some(x=>x.path==='/orders'||x.path.endsWith('/job')));
+ assert.throws(()=>r.call('ownStoryPages("Богино өгүүлбэр.")'),/хуваах боломжгүй/);
+});

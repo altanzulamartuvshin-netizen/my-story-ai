@@ -170,6 +170,67 @@ function productionModes(c,h){
   return [...(!photo?['DEMO_FIXTURE']:[]),...(h?.live_ready===true&&(c.questionnaire?.answers?.pages!==13||(!photo&&h?.extended_cloud_ready===true&&!!c.questionnaire?.answers?.hair_color))?['FREE_CF_BOOK']:[]),...(h?.local_qwen_ready===true?['LOCAL_QWEN']:[]),...(h?.local_flux_ready===true?['LOCAL_FLUX']:[])];
 }
 function productionModeLabel(mode){return ({DEMO_FIXTURE:'Техникийн fixture · AI биш',FREE_CF_BOOK:'Cloudflare · зохиомол дүр · AI зохиол ба зураг',LOCAL_QWEN:'Offline Qwen · зураг AI, зохиол template',LOCAL_FLUX:'Offline FLUX · зураг AI, зохиол template'})[mode];}
+function ownStoryModes(c,h){
+  const q=c.questionnaire;
+  if(q?.fictional!==true||q.profile_mode!=='description'||q.answers?.pages!==13||!q.answers?.hair_color||q.answers?.companion||c.age<3||c.age>10)return [];
+  return productionModes(c,h).filter(m=>['DEMO_FIXTURE','LOCAL_QWEN','LOCAL_FLUX'].includes(m));
+}
+function ownStoryPages(raw){
+  // Only group existing sentences/paragraphs. Never rewrite or truncate the text.
+  const text=raw.trim();if(!text||text.length>6000)throw Error('Зохиолын хэмжээ тохирохгүй.');
+  const rows=text.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+  if(rows.length===12&&rows.every(x=>x.length<=190))return rows;
+  const normalized=text.replace(/\s+/gu,' ');
+  const parts=typeof Intl.Segmenter==='function'?Array.from(new Intl.Segmenter('mn',{granularity:'sentence'}).segment(normalized),x=>x.segment.trim()).filter(Boolean):normalized.split(/(?<=[.!?…])\s+/u).filter(Boolean);
+  if(parts.length<12||parts.length>240||parts.some(x=>x.length>190))throw Error('12 хуудсанд таслалгүй хуваах боломжгүй. Өгүүлэмжийн хуваарийг өөрөө тохируулна уу.');
+  const memo=new Map(),target=normalized.length/12;
+  function best(i,left){
+    if(!left)return i===parts.length?{cost:0,pages:[]}:null;
+    if(parts.length-i<left)return null;
+    const key=i+':'+left;if(memo.has(key))return memo.get(key);
+    let result=null,page='';
+    for(let j=i;j<=parts.length-left;j++){
+      page+=(j===i?'':' ')+parts[j];if(page.length>190)break;
+      const rest=best(j+1,left-1);if(!rest)continue;
+      const cost=(page.length-target)**2+rest.cost;
+      if(!result||cost<result.cost)result={cost,pages:[page,...rest.pages]};
+    }
+    memo.set(key,result);return result;
+  }
+  const result=best(0,12);if(!result)throw Error('190 тэмдэгттэй 12 хуудсанд багтахгүй. Зохиолоо хянана уу.');
+  return result.pages;
+}
+function ownStoryPanel(c,topic){
+  const box=el('details','','card');box.id='ownStoryPanel';
+  box.append(el('summary','Өөрийн зохиолоор ном бүтээх'));
+  box.append(el('p','Хавтас + 12 өгүүлэмж. Зохиолыг дахин найруулахгүй: локал AI өгүүлэмжээр нь зураг бүтээнэ. Зургийн тайлбар сонголттой. Эхийг Cloud AI руу илгээхгүй. Fixture нь зөвхөн техникийн жишээ, зохиолын үйл явдалтай заавал тохирохгүй.','muted'));
+  const title=el('input');title.id='ownTitle';title.maxLength=55;
+  const texts=el('textarea');texts.id='ownTexts';texts.rows=12;texts.placeholder='Бүтэн зохиолоо хуулж оруулна уу, эсвэл 12 мөрөөр оруулна уу.';
+  const cover=el('input');cover.id='ownCover';cover.maxLength=350;cover.placeholder='Хавтасны зургийн тайлбар';
+  const scenes=el('textarea');scenes.id='ownScenes';scenes.rows=8;scenes.placeholder='Хуудас бүрийн зургийн тайлбар, нийт 12 мөр';
+  const mode=el('select');mode.id='ownStoryMode';
+  for(const m of ownStoryModes(c,health))mode.append(opt(m,m==='DEMO_FIXTURE'?'Техникийн preview · AI зураг биш':m==='LOCAL_QWEN'?'Offline Qwen · зураг AI':'Offline FLUX · зураг AI'));
+  const rights=el('input');rights.type='checkbox';rights.id='ownRights';
+  const check=el('label','Энэ зохиолыг ашиглах эрхтэй, хувийн нууц мэдээлэл оруулаагүй.','check');check.prepend(rights);
+  const lines=v=>v.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+  let last='',key='';
+  const save=btn('Зохиолоо хадгалж зураг бүтээх',async()=>{
+    const t=lines(texts.value),sc=lines(scenes.value),m=mode.value;
+    if(!rights.checked||!title.value.trim()||t.length!==12||t.some(x=>x.length>190))throw Error('Номын нэр, 12 өгүүлэмж (тус бүр 190 тэмдэгт хүртэл), эрхийн баталгаа шаардлагатай.');
+    if(sc.length!==0&&sc.length!==12)throw Error('Зургийн тайлбар 12 мөр байна.');
+    const current=await api('/health');if(!ownStoryModes(c,current).includes(m))throw Error('Сонгосон локал горим BLOCKED.');
+    if(m!=='DEMO_FIXTURE'&&!confirm('Зохиолыг дахин бичихгүй. Локал AI-аар 3 загварын зураг үүсгэж эхэлнэ. Дүр болон урьдчилсан номыг тусад нь батална. Зохиолыг гадагш илгээхгүй. Үргэлжлүүлэх үү?'))return;
+    const body={child_id:c.id,topic_id:topic.value,idea:0,mode:m,external_consent:false,confirm_api_calls:m!=='DEMO_FIXTURE',own_story:{title:title.value.trim(),texts:t,cover_scene:cover.value.trim(),scenes:sc,rights_confirmed:true}};
+    const sig=JSON.stringify(body);if(sig!==last){last=sig;key=crypto.randomUUID().replace(/-/g,'');}
+    const o=await api('/orders',{...body,idempotency:key});location.hash='#/orders/'+o.id;
+    if(m!=='DEMO_FIXTURE'&&o.state==='PHOTO_UPLOADED'&&!['QUEUED','RUNNING'].includes(o.job?.state))await api('/orders/'+o.id+'/job',{action:'styles',confirm_api_calls:true});
+    location.href='/studio#order-'+o.id;
+  });save.id='saveOwnStory';
+  const split=btn('Эхийг өөрчлөхгүй 12 хуудсанд хуваах',async()=>{texts.value=ownStoryPages(texts.value).join('\n');},'ghost');split.id='ownSplit';
+  const art=el('details','','card');art.append(el('summary','Зургийн тусгай тайлбар · хүсвэл'),labelOf('Хавтасны тайлбар',cover),labelOf('12 зургийн тайлбар · заавал биш',scenes));
+  box.append(labelOf('Номын нэр',title),labelOf('Өөрийн зохиол',texts),split,art,labelOf('Зургийн горим',mode),check,save);
+  return box;
+}
 async function ideaPanel(c){
   const box=el('section','','card');box.id='ideaPanel';
   if(!c){box.append(el('p','Хүүхэд олдсонгүй.'));return box;}
@@ -227,6 +288,7 @@ async function ideaPanel(c){
   });gen.id='generateIdeas';
   if(!productionModes(c,health).length)box.append(el('p','Бодит AI BLOCKED. Зурагтай захиалгыг fixture-ээр орлуулахгүй.','banner'));
   box.append(labelOf('Хөгжлийн сэдэв',topic),evidence,labelOf('Үйлдвэрлэлийн горим',mode),consentLabel,gen,ideas);
+  if(ownStoryModes(c,health).length)box.append(ownStoryPanel(c,topic));
   return box;
 }
 function photoBox(c){
@@ -357,6 +419,7 @@ async function orderCard(o){
   if(o.companion)d.append(el('p','Нэмэлт ерөнхий дүр · 11-р өгүүлэмж · AI биш fixture','muted'));
   if(o.budget)d.append(el('p','Зураг үүсгэлтийн төлөвлөгөө: '+o.budget.nominal_image_tasks+' ажил · бодит API оролдлого: '+o.budget.image_attempts_reserved+' · үнэ баталгаажаагүй','muted'));
   if(me.role==='customer'&&customerBookAvailable(o))d.append(assetLink(o,'flipbook','Номоо унших',true));
+  if(o.story_origin==='USER_WRITTEN')d.append(el('p','Зохиол: хэрэглэгчийн өөрийн эх · AI найруулаагүй','muted'));
   if(o.plan?.pages?.length===12){
     const studio=el('a','12 хуудаст номоо урланд нээх','secondary');
     studio.href='/studio#order-'+o.id;
