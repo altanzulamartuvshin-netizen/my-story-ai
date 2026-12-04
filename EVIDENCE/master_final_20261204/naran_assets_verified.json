@@ -1,0 +1,36 @@
+{
+  "checked_at_utc": "2026-12-04T13:03:58.113330+00:00",
+  "status": "PARTIAL",
+  "assets": {
+    "r1-styleA.png": {
+      "sha256": "e0f2ee83050bb156dc1ed240b0a997b79ccc632d843f07d358273ec14ce83c12",
+      "bytes": 585210
+    },
+    "r1-styleB.png": {
+      "sha256": "dfb75e86a1b1ed945f2c30e1059d73b647ba2c83ebad5d839fcb16726be62072",
+      "bytes": 1485144
+    },
+    "r1-styleC.png": {
+      "sha256": "0b27da09df6938f8635c55d0a932b2f45d08f75e36a200bf6afcd5c3200e99a5",
+      "bytes": 1861111
+    },
+    "r1-master.png": {
+      "sha256": "85772ecb3c38aff0cd6680509e5ad6935825b11007ac153e181ffc50c85cb8b0",
+      "bytes": 843708
+    },
+    "r1-angle.png": {
+      "sha256": "7259f7333b0f4a9ea088c3a48050a32ffe33c269d911264a06cd296da8b9401d",
+      "bytes": 691268
+    }
+  },
+  "account_neurons_before": 480.54959004062505,
+  "account_neurons_after": 1022.9457657303224,
+  "account_neurons_delta": 542.3961756896973,
+  "pilot_remaining": 3977.0542342696776,
+  "reference_angle": "FAIL visually frontal",
+  "preview": "HOLD",
+  "pdf": "NOT_CREATED",
+  "private_site": "HTTP_404_PROXY_LOCAL_HTTP_200",
+  "note": "Images are retained in Codespace persistent storage; independent offsite export not completed."
+}
+
