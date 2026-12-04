@@ -8,6 +8,28 @@ def page_keys(count):
 
 KEYS = page_keys(9)
 WEIGHTS={'likeness':25,'consistency':25,'aesthetics':15,'scene':15,'safety':10,'technical':10}
+def requires_detailed_review(o):
+    """All live 13-page pilots, plus existing strict-reference orders."""
+    return bool(o.get('strict_character') or (o.get('mode')!='DEMO_FIXTURE' and len(o['plan']['pages'])==12))
+
+
+def image_signals(path):
+    """Non-biometric technical signals; near matches require visual inspection."""
+    with Image.open(path) as source:
+        rgb=source.convert('RGB')
+        blank=all(lo==hi for lo,hi in rgb.getextrema())
+        thumb=rgb.convert('L').resize((9,8),Image.Resampling.LANCZOS)
+        pixels=list(thumb.get_flattened_data() if hasattr(thumb,'get_flattened_data') else thumb.getdata())
+    bits=0
+    for y in range(8):
+        for x in range(8):bits=(bits<<1)|int(pixels[y*9+x]>pixels[y*9+x+1])
+    return blank,bits
+
+
+def near_pairs(hashes):
+    return [[left,right] for i,(left,a) in enumerate(hashes) for right,b in hashes[i+1:]
+            if (a^b).bit_count()<=4]
+
 def review_digest(o):
     record={'revision':o['revision'],'models':o['models'],'assets':o['assets'],'plan':o['plan'],'approval':o['approval']}
     if o.get('strict_character'):record['character_lock']=o.get('character_lock')
@@ -24,11 +46,13 @@ def inspect(o,asset):
         from studio_pipeline import single_master_scene
         if not single_master_scene(o):raise ValueError('Invalid scene policy')
         references=[master]
-    rows={};hashes=[]
+    detailed=requires_detailed_review(o);rows={};hashes=[];perceptual=[]
     for k in page_keys(len(o['plan']['pages'])):
         p=asset(o,k);meta=o['assets'][k];hashes.append(meta['sha256'])
         with Image.open(p) as im:w,h=im.size;im.verify()
         rows[k]={'width':w,'height':h,'reference_match':meta['reference_sha256']==references,'resolution_ok':min(w,h)>=768,'sha256':meta['sha256']}
+        if detailed:
+            blank,bits=image_signals(p);rows[k]['blank_image']=blank;perceptual.append((k,bits))
     dup=len(set(hashes))!=len(hashes)
     reference_ok=(o['assets']['angle']['reference_sha256']==[master] and all(v['reference_match'] for v in rows.values()))
     if o.get('strict_character'):
@@ -37,7 +61,13 @@ def inspect(o,asset):
         for k,v in rows.items():
             v['strict_policy_match']=o['assets'][k].get('policy_sha256')==strict_character.POLICY_SHA and bool(o['assets'][k].get('prompt_sha256'));v['visual_status']='REVIEW_REQUIRED'
         reference_ok=reference_ok and all(v['strict_policy_match'] for v in rows.values())
-    return {'pages':rows,'master_sha256':master,'angle_sha256':angle,'reference_ok':reference_ok,'exact_duplicate':dup,'technical_pass':reference_ok and not dup and all(v['resolution_ok'] for v in rows.values()),'visual_status':'NOT_REVIEWED','note':'Hash/dimension checks are not a visual quality assessment.'}
+    result={'pages':rows,'master_sha256':master,'angle_sha256':angle,'reference_ok':reference_ok,'exact_duplicate':dup,'technical_pass':reference_ok and not dup and all(v['resolution_ok'] for v in rows.values()),'visual_status':'NOT_REVIEWED','note':'Hash/dimension checks are not a visual quality assessment.'}
+    if detailed:
+        blanks=[k for k,v in rows.items() if v['blank_image']]
+        result['technical_pass']=result['technical_pass'] and not blanks
+        result['visual_review_required']=True
+        result['technical_signals']={'blank_pages':blanks,'near_duplicate_pairs':near_pairs(perceptual),'method':'64-bit grayscale dHash, Hamming distance <= 4; advisory only, not a face or semantic match'}
+    return result
 def evaluate(review,qa):
     if not isinstance(review,dict) or set(review)!={'pages','language_ok','layout_ok'} or type(review['language_ok']) is not bool or type(review['layout_ok']) is not bool:raise ValueError('Complete human quality review required')
     pages=review['pages']

@@ -358,7 +358,7 @@ def finish(id,token,body):
         if o['mode']!='DEMO_FIXTURE':
             if body.get('review_digest')!=o['review_digest']:raise ValueError('Current review digest required')
             reviewed=character_qa.evaluate(body.get('review'),quality)
-            if o.get('strict_character'):
+            if character_qa.requires_detailed_review(o):
                 import strict_character
                 reviewed['character_pages']=strict_character.page_review(body.get('character_review'),quality['pages'])
                 reviewed['accepted']=reviewed['accepted'] and all(r['status']=='OPERATOR_ATTESTED_PASS' for r in reviewed['character_pages'].values())
