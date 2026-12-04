@@ -1,6 +1,7 @@
 """Online-only download controls; stored offline books and print approvals remain unchanged."""
 import re
 from html import escape
+import narrator_catalog
 
 PRINT_NOTICE='Техникийн PDF: хэвлэхээс өмнө хэвлэлийн газартай хэмжээ, RGB/CMYK, ICC, bleed болон өнгөний нөхцөлийг тохируулна. Хэвлэлийн газрын баталгаа биш.'
 
@@ -25,4 +26,5 @@ def online_controls(raw, order_id, order, row):
         note='Хэвлэлийн PDF автомат шалгалт даваагүй эсвэл татах эрхгүй байна.'
     if order.get('mode')=='DEMO_FIXTURE':note='AI биш зохиомол туршилтын ном. '+note
     section='<section aria-label="Ном татах" style="margin:18px auto 0;text-align:center;max-width:650px"><div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px">'+screen+printed+'</div><p style="font-size:.82rem;line-height:1.5;color:#b8ceca">'+escape(note)+'</p></section>'
+    section += narrator_catalog.controls(order,row)
     return raw.replace(b'</main>',section.encode('utf-8')+b'</main>',1)
