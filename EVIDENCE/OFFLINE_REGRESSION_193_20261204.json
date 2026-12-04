@@ -1,0 +1,72 @@
+{
+  "base_commit": "1ba68230a3fc7c8d7e4ce14aa21ad9b0f91a239a",
+  "scope": "Reconstructed isolated local runtime, not Codespace or production. Core files and test files checked against GitHub Git blob hashes. All Python unittest test modules in tests/ plus two root unittest modules; Node VM contract separately. Browser and executable AI pilot scripts excluded.",
+  "source_comparison": {
+    "initial_code_files": 80,
+    "exact_matches": 78,
+    "different_preserved": [
+      "static/app.js",
+      "static/index.html"
+    ],
+    "additional_exact_matches": {
+      "legacy_cloudflare_adapter.py": "71f837690aca9220462f0090032fb33e47e01339",
+      "test_legacy_cloudflare_adapter.py": "b5e41f7f67a32665d4c17087e4cc3740275f3f1d",
+      "autonomous_storybook_v21.py": "7a5bb0dc7700dde9b6c287ff3eaa16f1b51d6e81",
+      "test_autonomous_storybook_v21.py": "e8913976d505e3264d3b0151baf2db42542bb105"
+    },
+    "not_reconstructed": [
+      "EXEC16_PRIVATE_AI_SMOKE.py",
+      "EXEC17_PRIVATE_BOOK_PILOT.py",
+      "EXEC18_CONTINUITY_PROOF.py",
+      "EXEC19_CONTINUITY_REVISION.py",
+      "EXEC20_VISION_CALIBRATION.py",
+      "EXEC21B_VISION_DIAGNOSTIC.py",
+      "EXEC21C_STRUCTURED_VISION.py",
+      "EXEC21_FOCUSED_VISION.py"
+    ]
+  },
+  "results": [
+    {
+      "suite": "Python unittest discover tests/test_*.py",
+      "pass": 139,
+      "fail": 0,
+      "skip": 0,
+      "seconds": 153.86,
+      "sha256": "a042094a16a53837e932b3f26ec6dcedd8c4953b724f6fede70a705bb10ca91a"
+    },
+    {
+      "suite": "Legacy provider adapter fake-provider unit tests",
+      "pass": 7,
+      "fail": 0,
+      "skip": 0,
+      "sha256": "3e4cf1bbf8e089ee6f09f15fd99b1b113ac0581c759c4eec0ea8ee02bd3284cb"
+    },
+    {
+      "suite": "Autonomous storybook v2.1 fake generation/judge contract",
+      "pass": 33,
+      "fail": 0,
+      "skip": 0,
+      "sha256": "9396dcb861e4bcebc09b7ef100ac6e7cc1d014158229b6eeae1b8d4544470ae3"
+    },
+    {
+      "suite": "Node customer contract",
+      "pass": 14,
+      "fail": 0,
+      "skip": 0,
+      "sha256": "eaa794e11919c388f37fbe8d87c3b2d1d2f25985f59b7b5e70e670e93059f6c2"
+    }
+  ],
+  "total": {
+    "pass": 193,
+    "fail": 0,
+    "skip": 0
+  },
+  "external_provider_calls": 0,
+  "production": "NO_GO",
+  "remaining": [
+    "Legacy UI files differ from remote; no overwrite.",
+    "Full browser and real 13-page AI acceptance not verified.",
+    "Real banking and actual free quota/license not verified.",
+    "Eight EXEC scripts not run."
+  ]
+}
