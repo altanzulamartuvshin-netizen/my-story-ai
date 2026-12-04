@@ -7,7 +7,8 @@ from test_personalization05 import artificial_reference
 class DraftPreflight(unittest.TestCase):
     def setUp(self):
         self.tmp=tempfile.TemporaryDirectory()
-        self.env=patch.multiple(config,DATA=pathlib.Path(self.tmp.name),LIVE=True,FREE_CONFIRMED=True,CF_ACCOUNT='a'*32,CF_TOKEN='TEST_ONLY_NOT_A_SECRET',IMAGE_LIMIT=16,TEXT_LIMIT=1,PRIVATE_PHOTO_STORAGE_CONFIRMED=False)
+        # Legacy photo preflight contract, artificial reference and no remote calls.
+        self.env=patch.multiple(config,DESCRIPTION_ONLY=False,DATA=pathlib.Path(self.tmp.name),LIVE=True,FREE_CONFIRMED=True,CF_ACCOUNT='a'*32,CF_TOKEN='TEST_ONLY_NOT_A_SECRET',IMAGE_LIMIT=16,TEXT_LIMIT=1,PRIVATE_PHOTO_STORAGE_CONFIRMED=False)
         self.env.start();studio.init()
         self.user={'id':studio.create_user('preflight_parent','test-only-password'),'role':'customer'}
         self.child=studio.child_add(self.user,{'nickname':'Наран','age':3,'fictional':True,'consent':True,'questionnaire':{'guardian':True,'local_processing_consent':True,'profile_mode':'photo','age_months':36,'interest':'art','language':'mn','pages':10}})

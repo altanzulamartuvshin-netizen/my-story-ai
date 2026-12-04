@@ -61,7 +61,7 @@ class ActualHTTP(unittest.TestCase):
                     except OSError:time.sleep(.1)
                 else:self.fail('Server not ready')
                 self.assertEqual(status,200);health=json.loads(b)
-                self.assertFalse(health['live_ready']);self.assertFalse(health['real_local_ready']);self.assertIsNone(health['demo_admin']);self.assertTrue(health['payment_sandbox']);self.assertFalse(health['bank_configured'])
+                self.assertTrue(health['description_only']);self.assertFalse(health['live_ready']);self.assertFalse(health['real_local_ready']);self.assertIsNone(health['demo_admin']);self.assertTrue(health['payment_sandbox']);self.assertFalse(health['bank_configured'])
                 self.assertEqual(req('/')[0],200);self.assertEqual(h['X-Frame-Options'],'DENY')
                 data={'username':'synthetic_test','password':'fake-test-password-42'}
                 for args in ({'origin':'https://evil.invalid'},{'host':'wrong.app.github.dev'},{'origin':None},{'header':None}):self.assertEqual(req('/api/signup',data,**args)[0],403)
@@ -71,7 +71,9 @@ class ActualHTTP(unittest.TestCase):
                 self.assertEqual(req('/api/me',cookie=cookie)[0],200)
                 real={'nickname':'Synthetic test','age':3,'fictional':False,'consent':True,'questionnaire':{'guardian':True,'local_processing_consent':True,'age_months':36,'profile_mode':'photo'}}
                 self.assertEqual(req('/api/children',real,cookie=cookie)[0],400)
-                real['fictional']=True;self.assertEqual(req('/api/children',real,cookie=cookie)[0],201)
+                real['fictional']=True;self.assertEqual(req('/api/children',real,cookie=cookie)[0],400)
+                real['questionnaire']['profile_mode']='description'
+                self.assertEqual(req('/api/children',real,cookie=cookie)[0],201)
                 self.assertEqual(req('/api/logout',{},cookie=cookie)[0],200)
                 self.assertEqual(req('/api/me',cookie=cookie)[0],403)
             finally:

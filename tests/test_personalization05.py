@@ -26,7 +26,9 @@ def artificial_reference(n=0,exif=False):
 class Personalization(unittest.TestCase):
     def setUp(self):
         self.tmp=tempfile.TemporaryDirectory();self.data=pathlib.Path(self.tmp.name)/'data'
-        self.cfg=patch.multiple(config,DATA=self.data,LIVE=True,FREE_CONFIRMED=True,CF_ACCOUNT='a'*32,CF_TOKEN='MOCK_TOKEN_NOT_REAL',IMAGE_LIMIT=20,TEXT_LIMIT=2,PRIVATE_PHOTO_STORAGE_CONFIRMED=False,LOCAL_CHILD_PHOTO_RIGHTS_CONFIRMED=False);self.cfg.start();studio.init()
+        # Retained photo code is tested only with generated references, fake
+        # credentials and a mocked provider. Never reopen the release policy.
+        self.cfg=patch.multiple(config,DESCRIPTION_ONLY=False,DATA=self.data,LIVE=True,FREE_CONFIRMED=True,CF_ACCOUNT='a'*32,CF_TOKEN='MOCK_TOKEN_NOT_REAL',IMAGE_LIMIT=20,TEXT_LIMIT=2,PRIVATE_PHOTO_STORAGE_CONFIRMED=False,LOCAL_CHILD_PHOTO_RIGHTS_CONFIRMED=False);self.cfg.start();studio.init()
         self.a={'id':studio.create_user('qa_parent_a','test-password-a'),'role':'customer'};self.b={'id':studio.create_user('qa_parent_b','test-password-b'),'role':'customer'};self.admin={'id':studio.create_user('qa_admin','test-password-admin','admin'),'role':'admin'};self.calls=[];self.seq=0
         self.remote_patch=patch('providers.requests.post',self.mock_response);self.remote_patch.start()
     def tearDown(self):self.remote_patch.stop();self.cfg.stop();self.tmp.cleanup()

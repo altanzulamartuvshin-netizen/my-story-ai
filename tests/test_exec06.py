@@ -303,7 +303,10 @@ class Security(Base):
     def profile(self,**kw):
         return {'nickname':'ЗохиомолНэр','age':3,'fictional':True,'consent':True,'questionnaire':{'guardian':True,'local_processing_consent':True,'profile_mode':'photo','age_months':39,'goal':'Тусламж хүсэх','interest':'toys','language':'mn','pages':10,**kw}}
     def test_withdrawal_erases_photos_and_profile(self):
-        ca=studio.child_add(self.a,self.profile());studio.add_photo(self.a,ca['id'],artificial_reference(0),True);studio.add_photo(self.a,ca['id'],artificial_reference(1),True)
+        # Seed a legacy synthetic photo record, then test withdrawal under the current policy.
+        with patch.object(config,'DESCRIPTION_ONLY',False):
+            ca=studio.child_add(self.a,self.profile());studio.add_photo(self.a,ca['id'],artificial_reference(0),True);studio.add_photo(self.a,ca['id'],artificial_reference(1),True)
+        self.assertTrue(config.DESCRIPTION_ONLY)
         self.assertEqual(self.row('SELECT COUNT(*) n FROM child_photos WHERE child_id=?',ca['id'])['n'],2)
         with self.assertRaises(PermissionError):studio.withdraw_consent(self.b,ca['id'])
         with self.assertRaises(PermissionError):studio.withdraw_consent(self.ad,ca['id'])

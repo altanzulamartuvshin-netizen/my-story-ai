@@ -2,7 +2,8 @@
 Synthetic only. Does not repeat the EXEC06 settlement matrix."""
 import json, pathlib, threading, unittest, urllib.request, urllib.error
 from http.server import ThreadingHTTPServer
-import studio
+import studio, config
+from unittest.mock import patch
 from test_exec06 import Base
 from test_personalization05 import artificial_reference
 
@@ -47,8 +48,12 @@ class Site(Base):
         self.assertIs(ov['print_commercial_ready'],False);self.assertIs(ov['admin_source_photo_access'],False)
         self.assertNotIn('nickname',json.dumps(ov))
         q={'age_months':36,'profile_mode':'photo','guardian':True,'local_processing_consent':True,'interest':'art','language':'mn','pages':10}
-        ch=studio.child_add(self.a,{'nickname':'Наран','age':3,'fictional':True,'consent':True,'questionnaire':q})
-        ph=studio.add_photo(self.a,ch['id'],artificial_reference(),True)
+        # Seed a pre-existing artificial reference, then restore the release guard.
+        with patch.object(config,'DESCRIPTION_ONLY',False):
+            ch=studio.child_add(self.a,{'nickname':'Наран','age':3,'fictional':True,'consent':True,'questionnaire':q})
+            ph=studio.add_photo(self.a,ch['id'],artificial_reference(),True)
+        self.assertTrue(config.DESCRIPTION_ONLY)
+        with self.assertRaises(ValueError):studio.add_photo(self.a,ch['id'],artificial_reference(1),True)
         self.assertEqual(self.call('GET',f"/api/children/{ch['id']}/photos/{ph['id']}",cookie=ad)[0],403)
         self.assertEqual(self.call('GET',f"/api/children/{ch['id']}/photos/{ph['id']}",cookie=self.cookie_of('customer_b','synthetic-password-b'))[0],403)
         s,raw,ct=self.call('GET',f"/api/children/{ch['id']}/photos/{ph['id']}",cookie=ca)

@@ -36,7 +36,13 @@ class FreeProviders(unittest.TestCase):
     def test_synthetic_upload_attestation(self):
         i,t=self.order();raw=base64.b64encode(self.raw).decode()
         with self.assertRaises(ValueError):engine.upload(i,t,{'data':raw})
-        self.assertEqual(engine.upload(i,t,{'data':raw,'synthetic_confirmed':True})['photo_count'],1)
+        with self.assertRaises(ValueError):engine.upload(i,t,{'data':raw,'synthetic_confirmed':True})
+        self.assertEqual(engine.load(i,t)['photo_count'],0)
+        # Verify the retained legacy attestation check without changing release config.
+        with patch.object(config,'DESCRIPTION_ONLY',False):
+            with self.assertRaises(ValueError):engine.upload(i,t,{'data':raw})
+            self.assertEqual(engine.upload(i,t,{'data':raw,'synthetic_confirmed':True})['photo_count'],1)
+        with self.assertRaises(ValueError):engine.generation_guard(engine.load(i,t))
     def test_free_cloud_end_to_end_payload_and_provenance(self):
         with patch('providers.requests.post',self.mock):
             i,t,p=self.preview();self.assertEqual(p['cost_attempts'],{'image':4,'text':1})
