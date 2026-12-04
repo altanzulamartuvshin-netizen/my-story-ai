@@ -1,0 +1,24 @@
+{
+  "checked_at_utc": "2026-12-04T12:27:36Z",
+  "codespace": "refactored-capybara-4q7qrw79jwxvfqqq",
+  "restart": "USER_AUTHORIZED_COMPLETED",
+  "cloudflare": {
+    "account_configured": true,
+    "token_configured": true,
+    "preflight": "HOLD",
+    "step": "model",
+    "http_status": 401,
+    "error_code": 10000,
+    "reason": "Authentication error",
+    "inference_requests": 0,
+    "actual_new_neurons": 0
+  },
+  "site": {
+    "port": 8770,
+    "visibility": "private",
+    "mode": "fixture",
+    "browser": "opened; prior session retained"
+  },
+  "real_book": "HOLD",
+  "notes": "No token created or value exposed. Codespace restart stopped prior processes; other project processes not restarted."
+}
