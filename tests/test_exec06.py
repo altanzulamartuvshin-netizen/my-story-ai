@@ -129,6 +129,45 @@ class Payments(Base):
         self.assertEqual(self.row('SELECT state FROM invoices WHERE id=?',i2['id'])['state'],'CANCELLED')
 
 class PrintMode(Base):
+    def test_description_only_intake_and_story_edit(self):
+        q={'age_months':48,'profile_mode':'description','guardian':True,
+           'local_processing_consent':True,'pages':13,'hair_color':'black',
+           'hair_style':'curly','eye_color':'brown','skin_tone':'tan','outfit_style':'green',
+           'gender':'girl','appearance':'LOCAL NOTE ONLY'}
+        body={'nickname':'Наран','age':4,'fictional':True,'consent':True,'questionnaire':q}
+        with patch.object(config,'DESCRIPTION_ONLY',True):
+            with self.assertRaises(ValueError):
+                studio.child_add(self.a,{**body,'questionnaire':{**q,'profile_mode':'photo'}})
+            with self.assertRaises(ValueError):
+                studio.child_add(self.a,{**body,'questionnaire':{**q,'hair_color':'free text'}})
+            child=studio.child_add(self.a,body)
+            order=studio.order_add(self.a,{'child_id':child['id'],'topic_id':'SEED-FEELINGS-01','idea':0,'idempotency':'intake-edit-proof-001'})
+        oid=order['id']; token=studio.get_order(self.a,oid)['engine_token']
+        raw=engine.load(oid,token)
+        self.assertEqual(raw['reference_kind'],'description')
+        self.assertEqual(raw['profile']['appearance']['hair_style'],'curly')
+        prompt=studio.pipe.fictional_attributes(raw)
+        self.assertIn('curly',prompt)
+        self.assertNotIn('LOCAL NOTE ONLY',prompt)
+        self.assertNotIn('Наран',prompt)
+        order=self.step(self.step(order,'styles'),'style:B')
+        order=studio.action(self.a,oid,{'action':'approve','approve':True,'revision':order['revision']})
+        old=order['story_sha256']; texts=[p['text'] for p in order['plan']['pages']]
+        texts[0]='Наран өнөөдөр зураг зурав.'
+        with self.assertRaises(PermissionError):
+            studio.action(self.b,oid,{'action':'edit_story_text','story_sha256':old,'texts':texts})
+        order=studio.action(self.a,oid,{'action':'edit_story_text','story_sha256':old,'texts':texts})
+        self.assertFalse(order['story_ready'])
+        self.assertNotEqual(order['story_sha256'],old)
+        self.assertEqual(engine.load(oid,token)['story_text_history'][0]['sha256'],old)
+        with self.assertRaises(ValueError):
+            studio.action(self.a,oid,{'action':'approve_story','story_sha256':old})
+        order=studio.action(self.a,oid,{'action':'approve_story','story_sha256':order['story_sha256']})
+        order=self.step(order,'preview_book')
+        self.assertEqual(order['state'],'BOOK_PREVIEW_READY')
+        with self.assertRaises(ValueError):
+            studio.action(self.a,oid,{'action':'edit_story_text','story_sha256':order['story_sha256'],'texts':texts})
+
     def test_twelve_story_pages_require_separate_approvals(self):
         child = studio.child_add(self.a, {
             'nickname': 'Наран', 'age': 4, 'fictional': True, 'consent': True,

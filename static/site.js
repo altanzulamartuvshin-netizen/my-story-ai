@@ -104,21 +104,37 @@ async function createView(){
   const age=el('input');age.id='ageMonths';age.type='number';age.min='0';age.max='131';age.value='36';age.required=true;
   const mode=el('select');mode.id='profileMode';mode.append(opt('description','Зохиомол дүр · fixture боломжтой'),opt('photo','Зурагтай лавлагаа · AI эрхгүй бол захиалга хаагдана'));
   const subject=el('select');subject.id='subjectType';subject.append(opt('','Төрөл сонгоно уу'),opt('synthetic','Зөвхөн зохиомол, бодит хүүхэд биш'),opt('real','Бодит хүүхэд · зөвхөн хамгаалалттай offline Qwen'));
-  subject.options[2].disabled=!health?.real_local_ready;
+  subject.options[2].disabled=!health?.real_local_ready||!!health?.description_only;
+  if(health?.description_only){subject.value='synthetic';mode.value='description';mode.options[1].disabled=true;}
   subject.onchange=()=>{if(subject.value==='real')mode.value='photo';};
   mode.onchange=()=>{if(mode.value!=='photo'&&subject.value==='real')subject.value='';};
   const interest=el('select');interest.id='profileInterest';for(const [v,t] of [['art','Зураг'],['garden','Цэцэрлэг'],['toys','Тоглоом'],['animals','Амьтан'],['music','Хөгжим']])interest.append(opt(v,t));
   const goal=el('textarea');goal.id='goal';goal.maxLength=220;goal.placeholder='Жишээ: тусламж хүсэх';
+  const visualLabels={"gender":"Хүйс (сонголттой)","hair_color":"Үсний өнгө","hair_style":"Үсний засалт","eye_color":"Нүдний өнгө","skin_tone":"Арьсны өнгө","face_shape":"Царайны ерөнхий онцлог","outfit_style":"Хувцас"};
+  const visualOptions={"gender":[["girl","Охин"],["boy","Хүү"],["other","Бусад"]],"hair_color":[["black","Хар"],["brown","Хүрэн"],["blond","Шаргал"],["red","Улаавтар"]],"hair_style":[["short","Богино, шулуун"],["long","Урт, шулуун"],["curly","Буржгар"],["braids","Сүлжсэн"],["wavy","Долгионтой"]],"eye_color":[["brown","Бор"],["black","Хар хүрэн"],["hazel","Цайвар бор"],["blue","Цэнхэр"],["green","Ногоон"]],"skin_tone":[["light","Цайвар"],["medium","Дунд"],["tan","Бордуу"],["dark","Бор"]],"face_shape":[["round","Дугуй"],["oval","Зууван"],["freckles","Сэвхтэй"]],"outfit_style":[["green","Ногоон хүрэм, шар алчуур"],["blue","Цэнхэр цамц, бараан өмд"],["red","Улаан цамц, цэнхэр өмд"],["traditional","Монгол дээл"]]};
+  const visuals={};const visualGrid=el('div','','split');
+  for(const [key,choices] of Object.entries(visualOptions)){
+    const select=el('select');select.id=key;select.append(opt('','Сонгохгүй'));
+    for(const [v,t] of choices)select.append(opt(v,t));
+    if(key==='hair_color')select.value='black';
+    visuals[key]=select;visualGrid.append(labelOf(visualLabels[key],select));
+  }
+  const interests=el('input');interests.maxLength=120;interests.id='interests';
+  const notes=el('textarea');notes.maxLength=120;notes.id='appearance';
+  const pageCount=el('select');pageCount.id='pageCount';pageCount.append(opt('13','12 хуудас + хавтас'),opt('10','9 хуудас + хавтас'));
   const consent=el('input');consent.id='consent';consent.type='checkbox';
   const local=el('input');local.id='localConsent';local.type='checkbox';
   const split=el('div','','split');split.append(labelOf('Хоч',nick),labelOf('Нас, бүтэн сараар',age));
-  form.append(split,labelOf('Дүрийн төрөл · заавал сонгоно',subject),labelOf('Дүрийн суурь',mode),labelOf('Сонирхол',interest),labelOf('Ойлгуулахыг хүссэн зүйл',goal));
+  form.append(split,labelOf('Дүрийн төрөл · заавал сонгоно',subject),labelOf('Дүрийн суурь',mode),labelOf('Сонирхол (зохиолд хэрэглэнэ)',interest),labelOf('Дуртай зүйлс · локал тэмдэглэл',interests),labelOf('Номын зорилго, сэдэв',goal),labelOf('Хуудасны тоо',pageCount),visualGrid,labelOf('Нэмэлт онцлог · локал тэмдэглэл',notes));
+  form.append(el('p','Хаяг, утас, сургууль, эрүүл мэнд зэрэг эмзэг мэдээлэл оруулахгүй. Сонгосон төрхийн шинжийг зураггүй AI горим ашиглана; fixture зураг түүнийг бодитоор дүрслэхгүй. Чөлөөт тэмдэглэл автоматаар зураг/зохиолд тусахгүй. Зураггүй дүр хүүхэдтэй яг адил байх баталгаа байхгүй.','muted'));
+  if(health?.description_only)form.append(el('p','Бодит зураг болон файл оруулах горим хамгаалалтын баталгаа хүртэл хаалттай.','banner'));
   const c1=el('label','Би асран хамгаалагч эсвэл зохиомол туршилтын насанд хүрсэн оператор.','check');c1.prepend(consent);
-  const c2=el('label','Мэдээллийг зөвхөн энэ локал системд хадгална. Бодит зураг гадаад AI-д явахгүй.','check');c2.prepend(local);
+  const c2=el('label','Мэдээллийг энэ туршилтын серверт хадгална. Оператор чанар хянаж болно. AI ашиглах бол тусдаа зөвшөөрөл шаардана; гаднын үйлчилгээний хадгалсан хуулбарыг энэ сайт автоматаар устгахгүй.','check');c2.prepend(local);
   form.append(c1,c2,btn('Мэдээлэл хадгалах',async()=>{
     const m=Number(age.value);
     if(!consent.checked||!local.checked)throw Error('Асран хамгаалагчийн болон локал боловсруулалтын зөвшөөрөл шаардлагатай.');
-    const q={age_months:m,profile_mode:mode.value,guardian:true,local_processing_consent:true,interest:interest.value,language:'mn',pages:10,goal:goal.value.trim()};
+    const q={age_months:m,profile_mode:mode.value,guardian:true,local_processing_consent:true,interest:interest.value,language:'mn',pages:Number(pageCount.value),goal:goal.value.trim(),interests:interests.value.trim(),appearance:notes.value.trim()};
+    if(mode.value==='description')for(const [key,select] of Object.entries(visuals))q[key]=select.value;
     if(!['synthetic','real'].includes(subject.value))throw Error('Зохиомол эсвэл бодит хүүхдийн төрлийг тодорхой сонгоно уу.');
     const fictional=subject.value==='synthetic';
     if(!fictional){health=await api('/health');if(!health.real_local_ready||mode.value!=='photo')throw Error('Бодит хүүхдийн хамгаалалттай локал горим BLOCKED.');}
@@ -137,8 +153,9 @@ function opt(v,t){const o=el('option',t);o.value=v;return o;}
 function productionModes(c,h){
   const photo=c.questionnaire?.profile_mode==='photo';
   const real=c.questionnaire?.fictional===false;
+  if(h?.description_only&&(photo||real))return [];
   if(real)return photo&&h?.real_local_ready===true?['LOCAL_QWEN']:[];
-  return [...(!photo?['DEMO_FIXTURE']:[]),...(h?.live_ready===true?['FREE_CF_BOOK']:[]),...(h?.local_qwen_ready===true?['LOCAL_QWEN']:[]),...(h?.local_flux_ready===true?['LOCAL_FLUX']:[])];
+  return [...(!photo?['DEMO_FIXTURE']:[]),...(h?.live_ready===true&&c.questionnaire?.answers?.pages!==13?['FREE_CF_BOOK']:[]),...(h?.local_qwen_ready===true?['LOCAL_QWEN']:[]),...(h?.local_flux_ready===true?['LOCAL_FLUX']:[])];
 }
 function productionModeLabel(mode){return ({DEMO_FIXTURE:'Техникийн fixture · AI биш',FREE_CF_BOOK:'Cloudflare · зохиомол дүр · AI зохиол ба зураг',LOCAL_QWEN:'Offline Qwen · зураг AI, зохиол template',LOCAL_FLUX:'Offline FLUX · зураг AI, зохиол template'})[mode];}
 async function ideaPanel(c){
@@ -147,7 +164,7 @@ async function ideaPanel(c){
   box.append(el('h2',c.nickname+' · судалгаа ба санаа'));
   const rec=c.recommendation||{};
   box.append(el('p',rec.question||'Асуулгын зорилгод ойр сэдэв санал болгосон. Онош биш. Мэргэжлийн хяналт: NOT_REVIEWED.','muted'));
-  if(c.questionnaire?.profile_mode==='photo')box.append(photoBox(c));
+  if(c.questionnaire?.profile_mode==='photo'&&!health?.description_only)box.append(photoBox(c));
   const pack=await api('/topics?age='+c.age);
   const topic=el('select');topic.id='topicSelect';
   if(!pack.topics.length){box.append(el('p','Энэ насанд баталгаажуулсан эхний сэдэв хүрэлцэхгүй. Захиалга үүсгэхгүй.'));return box;}

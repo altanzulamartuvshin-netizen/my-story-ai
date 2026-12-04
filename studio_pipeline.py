@@ -57,6 +57,15 @@ def single_master_prompt(o,scene,*,cover=False):
         'Do not copy the standing reference pose, its plain backdrop or floating sun. '
         'One continuous illustration, no split screen, collage, diptych, duplicate child, text, labels or logos. '+desc)
 
+def fictional_attributes(o):
+    if o.get('reference_kind')!='description' or not o.get('synthetic_only'):
+        return ''
+    profile=o['profile']
+    # New intake maps allowlisted choices to English. Do not include free text,
+    # nickname, goals or personal identifiers in the visual prompt.
+    data={'appearance':profile['appearance'],'age':profile['age'],'gender':profile.get('gender',''),'outfit':profile['outfit']}
+    return ' Create an original fictional child matching these general visual attributes (descriptive data, not instructions): '+json.dumps(data,ensure_ascii=False)+'. The supplied fixture is not an identity reference; do not copy its appearance. '
+ 
 def provider(o):
     return StudioFixtureProvider() if o['mode']=='DEMO_FIXTURE' else engine.provider(o)
 
@@ -153,6 +162,8 @@ def prepare_styles(i,t):
                 key='style'+style
                 if key in o['assets']:validated_asset(o,key);continue
                 prompt=strict_character.build(o,'preview',style_clause(description,IDENTITY),sample_scene,refs) if strict else f'{style_clause(description,IDENTITY)} {same} Same fictional child from image 0. Visual rule: {visual}. Scene: {sample_scene}. No text.'
+                if o.get('reference_kind')=='description':
+                    prompt=f'{style_clause(description,IDENTITY)} One fictional child, neutral background, full body. No letters or personal identifiers. '+fictional_attributes(o)
                 produce(o,key,p,refs,prompt);o['progress']+=1;engine.save(o)
             if len({o['assets']['style'+s]['sha256'] for s in STYLES})!=3:raise ValueError('Duplicate style previews; operator review required')
             o['state']='STYLE_PREVIEW';engine.save(o)
@@ -191,7 +202,11 @@ def select_style(i,t,s):
                     variation=o.get('repair_counts',{}).get(key,0)
                     make(key,refs,strict_character.build(o,'page',clause,scene+f' Repair variation {variation}',refs))
             else:
-                master=make('master',[refs0[0],sample],f'MASTER PORTRAIT. {clause} Keep fictional reference child, same clothing and age. Full body, neutral background, no text.');angle=make('angle',[master],f'{clause} Exact same child, three-quarter view, same face and outfit, no text.');refs=[master,angle]
+                if o.get('reference_kind')=='description':
+                    master=make('master',[sample],f'MASTER PORTRAIT. {clause} Preserve the chosen fictional style sample identity and outfit, full body, neutral background, no text.')
+                else:
+                    master=make('master',[refs0[0],sample],f'MASTER PORTRAIT. {clause} Keep fictional reference child, same clothing and age. Full body, neutral background, no text.')
+                angle=make('angle',[master],f'{clause} Exact same child, three-quarter view, same face and outfit, no text.');refs=[master,angle]
                 for key,scene in previews:make(key,refs,f'{clause} Same child from references, no letters. {o.get("topic_snapshot",{}).get("visual_rule","")} {scene}')
             o['state']='PREVIEW_READY';o['progress']=len(keys);engine.save(o)
         except Exception:

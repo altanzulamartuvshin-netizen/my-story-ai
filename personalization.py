@@ -7,6 +7,22 @@ import config, engine, knowledge
 CONSENT_VERSION='local-photo-consent-v1-20261201'
 FIELDS={'toy':80,'animal':50,'color':40,'clothing':80,'goal':220,'daily_context':350,'practice':180,'setting':100,'interests':120,'appearance':120}
 INTERESTS={'art','garden','toys','animals','music'}
+# Allowlisted visual attributes: no nickname or raw questionnaire text is sent to AI.
+VISUAL_CHOICES = {"gender":{"girl":"girl","boy":"boy","other":"gender-neutral"},"hair_color":{"black":"black","brown":"brown","blond":"blond","red":"auburn"},"hair_style":{"short":"short straight","long":"long straight","curly":"curly","braids":"braided","wavy":"wavy"},"eye_color":{"brown":"brown","black":"dark brown","hazel":"hazel","blue":"blue","green":"green"},"skin_tone":{"light":"light","medium":"medium","tan":"tan","dark":"dark"},"face_shape":{"round":"round face","oval":"oval face","freckles":"freckles"},"outfit_style":{"green":"green jacket and yellow scarf","blue":"blue sweater and dark trousers","red":"red shirt and blue trousers","traditional":"traditional Mongolian deel"}}
+def description_order_fields(p):
+    if not p or p['profile_mode']!='description' or not p['fictional']:
+        return {}
+    a=p['answers']
+    if not a.get('hair_color'):
+        return {}  # Legacy profiles retain their existing reference contract.
+    def selected(field):
+        return VISUAL_CHOICES[field].get(a.get(field,''),'')
+    return {'reference_kind':'description','gender':a.get('gender',''),
+            'outfit':selected('outfit_style') or 'Fictional teal outfit',
+            'appearance':{'hair_color':selected('hair_color'),'hair_style':selected('hair_style'),
+                          'eye_color':selected('eye_color'),'skin_tone':selected('skin_tone'),
+                          'features':selected('face_shape')}}
+
 GOAL_WORDS={
  'RECON-FEELING':('мэдрэмж','сэтгэл'), 'RECON-HELP':('тусламж','тусла'),
  'RECON-UPSET':('уйл','бухим'), 'RECON-WAIT':('хүлээ','ээлж'),
@@ -20,7 +36,16 @@ def parse(b):
     if not fictional and not config.PRIVATE_PHOTO_STORAGE_CONFIRMED:raise ValueError('Real child profiles disabled until owner confirms protected local storage and retention controls')
     m=q.get('age_months'); mode=q.get('profile_mode')
     if type(m) is not int or not 0<=m<=131 or mode not in ('description','photo'):raise ValueError('Invalid age in months or profile mode')
+    if config.DESCRIPTION_ONLY and (not fictional or mode!='description'):
+        raise ValueError('Энэ туршилтад зөвхөн зураггүй зохиомол дүр зөвшөөрнө.')
     a={}
+    for field, choices in VISUAL_CHOICES.items():
+        v=q.get(field,'')
+        if not isinstance(v,str) or (v and v not in choices):
+            raise ValueError('Invalid visual choice: '+field)
+        if v:a[field]=v
+    if any(a.get(k) for k in VISUAL_CHOICES if k!='gender') and not a.get('hair_color'):
+        raise ValueError('Үсний өнгийг сонгоно уу.')
     for k,n in FIELDS.items():
         v=q.get(k,'')
         if v!='':a[k]=engine.safe_str(v,n)
@@ -59,6 +84,7 @@ def check_image(raw):
         return clean,{'width':im.width,'height':im.height,'brightness':round(mean,2),'contrast':round(contrast,2),'edge_stddev':round(edges,2),'format':'PNG','metadata_removed':True,'technical_status':'HEURISTIC_PASS','face_visibility':'HUMAN_ATTESTATION_REQUIRED','person_count':'NOT_AUTOMATICALLY_VERIFIED'}
 
 def upload(c,i,p,raw,attested):
+    if config.DESCRIPTION_ONLY:raise ValueError('Зураг оруулах горим хаалттай.')
     if not p or p['profile_mode']!='photo' or not p['local_processing_consent'] or (not p['fictional'] and not config.PRIVATE_PHOTO_STORAGE_CONFIRMED):raise ValueError('Photo profile and active local consent required')
     if attested is not True:raise ValueError('Confirm one child only, no other people, clear face and authorized reference')
     if c.execute('SELECT 1 FROM orders WHERE child_id=?',(i,)).fetchone():raise ValueError('References locked while orders exist; delete orders first')
@@ -75,6 +101,8 @@ def recommend(ch,p):
     return {'status':'SUPPORTED_TOPIC' if len(matches)==1 else 'NEEDS_TOPIC_SELECTION' if supported else 'INSUFFICIENT_EVIDENCE','recommended_topic_id':matches[0]['topic_id'] if len(matches)==1 else None,'candidates':matches or supported,'review_status':'NOT_REVIEWED','method':'RULE_BASED_ROUTING_NOT_DIAGNOSIS','question':None if len(matches)==1 else 'Хөгжлийн нэг зорилго сонгоно уу.' if supported else 'Энэ насны баталгаажуулсан эхний сэдэв одоогоор байхгүй.'}
 
 def gate(p,mode,rows):
+    if config.DESCRIPTION_ONLY and p and (not p['fictional'] or p['profile_mode']!='description' or rows):
+        raise ValueError('Зурагтай эсвэл бодит хүүхдийн үйлдвэрлэл хаалттай.')
     if not p:return
     if not p['local_processing_consent']:raise ValueError('Consent missing')
     if p['profile_mode']=='photo' and (not rows or mode=='DEMO_FIXTURE'):raise ValueError('Upload 1–3 references and choose a reference-based AI provider; no fixture substitution')

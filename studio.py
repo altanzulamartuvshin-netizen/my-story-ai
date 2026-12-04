@@ -213,7 +213,9 @@ def order_add(u,b):
                 if prior['idea']!=idea:raise ValueError('This draft already has a selected idea')
                 return order_view(u,prior['order_id'])
         if mode!='DEMO_FIXTURE':engine.capacity({'id':'draft-'+ch['id'],'mode':mode},15+int(is_photo)+count-10)
-        o=engine.new({'mode':mode,'nickname':ch['nickname'],'age':ch['age'],'theme':topic['name'],'outfit':'Preserve original reference outfit' if is_photo else 'Fictional teal outfit','theme_code':'forest','consent':True,'synthetic_only':not profile or profile['fictional'],'external_consent':mode in config.CLOUD_MODES,'adult_operator':True});i,t=o['id'],o['token']
+        fields={'mode':mode,'nickname':ch['nickname'],'age':ch['age'],'theme':topic['name'],'outfit':'Preserve original reference outfit' if is_photo else 'Fictional teal outfit','theme_code':'forest','consent':True,'synthetic_only':not profile or profile['fictional'],'external_consent':mode in config.CLOUD_MODES,'adult_operator':True}
+        fields.update(personalization.description_order_fields(profile))
+        o=engine.new(fields);i,t=o['id'],o['token']
         try:
             if is_photo:
                 import base64
@@ -249,6 +251,8 @@ def queue(u,i,action,b):
 def _queue(u,i,action,b):
     r=get_order(u,i);o=engine.load(i,r['engine_token']);state=o['state'];t=r['engine_token']
     if u['role']!='customer' or r['user_id']!=u['id']:raise PermissionError('Customer only')
+    if config.DESCRIPTION_ONLY and (not o.get('synthetic_only') or o.get('personalization',{}).get('mode')=='photo'):
+        raise ValueError('Зурагтай эсвэл бодит хүүхдийн үйлдвэрлэл хаалттай.')
     if o['mode']!='DEMO_FIXTURE' and b.get('confirm_api_calls') is not True:raise ValueError('Explicit live generation confirmation required')
     if action=='styles' and (state not in ('PHOTO_UPLOADED','PREVIEW_FAILED') or o.get('preview_phase')=='select'):raise ValueError('Preview not available')
     if action.startswith('style:') and (action[-1] not in pipe.STYLES or not (state=='STYLE_PREVIEW' or (state=='PREVIEW_FAILED' and o.get('preview_phase')=='select' and o.get('style_lock',{}).get('id')==action[-1]))):raise ValueError('Choose one available style')
@@ -320,6 +324,28 @@ def _action(u,i,b):
             bible.update(name=o['profile']['nickname'],age=o['profile']['age'])
             o['character_bible']=bible
             engine.save(o)
+        elif a=='edit_story_text':
+            if u['id']!=r['user_id']:raise PermissionError('Owner only')
+            if len(o['plan']['pages'])!=12 or o['state']!='APPROVED' or any(k in o['assets'] for k in ('cover','page01','preview')):
+                raise ValueError('Урьдчилсан зураг үүсэхээс өмнө зөвхөн өгүүлбэрийн найруулгыг засна.')
+            if b.get('story_sha256')!=engine.story_digest(o):
+                raise ValueError('Үлгэрийн шинэ төлөвийг дахин нээнэ үү.')
+            texts=b.get('texts')
+            if not isinstance(texts,list) or len(texts)!=12:
+                raise ValueError('12 өгүүлэмж шаардлагатай.')
+            old=json.loads(json.dumps(o['plan'],ensure_ascii=False))
+            proposed=json.loads(json.dumps(old,ensure_ascii=False))
+            for page,value in zip(proposed['pages'],texts):
+                page['text']=engine.safe_str(value,190)
+            proposed=engine.validate_plan(proposed)
+            if proposed!=old:
+                history=o.setdefault('story_text_history',[])
+                if len(history)>=10:raise ValueError('Найруулгын хувилбарын дээд хэмжээ хүрсэн.')
+                history.append({'plan':old,'sha256':engine.story_digest(o),'approved_sha256':o.get('story_approval_sha256'),'at':now()})
+                o['plan']=proposed
+                o.pop('story_approval_sha256',None)
+                o['approval']['plan_sha256']=engine.story_digest(o)
+                engine.save(o)
         elif a=='approve_story':
             if u['id']!=r['user_id']:raise PermissionError('Owner only')
             if o['state']!='APPROVED' or b.get('story_sha256')!=engine.story_digest(o):
@@ -468,7 +494,7 @@ class Handler(BaseHTTPRequestHandler):
             f,ct=STATIC[p];return self.respond(200,(ROOT/'static'/f).read_bytes(),ct)
         if method=='GET' and p in MEDIA:
             rel=MEDIA[p];return self.respond(200,(ROOT/rel).read_bytes(),'image/png')
-        if method=='GET' and p=='/api/health':return self.j(200,{'status':'ok','release':'EXEC05_PERSONALIZATION_PILOT','site_release':'EXEC07','live_ready':config.ready('FREE_CF_BOOK'),'live_mode':'FREE_CF_BOOK','kb_version':knowledge.KB['version'],'sources':len(knowledge.SOURCES),'topics':len(knowledge.TOPICS),'external_paid_calls':False,'real_photo_storage_ready':config.PRIVATE_PHOTO_STORAGE_CONFIRMED,'real_local_ready':config.real_local_ready(),'local_qwen_ready':config.local_ready('LOCAL_QWEN'),'local_flux_ready':config.local_ready('LOCAL_FLUX'),'print_commercial_ready':False,'payment_sandbox':config.PAYMENT_SANDBOX,'bank_configured':bool(config.BANK_INSTRUCTIONS),'demo_admin':({'username':'studio_admin','password':os.getenv('STORY_PREVIEW_ADMIN_PASSWORD',''),'scope':'LOCAL_PREVIEW_ONLY_NOT_PRODUCTION'} if os.getenv('STORY_PREVIEW')=='1' and os.getenv('STORY_PREVIEW_ADMIN_PASSWORD') else None)})
+        if method=='GET' and p=='/api/health':return self.j(200,{'status':'ok','release':'EXEC05_PERSONALIZATION_PILOT','site_release':'EXEC07','live_ready':config.ready('FREE_CF_BOOK'),'live_mode':'FREE_CF_BOOK','kb_version':knowledge.KB['version'],'sources':len(knowledge.SOURCES),'topics':len(knowledge.TOPICS),'external_paid_calls':False,'description_only':config.DESCRIPTION_ONLY,'real_photo_storage_ready':not config.DESCRIPTION_ONLY and config.PRIVATE_PHOTO_STORAGE_CONFIRMED,'real_local_ready':config.real_local_ready(),'local_qwen_ready':config.local_ready('LOCAL_QWEN'),'local_flux_ready':config.local_ready('LOCAL_FLUX'),'print_commercial_ready':False,'payment_sandbox':config.PAYMENT_SANDBOX,'bank_configured':bool(config.BANK_INSTRUCTIONS),'demo_admin':({'username':'studio_admin','password':os.getenv('STORY_PREVIEW_ADMIN_PASSWORD',''),'scope':'LOCAL_PREVIEW_ONLY_NOT_PRODUCTION'} if os.getenv('STORY_PREVIEW')=='1' and os.getenv('STORY_PREVIEW_ADMIN_PASSWORD') else None)})
         if method=='POST' and p=='/api/signup':
             b=self.body();SIGNUP_LIMIT.check('signup');create_user(b.get('username'),b.get('password'));SIGNUP_LIMIT.fail('signup');return self.j(201,{'status':'created'})
         if method=='POST' and p=='/api/login':
