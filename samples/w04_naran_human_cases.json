@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "page_id": "page07",
+      "feature": "adult_woman",
+      "violation": true,
+      "source": "PRIOR_OPERATOR_CHECKPOINT",
+      "source_text": "FAIL: mother and roll of tape are absent.",
+      "source_text_sha256": "fed1c115fbdab7db4ebe6c0cd97eec21e1c5d68079424f22fd1e60f15bd93e25"
+    },
+    {
+      "page_id": "page07",
+      "feature": "adhesive_tape",
+      "violation": true,
+      "source": "PRIOR_OPERATOR_CHECKPOINT",
+      "source_text": "FAIL: mother and roll of tape are absent.",
+      "source_text_sha256": "fed1c115fbdab7db4ebe6c0cd97eec21e1c5d68079424f22fd1e60f15bd93e25"
+    },
+    {
+      "page_id": "page08",
+      "feature": "adult_woman",
+      "violation": true,
+      "source": "PRIOR_OPERATOR_CHECKPOINT",
+      "source_text": "FAIL: mother is absent from joint repair scene.",
+      "source_text_sha256": "57ea31ed74a060c1079698ea48c41981a923d4f322c646e427573d6bf31b065b"
+    },
+    {
+      "page_id": "page08",
+      "feature": "joint_paper_repair",
+      "violation": true,
+      "source": "PRIOR_OPERATOR_CHECKPOINT",
+      "source_text": "FAIL: mother is absent from joint repair scene.",
+      "source_text_sha256": "57ea31ed74a060c1079698ea48c41981a923d4f322c646e427573d6bf31b065b"
+    },
+    {
+      "page_id": "page09",
+      "feature": "blue_wings",
+      "violation": "UNKNOWN",
+      "source": "PRIOR_OPERATOR_CHECKPOINT",
+      "source_text": "FAIL: drawing is shown but blue wings on bird are not clear.",
+      "source_text_sha256": "ef84819ee4a1a3dd077844f088fc2f0a83df99d235d8c85fd1253640a3dbc7dd"
+    },
+    {
+      "page_id": "page10",
+      "feature": "bird_material",
+      "violation": true,
+      "source": "PRIOR_OPERATOR_CHECKPOINT",
+      "source_text": "FAIL: bird appears live rather than a paper craft.",
+      "source_text_sha256": "5e78c1dc593dc73a370cbea812b978716d99c586e03cb6952f26adc9703db341"
+    },
+    {
+      "page_id": "page11",
+      "feature": "bird_material",
+      "violation": true,
+      "source": "PRIOR_OPERATOR_CHECKPOINT",
+      "source_text": "FAIL: bird appears live rather than a paper craft.",
+      "source_text_sha256": "5e78c1dc593dc73a370cbea812b978716d99c586e03cb6952f26adc9703db341"
+    },
+    {
+      "page_id": "page12",
+      "feature": "adult_woman",
+      "violation": true,
+      "source": "PRIOR_OPERATOR_CHECKPOINT",
+      "source_text": "FAIL: mother is absent from gratitude scene.",
+      "source_text_sha256": "bc7b5d5f2ff42284c9b4eb48e915623aece061acc21809f91a78d1d345ffd16f"
+    },
+    {
+      "page_id": "page12",
+      "feature": "adult_child_interaction",
+      "violation": true,
+      "source": "PRIOR_OPERATOR_CHECKPOINT",
+      "source_text": "FAIL: mother is absent from gratitude scene.",
+      "source_text_sha256": "bc7b5d5f2ff42284c9b4eb48e915623aece061acc21809f91a78d1d345ffd16f"
+    },
+    {
+      "page_id": "cover",
+      "feature": "bird_material",
+      "violation": false,
+      "source": "PRIOR_OPERATOR_CHECKPOINT",
+      "source_text": "Repaired cover shows one origami paper bird; master and outfit broadly consistent.",
+      "source_text_sha256": "84c8219ecb868fd3740b2fb586cbe74b60855e96d3889f2be996676255f56bad"
+    },
+    {
+      "page_id": "page04",
+      "feature": "torn_paper",
+      "violation": false,
+      "source": "PRIOR_OPERATOR_CHECKPOINT",
+      "source_text": "Torn paper visible near child; master and outfit broadly consistent.",
+      "source_text_sha256": "7b8f3ee9c61d3f75b8e15bbc9488b92c0ed1849aefeca67d4fe6ee26479ccc28"
+    }
+  ],
+  "source": "EVIDENCE/master_final_20261204/naran_real_book_review_checkpoint.json",
+  "limitations": "Single prior operator assessment; action negatives follow the reported missing required adult. Page09 uncertainty is not a definite negative."
+}

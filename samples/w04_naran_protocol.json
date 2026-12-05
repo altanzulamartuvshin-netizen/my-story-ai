@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "scope": "OFFLINE_NARAN_EXPERIMENT_NOT_A_LIVE_ORDER_CONTRACT_APPROVAL",
+  "contract_sha256": "07772937d63677ef92fa1d453f114b50c62570f9fb754bc4e2023cc958c43e58",
+  "plan_sha256": "3b09f285b361787eaed48a5e514ae25ae06e52ad7a2f27f039f2b53a9c4d5436",
+  "input_archive_sha256": "fcc97753cb9688c8c8cb8ad0e43efb567a509ba302282f335c821d4cacbd5389",
+  "semantic_ids": {
+    "mother": "cast_mother",
+    "tape": "object_tape",
+    "paper_bird": "object_paper_bird",
+    "live_bird": "object_live_bird",
+    "actions": {
+      "page08": [
+        "joint_paper_repair"
+      ],
+      "page12": [
+        "adult_child_interaction"
+      ]
+    }
+  },
+  "query_protocol_sha256": "46f0ec8c582daafb3954d752a3da71a8cbc9d10841eff25ab618d9147b93f80c",
+  "model_temperature": 0,
+  "max_answer_tokens": 24,
+  "source_pdf_sha256": "cccd0dc255e80005d35709fd9cbb83832abc2188245c7162bd0f96c8aa92d64c",
+  "identity_status": "UNKNOWN",
+  "reference_contract_status": "DRAFT"
+}

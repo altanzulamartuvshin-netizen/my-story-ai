@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "model_id": "vikhyatk/moondream2",
+  "release": "2025-04-14",
+  "revision": "797e1e4728e49ce676920e72e42cd0cb3948f504",
+  "weights_sha256": "96dce588e4a319fde7af3c70fbf27e726f4850e22522d0fdc4b165d5e6003ad5",
+  "weights_bytes": 3854538376,
+  "source_files": {
+    "README.md": "26103563c2bf6767768ff95789e3a87dfd2913e24acec78b24364d87f52ade4c",
+    "added_tokens.json": "eca8e90d1be6af3afeb1a37f070f9492645c551a9fb2e1ce2a4a8b21f04ffc8b",
+    "config.json": "0cbd2e8acfcbb01899bc7d506a0ca3d3158645867775d4aa0e6070e0549856ae",
+    "config.py": "35b420e71d8d009b06039214252d0938e8545f0c7ae34ba5e2a90764c4c75b54",
+    "configuration_moondream.py": "3dd654ce842b71fbe050e4d4098d2818ba7fccd7eea186e7c24b672ba756a489",
+    "fourier_features.py": "83729dd2b1341ed388c850c799ac417a73eae78ff1b2f0418ed7a88f69acf69d",
+    "generation_config.json": "a5a8484e27670c431bf1c5c9f972c27bdb8a3873ede65e2118440115b4c8d770",
+    "handler.py": "c7b6dc4288ed81475187a87def69d33889095e1df24fc7bb6f3bd93e270d5fd7",
+    "hf_moondream.py": "bde8761231f2fec57783c243750ceb770c4aa8b21926993d5a1e525f0f777527",
+    "image_crops.py": "bab0a356aa8af5ea247d14854850e0cc7ae6d06b19022e208e03a12602ca220b",
+    "layers.py": "a361bea2c31b43fbb37a4c5cc414bbd1e5fc715a07865b43123cc4a19a442239",
+    "merges.txt": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5",
+    "modeling_phi.py": "e485c439475605f8be8a575d14d01b0d119a9cd4e4072e5e16e6b85cf9dbfa17",
+    "moondream.py": "80b71f237f005757b81a68666a27d5b269ae5eb6050c7cc826950e2ec5f2a484",
+    "region.py": "d584588a83e2119f34e4643c3952b4f64c1ee9aa720f06c926de27e5e647c9e4",
+    "region_model.py": "7e72c196778cbe59e810cdb67a0b9995a1f31fe95b0eafc6d6ab5b64fc0cbf6c",
+    "requirements.txt": "80d4bfa20536d2e695c5a08813c63cbff708f7d8eeea27bc329f067b0fd4e169",
+    "rope.py": "0032ace75443a81888b957b28b7fd00ac808effdfdace14855d31b5c14ea5770",
+    "special_tokens_map.json": "6f50ab5a5a509a1c309d6171f339b196a900dc9c99ad0408ff23bb615fdae7ad",
+    "text.py": "18bbe8a36beee1be3f421438da5a009d8bd9df88fe34bfee3d33d4241bc60072",
+    "tokenizer.json": "337da36be7a71a6e88aa9148967a7bc8736f4b47c7de8e19ba92b89e80734cfc",
+    "tokenizer_config.json": "1906c7514a738bd743a05d7d95c8e9aeddb4d8c9ffdda4fb6ee05653fb6b97c4",
+    "utils.py": "08d33430923d83ad26dfdbbc58d6df0f363a4c3c05cbfd8018f6e2c98c82ed59",
+    "versions.txt": "3618950ce79a01a65daadfa54a7820de531fa9fe441d9d9bf50162bf1d72daa0",
+    "vision.py": "04b779bdb4686c37a9de661c7cf3dd56be28000609e7b5f903113c91ad437ae4",
+    "vision_encoder.py": "cc8fc22277d7f21417361d0cbf6203b4923814a24ccc336d33ed78754f4de2bf",
+    "vocab.json": "3ba3c3109ff33976c4bd966589c11ee14fcaa1f4c9e5e154c2ed7f99d80709e7",
+    "weights.py": "e47fb56bd1830cb71b7017dfbbb96ce0c66d4e328674c64091015b3e7e1eef29"
+  },
+  "tokenizer_revision": "adcbcd1a6d27fc19974b18dc128eb51ef6837879",
+  "tokenizer_git_blob": "c1148447551675ea739c440ee3e247df9f354d8f",
+  "licenses": {
+    "code": {
+      "id": "Apache-2.0",
+      "source": "https://github.com/m87-labs/moondream/blob/main/LICENSE",
+      "git_blob": "f49a4e16e68b128803cc2dcea614603632b04eac"
+    },
+    "weights": {
+      "id": "Apache-2.0",
+      "source": "https://huggingface.co/vikhyatk/moondream2/blob/797e1e4728e49ce676920e72e42cd0cb3948f504/README.md",
+      "model_card_sha256": "26103563c2bf6767768ff95789e3a87dfd2913e24acec78b24364d87f52ade4c"
+    },
+    "tokenizer": {
+      "id": "Apache-2.0",
+      "source": "https://huggingface.co/vikhyatk/moondream2/tree/adcbcd1a6d27fc19974b18dc128eb51ef6837879",
+      "note": "Bundled tokenizer is an exact Git blob match to the model-specified January artifact."
+    }
+  }
+}
