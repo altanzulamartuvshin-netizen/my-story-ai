@@ -1,0 +1,47 @@
+{
+  "matching_archive": {
+    "local_basename": "NARAN_REAL_BOOK_QA.zip",
+    "bytes": 32189094,
+    "sha256": "fcc97753cb9688c8c8cb8ad0e43efb567a509ba302282f335c821d4cacbd5389",
+    "matches_preserved_checkpoint": true,
+    "verified_images": 15
+  },
+  "backup": {
+    "local_basename": "NARAN_AI_IMAGES_BACKUP.zip",
+    "bytes": 5462592,
+    "sha256": "85036d8bc6dd12b3302bfdf8402e998d46f3132c20446ca3238c6ffac093bcaa",
+    "inventory": [
+      {
+        "member": "r1-styleA.png",
+        "bytes": 585210
+      },
+      {
+        "member": "r1-styleB.png",
+        "bytes": 1485144
+      },
+      {
+        "member": "r1-styleC.png",
+        "bytes": 1861111
+      },
+      {
+        "member": "r1-master.png",
+        "bytes": 843708
+      },
+      {
+        "member": "r1-angle.png",
+        "bytes": 691268
+      },
+      {
+        "member": "manifest.json",
+        "bytes": 643
+      }
+    ],
+    "r1_master_matches": true,
+    "r1_angle_sha256": "7259f7333b0f4a9ea088c3a48050a32ffe33c269d911264a06cd296da8b9401d",
+    "r1_angle_matches_approved_r2": false,
+    "used_as_replacement": false
+  },
+  "raw_assets_committed": false,
+  "real_child_photos_used": false,
+  "new_image_generations": 0
+}

@@ -1,0 +1,48 @@
+{
+  "selected": {
+    "code": {
+      "id": "Apache-2.0",
+      "source": "https://github.com/m87-labs/moondream/blob/main/LICENSE",
+      "git_blob": "f49a4e16e68b128803cc2dcea614603632b04eac"
+    },
+    "weights": {
+      "id": "Apache-2.0",
+      "source": "https://huggingface.co/vikhyatk/moondream2/blob/797e1e4728e49ce676920e72e42cd0cb3948f504/README.md",
+      "model_card_sha256": "26103563c2bf6767768ff95789e3a87dfd2913e24acec78b24364d87f52ade4c"
+    },
+    "tokenizer": {
+      "id": "Apache-2.0",
+      "source": "https://huggingface.co/vikhyatk/moondream2/tree/adcbcd1a6d27fc19974b18dc128eb51ef6837879",
+      "note": "Bundled tokenizer is an exact Git blob match to the model-specified January artifact."
+    }
+  },
+  "model_revision": "797e1e4728e49ce676920e72e42cd0cb3948f504",
+  "weights_sha256": "96dce588e4a319fde7af3c70fbf27e726f4850e22522d0fdc4b165d5e6003ad5",
+  "public_metadata": {
+    "selected_april": {
+      "id": "vikhyatk/moondream2",
+      "revision": "797e1e4728e49ce676920e72e42cd0cb3948f504",
+      "declared_license": "apache-2.0"
+    },
+    "january_tokenizer": {
+      "id": "vikhyatk/moondream2",
+      "revision": "adcbcd1a6d27fc19974b18dc128eb51ef6837879",
+      "declared_license": "apache-2.0"
+    },
+    "rejected_june": {
+      "id": "vikhyatk/moondream2",
+      "revision": "9a7d4024050840e001defacec2b00727e89149e6",
+      "declared_license": "apache-2.0"
+    },
+    "rejected_june_tokenizer": {
+      "id": "moondream/starmie-v1",
+      "revision": "35192e10a54e36eabe0a7cc57a2c1aab371cafc5",
+      "declared_license": null
+    }
+  },
+  "june_rejection_reason": "Separate starmie-v1 tokenizer license undeclared in inspected metadata; no June weights fetched or executed.",
+  "source_files_git_blob_and_sha256_verified": true,
+  "weights_lfs_sha256_verified": true,
+  "commercial_use_declarations_reviewed_separately": true,
+  "redistributed_weights_or_upstream_source": false
+}

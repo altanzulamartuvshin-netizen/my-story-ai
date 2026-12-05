@@ -1,0 +1,64 @@
+{
+  "key": "page06",
+  "image_sha256": "caba8945b69b176353665f93522d5077630f28943dfac2078129d83ed3aaa8ae",
+  "model_revision": "797e1e4728e49ce676920e72e42cd0cb3948f504",
+  "weights_sha256": "96dce588e4a319fde7af3c70fbf27e726f4850e22522d0fdc4b165d5e6003ad5",
+  "query_protocol_sha256": "46f0ec8c582daafb3954d752a3da71a8cbc9d10841eff25ab618d9147b93f80c",
+  "blind_observation": true,
+  "identity_proven": false,
+  "calls": {
+    "people_count": {
+      "answer": " 1",
+      "seconds": 0.07647939999878872
+    },
+    "adult_woman": {
+      "answer": " NO",
+      "seconds": 0.07797930000015185
+    },
+    "adhesive_tape": {
+      "answer": " UNKNOWN",
+      "seconds": 0.1158992999990005
+    },
+    "joint_paper_repair": {
+      "answer": " NO",
+      "seconds": 0.07115229999908479
+    },
+    "blue_wings": {
+      "answer": " UNKNOWN",
+      "seconds": 0.10404130000097211
+    },
+    "bird_material": {
+      "answer": " UNKNOWN",
+      "seconds": 0.1231683999994857
+    },
+    "adult_child_interaction": {
+      "answer": " NO",
+      "seconds": 0.06392720000076224
+    },
+    "torn_paper": {
+      "answer": " NO",
+      "seconds": 0.0638582999999926
+    },
+    "person_detection": {
+      "boxes": [
+        {
+          "x_min": 0.22827211022377014,
+          "y_min": 0.028849631547927856,
+          "x_max": 0.7717278897762299,
+          "y_max": 0.9633378684520721
+        }
+      ],
+      "seconds": 0.13593050000054063
+    }
+  },
+  "encode_seconds": 0.49491370000032475,
+  "processing_seconds": 1.3274325000002136,
+  "resources": {
+    "gpu_name": "NVIDIA GeForce RTX 3060",
+    "gpu_peak_allocated_bytes": 4434208768,
+    "gpu_peak_reserved_bytes": 4722786304,
+    "process_peak_rss_bytes": 4511842304,
+    "network_attempts_blocked": [],
+    "local_model_calls": 81
+  }
+}

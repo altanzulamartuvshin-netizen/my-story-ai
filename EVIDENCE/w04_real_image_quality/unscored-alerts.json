@@ -1,0 +1,75 @@
+{
+  "status": "HUMAN_LABEL_UNAVAILABLE",
+  "checks": [
+    {
+      "page_id": "page05",
+      "feature": "torn_paper",
+      "expected": "YES",
+      "observed": "NO",
+      "status": "EXPERIMENTAL_ISSUE",
+      "target_ids": [
+        "object_paper_bird"
+      ],
+      "identity_proven": false
+    },
+    {
+      "page_id": "page06",
+      "feature": "torn_paper",
+      "expected": "YES",
+      "observed": "NO",
+      "status": "EXPERIMENTAL_ISSUE",
+      "target_ids": [
+        "object_paper_bird"
+      ],
+      "identity_proven": false
+    },
+    {
+      "page_id": "page07",
+      "feature": "people_count",
+      "expected": 2,
+      "observed": 1,
+      "status": "EXPERIMENTAL_ISSUE",
+      "target_ids": [
+        "cast_child",
+        "cast_mother"
+      ],
+      "identity_proven": false
+    },
+    {
+      "page_id": "page07",
+      "feature": "torn_paper",
+      "expected": "YES",
+      "observed": "NO",
+      "status": "EXPERIMENTAL_ISSUE",
+      "target_ids": [
+        "object_paper_bird"
+      ],
+      "identity_proven": false
+    },
+    {
+      "page_id": "page08",
+      "feature": "people_count",
+      "expected": 2,
+      "observed": 1,
+      "status": "EXPERIMENTAL_ISSUE",
+      "target_ids": [
+        "cast_child",
+        "cast_mother"
+      ],
+      "identity_proven": false
+    },
+    {
+      "page_id": "page12",
+      "feature": "people_count",
+      "expected": 2,
+      "observed": 1,
+      "status": "EXPERIMENTAL_ISSUE",
+      "target_ids": [
+        "cast_child",
+        "cast_mother"
+      ],
+      "identity_proven": false
+    }
+  ],
+  "note": "These six flags are not counted as true positives or false positives. Drafts on pages05/06 may include false alarms; operator review is required."
+}

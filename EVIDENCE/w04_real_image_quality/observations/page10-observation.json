@@ -1,0 +1,64 @@
+{
+  "key": "page10",
+  "image_sha256": "f4950d5390fc9e91047863f9fa16ccd47d9e26c891729f16922a81e9cc438ab8",
+  "model_revision": "797e1e4728e49ce676920e72e42cd0cb3948f504",
+  "weights_sha256": "96dce588e4a319fde7af3c70fbf27e726f4850e22522d0fdc4b165d5e6003ad5",
+  "query_protocol_sha256": "46f0ec8c582daafb3954d752a3da71a8cbc9d10841eff25ab618d9147b93f80c",
+  "blind_observation": true,
+  "identity_proven": false,
+  "calls": {
+    "people_count": {
+      "answer": " 1",
+      "seconds": 0.06477450000056706
+    },
+    "adult_woman": {
+      "answer": " NO",
+      "seconds": 0.056749800000034156
+    },
+    "adhesive_tape": {
+      "answer": " UNKNOWN",
+      "seconds": 0.0949880000007397
+    },
+    "joint_paper_repair": {
+      "answer": " NO",
+      "seconds": 0.09155610000016168
+    },
+    "blue_wings": {
+      "answer": " YES",
+      "seconds": 0.07022570000117412
+    },
+    "bird_material": {
+      "answer": " PAPER_CRAFT",
+      "seconds": 0.2073835000010149
+    },
+    "adult_child_interaction": {
+      "answer": " NO",
+      "seconds": 0.05650509999941278
+    },
+    "torn_paper": {
+      "answer": " NO",
+      "seconds": 0.07502720000047702
+    },
+    "person_detection": {
+      "boxes": [
+        {
+          "x_min": 0.2119443714618683,
+          "y_min": 0.12322056293487549,
+          "x_max": 0.8915712535381317,
+          "y_max": 0.9392794370651245
+        }
+      ],
+      "seconds": 0.11746619999939867
+    }
+  },
+  "encode_seconds": 0.502862000001187,
+  "processing_seconds": 1.3376251000008779,
+  "resources": {
+    "gpu_name": "NVIDIA GeForce RTX 3060",
+    "gpu_peak_allocated_bytes": 4434208768,
+    "gpu_peak_reserved_bytes": 4722786304,
+    "process_peak_rss_bytes": 4511842304,
+    "network_attempts_blocked": [],
+    "local_model_calls": 117
+  }
+}

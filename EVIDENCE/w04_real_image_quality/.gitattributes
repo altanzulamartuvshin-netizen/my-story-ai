@@ -1,0 +1,3 @@
+# Preserve measured receipt and manifest bytes across checkout platforms.
+# Original Windows receipts contain CRLF; preserve and recognize those endings.
+* -text whitespace=cr-at-eol

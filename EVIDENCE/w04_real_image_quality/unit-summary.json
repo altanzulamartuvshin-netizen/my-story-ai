@@ -1,0 +1,10 @@
+{
+  "command": ".venv/test-env/Scripts/python.exe tests/run_w02_offline.py .venv/w04-unit-network-final.json -q tests/test_w04_semantics.py --junitxml=.venv/w04-unit-final.xml",
+  "exit_code": 0,
+  "tests_passed": 13,
+  "subtests_passed": 14,
+  "console": "13 passed, 14 subtests passed in 0.72s",
+  "scope": "Synthetic parser/intake/software-contract regression only; not real vision recognition.",
+  "previous_full_python_and_js_suites": "Preserved prior evidence; not rerun",
+  "browser_run": "NOT_RUN; no UI changes"
+}

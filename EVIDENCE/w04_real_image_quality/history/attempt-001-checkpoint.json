@@ -1,0 +1,20 @@
+{
+  "stage": "W04",
+  "status": "BLOCKED",
+  "production": "NOT_READY",
+  "paid_api_calls": 0,
+  "new_image_generations": 0,
+  "image_attempt_limit": 20,
+  "live_order_or_ledger_modified": false,
+  "model_executed": false,
+  "verified_real_images": 15,
+  "input_manifest_sha256": "f82836638b95cb7d87d5afb84996de589dff5677d5ac080d24c822b0b1876515",
+  "source_archive_sha256": "fcc97753cb9688c8c8cb8ad0e43efb567a509ba302282f335c821d4cacbd5389",
+  "protocol_sha256": "47ecccf233ab61828f9865d4c40bc87e3af23d3fe29f7cd2f2e07ab2f52a693d",
+  "scene_contract_sha256": "2d2d2d4a6135d4bdce26df090bf8399ca44b1f0fbc7c504e0cc144ec0d82cff1",
+  "model_revision": "797e1e4728e49ce676920e72e42cd0cb3948f504",
+  "scene_contract_scope": "OFFLINE_NARAN_EXPERIMENT_NOT_A_LIVE_ORDER_CONTRACT_APPROVAL",
+  "reason_class": "ModuleNotFoundError",
+  "reason": "No module named 'transformers_modules.797e1e4728e49ce676920e72e42cd0cb3948f504.layers'",
+  "total_wall_seconds": 10.124497599999813
+}

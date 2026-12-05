@@ -1,0 +1,26 @@
+{
+  "python": "3.11.15",
+  "system": "Windows",
+  "machine": "AMD64",
+  "system_ram_bytes": 34189160448,
+  "gpu": {
+    "name": "NVIDIA GeForce RTX 3060",
+    "vram_mib": 12288,
+    "driver_version": "610.88"
+  },
+  "disk_free_before_preparation_bytes": 18858381312,
+  "disk_free_after_preparation_bytes": 10247315456,
+  "weights_bytes": 3854538376,
+  "actual_final_run_resources": {
+    "gpu_name": "NVIDIA GeForce RTX 3060",
+    "gpu_peak_allocated_bytes": 4434208768,
+    "gpu_peak_reserved_bytes": 4722786304,
+    "process_peak_rss_bytes": 4511842304,
+    "network_attempts_blocked": [],
+    "local_model_calls": 135
+  },
+  "preparation": "Public package and model-file downloads; isolated .venv/w04-semantic; existing app/test environments unchanged.",
+  "network_boundary": "Offline library flags + local-only source/weights/tokenizer + Python socket audit hook. Not an OS firewall.",
+  "paid_inference_api_calls": 0,
+  "new_codespaces": 0
+}

@@ -1,0 +1,938 @@
+{
+  "stage": "W04",
+  "status": "COMPLETE_EXPERIMENT",
+  "production": "NOT_READY",
+  "paid_api_calls": 0,
+  "new_image_generations": 0,
+  "image_attempt_limit": 20,
+  "live_order_or_ledger_modified": false,
+  "model_executed": true,
+  "verified_real_images": 15,
+  "input_manifest_sha256": "f82836638b95cb7d87d5afb84996de589dff5677d5ac080d24c822b0b1876515",
+  "source_archive_sha256": "fcc97753cb9688c8c8cb8ad0e43efb567a509ba302282f335c821d4cacbd5389",
+  "protocol_sha256": "b81eaa35fa0441ee0cc3564cfa21eade795d7ef8bd7a8b41ad695c3810a4a8e0",
+  "scene_contract_sha256": "07772937d63677ef92fa1d453f114b50c62570f9fb754bc4e2023cc958c43e58",
+  "model_revision": "797e1e4728e49ce676920e72e42cd0cb3948f504",
+  "scene_contract_scope": "OFFLINE_NARAN_EXPERIMENT_NOT_A_LIVE_ORDER_CONTRACT_APPROVAL",
+  "manuscript_binding": {
+    "source_pdf_sha256": "cccd0dc255e80005d35709fd9cbb83832abc2188245c7162bd0f96c8aa92d64c",
+    "source_pdf_pages": 13,
+    "pdf_page_text_sha256": [
+      "51f9dac4f4f151b506061702b538833633aa2044f4b58420e169592ce547e0a4",
+      "b883161ea79dc2f9790fff3357694ec7426a643c6dc8f7fe313f2a9f51db0a54",
+      "99f23c9b91aecb11840b384194fd72809127f189a092fdfbc01f0e6a473753b9",
+      "64c002e1183c44306e984543abc2eef7dd75fa2aa10b7661809812f6f0213ef3",
+      "0cbc5a523b9cd3fc804f46f77154e3e0972b192662b24784df6720544d447b14",
+      "bd1498c2e4438c20873ac88fbde4ee69cd7bbde100cd9e5be43a352456282527",
+      "1d72891574e1de052242c344466ebd863773545666090563edffd5e0e2db70b5",
+      "8a06cb2e1a4c3e2afb95177773996d87cf1eb9e450540d797e1681288876f54f",
+      "52b2fc58e159f633f6f59b887602ed300dce1f70a580c9e0b86a1e409bb810a7",
+      "91b14aa8d4f9b48ab453416f6fb496a079350cada5e5bbba8367a125228e5cdc",
+      "01c792753528e3a36d85dfed749e0338291316c36275591070075ccc5e22f2d3",
+      "e53c2ccae6517ebdf1176211b89be8f53109d0c6224a59e6fe71b0cd0c0e9079",
+      "0f60b749f4cc939d2e799802d49a5958dcbde9f1f6500f5222bedaf6d9f81f85"
+    ],
+    "template_exact_text_matches": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "words_copied_from_pinned_pdf": true,
+    "original_order_plan_loaded": false,
+    "reference_status": "DRAFT_EXPERIMENT_ONLY; NOT_A_PRODUCTION_APPROVAL_DIGEST"
+  },
+  "source_sha256": {
+    "real_image_inputs.py": "15bea20088546ffaf328023364edc06257f15b257a29f3d8f54542e061ce121f",
+    "semantic_qa.py": "5c2a44e58244c99c51f7d141822949ec56cab318fd32fcf1d9b4261a9fa3888b",
+    "local_semantic_model.py": "d54e85fc45db8da17d815b12858142ed360bb16ac0f09fdc4d117e40acd0e856",
+    "run_real_image_qa.py": "69fcaea7e5009bb800208106e805f3a42e60b984ac520d522ac9fac7e173e2a2"
+  },
+  "model_initialization_seconds": 8.994993700000123,
+  "model_load_seconds": 2.1942251000000397,
+  "model_verification_seconds": 2.8179646999997203,
+  "model_bundle": {
+    "revision": "797e1e4728e49ce676920e72e42cd0cb3948f504",
+    "weights_sha256": "96dce588e4a319fde7af3c70fbf27e726f4850e22522d0fdc4b165d5e6003ad5",
+    "source_files_verified": 28,
+    "licenses": {
+      "code": {
+        "id": "Apache-2.0",
+        "source": "https://github.com/m87-labs/moondream/blob/main/LICENSE",
+        "git_blob": "f49a4e16e68b128803cc2dcea614603632b04eac"
+      },
+      "weights": {
+        "id": "Apache-2.0",
+        "source": "https://huggingface.co/vikhyatk/moondream2/blob/797e1e4728e49ce676920e72e42cd0cb3948f504/README.md",
+        "model_card_sha256": "26103563c2bf6767768ff95789e3a87dfd2913e24acec78b24364d87f52ade4c"
+      },
+      "tokenizer": {
+        "id": "Apache-2.0",
+        "source": "https://huggingface.co/vikhyatk/moondream2/tree/adcbcd1a6d27fc19974b18dc128eb51ef6837879",
+        "note": "Bundled tokenizer is an exact Git blob match to the model-specified January artifact."
+      }
+    }
+  },
+  "real_images_processed": 15,
+  "input_pixels_unchanged": true,
+  "comparisons": [
+    {
+      "page_id": "page01",
+      "checks": [
+        {
+          "feature": "people_count",
+          "expected": 1,
+          "observed": 1,
+          "status": "EXPERIMENTAL_MATCH",
+          "target_ids": [
+            "cast_child"
+          ],
+          "identity_proven": false
+        }
+      ],
+      "identity": "UNKNOWN",
+      "status": "EXPERIMENTAL_MATCH",
+      "release_authorized": false
+    },
+    {
+      "page_id": "page02",
+      "checks": [
+        {
+          "feature": "people_count",
+          "expected": 1,
+          "observed": 1,
+          "status": "EXPERIMENTAL_MATCH",
+          "target_ids": [
+            "cast_child"
+          ],
+          "identity_proven": false
+        }
+      ],
+      "identity": "UNKNOWN",
+      "status": "EXPERIMENTAL_MATCH",
+      "release_authorized": false
+    },
+    {
+      "page_id": "page03",
+      "checks": [
+        {
+          "feature": "people_count",
+          "expected": 1,
+          "observed": 1,
+          "status": "EXPERIMENTAL_MATCH",
+          "target_ids": [
+            "cast_child"
+          ],
+          "identity_proven": false
+        }
+      ],
+      "identity": "UNKNOWN",
+      "status": "EXPERIMENTAL_MATCH",
+      "release_authorized": false
+    },
+    {
+      "page_id": "page04",
+      "checks": [
+        {
+          "feature": "people_count",
+          "expected": 1,
+          "observed": 1,
+          "status": "EXPERIMENTAL_MATCH",
+          "target_ids": [
+            "cast_child"
+          ],
+          "identity_proven": false
+        },
+        {
+          "feature": "torn_paper",
+          "expected": "YES",
+          "observed": "YES",
+          "status": "EXPERIMENTAL_MATCH",
+          "target_ids": [
+            "object_paper_bird"
+          ],
+          "identity_proven": false
+        }
+      ],
+      "identity": "UNKNOWN",
+      "status": "EXPERIMENTAL_MATCH",
+      "release_authorized": false
+    },
+    {
+      "page_id": "page05",
+      "checks": [
+        {
+          "feature": "people_count",
+          "expected": 1,
+          "observed": 1,
+          "status": "EXPERIMENTAL_MATCH",
+          "target_ids": [
+            "cast_child"
+          ],
+          "identity_proven": false
+        },
+        {
+          "feature": "torn_paper",
+          "expected": "YES",
+          "observed": "NO",
+          "status": "EXPERIMENTAL_ISSUE",
+          "target_ids": [
+            "object_paper_bird"
+          ],
+          "identity_proven": false
+        }
+      ],
+      "identity": "UNKNOWN",
+      "status": "EXPERIMENTAL_ISSUE",
+      "release_authorized": false
+    },
+    {
+      "page_id": "page06",
+      "checks": [
+        {
+          "feature": "people_count",
+          "expected": 1,
+          "observed": 1,
+          "status": "EXPERIMENTAL_MATCH",
+          "target_ids": [
+            "cast_child"
+          ],
+          "identity_proven": false
+        },
+        {
+          "feature": "torn_paper",
+          "expected": "YES",
+          "observed": "NO",
+          "status": "EXPERIMENTAL_ISSUE",
+          "target_ids": [
+            "object_paper_bird"
+          ],
+          "identity_proven": false
+        }
+      ],
+      "identity": "UNKNOWN",
+      "status": "EXPERIMENTAL_ISSUE",
+      "release_authorized": false
+    },
+    {
+      "page_id": "page07",
+      "checks": [
+        {
+          "feature": "people_count",
+          "expected": 2,
+          "observed": 1,
+          "status": "EXPERIMENTAL_ISSUE",
+          "target_ids": [
+            "cast_child",
+            "cast_mother"
+          ],
+          "identity_proven": false
+        },
+        {
+          "feature": "adult_woman",
+          "expected": "YES",
+          "observed": "NO",
+          "status": "EXPERIMENTAL_ISSUE",
+          "target_ids": [
+            "cast_mother"
+          ],
+          "identity_proven": false
+        },
+        {
+          "feature": "adhesive_tape",
+          "expected": "YES",
+          "observed": "UNKNOWN",
+          "status": "UNKNOWN",
+          "target_ids": [
+            "object_tape"
+          ],
+          "identity_proven": false
+        },
+        {
+          "feature": "torn_paper",
+          "expected": "YES",
+          "observed": "NO",
+          "status": "EXPERIMENTAL_ISSUE",
+          "target_ids": [
+            "object_paper_bird"
+          ],
+          "identity_proven": false
+        }
+      ],
+      "identity": "UNKNOWN",
+      "status": "EXPERIMENTAL_ISSUE",
+      "release_authorized": false
+    },
+    {
+      "page_id": "page08",
+      "checks": [
+        {
+          "feature": "people_count",
+          "expected": 2,
+          "observed": 1,
+          "status": "EXPERIMENTAL_ISSUE",
+          "target_ids": [
+            "cast_child",
+            "cast_mother"
+          ],
+          "identity_proven": false
+        },
+        {
+          "feature": "adult_woman",
+          "expected": "YES",
+          "observed": "NO",
+          "status": "EXPERIMENTAL_ISSUE",
+          "target_ids": [
+            "cast_mother"
+          ],
+          "identity_proven": false
+        },
+        {
+          "feature": "adhesive_tape",
+          "expected": "YES",
+          "observed": "YES",
+          "status": "EXPERIMENTAL_MATCH",
+          "target_ids": [
+            "object_tape"
+          ],
+          "identity_proven": false
+        },
+        {
+          "feature": "bird_material",
+          "expected": "PAPER_CRAFT",
+          "observed": "PAPER_CRAFT",
+          "status": "EXPERIMENTAL_MATCH",
+          "target_ids": [
+            "object_paper_bird",
+            "object_live_bird"
+          ],
+          "identity_proven": false
+        },
+        {
+          "feature": "joint_paper_repair",
+          "expected": "YES",
+          "observed": "UNKNOWN",
+          "status": "UNKNOWN",
+          "target_ids": [
+            "cast_mother",
+            "object_paper_bird"
+          ],
+          "identity_proven": false
+        }
+      ],
+      "identity": "UNKNOWN",
+      "status": "EXPERIMENTAL_ISSUE",
+      "release_authorized": false
+    },
+    {
+      "page_id": "page09",
+      "checks": [
+        {
+          "feature": "people_count",
+          "expected": 1,
+          "observed": 1,
+          "status": "EXPERIMENTAL_MATCH",
+          "target_ids": [
+            "cast_child"
+          ],
+          "identity_proven": false
+        },
+        {
+          "feature": "blue_wings",
+          "expected": "YES",
+          "observed": "UNKNOWN",
+          "status": "UNKNOWN",
+          "target_ids": [
+            "object_paper_bird"
+          ],
+          "identity_proven": false
+        },
+        {
+          "feature": "bird_material",
+          "expected": "PAPER_CRAFT",
+          "observed": "PAPER_CRAFT",
+          "status": "EXPERIMENTAL_MATCH",
+          "target_ids": [
+            "object_paper_bird",
+            "object_live_bird"
+          ],
+          "identity_proven": false
+        }
+      ],
+      "identity": "UNKNOWN",
+      "status": "UNKNOWN",
+      "release_authorized": false
+    },
+    {
+      "page_id": "page10",
+      "checks": [
+        {
+          "feature": "people_count",
+          "expected": 1,
+          "observed": 1,
+          "status": "EXPERIMENTAL_MATCH",
+          "target_ids": [
+            "cast_child"
+          ],
+          "identity_proven": false
+        },
+        {
+          "feature": "blue_wings",
+          "expected": "YES",
+          "observed": "YES",
+          "status": "EXPERIMENTAL_MATCH",
+          "target_ids": [
+            "object_paper_bird"
+          ],
+          "identity_proven": false
+        },
+        {
+          "feature": "bird_material",
+          "expected": "PAPER_CRAFT",
+          "observed": "PAPER_CRAFT",
+          "status": "EXPERIMENTAL_MATCH",
+          "target_ids": [
+            "object_paper_bird",
+            "object_live_bird"
+          ],
+          "identity_proven": false
+        }
+      ],
+      "identity": "UNKNOWN",
+      "status": "EXPERIMENTAL_MATCH",
+      "release_authorized": false
+    },
+    {
+      "page_id": "page11",
+      "checks": [
+        {
+          "feature": "people_count",
+          "expected": 1,
+          "observed": 1,
+          "status": "EXPERIMENTAL_MATCH",
+          "target_ids": [
+            "cast_child"
+          ],
+          "identity_proven": false
+        },
+        {
+          "feature": "blue_wings",
+          "expected": "YES",
+          "observed": "YES",
+          "status": "EXPERIMENTAL_MATCH",
+          "target_ids": [
+            "object_paper_bird"
+          ],
+          "identity_proven": false
+        },
+        {
+          "feature": "bird_material",
+          "expected": "PAPER_CRAFT",
+          "observed": "PAPER_CRAFT",
+          "status": "EXPERIMENTAL_MATCH",
+          "target_ids": [
+            "object_paper_bird",
+            "object_live_bird"
+          ],
+          "identity_proven": false
+        }
+      ],
+      "identity": "UNKNOWN",
+      "status": "EXPERIMENTAL_MATCH",
+      "release_authorized": false
+    },
+    {
+      "page_id": "page12",
+      "checks": [
+        {
+          "feature": "people_count",
+          "expected": 2,
+          "observed": 1,
+          "status": "EXPERIMENTAL_ISSUE",
+          "target_ids": [
+            "cast_child",
+            "cast_mother"
+          ],
+          "identity_proven": false
+        },
+        {
+          "feature": "adult_woman",
+          "expected": "YES",
+          "observed": "NO",
+          "status": "EXPERIMENTAL_ISSUE",
+          "target_ids": [
+            "cast_mother"
+          ],
+          "identity_proven": false
+        },
+        {
+          "feature": "blue_wings",
+          "expected": "YES",
+          "observed": "UNKNOWN",
+          "status": "UNKNOWN",
+          "target_ids": [
+            "object_paper_bird"
+          ],
+          "identity_proven": false
+        },
+        {
+          "feature": "bird_material",
+          "expected": "PAPER_CRAFT",
+          "observed": "UNKNOWN",
+          "status": "UNKNOWN",
+          "target_ids": [
+            "object_paper_bird",
+            "object_live_bird"
+          ],
+          "identity_proven": false
+        },
+        {
+          "feature": "adult_child_interaction",
+          "expected": "YES",
+          "observed": "NO",
+          "status": "EXPERIMENTAL_ISSUE",
+          "target_ids": [
+            "cast_mother",
+            "object_paper_bird"
+          ],
+          "identity_proven": false
+        }
+      ],
+      "identity": "UNKNOWN",
+      "status": "EXPERIMENTAL_ISSUE",
+      "release_authorized": false
+    }
+  ],
+  "values": {
+    "master": {
+      "people_count": 1,
+      "adult_woman": "NO",
+      "adhesive_tape": "UNKNOWN",
+      "joint_paper_repair": "NO",
+      "blue_wings": "UNKNOWN",
+      "bird_material": "UNKNOWN",
+      "adult_child_interaction": "NO",
+      "torn_paper": "NO"
+    },
+    "angle": {
+      "people_count": 1,
+      "adult_woman": "NO",
+      "adhesive_tape": "UNKNOWN",
+      "joint_paper_repair": "NO",
+      "blue_wings": "UNKNOWN",
+      "bird_material": "UNKNOWN",
+      "adult_child_interaction": "NO",
+      "torn_paper": "NO"
+    },
+    "cover": {
+      "people_count": 1,
+      "adult_woman": "NO",
+      "adhesive_tape": "NO",
+      "joint_paper_repair": "NO",
+      "blue_wings": "YES",
+      "bird_material": "PAPER_CRAFT",
+      "adult_child_interaction": "NO",
+      "torn_paper": "NO"
+    },
+    "page01": {
+      "people_count": 1,
+      "adult_woman": "NO",
+      "adhesive_tape": "NO",
+      "joint_paper_repair": "UNKNOWN",
+      "blue_wings": "UNKNOWN",
+      "bird_material": "PAPER_CRAFT",
+      "adult_child_interaction": "NO",
+      "torn_paper": "YES"
+    },
+    "page02": {
+      "people_count": 1,
+      "adult_woman": "NO",
+      "adhesive_tape": "NO",
+      "joint_paper_repair": "NO",
+      "blue_wings": "UNKNOWN",
+      "bird_material": "PAPER_CRAFT",
+      "adult_child_interaction": "NO",
+      "torn_paper": "YES"
+    },
+    "page03": {
+      "people_count": 1,
+      "adult_woman": "NO",
+      "adhesive_tape": "NO",
+      "joint_paper_repair": "NO",
+      "blue_wings": "UNKNOWN",
+      "bird_material": "PAPER_CRAFT",
+      "adult_child_interaction": "NO",
+      "torn_paper": "YES"
+    },
+    "page04": {
+      "people_count": 1,
+      "adult_woman": "NO",
+      "adhesive_tape": "NO",
+      "joint_paper_repair": "NO",
+      "blue_wings": "UNKNOWN",
+      "bird_material": "PAPER_CRAFT",
+      "adult_child_interaction": "NO",
+      "torn_paper": "YES"
+    },
+    "page05": {
+      "people_count": 1,
+      "adult_woman": "NO",
+      "adhesive_tape": "UNKNOWN",
+      "joint_paper_repair": "NO",
+      "blue_wings": "UNKNOWN",
+      "bird_material": "UNKNOWN",
+      "adult_child_interaction": "NO",
+      "torn_paper": "NO"
+    },
+    "page06": {
+      "people_count": 1,
+      "adult_woman": "NO",
+      "adhesive_tape": "UNKNOWN",
+      "joint_paper_repair": "NO",
+      "blue_wings": "UNKNOWN",
+      "bird_material": "UNKNOWN",
+      "adult_child_interaction": "NO",
+      "torn_paper": "NO"
+    },
+    "page07": {
+      "people_count": 1,
+      "adult_woman": "NO",
+      "adhesive_tape": "UNKNOWN",
+      "joint_paper_repair": "NO",
+      "blue_wings": "UNKNOWN",
+      "bird_material": "UNKNOWN",
+      "adult_child_interaction": "NO",
+      "torn_paper": "NO"
+    },
+    "page08": {
+      "people_count": 1,
+      "adult_woman": "NO",
+      "adhesive_tape": "YES",
+      "joint_paper_repair": "UNKNOWN",
+      "blue_wings": "UNKNOWN",
+      "bird_material": "PAPER_CRAFT",
+      "adult_child_interaction": "NO",
+      "torn_paper": "YES"
+    },
+    "page09": {
+      "people_count": 1,
+      "adult_woman": "NO",
+      "adhesive_tape": "NO",
+      "joint_paper_repair": "NO",
+      "blue_wings": "UNKNOWN",
+      "bird_material": "PAPER_CRAFT",
+      "adult_child_interaction": "NO",
+      "torn_paper": "NO"
+    },
+    "page10": {
+      "people_count": 1,
+      "adult_woman": "NO",
+      "adhesive_tape": "UNKNOWN",
+      "joint_paper_repair": "NO",
+      "blue_wings": "YES",
+      "bird_material": "PAPER_CRAFT",
+      "adult_child_interaction": "NO",
+      "torn_paper": "NO"
+    },
+    "page11": {
+      "people_count": 1,
+      "adult_woman": "NO",
+      "adhesive_tape": "UNKNOWN",
+      "joint_paper_repair": "NO",
+      "blue_wings": "YES",
+      "bird_material": "PAPER_CRAFT",
+      "adult_child_interaction": "NO",
+      "torn_paper": "NO"
+    },
+    "page12": {
+      "people_count": 1,
+      "adult_woman": "NO",
+      "adhesive_tape": "UNKNOWN",
+      "joint_paper_repair": "NO",
+      "blue_wings": "UNKNOWN",
+      "bird_material": "UNKNOWN",
+      "adult_child_interaction": "NO",
+      "torn_paper": "NO"
+    }
+  },
+  "evaluation": {
+    "counts": {
+      "true_positive_issues": 4,
+      "false_positive_issues": 0,
+      "missed_issues": 2,
+      "correct_nonissues": 2,
+      "model_unknown": 2,
+      "human_unknown": 1
+    },
+    "unknown_on_known_issues": 2,
+    "unresolved_known_issues_including_unknown": 4,
+    "scorable": 10,
+    "model_coverage": 0.8,
+    "rows": [
+      {
+        "page_id": "page07",
+        "feature": "adult_woman",
+        "violation": true,
+        "source": "PRIOR_OPERATOR_CHECKPOINT",
+        "source_text": "FAIL: mother and roll of tape are absent.",
+        "source_text_sha256": "fed1c115fbdab7db4ebe6c0cd97eec21e1c5d68079424f22fd1e60f15bd93e25",
+        "prediction": "EXPERIMENTAL_ISSUE",
+        "outcome": "TRUE_POSITIVE_ISSUE"
+      },
+      {
+        "page_id": "page07",
+        "feature": "adhesive_tape",
+        "violation": true,
+        "source": "PRIOR_OPERATOR_CHECKPOINT",
+        "source_text": "FAIL: mother and roll of tape are absent.",
+        "source_text_sha256": "fed1c115fbdab7db4ebe6c0cd97eec21e1c5d68079424f22fd1e60f15bd93e25",
+        "prediction": "UNKNOWN",
+        "outcome": "MODEL_UNKNOWN"
+      },
+      {
+        "page_id": "page08",
+        "feature": "adult_woman",
+        "violation": true,
+        "source": "PRIOR_OPERATOR_CHECKPOINT",
+        "source_text": "FAIL: mother is absent from joint repair scene.",
+        "source_text_sha256": "57ea31ed74a060c1079698ea48c41981a923d4f322c646e427573d6bf31b065b",
+        "prediction": "EXPERIMENTAL_ISSUE",
+        "outcome": "TRUE_POSITIVE_ISSUE"
+      },
+      {
+        "page_id": "page08",
+        "feature": "joint_paper_repair",
+        "violation": true,
+        "source": "PRIOR_OPERATOR_CHECKPOINT",
+        "source_text": "FAIL: mother is absent from joint repair scene.",
+        "source_text_sha256": "57ea31ed74a060c1079698ea48c41981a923d4f322c646e427573d6bf31b065b",
+        "prediction": "UNKNOWN",
+        "outcome": "MODEL_UNKNOWN"
+      },
+      {
+        "page_id": "page09",
+        "feature": "blue_wings",
+        "violation": "UNKNOWN",
+        "source": "PRIOR_OPERATOR_CHECKPOINT",
+        "source_text": "FAIL: drawing is shown but blue wings on bird are not clear.",
+        "source_text_sha256": "ef84819ee4a1a3dd077844f088fc2f0a83df99d235d8c85fd1253640a3dbc7dd",
+        "prediction": "UNKNOWN",
+        "outcome": "HUMAN_UNKNOWN"
+      },
+      {
+        "page_id": "page10",
+        "feature": "bird_material",
+        "violation": true,
+        "source": "PRIOR_OPERATOR_CHECKPOINT",
+        "source_text": "FAIL: bird appears live rather than a paper craft.",
+        "source_text_sha256": "5e78c1dc593dc73a370cbea812b978716d99c586e03cb6952f26adc9703db341",
+        "prediction": "EXPERIMENTAL_MATCH",
+        "outcome": "MISSED_ISSUE"
+      },
+      {
+        "page_id": "page11",
+        "feature": "bird_material",
+        "violation": true,
+        "source": "PRIOR_OPERATOR_CHECKPOINT",
+        "source_text": "FAIL: bird appears live rather than a paper craft.",
+        "source_text_sha256": "5e78c1dc593dc73a370cbea812b978716d99c586e03cb6952f26adc9703db341",
+        "prediction": "EXPERIMENTAL_MATCH",
+        "outcome": "MISSED_ISSUE"
+      },
+      {
+        "page_id": "page12",
+        "feature": "adult_woman",
+        "violation": true,
+        "source": "PRIOR_OPERATOR_CHECKPOINT",
+        "source_text": "FAIL: mother is absent from gratitude scene.",
+        "source_text_sha256": "bc7b5d5f2ff42284c9b4eb48e915623aece061acc21809f91a78d1d345ffd16f",
+        "prediction": "EXPERIMENTAL_ISSUE",
+        "outcome": "TRUE_POSITIVE_ISSUE"
+      },
+      {
+        "page_id": "page12",
+        "feature": "adult_child_interaction",
+        "violation": true,
+        "source": "PRIOR_OPERATOR_CHECKPOINT",
+        "source_text": "FAIL: mother is absent from gratitude scene.",
+        "source_text_sha256": "bc7b5d5f2ff42284c9b4eb48e915623aece061acc21809f91a78d1d345ffd16f",
+        "prediction": "EXPERIMENTAL_ISSUE",
+        "outcome": "TRUE_POSITIVE_ISSUE"
+      },
+      {
+        "page_id": "cover",
+        "feature": "bird_material",
+        "violation": false,
+        "source": "PRIOR_OPERATOR_CHECKPOINT",
+        "source_text": "Repaired cover shows one origami paper bird; master and outfit broadly consistent.",
+        "source_text_sha256": "84c8219ecb868fd3740b2fb586cbe74b60855e96d3889f2be996676255f56bad",
+        "prediction": "EXPERIMENTAL_MATCH",
+        "outcome": "CORRECT_NONISSUE"
+      },
+      {
+        "page_id": "page04",
+        "feature": "torn_paper",
+        "violation": false,
+        "source": "PRIOR_OPERATOR_CHECKPOINT",
+        "source_text": "Torn paper visible near child; master and outfit broadly consistent.",
+        "source_text_sha256": "7b8f3ee9c61d3f75b8e15bbc9488b92c0ed1849aefeca67d4fe6ee26479ccc28",
+        "prediction": "EXPERIMENTAL_MATCH",
+        "outcome": "CORRECT_NONISSUE"
+      }
+    ],
+    "scope": "ONE_BOOK_PRIOR_OPERATOR_COMPARISON; NOT_INDEPENDENT_CALIBRATION",
+    "production": "NOT_READY"
+  },
+  "raw_model_evaluation": {
+    "counts": {
+      "true_positive_issues": 4,
+      "false_positive_issues": 0,
+      "missed_issues": 3,
+      "correct_nonissues": 2,
+      "model_unknown": 1,
+      "human_unknown": 1
+    },
+    "unknown_on_known_issues": 1,
+    "unresolved_known_issues_including_unknown": 4,
+    "scorable": 10,
+    "model_coverage": 0.9,
+    "rows": [
+      {
+        "page_id": "page07",
+        "feature": "adult_woman",
+        "violation": true,
+        "source": "PRIOR_OPERATOR_CHECKPOINT",
+        "source_text": "FAIL: mother and roll of tape are absent.",
+        "source_text_sha256": "fed1c115fbdab7db4ebe6c0cd97eec21e1c5d68079424f22fd1e60f15bd93e25",
+        "prediction": "EXPERIMENTAL_ISSUE",
+        "outcome": "TRUE_POSITIVE_ISSUE"
+      },
+      {
+        "page_id": "page07",
+        "feature": "adhesive_tape",
+        "violation": true,
+        "source": "PRIOR_OPERATOR_CHECKPOINT",
+        "source_text": "FAIL: mother and roll of tape are absent.",
+        "source_text_sha256": "fed1c115fbdab7db4ebe6c0cd97eec21e1c5d68079424f22fd1e60f15bd93e25",
+        "prediction": "UNKNOWN",
+        "outcome": "MODEL_UNKNOWN"
+      },
+      {
+        "page_id": "page08",
+        "feature": "adult_woman",
+        "violation": true,
+        "source": "PRIOR_OPERATOR_CHECKPOINT",
+        "source_text": "FAIL: mother is absent from joint repair scene.",
+        "source_text_sha256": "57ea31ed74a060c1079698ea48c41981a923d4f322c646e427573d6bf31b065b",
+        "prediction": "EXPERIMENTAL_ISSUE",
+        "outcome": "TRUE_POSITIVE_ISSUE"
+      },
+      {
+        "page_id": "page08",
+        "feature": "joint_paper_repair",
+        "violation": true,
+        "source": "PRIOR_OPERATOR_CHECKPOINT",
+        "source_text": "FAIL: mother is absent from joint repair scene.",
+        "source_text_sha256": "57ea31ed74a060c1079698ea48c41981a923d4f322c646e427573d6bf31b065b",
+        "prediction": "EXPERIMENTAL_MATCH",
+        "outcome": "MISSED_ISSUE"
+      },
+      {
+        "page_id": "page09",
+        "feature": "blue_wings",
+        "violation": "UNKNOWN",
+        "source": "PRIOR_OPERATOR_CHECKPOINT",
+        "source_text": "FAIL: drawing is shown but blue wings on bird are not clear.",
+        "source_text_sha256": "ef84819ee4a1a3dd077844f088fc2f0a83df99d235d8c85fd1253640a3dbc7dd",
+        "prediction": "UNKNOWN",
+        "outcome": "HUMAN_UNKNOWN"
+      },
+      {
+        "page_id": "page10",
+        "feature": "bird_material",
+        "violation": true,
+        "source": "PRIOR_OPERATOR_CHECKPOINT",
+        "source_text": "FAIL: bird appears live rather than a paper craft.",
+        "source_text_sha256": "5e78c1dc593dc73a370cbea812b978716d99c586e03cb6952f26adc9703db341",
+        "prediction": "EXPERIMENTAL_MATCH",
+        "outcome": "MISSED_ISSUE"
+      },
+      {
+        "page_id": "page11",
+        "feature": "bird_material",
+        "violation": true,
+        "source": "PRIOR_OPERATOR_CHECKPOINT",
+        "source_text": "FAIL: bird appears live rather than a paper craft.",
+        "source_text_sha256": "5e78c1dc593dc73a370cbea812b978716d99c586e03cb6952f26adc9703db341",
+        "prediction": "EXPERIMENTAL_MATCH",
+        "outcome": "MISSED_ISSUE"
+      },
+      {
+        "page_id": "page12",
+        "feature": "adult_woman",
+        "violation": true,
+        "source": "PRIOR_OPERATOR_CHECKPOINT",
+        "source_text": "FAIL: mother is absent from gratitude scene.",
+        "source_text_sha256": "bc7b5d5f2ff42284c9b4eb48e915623aece061acc21809f91a78d1d345ffd16f",
+        "prediction": "EXPERIMENTAL_ISSUE",
+        "outcome": "TRUE_POSITIVE_ISSUE"
+      },
+      {
+        "page_id": "page12",
+        "feature": "adult_child_interaction",
+        "violation": true,
+        "source": "PRIOR_OPERATOR_CHECKPOINT",
+        "source_text": "FAIL: mother is absent from gratitude scene.",
+        "source_text_sha256": "bc7b5d5f2ff42284c9b4eb48e915623aece061acc21809f91a78d1d345ffd16f",
+        "prediction": "EXPERIMENTAL_ISSUE",
+        "outcome": "TRUE_POSITIVE_ISSUE"
+      },
+      {
+        "page_id": "cover",
+        "feature": "bird_material",
+        "violation": false,
+        "source": "PRIOR_OPERATOR_CHECKPOINT",
+        "source_text": "Repaired cover shows one origami paper bird; master and outfit broadly consistent.",
+        "source_text_sha256": "84c8219ecb868fd3740b2fb586cbe74b60855e96d3889f2be996676255f56bad",
+        "prediction": "EXPERIMENTAL_MATCH",
+        "outcome": "CORRECT_NONISSUE"
+      },
+      {
+        "page_id": "page04",
+        "feature": "torn_paper",
+        "violation": false,
+        "source": "PRIOR_OPERATOR_CHECKPOINT",
+        "source_text": "Torn paper visible near child; master and outfit broadly consistent.",
+        "source_text_sha256": "7b8f3ee9c61d3f75b8e15bbc9488b92c0ed1849aefeca67d4fe6ee26479ccc28",
+        "prediction": "EXPERIMENTAL_MATCH",
+        "outcome": "CORRECT_NONISSUE"
+      }
+    ],
+    "scope": "ONE_BOOK_PRIOR_OPERATOR_COMPARISON; NOT_INDEPENDENT_CALIBRATION",
+    "production": "NOT_READY"
+  },
+  "consistency_policy": "Adult-dependent action YES with adult_woman NO or fewer than two detected people becomes UNKNOWN; no extra positive detections are credited.",
+  "processing_seconds": 21.467583399999057,
+  "median_seconds_per_image": 1.3274325000002136,
+  "resources": {
+    "gpu_name": "NVIDIA GeForce RTX 3060",
+    "gpu_peak_allocated_bytes": 4434208768,
+    "gpu_peak_reserved_bytes": 4722786304,
+    "process_peak_rss_bytes": 4511842304,
+    "network_attempts_blocked": [],
+    "local_model_calls": 135
+  },
+  "repair_draft_count": 5,
+  "identity_status": "UNKNOWN",
+  "independent_calibration": "NOT_PERFORMED",
+  "runtime_scope": "LOCAL_CUDA_VLM; NO_PROVIDER_API; NO_LIVE_ORDER_ATTACHMENT",
+  "total_wall_seconds": 32.27790090000053
+}

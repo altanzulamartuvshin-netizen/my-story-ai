@@ -1,0 +1,174 @@
+{
+  "status": "VERIFIED",
+  "image_count": 15,
+  "archive_sha256": "fcc97753cb9688c8c8cb8ad0e43efb567a509ba302282f335c821d4cacbd5389",
+  "archive_unchanged": true,
+  "images": {
+    "master": {
+      "file": "master.png",
+      "source_member": "master.png",
+      "sha256": "85772ecb3c38aff0cd6680509e5ad6935825b11007ac153e181ffc50c85cb8b0",
+      "bytes": 843708,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "format": "PNG"
+    },
+    "angle": {
+      "file": "angle.png",
+      "source_member": "angle.png",
+      "sha256": "bf0f5a3b8fad87149846deb599dc6d83f15b9651eb040791edb0f81a8c13c05d",
+      "bytes": 611884,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "format": "PNG"
+    },
+    "cover": {
+      "file": "cover.png",
+      "source_member": "cover.png",
+      "sha256": "3b6f5bc13e7d9e7e6cda3d8f3e410049053f65468cee44d3340d992ccaaad9a2",
+      "bytes": 1091183,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "format": "PNG"
+    },
+    "page01": {
+      "file": "page01.png",
+      "source_member": "page01.png",
+      "sha256": "9bf2ea6bec7aaa409fee1151b1f8ac80e2f32fc1994c1a0e25e9f7b66ebf33d8",
+      "bytes": 864853,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "format": "PNG"
+    },
+    "page02": {
+      "file": "page02.png",
+      "source_member": "page02.png",
+      "sha256": "ab331c6f562ae0c41e42fa1d3de3391d8049adc3b87ce9fe45aa6121682709f5",
+      "bytes": 1083586,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "format": "PNG"
+    },
+    "page03": {
+      "file": "page03.png",
+      "source_member": "page03.png",
+      "sha256": "e9981d410fc9e4f95fa3077664754ab7847fec3c49f14649b6843f8bc22a6316",
+      "bytes": 912019,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "format": "PNG"
+    },
+    "page04": {
+      "file": "page04.png",
+      "source_member": "page04.png",
+      "sha256": "2688f15c257f34b88c4fd18bb90a81a4a5b6193b30d9e211d7411c214ad6af6f",
+      "bytes": 865873,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "format": "PNG"
+    },
+    "page05": {
+      "file": "page05.png",
+      "source_member": "page05.png",
+      "sha256": "b942dc48da2f62a7d85c75eeec92abcdba7318a576b35b7f23293eac323dc253",
+      "bytes": 889340,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "format": "PNG"
+    },
+    "page06": {
+      "file": "page06.png",
+      "source_member": "page06.png",
+      "sha256": "caba8945b69b176353665f93522d5077630f28943dfac2078129d83ed3aaa8ae",
+      "bytes": 861059,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "format": "PNG"
+    },
+    "page07": {
+      "file": "page07.png",
+      "source_member": "page07.png",
+      "sha256": "0a8f99c3d989f614b3779a991935b2a74827307cdd9d9e1df273fa1a32adcd77",
+      "bytes": 934665,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "format": "PNG"
+    },
+    "page08": {
+      "file": "page08.png",
+      "source_member": "page08.png",
+      "sha256": "25878e8e6bb0a5bd14a5a64c008f0c05a30b1aedce9e64c13399c4315f225494",
+      "bytes": 960304,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "format": "PNG"
+    },
+    "page09": {
+      "file": "page09.png",
+      "source_member": "page09.png",
+      "sha256": "34067269762281f47c3fc13b28145dd02ba43e529878c080811a97f1c54c674b",
+      "bytes": 971266,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "format": "PNG"
+    },
+    "page10": {
+      "file": "page10.png",
+      "source_member": "page10.png",
+      "sha256": "f4950d5390fc9e91047863f9fa16ccd47d9e26c891729f16922a81e9cc438ab8",
+      "bytes": 1056457,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "format": "PNG"
+    },
+    "page11": {
+      "file": "page11.png",
+      "source_member": "page11.png",
+      "sha256": "b4639728eef5ffd9e1bf96346818a8157bc8e5e1c21858d6fa5cfaa011d53b39",
+      "bytes": 886996,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "format": "PNG"
+    },
+    "page12": {
+      "file": "page12.png",
+      "source_member": "page12.png",
+      "sha256": "0fc13738d4a421537c099b310ba53b4e44ecb2cc4351b9055b09560b088f737b",
+      "bytes": 776531,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "format": "PNG"
+    }
+  },
+  "new_image_generations": 0
+}
