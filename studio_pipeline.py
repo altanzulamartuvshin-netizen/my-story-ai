@@ -6,6 +6,7 @@ from flipbook.build_flipbook import build as flipbook
 import character_revision
 import cast_policy
 import continuity_store
+import illustration_store
 # One identity, three finishes. The canon string is what Style Lock stores and reapplies.
 IDENTITY='STYLE LOCK IDENTITY: identical face structure, hair, apparent age, clothing, toy, pose and story event. Change only the rendering medium. Do not redesign the character on later pages.'
 STYLES={
@@ -92,6 +93,7 @@ def validated_asset(o,key):
             lock_sha=meta.get('continuity_registry_sha256')
             if lock_sha and r.get('continuity',{}).get('registry_sha256')!=lock_sha:return False
             if o.get('continuity_policy')=='W08_LOCKS_V1' and not lock_sha:return False
+            if meta.get('professional_input_sha256') and r.get('professional_input_sha256')!=meta['professional_input_sha256']:return False
         if meta.get('receipt_id') or meta.get('generation_revision') is not None:
             if (not meta.get('receipt_id') or r.get('receipt_id')!=meta['receipt_id']
                 or type(meta.get('generation_revision')) is not int
@@ -115,7 +117,7 @@ def produce(o,key,p,refs,prompt):
         if locked:
             packet=locked[key]
             desc,_=locked_style(o)
-            refs=[validated_asset(o,r['asset_key']) for r in packet['references']]
+            refs=illustration_store.transport_paths(packet) if packet.get('professional') else [validated_asset(o,r['asset_key']) for r in packet['references']]
             prompt=(strict_character.build(o,'page',style_clause(desc,IDENTITY),packet['prompt'],refs)
                     if o.get('strict_character') else desc+' '+packet['prompt'])
     if o['mode']=='DEMO_FIXTURE':return engine.put(o,key,p.edit(refs,prompt),refs)
@@ -125,6 +127,7 @@ def produce(o,key,p,refs,prompt):
     if packet:
         receipt['continuity']={'policy':'W08_LOCKS_V1','registry_sha256':packet['registry_sha256'],
                                'plan_sha256':packet['plan_sha256'],'offline_input_sha256':continuity_store.vc.digest(packet)}
+        if packet.get('professional'):receipt['professional_input_sha256']=packet['professional']['professional_input_sha256']
     o.setdefault('image_receipts',[]).append(receipt);engine.save(o)
     response_received=False;candidate=None
     try:
@@ -140,6 +143,7 @@ def produce(o,key,p,refs,prompt):
         path=engine.put(candidate,key,raw,refs,persist=False)
         meta=candidate['assets'][key];meta.update(receipt_id=r['receipt_id'],generation_revision=r['revision'])
         if packet:meta['continuity_registry_sha256']=packet['registry_sha256']
+        if packet and packet.get('professional'):meta['professional_input_sha256']=packet['professional']['professional_input_sha256']
         if o.get('strict_character'):
             meta.update(policy_sha256=strict_character.POLICY_SHA,prompt_sha256=r['prompt_sha256']);r['policy_sha256']=strict_character.POLICY_SHA
         r.update(status='ASSET_VALIDATED',asset_sha256=engine.digest(path.read_bytes()))
@@ -408,7 +412,7 @@ def repair_book_preview_cover(i,t):
     """One explicit pre-approval repair; retain both original cover and PDF."""
     with engine.LOCK:
         o=engine.load(i,t)
-        if continuity_store.enrolled(o):raise ValueError('W08 allows localized repair DRAFT only; no whole-image regeneration')
+        if continuity_store.enrolled(o) or illustration_store.enrolled(o):raise ValueError('Continuity/illustration repairs are DRAFT only; no whole-image regeneration')
         engine.generation_guard(o)
         if (o.get('state')!='BOOK_PREVIEW_READY' or o.get('preview_approval_sha256')
             or o.get('preview_cover_repair') or o.get('mode')!='FREE_CF_BOOK'
@@ -460,7 +464,7 @@ def guide(i,t,topic_id):
 
 def repair(i,t,b):
     o=engine.load(i,t)
-    if continuity_store.enrolled(o):
+    if continuity_store.enrolled(o) or illustration_store.enrolled(o):
         raise ValueError('W08 repairs are localized review-required DRAFT only; current adapter has no masked edit path')
     engine.repair(i,t,b)
     o=engine.load(i,t)

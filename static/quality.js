@@ -48,4 +48,5 @@ async function loadProductQuality(selected){
     }
     if(story?.comparison){const section=node('section',undefined,'q-story-comparison'),list=node('ul');section.append(node('h3','Зохиолын хадгалсан үнэлгээ ба AI харьцуулалт'));for(const check of story.comparison.automatic?.checks||[])list.append(node('li',`${QUALITY_LABELS[check.feature]||check.feature}: ${check.status==='UNKNOWN'?'Тодорхойгүй':check.status==='EXPERIMENTAL_ISSUE'?'Автомат зөрүүний таамаг':'Таарсан таамаг'} · ${check.observed}`));section.append(list);root.append(section);qWorkActions(root,page,key);}
     root.append(continuityPanel('naran-w05',key,page.review_digest));
+    root.append(illustrationPanel('naran-w05',key));
 }

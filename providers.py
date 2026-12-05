@@ -4,6 +4,12 @@ import requests
 from PIL import Image, ImageDraw
 import config
 
+def reference_png(path):
+    """Exact existing reference wire transform, also used by offline sheet QA."""
+    with Image.open(path) as im:
+        im=im.convert('RGB');im.thumbnail((511,511),Image.Resampling.LANCZOS)
+        data=io.BytesIO();im.save(data,'PNG');return data.getvalue()
+
 def reference_capability(mode):
     """Adapter capability receipt, never a live inference/quality claim."""
     cloud = mode in config.CLOUD_MODES and config.CF_MODEL == '@cf/black-forest-labs/flux-2-klein-4b'
@@ -130,9 +136,7 @@ class FreeCloudProvider:
         self.last_request_meta=None
         files={}
         for i,p in enumerate(references):
-            with Image.open(p) as im:
-                im=im.convert('RGB');im.thumbnail((511,511),Image.Resampling.LANCZOS);b=io.BytesIO();im.save(b,'PNG')
-            files[f'input_image_{i}']=(f'ref{i}.png',b.getvalue(),'image/png')
+            files[f'input_image_{i}']=(f'ref{i}.png',reference_png(p),'image/png')
         self.last_request_meta={'wire_reference_sha256':[hashlib.sha256(f[1]).hexdigest() for f in files.values()],'width':1024,'height':1024,'http_status':None,'request_id':None,'elapsed_ms':None,'usage':None,
                                 'estimated_neurons':flux_image_neurons(len(references))}
         fields={'prompt':prompt,'width':'1024','height':'1024'}

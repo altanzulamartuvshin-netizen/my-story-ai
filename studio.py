@@ -14,6 +14,7 @@ import scene_contract
 import offline_visual_qa
 import product_quality
 import continuity_store
+import illustration_store
 ROOT=Path(__file__).resolve().parent
 PORT=8770
 WRITE=threading.RLock()
@@ -42,6 +43,7 @@ def init():
         c.executescript((ROOT/'migrations/007_product_quality.sql').read_text())
         c.executescript((ROOT/'migrations/008_story_quality_review.sql').read_text())
         c.executescript((ROOT/'migrations/009_visual_continuity.sql').read_text())
+        c.executescript((ROOT/'migrations/010_professional_illustration.sql').read_text())
         if c.execute("SELECT 1 FROM live_drafts WHERE state='RUNNING'").fetchone():
             engine.stop_cloud('text','interrupted_unknown_draft_outcome')
             c.execute("UPDATE live_drafts SET state='AMBIGUOUS' WHERE state='RUNNING'")
@@ -291,7 +293,8 @@ def order_add(u,b):
             if companion:rec['companion']=companion
             rec['plan']=engine.validate_plan(plan);rec['title']=plan['title'];rec['kb_version']=knowledge.KB['version'];rec['topic_id']=topic['topic_id'];rec['topic_snapshot']=topic;rec['source_snapshot']=[knowledge.SOURCES[x] for x in topic['source_ids']];rec['story_origin']='USER_WRITTEN' if own else 'AI_DRAFT' if draft else 'TEMPLATE_NON_AI';rec['draft_receipt']=json.loads(draft['receipt']) if draft else None
             if own and mode=='FREE_CF_BOOK':rec['cloud_illustration_consent']=True
-            if mode != 'DEMO_FIXTURE':rec['continuity_policy']='W08_LOCKS_V1'
+            if mode != 'DEMO_FIXTURE':
+                rec['continuity_policy']='W08_LOCKS_V1';rec['illustration_policy']='W09_ILLUSTRATION_V1'
             engine.save(rec)
             with db() as c:
                 c.execute('INSERT INTO orders(id,user_id,child_id,engine_token,topic_id,idea,state,idempotency,price_mnt) VALUES (?,?,?,?,?,?,?,?,?)',(i,u['id'],ch['id'],t,topic['topic_id'],b['idea'],rec['state'],idem,payments.get_price(c)));audit(c,u['id'],i,'CREATE')
@@ -487,6 +490,7 @@ def _action(u,i,b):
             pipe.repair(i,t,b)
         elif a=='finish_live':
             if u['role']!='admin':raise PermissionError('Admin only')
+            illustration_store.require_quality_for_release(o)
             if o['mode']=='DEMO_FIXTURE' or b.get('confirm_pilot_only') is not True:raise ValueError('Explicit synthetic pilot review required')
             for k in ('flipbook','guide'):engine.asset(o,k)
             for k in character_qa.page_keys(len(o['plan']['pages'])):pipe.validated_asset(o,k)
@@ -531,6 +535,7 @@ def delete_child(u,i):
 
 STATIC={'/quality.js':('quality.js','application/javascript; charset=utf-8'),'/':('site.html','text/html; charset=utf-8'),'/site.js':('site.js','application/javascript; charset=utf-8'),'/site.css':('site.css','text/css; charset=utf-8'),'/studio':('studio.html','text/html; charset=utf-8'),'/studio.js':('studio.js','application/javascript; charset=utf-8'),'/studio.css':('studio.css','text/css; charset=utf-8'),'/mark.svg':('mark.svg','image/svg+xml')}
 STATIC['/continuity.js']=('continuity.js','application/javascript; charset=utf-8')
+STATIC['/illustration.js']=('illustration.js','application/javascript; charset=utf-8')
 MEDIA={'/media/style-a.png':'samples/integrated_fixture/STYLE_A_NON_AI.png','/media/style-b.png':'samples/integrated_fixture/STYLE_B_NON_AI.png','/media/style-c.png':'samples/integrated_fixture/STYLE_C_NON_AI.png'}
 FLIP_CSP="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
 
@@ -616,6 +621,17 @@ class Handler(BaseHTTPRequestHandler):
             with db() as c:c.execute('DELETE FROM sessions WHERE token_hash=?',(sha(self.token()),))
             return self.j(200,{'status':'logged_out'},cookie='story_session=; Path=/; HttpOnly; SameSite=Strict; Max-Age=0')
         if method=='GET' and p=='/api/me':return self.j(200,u)
+        if p.startswith('/api/admin/illustration/'):
+            require_admin(u);parts=p.removeprefix('/api/admin/illustration/').split('/')
+            if method=='GET' and len(parts)==3 and parts[1]=='sheet':
+                with db() as c:return self.respond(200,illustration_store.sheet_bytes(c,u,parts[0],parts[2],wire=parse_qs(urlsplit(self.path).query).get('wire',['1'])==['1']),'image/png')
+            if len(parts)!=1:raise ValueError('Invalid illustration path')
+            if method=='GET':
+                with db() as c:return self.j(200,illustration_store.view(c,u,parts[0]))
+            if method=='POST':
+                body=self.body()
+                with WRITE,engine.LOCK,db() as c:return self.j(200,illustration_store.update(c,u,parts[0],body,now()))
+            raise ValueError('Unknown illustration method')
         if p.startswith('/api/admin/continuity/'):
             require_admin(u)
             key=p.removeprefix('/api/admin/continuity/')

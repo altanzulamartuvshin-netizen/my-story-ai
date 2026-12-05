@@ -176,8 +176,12 @@ def enrolled(order):
 def pipeline_inputs(order, keys):
     """Enforce new-book policy before provider/capacity/state/receipt mutation."""
     import studio,config
+    import illustration_store
+    professional=illustration_store.enrolled(order)
     book_key = 'order_' + order['id']
-    if not enrolled(order):return None
+    if not enrolled(order):
+        if professional:raise ValueError('W09 requires existing W08 continuity declarations before generation')
+        return None
     if not (config.DATA/'studio.sqlite3').is_file():
         if order.get('continuity_policy') == vc.POLICY:raise ValueError('W08 registry unavailable')
         return None
@@ -189,11 +193,11 @@ def pipeline_inputs(order, keys):
         ctx = order_context(order);_, registry, approvals = loaded(c, book_key, ctx)
     compiled = vc.compile_inputs(registry, ctx['plan'], approvals, ctx['catalog'], providers.reference_capability(order['mode']))
     inputs = {key: compiled['inputs']['cover' if key == 'cover_candidate' else key] for key in keys}
-    if any(not p['ready'] for p in inputs.values()):raise ValueError('W08 Continuity Locks UNKNOWN/PENDING or provider/reference limit; generation blocked')
+    if any([b for b in p['blockers'] if not (professional and b=='REFERENCE_CAPACITY_EXCEEDED')] for p in inputs.values()):raise ValueError('W08 Continuity Locks UNKNOWN/PENDING or provider/reference limit; generation blocked')
     required = ['master', 'angle'] + (['sheet'] if order.get('strict_character') else [])
     for page in inputs.values():
         if [r['asset_key'] for r in page['references'][:len(required)]] != required:raise ValueError('Existing Character Lock references and order must all be retained')
     for key,packet in inputs.items():
         if key in order['assets'] and order['assets'][key].get('continuity_registry_sha256')!=packet['registry_sha256']:
             raise ValueError('Existing artwork belongs to a different continuity input; STALE, no overwrite')
-    return inputs
+    return illustration_store.pipeline(order,inputs) if professional else inputs

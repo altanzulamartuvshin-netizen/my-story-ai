@@ -36,7 +36,7 @@ class BookFactory(unittest.TestCase):
         # Only this isolated test fixture removes the new-order marker. The API
         # cannot do so; test_visual_continuity separately enforces new orders.
         row=studio.get_order(self.user,o['id']);raw=engine.load(o['id'],row['engine_token'])
-        raw.pop('continuity_policy',None);engine.save(raw);return o
+        raw.pop('continuity_policy',None);raw.pop('illustration_policy',None);engine.save(raw);return o
     def build(self):
         o,b=self.order();self.legacy_checkpoint(o);o=self.job(o,'styles');o=self.job(o,'style:A');studio.action(self.user,o['id'],{'action':'approve','approve':True,'revision':o['revision'],'preview_review':{'source_match':True,'same_character':True,'safe':True,'story_sample':True}});studio.action(self.admin,o['id'],{'action':'authorize_pilot','confirm_test_only':True});return self.job(o,'build')
     def test_reconstructed_topics_and_abstention(self):
