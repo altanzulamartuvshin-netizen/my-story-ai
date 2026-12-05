@@ -1,0 +1,21 @@
+{
+  "evidence_commit_sha": "9dd58ecc5a5253a777eba073a43c77f4a04c2c04",
+  "evidence_tree_sha": "63e9f695cd401d6b70b5a44bbb6d96d9f2ec503a",
+  "sha256": {
+    ".gitattributes": "730a35ae3d558080083c3103d9ac8100c3f6561678092abe341701dfa331eb1d",
+    "cover-provenance.json": "46e544f286669eff45c6b8fb09cb64834d4d53a7c91204a782f76e29ac0813bc",
+    "original-reconciliation.json": "4f3797963311bd614e0e6f3b0712c87a5555d5f1675f2f45571a0db800cc8de1",
+    "owner-trial-decision.json": "2976824e2f3f2b60dc40d2e032c171accffba87762d1ef79ff58122bb9527f23",
+    "page10-trial-readiness.json": "a155723511907e0cbb7c725cbfa4e980a1ebe2817f4a826f3dd946b3407a121a",
+    "preservation.json": "fdabafd1846b34ff09e761ffb8382133d72626ca0989ce781828573a7b95d695",
+    "README.md": "0da5b7971211608eb205c9d72d609e6332db3e3fc328beb33560ccc7d82ef9d1",
+    "reconciliation-verification.json": "2bbe8139b32aa03caf8ca0c4a130d5823648cde3736434bc9851586c945da522",
+    "reference-requirements.json": "8fe8c66fd1acca84996d79564eb8edc1e8d23c1e6794da4ab1d5659156734f66",
+    "runtime.json": "73f275c3c7de5ce1f858752aa3785fce0fc2bb02d6abe0a234ceaae04763329b",
+    "sheet-A-readiness.json": "ba2882f7ee962666530cfe299fc7ad5430f8b594d8ed542499d0deeff05f58e7",
+    "status-transition.json": "bccb70471bf21c7f6ec0d65bb61d6a7ae0f9f3e06ca4dd2a4e8120e511f6737b",
+    "verify_original_recovery.py": "6d4ce9e0b57e8296d79f8a40be80ff0dc659606d9fcd33469fb6ed3bbfb64a21"
+  },
+  "self_and_checkpoint_excluded_to_avoid_recursive_hashes": true,
+  "no_raw_archive_database_or_credentials_in_git": true
+}
