@@ -1,0 +1,30 @@
+{
+  "status": "BLOCKED_NO_IMAGE_REQUEST",
+  "conditional_owner_authorization": "PROVIDED; 20->21 same original order, one page10 candidate, no retry, $0",
+  "operator_exact_reference_approval": "PENDING",
+  "request_sha256": "f2bbf36bfefe43aaccb07e08c12826d8007f3d28d9332bfb59d0331ac72834c4",
+  "request_sha_kind": "Canonical JSON semantic request manifest (including prompt/references/eight constraints/approval), not a claim of approved HTTP body bytes; exact multipart body SHA is durably recorded before any future send.",
+  "final_executable_input": false,
+  "blockers": [
+    "ORIGINAL_AUTHORITATIVE_RUNTIME_UNAVAILABLE_HERE",
+    "APP_ACCOUNT_TOKEN_UNAVAILABLE",
+    "LOCAL_REVIEW_OFFLINE_CONFIGURATION_NOT_EXECUTION_RUNTIME",
+    "OPERATOR_EXACT_REFERENCE_APPROVAL_PENDING",
+    "ORIGINAL_DATABASE_UNAVAILABLE_IN_THIS_PROCESS"
+  ],
+  "actual_candidate_file": null,
+  "actual_candidate_sha256": null,
+  "actual_provider_receipt": null,
+  "actual_new_usage_rows": 0,
+  "actual_image_requests": 0,
+  "actual_new_ai_images": 0,
+  "actual_paid_api_calls": 0,
+  "additional_cost_usd": 0,
+  "retries": 0,
+  "real_old_new_visual_comparison": "NOT_RUN_NO_NEW_CANDIDATE",
+  "layout_comparison_test": "OFFLINE_FIXTURE_ONLY_SEPARATE_FILES",
+  "old_page10_sha256": "f4950d5390fc9e91047863f9fa16ccd47d9e26c891729f16922a81e9cc438ab8",
+  "identity": "UNKNOWN",
+  "automatic_anatomy": "UNKNOWN",
+  "production": "NOT_READY"
+}

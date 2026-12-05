@@ -1,0 +1,6 @@
+{
+  "raw_sqlite_zip_tokens_sessions_password_hashes_or_order_ids_exported": false,
+  "result": "PASS_ALLOWLIST_AND_PRIVATE_VALUE_SCAN",
+  "operator_admin_notes_exported": false,
+  "note": "No new human approval or rating invented; fixture approvals discarded."
+}

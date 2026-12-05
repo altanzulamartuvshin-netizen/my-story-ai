@@ -1,0 +1,12 @@
+{
+  "regression_tests_passed": 21,
+  "new_tests": 16,
+  "focused_existing_regression_tests": 5,
+  "failures": 0,
+  "errors": 0,
+  "network_attempts": [],
+  "new_real_ai_calls": 0,
+  "mock_provider_approvals": "DISCARDED_SYNTHETIC_UNIT_TESTS_ONLY",
+  "browser": "390/1440 PASS_FIXTURE_LAYOUT_ONLY; not real book/identity/anatomy acceptance",
+  "previous_459_calls_repeated": false
+}

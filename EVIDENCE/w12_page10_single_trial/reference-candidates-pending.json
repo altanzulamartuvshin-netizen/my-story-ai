@@ -1,0 +1,83 @@
+{
+  "status": "PENDING_OPERATOR_EXACT_REFERENCE_REVIEW",
+  "source": "Existing fictional artwork only; no inference or new art",
+  "crops": [
+    {
+      "reference_id": "room-E1-cover",
+      "entity_id": "place_workroom",
+      "source_asset": "cover",
+      "source_sha256": "3b6f5bc13e7d9e7e6cda3d8f3e410049053f65468cee44d3340d992ccaaad9a2",
+      "crop": [
+        0,
+        0,
+        306,
+        850
+      ],
+      "file": "room-E1-cover.png",
+      "crop_sha256": "d57f99cdf4a3f991b71e5c8c5f6da143bee77a0b880b826a33635298ca262ffa",
+      "wire_file": "room-E1-cover-wire.png",
+      "wire_sha256": "79163a81ca27967cf6581e3941504df119e5a6785b678dc4ea485b192b31c30d",
+      "wire_size": [
+        184,
+        511
+      ],
+      "approval": "PENDING",
+      "cover_provenance": "HOLD_MASTER_ONLY",
+      "limitations": "Partial window/wall/sill only; unseen room/furniture UNKNOWN"
+    },
+    {
+      "reference_id": "room-E2-page02",
+      "entity_id": "place_workroom",
+      "source_asset": "page02",
+      "source_sha256": "ab331c6f562ae0c41e42fa1d3de3391d8049adc3b87ce9fe45aa6121682709f5",
+      "crop": [
+        40,
+        0,
+        398,
+        265
+      ],
+      "file": "room-E2-page02.png",
+      "crop_sha256": "da306127dff82dd96928906bc7c44098f4ed25cc9019bcfb8b8e620583ddf296",
+      "wire_file": "room-E2-page02-wire.png",
+      "wire_sha256": "da306127dff82dd96928906bc7c44098f4ed25cc9019bcfb8b8e620583ddf296",
+      "wire_size": [
+        358,
+        265
+      ],
+      "approval": "PENDING",
+      "cover_provenance": "NOT_CANONICAL_ENVIRONMENT_APPROVAL",
+      "limitations": "Partial window/wall/sill only; unseen room/furniture UNKNOWN"
+    },
+    {
+      "reference_id": "craft-P1-cover",
+      "entity_id": "object_paper_bird",
+      "source_asset": "cover",
+      "source_sha256": "3b6f5bc13e7d9e7e6cda3d8f3e410049053f65468cee44d3340d992ccaaad9a2",
+      "crop": [
+        680,
+        286,
+        943,
+        532
+      ],
+      "file": "craft-P1-cover.png",
+      "crop_sha256": "45d3840730120bb3b6e6859e39da085de3032dbfddeba6e1777071317de604b1",
+      "wire_file": "craft-P1-cover-wire.png",
+      "wire_sha256": "45d3840730120bb3b6e6859e39da085de3032dbfddeba6e1777071317de604b1",
+      "wire_size": [
+        263,
+        246
+      ],
+      "approval": "PENDING",
+      "cover_provenance": "HOLD_MASTER_ONLY",
+      "limitations": "Cover folded-craft shape/color; child hand context visible; repaired-corner/tape detail not visually established by this crop"
+    }
+  ],
+  "child_A": {
+    "manifest": "../w10_real_generation_blocker_recovery/reference-candidates.json",
+    "wire_file": "../w10_real_generation_blocker_recovery/68819cb0fd8a000a522be8ce7b4f5d10a9a28f49a5180fa49d53b6a89b9e67e6-511.png",
+    "wire_sha256": "cd49e4f8cc103867667c06f1c834c21901b4b432cf2df76882e25f341d18c192",
+    "approval": "PENDING_EXACT_511_READBACK"
+  },
+  "new_human_approvals": 0,
+  "new_ai_images": 0
+}

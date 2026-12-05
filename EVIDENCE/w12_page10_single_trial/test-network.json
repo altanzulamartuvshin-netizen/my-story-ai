@@ -1,0 +1,7 @@
+{
+  "exit_code": 0,
+  "network_attempts": [],
+  "real_image_requests": 0,
+  "real_model_calls": 0,
+  "fixture_approvals": "DISCARDED_UNIT_TEST_ONLY; no operator decisions or production reservation"
+}

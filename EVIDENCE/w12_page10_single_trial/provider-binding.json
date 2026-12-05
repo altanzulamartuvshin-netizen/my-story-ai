@@ -1,0 +1,18 @@
+{
+  "checked_at_utc": "2026-12-05T13:13:45.043186+00:00",
+  "connected_accounts": 1,
+  "connected_account_ref_sha256": "870b26fbd71bb2bb4078a03a46926c793f36f60132526ab2cfaffc8a632dd240",
+  "read_only_connected_account_operations": [
+    "GET /accounts"
+  ],
+  "app_account_token_binding": "NOT_VERIFIED_UNAVAILABLE_IN_LOCAL_PROCESS_USER_MACHINE_ENVIRONMENT",
+  "app_neuron_preflight": "NOT_RUN_NO_APP_CREDENTIALS_OR_ORIGINAL_RUNTIME",
+  "recorded_owner_quota_snapshot": "owner-authorization-and-preflight.json; not a current reservation",
+  "model": "@cf/black-forest-labs/flux-2-klein-4b",
+  "model_docs": "https://developers.cloudflare.com/workers-ai/models/flux-2-klein-4b/",
+  "reference_capability_receipt_reused": "EVIDENCE/w08_visual_continuity_engine/provider-reference-receipt.json",
+  "new_ai_run_calls": 0,
+  "new_model_downloads": 0,
+  "paid_api_calls": 0,
+  "additional_cost_usd": 0
+}

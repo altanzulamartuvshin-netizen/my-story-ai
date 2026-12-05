@@ -1,0 +1,20 @@
+{
+  "checks": [
+    {
+      "surface": "Windows",
+      "success": false,
+      "codespace_started_or_created": false,
+      "codespace_scope_required": false,
+      "read_access": "UNAVAILABLE"
+    },
+    {
+      "surface": "existing WSL",
+      "success": false,
+      "codespace_started_or_created": false,
+      "codespace_scope_required": true,
+      "read_access": "UNAVAILABLE"
+    }
+  ],
+  "credentials_exposed": false,
+  "dubmn_touched": false
+}

@@ -1,0 +1,32 @@
+{
+  "results": [
+    {
+      "width": 390,
+      "result": "PASS_FIXTURE_LAYOUT_ONLY",
+      "details": {
+        "images": [
+          true,
+          true
+        ],
+        "columns": "342px",
+        "overflow": false
+      }
+    },
+    {
+      "width": 1440,
+      "result": "PASS_FIXTURE_LAYOUT_ONLY",
+      "details": {
+        "images": [
+          true,
+          true
+        ],
+        "columns": "590px 590px",
+        "overflow": false
+      }
+    }
+  ],
+  "errors": [],
+  "real_book_generation": "NOT_RUN",
+  "images": "DISCARDED_MOCK_PROVIDER_FIXTURES_NOT_REAL_AI_OUTPUT",
+  "production": "NOT_READY"
+}

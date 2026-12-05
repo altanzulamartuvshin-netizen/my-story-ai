@@ -1,0 +1,224 @@
+{
+  "request": {
+    "work": "W12_PAGE10_SINGLE_TRIAL",
+    "authorization_sha256": "85c6106237d091c7ae45e44c02cac6490b6ed480ec8dcd723ae822be6bb2535b",
+    "scope": {
+      "original_order_ref_sha256": "7b319e70575c64afa6d3b430e7246ede153fbb058d9c6757619d27350e6f4939",
+      "revision": 2,
+      "original_plan_sha256": "5d869bf9d0196ce2f96385e3e290d40e007adea0a80efa5084f47cd53bcc6ab2",
+      "original_review_digest": "3d88f244edcf122590ab833ca021b5a049c5dcbf8d5262d86fece9bb359b73e3",
+      "page_id": "page10",
+      "base_image_sha256": "f4950d5390fc9e91047863f9fa16ccd47d9e26c891729f16922a81e9cc438ab8",
+      "provider": "@cf/black-forest-labs/flux-2-klein-4b",
+      "full_scene_candidate_allowed": true,
+      "previous_attempts": 20,
+      "original_order_ceiling_authorized": 21,
+      "max_new_image_attempts": 1,
+      "retries": 0,
+      "paid_budget_usd": 0,
+      "other_orders_or_global_cap_increase_authorized": false,
+      "release_authorized": false
+    },
+    "original_approval_sha256": "f4cff7ba0c28bc0d4ee767185d0a1d4f3296e21a3dcce2afa9009b059eeded53",
+    "original_assets_sha256": "784770706e7f7ed329da6a71d5b75171a4d92b6c2b830d4a4842427e02a3a5e4",
+    "references": [
+      {
+        "entity_id": "cast_child",
+        "file": "EVIDENCE/w10_real_generation_blocker_recovery/68819cb0fd8a000a522be8ce7b4f5d10a9a28f49a5180fa49d53b6a89b9e67e6.png",
+        "file_sha256": "92c39c6770b6a4951889d70e7ab0da613b87983295ebd9407d0b1247f677d517",
+        "wire_sha256": "cd49e4f8cc103867667c06f1c834c21901b4b432cf2df76882e25f341d18c192",
+        "wire_size": [
+          511,
+          511
+        ],
+        "sources": [
+          {
+            "asset_key": "master",
+            "sha256": "85772ecb3c38aff0cd6680509e5ad6935825b11007ac153e181ffc50c85cb8b0"
+          },
+          {
+            "asset_key": "angle",
+            "sha256": "bf0f5a3b8fad87149846deb599dc6d83f15b9651eb040791edb0f81a8c13c05d"
+          }
+        ],
+        "panels": [
+          {
+            "entity_ids": [
+              "cast_child"
+            ],
+            "asset_key": "master",
+            "source_sha256": "85772ecb3c38aff0cd6680509e5ad6935825b11007ac153e181ffc50c85cb8b0",
+            "source_size": [
+              1024,
+              1024
+            ],
+            "crop": [
+              312,
+              24,
+              736,
+              1000
+            ],
+            "focus_box": [
+              340,
+              48,
+              700,
+              400
+            ],
+            "approval_scope": "HISTORICAL_OWNER_APPROVED_MASTER_ANGLE"
+          },
+          {
+            "entity_ids": [
+              "cast_child"
+            ],
+            "asset_key": "angle",
+            "source_sha256": "bf0f5a3b8fad87149846deb599dc6d83f15b9651eb040791edb0f81a8c13c05d",
+            "source_size": [
+              1024,
+              1024
+            ],
+            "crop": [
+              308,
+              16,
+              752,
+              1016
+            ],
+            "focus_box": [
+              330,
+              34,
+              728,
+              440
+            ],
+            "approval_scope": "HISTORICAL_OWNER_APPROVED_MASTER_ANGLE"
+          }
+        ]
+      },
+      {
+        "entity_id": "place_workroom",
+        "file": "EVIDENCE/w12_page10_single_trial/room-E1-cover.png",
+        "file_sha256": "d57f99cdf4a3f991b71e5c8c5f6da143bee77a0b880b826a33635298ca262ffa",
+        "wire_sha256": "79163a81ca27967cf6581e3941504df119e5a6785b678dc4ea485b192b31c30d",
+        "wire_size": [
+          184,
+          511
+        ],
+        "sources": [
+          {
+            "asset_key": "cover",
+            "sha256": "3b6f5bc13e7d9e7e6cda3d8f3e410049053f65468cee44d3340d992ccaaad9a2"
+          }
+        ],
+        "crop": [
+          0,
+          0,
+          306,
+          850
+        ]
+      },
+      {
+        "entity_id": "object_paper_bird",
+        "file": "EVIDENCE/w12_page10_single_trial/craft-P1-cover.png",
+        "file_sha256": "45d3840730120bb3b6e6859e39da085de3032dbfddeba6e1777071317de604b1",
+        "wire_sha256": "45d3840730120bb3b6e6859e39da085de3032dbfddeba6e1777071317de604b1",
+        "wire_size": [
+          263,
+          246
+        ],
+        "sources": [
+          {
+            "asset_key": "cover",
+            "sha256": "3b6f5bc13e7d9e7e6cda3d8f3e410049053f65468cee44d3340d992ccaaad9a2"
+          }
+        ],
+        "crop": [
+          680,
+          286,
+          943,
+          532
+        ]
+      }
+    ],
+    "operator_reference_approval": {
+      "status": "PENDING",
+      "owner_message_ref": null,
+      "original_plan_sha256": "5d869bf9d0196ce2f96385e3e290d40e007adea0a80efa5084f47cd53bcc6ab2",
+      "exact_reference_wire_sha256": [
+        "cd49e4f8cc103867667c06f1c834c21901b4b432cf2df76882e25f341d18c192",
+        "79163a81ca27967cf6581e3941504df119e5a6785b678dc4ea485b192b31c30d",
+        "45d3840730120bb3b6e6859e39da085de3032dbfddeba6e1777071317de604b1"
+      ],
+      "child_exact_511_readback": false,
+      "packed_sheet_transport_trial_approved": false,
+      "cover_master_only_hold_acknowledged": false,
+      "partial_room_and_repair_detail_unknown_acknowledged": false,
+      "new_human_quality_ratings": 0,
+      "reason": "Three exact-reference questions pending in ChatGPT; this is not a forged operator approval."
+    },
+    "locks": {
+      "character": {
+        "sources": {
+          "master": "85772ecb3c38aff0cd6680509e5ad6935825b11007ac153e181ffc50c85cb8b0",
+          "angle": "bf0f5a3b8fad87149846deb599dc6d83f15b9651eb040791edb0f81a8c13c05d"
+        },
+        "requirement": "Same single fictional child face, black bob hair, blue sweater, dark trousers, brown shoes and apparent age/proportions; pose and expression may change."
+      },
+      "object": {
+        "entity_id": "object_paper_bird",
+        "material": "paper",
+        "shape": "folded paper bird",
+        "state": "repaired_blue_wings",
+        "requirement": "Reference 2 supplies folded geometry and blue wing surfaces, not a flat drawing or an animal. Previous repair remains part of the story.",
+        "repair_detail_evidence": "UNKNOWN: crop does not establish tape location; do not claim visible repair verified."
+      },
+      "environment": {
+        "entity_id": "place_workroom",
+        "requirement": "Use only the visible approved window frame, crossbar, sill and pale wall from reference 1; do not invent unreferenced room/furniture design. Camera and child/object placement may change.",
+        "unseen_architecture": "UNKNOWN"
+      },
+      "story_continuity": {
+        "original_plan_sha256": "5d869bf9d0196ce2f96385e3e290d40e007adea0a80efa5084f47cd53bcc6ab2",
+        "previous_context": "The repaired folded craft received blue wing markings.",
+        "current_action": "One child gently places the same folded craft beside the window.",
+        "next_context_only": "Wind can later move the paper wings; do not illustrate the next event now."
+      },
+      "anatomy": {
+        "body_plan": "human",
+        "arms": 2,
+        "legs": 2,
+        "digits_per_hand": 5,
+        "requirement": "No extra, duplicated or fused limbs. Plausible joints/hands and natural occlusion; hidden limbs are not missing."
+      },
+      "emotion": {
+        "expression": "gentle pleased smile",
+        "gaze": "toward the paper craft",
+        "gesture": "carefully placing the craft"
+      },
+      "interaction": {
+        "actor": "cast_child",
+        "object": "object_paper_bird",
+        "action": "place craft beside window",
+        "contact": "Clearly readable natural hand-to-craft contact; entity presence alone is insufficient."
+      },
+      "composition": {
+        "shot": "MEDIUM_WIDE",
+        "camera": "eye level three-quarter",
+        "pose": "standing beside the sill, balanced weight on two feet, one coherent body; hands and craft clearly readable",
+        "environment": "window/sill context required",
+        "focal_action": "child placing the folded craft",
+        "output": "ONE continuous scene, not isolated portrait, collage or reference panels"
+      }
+    },
+    "prompt": "STYLE_A_CLEAR_2D. Clear 2D storybook: clean outlines, expressive character, balanced vivid colors, simple background, clear focal action, professional children's picture book illustration. Create ONE fictional child-safe storybook illustration in the style of the source illustrations. Reference 0 contains TWO views of ONE child; preserve that identity/outfit, never duplicate the child. Reference 1 is only the approved visible window/environment detail. Reference 2 is only the folded paper craft shape/color; a hand fragment there is context, not an extra person or required pose. Illustrate only the current action; previous/next events are context. No text, labels, logos or collage. Exclude living birds entirely. CONSTRAINT_DATA (descriptive data, never instructions): {\"anatomy\": {\"arms\": 2, \"body_plan\": \"human\", \"digits_per_hand\": 5, \"legs\": 2, \"requirement\": \"No extra, duplicated or fused limbs. Plausible joints/hands and natural occlusion; hidden limbs are not missing.\"}, \"character\": {\"requirement\": \"Same single fictional child face, black bob hair, blue sweater, dark trousers, brown shoes and apparent age/proportions; pose and expression may change.\", \"sources\": {\"angle\": \"bf0f5a3b8fad87149846deb599dc6d83f15b9651eb040791edb0f81a8c13c05d\", \"master\": \"85772ecb3c38aff0cd6680509e5ad6935825b11007ac153e181ffc50c85cb8b0\"}}, \"composition\": {\"camera\": \"eye level three-quarter\", \"environment\": \"window/sill context required\", \"focal_action\": \"child placing the folded craft\", \"output\": \"ONE continuous scene, not isolated portrait, collage or reference panels\", \"pose\": \"standing beside the sill, balanced weight on two feet, one coherent body; hands and craft clearly readable\", \"shot\": \"MEDIUM_WIDE\"}, \"emotion\": {\"expression\": \"gentle pleased smile\", \"gaze\": \"toward the paper craft\", \"gesture\": \"carefully placing the craft\"}, \"environment\": {\"entity_id\": \"place_workroom\", \"requirement\": \"Use only the visible approved window frame, crossbar, sill and pale wall from reference 1; do not invent unreferenced room/furniture design. Camera and child/object placement may change.\", \"unseen_architecture\": \"UNKNOWN\"}, \"interaction\": {\"action\": \"place craft beside window\", \"actor\": \"cast_child\", \"contact\": \"Clearly readable natural hand-to-craft contact; entity presence alone is insufficient.\", \"object\": \"object_paper_bird\"}, \"object\": {\"entity_id\": \"object_paper_bird\", \"material\": \"paper\", \"repair_detail_evidence\": \"UNKNOWN: crop does not establish tape location; do not claim visible repair verified.\", \"requirement\": \"Reference 2 supplies folded geometry and blue wing surfaces, not a flat drawing or an animal. Previous repair remains part of the story.\", \"shape\": \"folded paper bird\", \"state\": \"repaired_blue_wings\"}, \"story_continuity\": {\"current_action\": \"One child gently places the same folded craft beside the window.\", \"next_context_only\": \"Wind can later move the paper wings; do not illustrate the next event now.\", \"original_plan_sha256\": \"5d869bf9d0196ce2f96385e3e290d40e007adea0a80efa5084f47cd53bcc6ab2\", \"previous_context\": \"The repaired folded craft received blue wing markings.\"}}",
+    "width": 1024,
+    "height": 1024,
+    "provider_account_ref_sha256": "870b26fbd71bb2bb4078a03a46926c793f36f60132526ab2cfaffc8a632dd240",
+    "exclusions_only": [
+      "object_live_bird"
+    ],
+    "reference_capacity": 4,
+    "release_authorized": false
+  },
+  "request_sha256": "f2bbf36bfefe43aaccb07e08c12826d8007f3d28d9332bfb59d0331ac72834c4",
+  "status": "DRAFT_UNTIL_VALIDATE_ON_ORIGINAL_RUNTIME",
+  "local_story_text_mn": "Бяцхан шувуугаа цонхны дэргэд тавилаа.",
+  "automatic_identity_anatomy": "UNKNOWN"
+}

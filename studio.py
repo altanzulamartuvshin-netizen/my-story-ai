@@ -386,7 +386,11 @@ def _action(u,i,b):
         with db() as c:
             busy=c.execute("SELECT 1 FROM jobs WHERE order_id=? AND state IN ('QUEUED','RUNNING')",(i,)).fetchone()
         if busy:raise ValueError('Job active')
-        if a=='approve':
+        if a=='execute_page10_single_trial':
+            require_admin(u)
+            import page10_trial
+            return page10_trial.admin_action(u,r,o,b)
+        elif a=='approve':
             if u['id']!=r['user_id']:raise PermissionError('Owner only')
             if b.get('approve') is not True:raise ValueError('Explicit approval required')
             character_revision.approval_guard(o,b)
@@ -621,6 +625,13 @@ class Handler(BaseHTTPRequestHandler):
             with db() as c:c.execute('DELETE FROM sessions WHERE token_hash=?',(sha(self.token()),))
             return self.j(200,{'status':'logged_out'},cookie='story_session=; Path=/; HttpOnly; SameSite=Strict; Max-Age=0')
         if method=='GET' and p=='/api/me':return self.j(200,u)
+        trial_match=re.fullmatch(r'/api/admin/page10-trial/([a-f0-9]{32})',p)
+        if method=='GET' and trial_match:
+            require_admin(u)
+            import page10_trial
+            record=get_order(u,trial_match.group(1))
+            original=engine.load(record['id'],record['engine_token'])
+            return self.respond(200,page10_trial.comparison_html(u,original),'text/html; charset=utf-8',csp=page10_trial.COMPARISON_CSP)
         if p.startswith('/api/admin/illustration/'):
             require_admin(u);parts=p.removeprefix('/api/admin/illustration/').split('/')
             if method=='GET' and len(parts)==3 and parts[1]=='sheet':

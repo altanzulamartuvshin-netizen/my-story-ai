@@ -1,0 +1,125 @@
+{
+  "review_database_replaced_or_written": false,
+  "all_w10_protected_table_counts_and_hashes_unchanged": true,
+  "tables": {
+    "audit": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "child_photos": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "child_questionnaires": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "children": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "continuity_registries": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "illustration_reviews": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "illustration_sheet_reviews": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "illustration_storyboards": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "invoices": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "jobs": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "live_drafts": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "live_order_drafts": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "offline_visual_qa": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "orders": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "quality_cases": {
+      "rows": 58,
+      "sha256": "c4c6a586083a62275169c6bc94828f872aab987455ab04bf242eb6eaf25948f3"
+    },
+    "quality_datasets": {
+      "rows": 1,
+      "sha256": "b52cad9a7d7d06ce59040a527e09f5e5f6bbf6fbb278c84097926935f09f123b"
+    },
+    "quality_page_reviews": {
+      "rows": 4,
+      "sha256": "2478423ceb6202346935bea2d11a16d00f8c8bf0b2120eb93c41a95c44c47d0e"
+    },
+    "quality_story_reviews": {
+      "rows": 3,
+      "sha256": "362465ad13c15856a175af2b0888a02cddbcd763d73156c996ae84db7202dce7"
+    },
+    "quality_work_drafts": {
+      "rows": 12,
+      "sha256": "7d4a25aba005548f164c965829f570fcb4eb48cbe3a6305f1fc46354839de354"
+    },
+    "scene_contract_drafts": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "scene_repair_drafts": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "settings": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "users": {
+      "rows": 1,
+      "sha256": "cdcb7f735143781eb25f653cdc837e6f3665a65cf07a44fccd69aa06d34c9e85"
+    }
+  },
+  "character_values_preserved": 16,
+  "story_reviews_preserved": 3,
+  "cases_preserved": 58,
+  "original_files_unchanged": true,
+  "original_recovery_database_hashes_unchanged": true,
+  "original_recovered_image_ledger_rows_preserved": 20,
+  "remote_current_ledger": "NOT_RECHECKED_ACCESS_UNAVAILABLE; no W12 production reservation made",
+  "ordinary_per_order_image_limit": 20,
+  "global_cap_changed": false,
+  "new_orders": 0,
+  "new_human_reviews_or_approvals": 0,
+  "critical_existing_guard_sources_unchanged": [
+    "engine.py",
+    "config.py",
+    "providers.py",
+    "provider_usage.py",
+    "character_qa.py",
+    "strict_character.py",
+    "continuity_store.py",
+    "illustration_store.py",
+    "payments.py",
+    "retention_policy.py",
+    "cast_policy.py",
+    "acceptance_runtime.py"
+  ],
+  "original_143_gates": "PRESERVED; no release enabled",
+  "dubmn_touched": false
+}
