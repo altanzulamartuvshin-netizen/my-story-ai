@@ -24,7 +24,7 @@ import studio
 from test_scene_contract import DraftStorage
 
 
-def main(output, chrome):
+def main(output, chrome, *, w03=False):
     output.mkdir(parents=True, exist_ok=True)
     fixture = DraftStorage()
     fixture.setUp()
@@ -35,10 +35,12 @@ def main(output, chrome):
         # Reuse the single synthetic image for rendering only. No visual QA PASS.
         for key in ['master', 'angle', 'cover'] + [f'page{n:02d}' for n in range(1, 13)]:
             o['assets'][key] = dict(o['assets']['page07'])
+        if w03:
+            o['approval'].update(revision=o['revision'],master_sha256=o['assets']['master']['sha256'],angle_sha256=o['assets']['angle']['sha256'])
         o['review_digest'] = character_qa.review_digest(o)
         engine.save(o)
         snapshot = fixture.unchanged()
-        studio.action(fixture.ad, fixture.i, fixture.request)
+        if not w03:studio.action(fixture.ad, fixture.i, fixture.request)
         server = ThreadingHTTPServer(('127.0.0.1', 0), studio.Handler)
         studio.PORT = server.server_address[1]
         base = f'http://127.0.0.1:{studio.PORT}'
@@ -73,6 +75,13 @@ def main(output, chrome):
                     page.locator('#authForm button[type=submit]').click()
                     expect(page.locator('#logout')).to_be_visible()
                     card = page.locator('#order-' + fixture.i)
+                    if w03:
+                        from browser_w03_quality import exercise
+                        results['flows'][str(width)] = exercise(page,card,context,base,fixture,width,output)
+                        assert not errors,errors
+                        assert not external,external
+                        context.close()
+                        continue
                     overview = card.locator('details').filter(has=page.locator('summary', has_text='Бүх зургийг зэрэгцүүлж шалгах')).first
                     overview.locator(':scope > summary').focus()
                     page.keyboard.press('Enter')
@@ -133,5 +142,6 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('output', type=Path)
     parser.add_argument('--chrome', type=Path, default=Path('C:/Program Files/Google/Chrome/Application/chrome.exe'))
+    parser.add_argument('--w03',action='store_true')
     args = parser.parse_args()
-    main(args.output, args.chrome)
+    main(args.output, args.chrome,w03=args.w03)

@@ -81,7 +81,8 @@ class ReceiptRecovery(unittest.TestCase):
         engine.stop_cloud('image','test: later provider unavailable');studio.init()
         with patch.object(config,'LIVE',False),patch.object(config,'IMAGE_LIMIT',0),patch.object(pipe,'provider',side_effect=AssertionError('provider must not be constructed')):
             o=self.h.job(o,'build');self.assertEqual(o['state'],'BOOK_REVIEW')
-        durable=self.raw();self.assertEqual(len(self.h.calls),16);self.assertEqual(len(PdfDocument(engine.asset(durable,'book'))),10)
+        durable=self.raw();self.assertEqual(len(self.h.calls),16)
+        with PdfDocument(engine.asset(durable,'book')) as pdf:self.assertEqual(len(pdf),10)
         self.assertTrue(engine.asset(durable,'flipbook').is_file());self.assertTrue(engine.asset(durable,'guide').is_file());self.assertTrue(all(durable['assets'][k]['sha256']==v for k,v in old.items()))
         self.assertEqual(durable['quality']['visual_status'],'NOT_REVIEWED')
     def test_wrong_receipt_rejected_before_next_api_attempt(self):

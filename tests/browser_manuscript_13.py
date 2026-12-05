@@ -51,7 +51,13 @@ def start_server(env, port):
 
 
 def stop_server(process):
-    process.terminate()
+    if process.poll() is not None:return
+    if os.name == 'nt':
+        # A Windows venv redirector can own the actual server as a child.
+        # Stop only this Popen tree so no orphan retains the fixture data lock.
+        subprocess.run(['taskkill','/PID',str(process.pid),'/T','/F'],check=True,
+                       stdout=subprocess.DEVNULL,stderr=subprocess.PIPE)
+    else:process.terminate()
     process.wait(timeout=10)
 
 
@@ -175,13 +181,15 @@ def run_flow(browser, base, output, label, viewport, password):
     }, order_id, persisted_session)
 
 
-def main(output):
+def main(output, chrome=None):
     output.mkdir(parents=True, exist_ok=True)
     password = 'synthetic-browser-fixture-only'
     with tempfile.TemporaryDirectory() as data:
-        env = os.environ | {
+        # Forward only runtime paths; never copy provider credentials/full env.
+        env = {name:os.environ[name] for name in ('SystemRoot','WINDIR','TEMP','TMP','PATH','PATHEXT','COMSPEC','APPDATA','LOCALAPPDATA','USERPROFILE','HOMEDRIVE','HOMEPATH') if name in os.environ} | {
             'STORY_DATA_DIR': data, 'STORY_ENABLE_AI': '0', 'STORY_CODESPACE_PILOT': '0',
             'STORY_PREVIEW': '0', 'STORY_BANK_INSTRUCTIONS': '', 'STORY_PAYMENT_SANDBOX': '1',
+            'PYTHONUTF8': '1',
         }
         subprocess.run([sys.executable, '-c',
                         'import studio,sys; studio.init(); studio.create_user("fixture_admin", sys.argv[1], "admin")',
@@ -193,7 +201,7 @@ def main(output):
         process = start_server(env, port)
         try:
             with sync_playwright() as playwright:
-                browser = playwright.chromium.launch()
+                browser = playwright.chromium.launch(**({'executable_path': str(chrome)} if chrome else {}))
                 results = {'provider': 'DEMO_FIXTURE', 'browser': browser.version, 'flows': {}}
                 for label, size in [('desktop', (1365, 900)), ('mobile', (390, 844))]:
                     result, order_id, storage = run_flow(browser, base, output, label,
@@ -217,4 +225,6 @@ def main(output):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('output', type=Path)
-    main(parser.parse_args().output)
+    parser.add_argument('--chrome', type=Path)
+    args=parser.parse_args()
+    main(args.output,args.chrome)

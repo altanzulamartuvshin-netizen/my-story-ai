@@ -6,6 +6,7 @@ separate from engine orders so legacy approvals and asset digests stay intact.
 import copy
 import json
 import re
+import hashlib
 
 VERSION = 1
 LIVE_MULTI_CAST_ENABLED = False
@@ -13,6 +14,37 @@ MAX_BYTES = 49152
 ID = re.compile(r'^(cast|place|object)_[a-z][a-z0-9_]{0,39}$')
 STATE = re.compile(r'^[a-z][a-z0-9_]{0,39}$')
 SHA = re.compile(r'^[a-f0-9]{64}$')
+
+
+def seed(order, plan_sha256):
+    """Scaffold from structured plan fields, requiring subsequent operator review."""
+    if order.get('synthetic_only') is not True or len(order['plan']['pages']) != 12:
+        fail('12 хуудаст зохиомол захиалга шаардлагатай.')
+    places, objects, pages = {}, {}, []
+    for index, page in enumerate(order['plan']['pages'], 1):
+        location = page.get('location') or 'Газар тодорхойлоогүй'
+        place_id = 'place_p' + hashlib.sha256(location.encode()).hexdigest()[:12]
+        places[place_id] = {'place_id': place_id, 'label': location[:80]}
+        ids = []
+        for prop in page.get('props', []):
+            object_id = 'object_o' + hashlib.sha256(prop.encode()).hexdigest()[:12]
+            objects[object_id] = {'object_id': object_id, 'label': prop[:80], 'kind': 'prop',
+                                  'states': ['unspecified'], 'initial_state': 'unspecified', 'allowed_changes': []}
+            if object_id not in ids:ids.append(object_id)
+        action = page.get('scene') or 'Үйлдлийг эхтэй тулган тодорхойлно уу.'
+        pages.append({'page_id': f'page{index:02d}', 'current_page': index,
+                      'required_ids': ['cast_main', place_id, *ids], 'forbidden_ids': [],
+                      'scene': {'cast_ids': ['cast_main'], 'place_id': place_id, 'object_ids': ids,
+                                'action': action if len(action) <= 240 else 'Үйлдлийг эхтэй тулган тодорхойлно уу.', 'state': {}},
+                      'allowed_changes': []})
+    if not objects:
+        objects['object_unassigned'] = {'object_id': 'object_unassigned', 'label': 'Эд зүйл тодорхойлоогүй',
+             'kind': 'prop', 'states': ['unspecified'], 'initial_state': 'unspecified', 'allowed_changes': []}
+    for page in pages:page['scene']['state'] = {key: 'unspecified' for key in objects}
+    contract = {'version': VERSION, 'status': 'DRAFT', 'plan_sha256': plan_sha256, 'revision': order['revision'],
+                'cast': [{'cast_id': 'cast_main', 'label': order.get('profile', {}).get('nickname') or 'Зохиомол гол дүр', 'fictional': True}],
+                'places': list(places.values()), 'objects': list(objects.values()), 'pages': pages}
+    return validate(contract, plan_sha256=plan_sha256, revision=order['revision'], page_count=12)
 
 
 def fail(message):

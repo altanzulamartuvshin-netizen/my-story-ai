@@ -1,5 +1,6 @@
 from pathlib import Path
 import os
+import font_licenses
 from reportlab.pdfgen import canvas
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
@@ -13,12 +14,19 @@ FONT_PATH=''  # path of the registered body font; print preflight uses it for li
 def fonts():
     global FONT_PATH
     if FONT in pdfmetrics.getRegisteredFontNames(): return
-    root=Path(os.environ.get('WINDIR','C:/Windows'))/'Fonts'
-    pairs=[(os.getenv('STORY_FONT',''),os.getenv('STORY_BOLD_FONT','')),(str(root/'arial.ttf'),str(root/'arialbd.ttf')),('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf','/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'),('/usr/share/fonts/truetype/noto/NotoSans-Regular.ttf','/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf')]
+    override=(os.getenv('STORY_FONT',''),os.getenv('STORY_BOLD_FONT',''))
+    if any(override) and not all(override):raise RuntimeError('Both STORY_FONT and STORY_BOLD_FONT are required')
+    bundled=(str(font_licenses.ROOT/'DejaVuSans.ttf'),str(font_licenses.ROOT/'DejaVuSans-Bold.ttf'))
+    if not any(override) and not all(font_licenses.inspect(p) for p in bundled):raise RuntimeError('Bundled font or license integrity check failed')
+    pairs=[override] if any(override) else [bundled]
     for a,b in pairs:
         if a and b and Path(a).is_file() and Path(b).is_file():
             pdfmetrics.registerFont(TTFont(FONT,a)); pdfmetrics.registerFont(TTFont(BOLD,b)); FONT_PATH=a; return
     raise RuntimeError('Set STORY_FONT and STORY_BOLD_FONT to local Cyrillic-capable TTF fonts.')
+
+def font_paths():
+    fonts()
+    return [os.fsdecode(pdfmetrics.getFont(name).face.filename) for name in (FONT,BOLD)]
 
 def wrap(text,font,size,width):
     lines=[]; line=''

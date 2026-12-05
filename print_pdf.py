@@ -13,14 +13,12 @@ from reportlab.lib.colors import HexColor
 from reportlab.lib.units import mm
 from reportlab.lib.utils import ImageReader
 from reportlab.pdfgen import canvas
-import renderer
+import renderer, font_licenses
 
 TRIM=210*mm; BLEED=3*mm; SAFE=10*mm; PAGE=TRIM+2*BLEED
 IMG=396.0            # placed picture side, points (5.5 in)
 TARGET_DPI=300
 TOL=0.05             # points
-# Fonts whose license permits embedding/redistribution in a sold PDF. Anything else is UNVERIFIED.
-OPEN_FONTS=(('dejavu','Bitstream Vera / DejaVu license (permissive)'),('notosans','SIL OFL 1.1'),('noto','SIL OFL 1.1'))
 
 def _square_native(im):
     """Centre-crop to a square WITHOUT resampling, so effective DPI is the real one."""
@@ -71,15 +69,16 @@ def render_print(plan,cover,scenes,out,mode):
         num=f'{i+1} / {page_count}';c.drawRightString(BLEED+TRIM-footer*mm,BLEED+footer*mm,num);text_item(num,BLEED+TRIM-footer*mm,BLEED+footer*mm,F,9,'r')
         pages.append(items);c.showPage()
     c.save()
-    return {'pages':pages,'font_path':renderer.FONT_PATH,'page_count':page_count,'safe_mm':safe_mm}
+    return {'pages':pages,'font_path':renderer.FONT_PATH,'font_sources':renderer.font_paths(),'page_count':page_count,'safe_mm':safe_mm}
 
-def _walk_fonts(obj,found,depth=0):
+def _walk_fonts(obj,found,names,depth=0):
     obj=obj.get_object() if hasattr(obj,'get_object') else obj
     if depth>6 or not hasattr(obj,'get'):return
     fd=obj.get('/FontDescriptor')
     if fd is not None:
         fd=fd.get_object();found.append(any(k in fd for k in ('/FontFile','/FontFile2','/FontFile3')))
-    for d in obj.get('/DescendantFonts',[]) or []:_walk_fonts(d,found,depth+1)
+        names.add(str(fd.get('/FontName','')).lstrip('/'))
+    for d in obj.get('/DescendantFonts',[]) or []:_walk_fonts(d,found,names,depth+1)
 
 def _placed_images(page, resources):
     """Measure the image draw operations emitted by render_print."""
@@ -117,7 +116,7 @@ def preflight(pdf,layout):
     r=PdfReader(str(pdf));blockers=[];n=len(r.pages)
     exp_page=PAGE;exp_trim=(BLEED,BLEED,BLEED+TRIM,BLEED+TRIM)
     boxes_ok=True;fonts_embedded=True
-    placements=[];missing_images=[];outside=[];page_dpi=[]
+    placements=[];missing_images=[];outside=[];page_dpi=[];font_names=set()
     expected = layout.get('page_count', 10)
     safe_mm = 15 if expected == 13 else 10
     lo,hi = BLEED+safe_mm*mm,BLEED+TRIM-safe_mm*mm
@@ -129,7 +128,7 @@ def preflight(pdf,layout):
         if any(abs(a-b)>TOL for a,b in zip(tb,exp_trim)) or any(abs(a-b)>TOL for a,b in zip(bb,(0,0,exp_page,exp_page))):boxes_ok=False
         res=p.get('/Resources');res=res.get_object() if res is not None else {}
         found=[]
-        for f in (res.get('/Font') or {}).values():_walk_fonts(f,found)
+        for f in (res.get('/Font') or {}).values():_walk_fonts(f,found,font_names)
         fonts_embedded=fonts_embedded and bool(found) and all(found)
         images=list(_placed_images(p,res))
         page_dpi.append({'page':page_number,'effective_dpi':[round(image[2],2) for image in images]})
@@ -150,9 +149,11 @@ def preflight(pdf,layout):
     raw_dpi=min((image[2] for image in placements),default=None)
     dpi=None if raw_dpi is None else round(raw_dpi,2)
     dpi_ok=not missing_images and raw_dpi is not None and raw_dpi>=TARGET_DPI
-    fp=(layout.get('font_path') or '').lower().replace('-','').replace('_','')
-    lic=next((name for key,name in OPEN_FONTS if key in Path(fp).name or key in fp),'UNVERIFIED')
-    lic_ok=lic!='UNVERIFIED'
+    font_evidence=font_licenses.verify_pair(layout.get('font_sources'),font_names)
+    primary_font=font_licenses.inspect(layout.get('font_path'))
+    if not primary_font or (font_evidence and primary_font['sha256']!=font_evidence[0]['sha256']):font_evidence=[]
+    lic=font_licenses.LICENSE if font_evidence else 'UNVERIFIED'
+    lic_ok=bool(font_evidence)
     if n!=expected:blockers.append(f'page count {n}, expected {expected}')
     if not boxes_ok:blockers.append('MediaBox/TrimBox/BleedBox do not match 210 mm trim + 3 mm bleed')
     if outside:blockers.append(f'content outside {safe_mm} mm safe area on pages {sorted(set(outside))}')
@@ -161,7 +162,7 @@ def preflight(pdf,layout):
     if missing_images:blockers.append(f'no placed illustration on pages {missing_images}')
     if raw_dpi is not None and raw_dpi<TARGET_DPI:blockers.append(f'effective image resolution {dpi} DPI below {TARGET_DPI} DPI target')
     if not lic_ok:blockers.append('font license not verified for commercial print')
-    return {'pages':n,'trim_mm':210,'bleed_mm':3,'safe_mm':safe_mm,'boxes_ok':boxes_ok,'safe_area_ok':safe_ok,'fonts_embedded':fonts_embedded,'font_license':lic,
+    return {'pages':n,'trim_mm':210,'bleed_mm':3,'safe_mm':safe_mm,'boxes_ok':boxes_ok,'safe_area_ok':safe_ok,'fonts_embedded':fonts_embedded,'font_license':lic,'font_license_evidence':font_evidence,
             'min_image_pixels':min_px,'placed_image_inches':None if widest is None else round(widest,3),'min_effective_dpi':dpi,'dpi_target':TARGET_DPI,'dpi_ok':dpi_ok,
             'page_dpi':page_dpi,'color_space':'DeviceRGB; no CMYK/ICC conversion','artwork_extends_into_bleed':False,'printer_validated':False,
             'preflight_pass':not blockers,'blockers':blockers}

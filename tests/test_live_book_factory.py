@@ -74,7 +74,9 @@ class BookFactory(unittest.TestCase):
         self.assertTrue(all(x['status']=='ASSET_VALIDATED' for x in o['image_receipts']));self.assertTrue(o['quality']['technical_pass']);self.assertEqual(o['quality']['visual_status'],'NOT_REVIEWED')
         for url,k in self.calls[1:]:self.assertTrue(url.endswith(config.CF_MODEL));self.assertNotIn(self.child['nickname'],k['data']['prompt']);self.assertFalse(k['allow_redirects'])
         with self.assertRaises(PermissionError):studio.order_view(self.other,o['id'])
-        r=studio.get_order(self.user,o['id']);raw=engine.load(o['id'],r['engine_token']);root=engine.root(raw);self.assertEqual(len(PdfDocument(root/'book.pdf')),10);self.assertTrue((root/'flipbook.html').is_file() and (root/'guide.pdf').is_file())
+        r=studio.get_order(self.user,o['id']);raw=engine.load(o['id'],r['engine_token']);root=engine.root(raw)
+        with PdfDocument(root/'book.pdf') as pdf:self.assertEqual(len(pdf),10)
+        self.assertTrue((root/'flipbook.html').is_file() and (root/'guide.pdf').is_file())
         # Must not publish without an actual operator rating. Test only fabricated low ratings for rejection.
         with self.assertRaises(ValueError):studio.action(self.admin,o['id'],{'action':'finish_live','confirm_pilot_only':True,'review_digest':o['review_digest'],'review':{}})
         prior={k:v['sha256'] for k,v in raw['assets'].items() if k.startswith('page') or k=='cover'}

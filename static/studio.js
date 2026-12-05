@@ -66,6 +66,73 @@ function characterBible(approve) {
     });
     return form;
 }
+function sceneContractEditor(order) {
+    const panel=node('details',undefined,'scene-contract-editor');
+    panel.append(node('summary','Үзэгдлийн гэрээ үүсгэх, засах'));
+    if(me?.role!=='admin'||order.state!=='BOOK_REVIEW')return panel;
+    const info=order.scene_contract;
+    const context={revision:order.revision,story_sha256:order.story_sha256};
+    panel.append(node('p','Ноорог нь эх, дүрийн хувилбарт холбогдоно. Батлах болон зураг үйлдвэрлэх зөвшөөрөл олгохгүй.','small'));
+    panel.append(node('p',`Одоогийн эхийн SHA-256: ${order.story_sha256} · Дүрийн хувилбар: ${order.revision}`,'small'));
+    if(!info){
+        panel.append(button('Үзэгдлийн гэрээний ноорог үүсгэх',async()=>{
+            await api(`/orders/${order.id}/action`,{action:'create_scene_contract',...context,contract_revision:0});await refresh();
+        }));
+    }
+    const form=node('form'), label=node('label','Гэрээний JSON өгөгдөл'), input=node('textarea');
+    input.setAttribute('aria-label','Гэрээний JSON өгөгдөл');input.rows=18;input.spellcheck=false;
+    input.value=JSON.stringify(info?.contract||{},null,2);input.maxLength=49152;
+    label.append(input);form.append(label,node('p',info?`Нооргийн хувилбар: ${info.contract_revision} · ${info.binding_status==='CURRENT'?'Одоогийн эх':'Хуучирсан: одоогийн эхийн хэш, дүрийн хувилбартай тулган шинэчилнэ үү.'}`:'Ноорог үүсгэх эсвэл бэлэн гэрээний JSON өгөгдлийг оруулна уу.','small'));
+    const save=node('button','Үзэгдлийн гэрээ хадгалах');save.type='submit';form.append(save);
+    form.onsubmit=run(async()=>{
+        let contract;try{contract=JSON.parse(input.value);}catch{throw Error('JSON бүтцээ шалгана уу.');}
+        save.disabled=true;
+        try{await api(`/orders/${order.id}/action`,{action:'save_scene_contract',...context,contract_revision:info?.contract_revision||0,contract});await refresh();}
+        finally{save.disabled=false;}
+    });
+    panel.append(form);return panel;
+}
+function offlineVisualPanel(order,key) {
+    const panel=node('details',undefined,'offline-visual-qa'), info=order.scene_contract;
+    panel.append(node('summary','Офлайн харааны QA'));
+    if(me?.role!=='admin'||!info||info.binding_status!=='CURRENT'||order.state!=='BOOK_REVIEW'){
+        panel.append(node('p','Одоогийн үзэгдлийн гэрээ, номын үнэлгээ шаардлагатай.','small'));return panel;
+    }
+    const report=order.offline_visual_qa?.[key];
+    const context={revision:order.revision,story_sha256:order.story_sha256,review_digest:order.review_digest,
+        contract_revision:info.contract_revision,page_id:key,qa_revision:report?.qa_revision||0};
+    panel.append(node('p','Автомат утгын дүн: UNKNOWN · Тодорхойгүй. Пикселийн үзүүлэлт болон операторын ажиглалт тусдаа.','small'),
+        button('Зургийг офлайн харьцуулах',async()=>{await api(`/orders/${order.id}/action`,{action:'run_offline_visual_qa',...context});await refresh();},true));
+    if(!report)return panel;
+    panel.append(node('p',report.current?'Одоогийн харьцуулалт':'Хуучирсан харьцуулалт · Дахин харьцуулна уу.','qa-binding'),
+        node('p','Лавлагаа: '+(report.reference_status==='VERIFIED_SHA256_ONLY'?'Баталсан файлын хэш таарсан. Дүрийн ижил байдал UNKNOWN.':'UNKNOWN · Баталсан лавлагаа тодорхойгүй.'),'small'));
+    const references=node('div',undefined,'qa-references');
+    for(const [id,label] of [['master','Үндсэн дүрийн лавлагаа'],['angle','Хоёр дахь өнцгийн лавлагаа']])if(order.assets.includes(id))references.append(image(order,id,label));
+    panel.append(references);
+    const technical=report.technical;
+    panel.append(node('p','Техникийн шалгалт: '+({CHECKED:'Тооцоолсон',ISSUE:'Зөрүү илэрсэн',UNKNOWN:'Тодорхойгүй'}[technical.status])));
+    if(technical.width){panel.append(node('p',`${technical.width} × ${technical.height} · Хоосон зураг: ${technical.blank_image?'Тийм':'Үгүй'} · Цэнхэр пиксел: ${Math.round(technical.blue_pixel_fraction*100)}%`,'small'),node('p','Бүх зургийн харьцуулалтын зай: '+Object.entries(technical.whole_image_dhash_distance).map(([k,v])=>`${k}: ${v}`).join(', ')+' · Утгын дүгнэлт UNKNOWN.','small'));}
+    if(technical.exact_reference_reuse)panel.append(node('p','Хуудасны файл лавлагааны зурагтай яг ижил байна.','small'));
+    panel.append(node('p','Оператор: '+({NOT_REVIEWED:'Шалгаагүй',UNKNOWN:'Тодорхойгүй',OPERATOR_OBSERVED_ISSUE:'Зөрүү ажигласан',OPERATOR_REVIEWED:'Оператор шалгасан'}[report.operator_status]),'qa-operator-status'));
+    if(!report.current)return panel;
+    const form=node('form'), fields={}, note=node('textarea');note.rows=3;note.maxLength=400;note.value=report.admin_note||'';
+    for(const check of report.checks){
+        const wrapper=node('label',check.label), select=node('select');select.setAttribute('aria-label',check.label);
+        for(const [value,label] of [['UNKNOWN','UNKNOWN · Тодорхойгүй'],['MATCH','Хүлээлттэй таарсан · оператор'],['MISMATCH','Зөрүү ажигласан · оператор']]){
+            const option=node('option',label);option.value=value;select.append(option);
+        }
+        select.value=check.operator_observation;fields[check.check_id]=select;wrapper.append(select);form.append(wrapper);
+    }
+    const label=node('label','Админы дотоод тэмдэглэл');note.setAttribute('aria-label','Админы дотоод тэмдэглэл');label.append(note);form.append(label);
+    const save=node('button','Харааны ажиглалт хадгалах');save.type='submit';form.append(save);
+    form.onsubmit=run(async()=>{
+        save.disabled=true;
+        try{await api(`/orders/${order.id}/action`,{action:'save_offline_visual_review',...context,binding_sha256:report.binding_sha256,
+            checks:Object.fromEntries(Object.entries(fields).map(([id,field])=>[id,field.value])),note:note.value});await refresh();}
+        finally{save.disabled=false;}
+    });
+    panel.append(form);return panel;
+}
 function sceneExpectations(order, key) {
     const info=order.scene_contract, panel=node('details',undefined,'scene-expectations');
     panel.append(node('summary','Үзэгдлийн хүлээлт ба засварын ноорог'));
@@ -109,11 +176,13 @@ function sceneExpectations(order, key) {
         });
         panel.append(form,node('p','Зөвхөн хүлээлт ба засварын тайлбар хадгална. Шинэ зураг үүсгэх зөвшөөрөл олгохгүй.','small'));
     }
+    if(me?.role==='admin')panel.append(offlineVisualPanel(order,key));
     return panel;
 }
 function bookOverview(order) {
     const view = node('details');
     view.append(node('summary', 'Бүх зургийг зэрэгцүүлж шалгах'));
+    if(me?.role==='admin')view.append(sceneContractEditor(order));
     const checks = node('ul');
     for (const check of [
         'Гол ба туслах дүрүүдийн нүүр, үс, нас, биеийн хэмжээ, хувцас, дагалдах хэрэгслийг лавлагаатай тулга. Гар, хөл, хурууг нягтал.',

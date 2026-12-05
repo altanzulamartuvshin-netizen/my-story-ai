@@ -1,0 +1,5 @@
+# Keep pinned upstream font/notice bytes identical on Windows and Linux.
+assets/fonts/dejavu-2.37/*.ttf -text
+assets/fonts/dejavu-2.37/AUTHORS -text
+# The unmodified upstream notice includes trailing whitespace.
+assets/fonts/dejavu-2.37/LICENSE -text -whitespace

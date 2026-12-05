@@ -79,8 +79,8 @@ class ExtendedCloud(unittest.TestCase):
             self.assertEqual(o['state'],'BOOK_REVIEW');self.assertEqual(len(self.calls),19);self.assertEqual(len(o['image_receipts']),18)
             self.assertTrue(o['quality']['technical_pass']);self.assertEqual(o['quality']['visual_status'],'NOT_REVIEWED')
             raw=engine.load(i,r['engine_token']);self.assertEqual({k:raw['assets'][k]['sha256'] for k in preview},preview)
-            self.assertEqual(len(PdfDocument(engine.root(raw)/'book.pdf')),13)
-            self.assertEqual(len(PdfDocument(engine.root(raw)/'print.pdf')),13)
+            with PdfDocument(engine.root(raw)/'book.pdf') as pdf:self.assertEqual(len(pdf),13)
+            with PdfDocument(engine.root(raw)/'print.pdf') as pdf:self.assertEqual(len(pdf),13)
             self.assertEqual(o['budget']['image_attempt_cap_remaining'],2)
             for _,kw in self.calls[1:]:
                 prompt=kw['data']['prompt'] if 'data' in kw else kw['files']['prompt'][1]

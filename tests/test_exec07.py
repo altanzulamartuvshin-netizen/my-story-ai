@@ -12,6 +12,7 @@ ROOT=pathlib.Path(__file__).resolve().parents[1]
 class Site(Base):
     def setUp(self):
         super().setUp();self.srv=ThreadingHTTPServer(('127.0.0.1',0),studio.Handler);self.old=studio.PORT;studio.PORT=self.srv.server_address[1]
+        self.srv.daemon_threads=False  # server_close must join request handlers before deleting SQLite files.
         threading.Thread(target=self.srv.serve_forever,daemon=True).start()
     def tearDown(self):self.srv.shutdown();self.srv.server_close();studio.PORT=self.old;super().tearDown()
     def call(self,method,path,body=None,cookie=None,raw=None,ctype='application/json'):
@@ -22,7 +23,8 @@ class Site(Base):
         req=urllib.request.Request(f'http://127.0.0.1:{studio.PORT}{path}',data=data,method=method,headers=headers)
         try:
             with urllib.request.urlopen(req) as r:return r.status,r.read(),r.headers.get('Content-Type','')
-        except urllib.error.HTTPError as e:return e.code,e.read(),e.headers.get('Content-Type','')
+        except urllib.error.HTTPError as e:
+            with e:return e.code,e.read(),e.headers.get('Content-Type','')
     def login(self,u,p):
         s,b,_=self.call('POST','/api/login',{'username':u,'password':p});self.assertEqual(s,200);return json.loads(b) or {}
     def cookie_of(self,u,p):

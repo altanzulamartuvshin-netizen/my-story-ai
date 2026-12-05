@@ -8,7 +8,10 @@ def build(source, output, title=None, label='MY STORY AI — Цахим ном',
     doc=pdfium.PdfDocument(source)
     try:
         if not 1<=len(doc)<=100: raise ValueError('Expected 1–100 pages')
-        first=doc[0]; w,h=first.get_size(); first.close(); ratio=w/h
+        first=doc[0]
+        try:w,h=first.get_size()
+        finally:first.close()
+        ratio=w/h
         pages=[]
         for i in range(len(doc)):
             page=doc[i]

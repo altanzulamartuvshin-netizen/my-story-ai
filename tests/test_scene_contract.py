@@ -217,7 +217,7 @@ class DraftStorage(Base):
         o = self.load()
         expected = hashlib.sha256(json.dumps(o['plan'], sort_keys=True, ensure_ascii=False).encode()).hexdigest()
         self.assertEqual(engine.story_digest(o), expected)
-        self.assertIsNone(studio.order_view(self.a, self.i)['scene_contract'])
+        self.assertNotIn('scene_contract',studio.order_view(self.a, self.i))
         studio.init()
         self.assertEqual(self.unchanged(), before)
         import strict_character

@@ -122,7 +122,11 @@ class Personalization(unittest.TestCase):
                 sequence = len(illustrated_calls) + 1
                 illustrated_calls.append((list(refs), prompt))
                 stream = io.BytesIO()
-                Image.new('RGB', (800, 800), (sequence * 10, 130, 200)).save(stream, 'PNG')
+                # Nonblank synthetic geometry satisfies the technical fixture's
+                # input contract; this is not evidence of identity or scene quality.
+                image=Image.new('RGB', (800, 800), (sequence * 10, 130, 200))
+                ImageDraw.Draw(image).ellipse((100,100,300+sequence*5,500),fill='white')
+                image.save(stream, 'PNG')
                 return stream.getvalue()
 
         with patch.object(config,'local_ready',return_value=True), patch.object(engine,'provider',return_value=LocalIllustrator()):
@@ -176,7 +180,8 @@ class Personalization(unittest.TestCase):
         for receipt,(_,kw) in zip(raw['image_receipts'],self.calls[1:]):
             self.assertEqual(receipt['transport']['wire_reference_sha256'],[engine.digest(f[1]) for f in kw['files'].values()]);self.assertEqual(receipt['transport']['http_status'],200)
         for k in character_qa.KEYS:self.assertEqual(raw['assets'][k]['reference_sha256'],[master,angle]);self.assertEqual(raw['assets'][k]['policy_sha256'],strict_character.POLICY_SHA)
-        self.assertEqual(len(PdfDocument(engine.asset(raw,'book'))),10);self.assertTrue(engine.asset(raw,'flipbook').is_file());self.assertTrue(engine.asset(raw,'guide').is_file())
+        with PdfDocument(engine.asset(raw,'book')) as pdf:self.assertEqual(len(pdf),10)
+        self.assertTrue(engine.asset(raw,'flipbook').is_file());self.assertTrue(engine.asset(raw,'guide').is_file())
         # Verify review cannot be bypassed and a safety/anatomy rejection blocks delivery.
         rating={k:{f:5 for f in character_qa.WEIGHTS} for k in character_qa.KEYS};checks={k:{f:True for f in strict_character.CHECKS} for k in character_qa.KEYS};checks['page02']['anatomy']=False
         args={'action':'finish_live','confirm_pilot_only':True,'review_digest':o['review_digest'],'review':{'pages':rating,'language_ok':True,'layout_ok':True}}

@@ -10,3 +10,9 @@ select{display:block;width:100%;min-height:42px;padding:8px 10px;margin-top:5px;
 .scene-expectations textarea { width: 100%; min-width: 0; max-width: 100%; font: inherit; padding: 10px; border: 1px solid #b7c8be; border-radius: 9px; }
 .scene-expectations select, .scene-expectations button { min-width: 0; max-width: 100%; white-space: normal; }
 .scene-expectations :focus-visible { outline: 3px solid #b16a37; outline-offset: 2px; }
+.scene-contract-editor, .offline-visual-qa { min-width: 0; overflow-wrap: anywhere; }
+.scene-contract-editor textarea { font: 12px ui-monospace,monospace; width: 100%; min-width: 0; max-width: 100%; padding: 10px; }
+.scene-contract-editor form { max-width: 100%; }
+.scene-contract-editor :focus-visible { outline: 3px solid #b16a37; outline-offset: 2px; }
+.qa-references { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+.qa-references .tile { padding: 5px; min-width: 0; }
