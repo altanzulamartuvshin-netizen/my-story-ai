@@ -1,0 +1,1101 @@
+{
+  "status": "DRAFT_ONLY",
+  "human_review": "PENDING",
+  "drafts": [
+    {
+      "status": "DRAFT",
+      "page_id": "page05",
+      "expectations": {
+        "page_id": "page05",
+        "current_page": 5,
+        "required_ids": [
+          "cast_child",
+          "place_workroom",
+          "object_paper_bird"
+        ],
+        "forbidden_ids": [
+          "object_live_bird"
+        ],
+        "scene": {
+          "cast_ids": [
+            "cast_child"
+          ],
+          "place_id": "place_workroom",
+          "object_ids": [
+            "object_paper_bird"
+          ],
+          "action": "Хүүхэд гуниглана.",
+          "state": {
+            "object_paper_bird": "torn",
+            "object_tape": "ready",
+            "object_live_bird": "alive"
+          }
+        },
+        "allowed_changes": []
+      },
+      "required_cast": [
+        {
+          "cast_id": "cast_child",
+          "label": "Зохиомол хүүхэд",
+          "fictional": true
+        }
+      ],
+      "objects": [
+        {
+          "object_id": "object_paper_bird",
+          "label": "Гараар эвхсэн цаасан шувуу",
+          "kind": "handmade_folded_paper_bird",
+          "states": [
+            "folding",
+            "torn",
+            "repaired",
+            "blue_wings"
+          ],
+          "initial_state": "folding",
+          "allowed_changes": [
+            {
+              "from": "folding",
+              "to": "torn"
+            },
+            {
+              "from": "torn",
+              "to": "repaired"
+            },
+            {
+              "from": "repaired",
+              "to": "blue_wings"
+            }
+          ]
+        },
+        {
+          "object_id": "object_tape",
+          "label": "Наалддаг цаасны тууз",
+          "kind": "prop",
+          "states": [
+            "ready"
+          ],
+          "initial_state": "ready",
+          "allowed_changes": []
+        },
+        {
+          "object_id": "object_live_bird",
+          "label": "Амьд шувуу",
+          "kind": "live_bird",
+          "states": [
+            "alive"
+          ],
+          "initial_state": "alive",
+          "allowed_changes": []
+        }
+      ],
+      "review_digest": "PENDING",
+      "binding_sha256": "5e0c8f963a9eba8e38f9362b85e82ace4d42ecb30811f187e1e5e632adf924c5",
+      "contract_revision": 0,
+      "contract_status": "EXPERIMENT_ONLY_NOT_PRODUCTION_APPROVAL",
+      "receipt_sha256": {
+        "moon": "b21d443a4836d843255d257b828f760a73bef7544936ec424893965d21937161",
+        "florence": "4abc08e945a69c906cee5b7879d6d6f08be962d85e1aeaa50dc474d1536c0f70",
+        "dino": "b2bb5dfc906cbc9198de7a5918e8762b021346617fa5eaa6533ab0a63fdffa79"
+      },
+      "preserve": {
+        "features": [
+          "face",
+          "hair",
+          "clothing",
+          "apparent_age",
+          "body_proportions",
+          "style"
+        ],
+        "reference_sha256": {
+          "master": "85772ecb3c38aff0cd6680509e5ad6935825b11007ac153e181ffc50c85cb8b0",
+          "angle": "bf0f5a3b8fad87149846deb599dc6d83f15b9651eb040791edb0f81a8c13c05d"
+        },
+        "other_images_sha256": {
+          "master": "85772ecb3c38aff0cd6680509e5ad6935825b11007ac153e181ffc50c85cb8b0",
+          "angle": "bf0f5a3b8fad87149846deb599dc6d83f15b9651eb040791edb0f81a8c13c05d",
+          "cover": "3b6f5bc13e7d9e7e6cda3d8f3e410049053f65468cee44d3340d992ccaaad9a2",
+          "page01": "9bf2ea6bec7aaa409fee1151b1f8ac80e2f32fc1994c1a0e25e9f7b66ebf33d8",
+          "page02": "ab331c6f562ae0c41e42fa1d3de3391d8049adc3b87ce9fe45aa6121682709f5",
+          "page03": "e9981d410fc9e4f95fa3077664754ab7847fec3c49f14649b6843f8bc22a6316",
+          "page04": "2688f15c257f34b88c4fd18bb90a81a4a5b6193b30d9e211d7411c214ad6af6f",
+          "page06": "caba8945b69b176353665f93522d5077630f28943dfac2078129d83ed3aaa8ae",
+          "page07": "0a8f99c3d989f614b3779a991935b2a74827307cdd9d9e1df273fa1a32adcd77",
+          "page08": "25878e8e6bb0a5bd14a5a64c008f0c05a30b1aedce9e64c13399c4315f225494",
+          "page09": "34067269762281f47c3fc13b28145dd02ba43e529878c080811a97f1c54c674b",
+          "page10": "f4950d5390fc9e91047863f9fa16ccd47d9e26c891729f16922a81e9cc438ab8",
+          "page11": "b4639728eef5ffd9e1bf96346818a8157bc8e5e1c21858d6fa5cfaa011d53b39",
+          "page12": "0fc13738d4a421537c099b310ba53b4e44ecb2cc4351b9055b09560b088f737b"
+        }
+      },
+      "original_image_sha256": "b942dc48da2f62a7d85c75eeec92abcdba7318a576b35b7f23293eac323dc253",
+      "persisted_to_live_order": false,
+      "generation_authorized": false,
+      "reservation_authorized": false,
+      "release_authorized": false,
+      "operator_review_required": true
+    },
+    {
+      "status": "DRAFT",
+      "page_id": "page06",
+      "expectations": {
+        "page_id": "page06",
+        "current_page": 6,
+        "required_ids": [
+          "cast_child",
+          "place_workroom",
+          "object_paper_bird"
+        ],
+        "forbidden_ids": [
+          "object_live_bird"
+        ],
+        "scene": {
+          "cast_ids": [
+            "cast_child"
+          ],
+          "place_id": "place_workroom",
+          "object_ids": [
+            "object_paper_bird"
+          ],
+          "action": "Хүүхэд ээжээсээ тусламж хүснэ.",
+          "state": {
+            "object_paper_bird": "torn",
+            "object_tape": "ready",
+            "object_live_bird": "alive"
+          }
+        },
+        "allowed_changes": []
+      },
+      "required_cast": [
+        {
+          "cast_id": "cast_child",
+          "label": "Зохиомол хүүхэд",
+          "fictional": true
+        }
+      ],
+      "objects": [
+        {
+          "object_id": "object_paper_bird",
+          "label": "Гараар эвхсэн цаасан шувуу",
+          "kind": "handmade_folded_paper_bird",
+          "states": [
+            "folding",
+            "torn",
+            "repaired",
+            "blue_wings"
+          ],
+          "initial_state": "folding",
+          "allowed_changes": [
+            {
+              "from": "folding",
+              "to": "torn"
+            },
+            {
+              "from": "torn",
+              "to": "repaired"
+            },
+            {
+              "from": "repaired",
+              "to": "blue_wings"
+            }
+          ]
+        },
+        {
+          "object_id": "object_tape",
+          "label": "Наалддаг цаасны тууз",
+          "kind": "prop",
+          "states": [
+            "ready"
+          ],
+          "initial_state": "ready",
+          "allowed_changes": []
+        },
+        {
+          "object_id": "object_live_bird",
+          "label": "Амьд шувуу",
+          "kind": "live_bird",
+          "states": [
+            "alive"
+          ],
+          "initial_state": "alive",
+          "allowed_changes": []
+        }
+      ],
+      "review_digest": "PENDING",
+      "binding_sha256": "5e0c8f963a9eba8e38f9362b85e82ace4d42ecb30811f187e1e5e632adf924c5",
+      "contract_revision": 0,
+      "contract_status": "EXPERIMENT_ONLY_NOT_PRODUCTION_APPROVAL",
+      "receipt_sha256": {
+        "moon": "c16b958e85aa14a9bcb6191313eb66041f4d5208b7933c4195b19d5c1de72c33",
+        "florence": "6178356f9a8cb3e508e67d5553c0d108279b64d1f33fd7430ab6383ee9ffea57",
+        "dino": "51ac72d8bb134d79c170c2c02966dd17d19c357ce2d83a5480953c7a8037ef8b"
+      },
+      "preserve": {
+        "features": [
+          "face",
+          "hair",
+          "clothing",
+          "apparent_age",
+          "body_proportions",
+          "style"
+        ],
+        "reference_sha256": {
+          "master": "85772ecb3c38aff0cd6680509e5ad6935825b11007ac153e181ffc50c85cb8b0",
+          "angle": "bf0f5a3b8fad87149846deb599dc6d83f15b9651eb040791edb0f81a8c13c05d"
+        },
+        "other_images_sha256": {
+          "master": "85772ecb3c38aff0cd6680509e5ad6935825b11007ac153e181ffc50c85cb8b0",
+          "angle": "bf0f5a3b8fad87149846deb599dc6d83f15b9651eb040791edb0f81a8c13c05d",
+          "cover": "3b6f5bc13e7d9e7e6cda3d8f3e410049053f65468cee44d3340d992ccaaad9a2",
+          "page01": "9bf2ea6bec7aaa409fee1151b1f8ac80e2f32fc1994c1a0e25e9f7b66ebf33d8",
+          "page02": "ab331c6f562ae0c41e42fa1d3de3391d8049adc3b87ce9fe45aa6121682709f5",
+          "page03": "e9981d410fc9e4f95fa3077664754ab7847fec3c49f14649b6843f8bc22a6316",
+          "page04": "2688f15c257f34b88c4fd18bb90a81a4a5b6193b30d9e211d7411c214ad6af6f",
+          "page05": "b942dc48da2f62a7d85c75eeec92abcdba7318a576b35b7f23293eac323dc253",
+          "page07": "0a8f99c3d989f614b3779a991935b2a74827307cdd9d9e1df273fa1a32adcd77",
+          "page08": "25878e8e6bb0a5bd14a5a64c008f0c05a30b1aedce9e64c13399c4315f225494",
+          "page09": "34067269762281f47c3fc13b28145dd02ba43e529878c080811a97f1c54c674b",
+          "page10": "f4950d5390fc9e91047863f9fa16ccd47d9e26c891729f16922a81e9cc438ab8",
+          "page11": "b4639728eef5ffd9e1bf96346818a8157bc8e5e1c21858d6fa5cfaa011d53b39",
+          "page12": "0fc13738d4a421537c099b310ba53b4e44ecb2cc4351b9055b09560b088f737b"
+        }
+      },
+      "original_image_sha256": "caba8945b69b176353665f93522d5077630f28943dfac2078129d83ed3aaa8ae",
+      "persisted_to_live_order": false,
+      "generation_authorized": false,
+      "reservation_authorized": false,
+      "release_authorized": false,
+      "operator_review_required": true
+    },
+    {
+      "status": "DRAFT",
+      "page_id": "page07",
+      "expectations": {
+        "page_id": "page07",
+        "current_page": 7,
+        "required_ids": [
+          "cast_child",
+          "cast_mother",
+          "place_workroom",
+          "object_paper_bird",
+          "object_tape"
+        ],
+        "forbidden_ids": [
+          "object_live_bird"
+        ],
+        "scene": {
+          "cast_ids": [
+            "cast_child",
+            "cast_mother"
+          ],
+          "place_id": "place_workroom",
+          "object_ids": [
+            "object_paper_bird",
+            "object_tape"
+          ],
+          "action": "Ээж нь наалддаг цаасны тууз авчирна.",
+          "state": {
+            "object_paper_bird": "torn",
+            "object_tape": "ready",
+            "object_live_bird": "alive"
+          }
+        },
+        "allowed_changes": []
+      },
+      "required_cast": [
+        {
+          "cast_id": "cast_child",
+          "label": "Зохиомол хүүхэд",
+          "fictional": true
+        },
+        {
+          "cast_id": "cast_mother",
+          "label": "Зохиомол ээж",
+          "fictional": true
+        }
+      ],
+      "objects": [
+        {
+          "object_id": "object_paper_bird",
+          "label": "Гараар эвхсэн цаасан шувуу",
+          "kind": "handmade_folded_paper_bird",
+          "states": [
+            "folding",
+            "torn",
+            "repaired",
+            "blue_wings"
+          ],
+          "initial_state": "folding",
+          "allowed_changes": [
+            {
+              "from": "folding",
+              "to": "torn"
+            },
+            {
+              "from": "torn",
+              "to": "repaired"
+            },
+            {
+              "from": "repaired",
+              "to": "blue_wings"
+            }
+          ]
+        },
+        {
+          "object_id": "object_tape",
+          "label": "Наалддаг цаасны тууз",
+          "kind": "prop",
+          "states": [
+            "ready"
+          ],
+          "initial_state": "ready",
+          "allowed_changes": []
+        },
+        {
+          "object_id": "object_live_bird",
+          "label": "Амьд шувуу",
+          "kind": "live_bird",
+          "states": [
+            "alive"
+          ],
+          "initial_state": "alive",
+          "allowed_changes": []
+        }
+      ],
+      "review_digest": "PENDING",
+      "binding_sha256": "5e0c8f963a9eba8e38f9362b85e82ace4d42ecb30811f187e1e5e632adf924c5",
+      "contract_revision": 0,
+      "contract_status": "EXPERIMENT_ONLY_NOT_PRODUCTION_APPROVAL",
+      "receipt_sha256": {
+        "moon": "458d3034deb646a59fd80775a403a63bfe157880f4ab1ae2e0e42dbdebb2e7cb",
+        "florence": "27356eae5f7b6a60afe7dd1544319656dedb6cfcad5df90a9620b8adc22a4d56",
+        "dino": "bdbcec4cbf78f856f33793953966f6c8dcb7f75b0fe06320daf41b9e3bab5167"
+      },
+      "preserve": {
+        "features": [
+          "face",
+          "hair",
+          "clothing",
+          "apparent_age",
+          "body_proportions",
+          "style"
+        ],
+        "reference_sha256": {
+          "master": "85772ecb3c38aff0cd6680509e5ad6935825b11007ac153e181ffc50c85cb8b0",
+          "angle": "bf0f5a3b8fad87149846deb599dc6d83f15b9651eb040791edb0f81a8c13c05d"
+        },
+        "other_images_sha256": {
+          "master": "85772ecb3c38aff0cd6680509e5ad6935825b11007ac153e181ffc50c85cb8b0",
+          "angle": "bf0f5a3b8fad87149846deb599dc6d83f15b9651eb040791edb0f81a8c13c05d",
+          "cover": "3b6f5bc13e7d9e7e6cda3d8f3e410049053f65468cee44d3340d992ccaaad9a2",
+          "page01": "9bf2ea6bec7aaa409fee1151b1f8ac80e2f32fc1994c1a0e25e9f7b66ebf33d8",
+          "page02": "ab331c6f562ae0c41e42fa1d3de3391d8049adc3b87ce9fe45aa6121682709f5",
+          "page03": "e9981d410fc9e4f95fa3077664754ab7847fec3c49f14649b6843f8bc22a6316",
+          "page04": "2688f15c257f34b88c4fd18bb90a81a4a5b6193b30d9e211d7411c214ad6af6f",
+          "page05": "b942dc48da2f62a7d85c75eeec92abcdba7318a576b35b7f23293eac323dc253",
+          "page06": "caba8945b69b176353665f93522d5077630f28943dfac2078129d83ed3aaa8ae",
+          "page08": "25878e8e6bb0a5bd14a5a64c008f0c05a30b1aedce9e64c13399c4315f225494",
+          "page09": "34067269762281f47c3fc13b28145dd02ba43e529878c080811a97f1c54c674b",
+          "page10": "f4950d5390fc9e91047863f9fa16ccd47d9e26c891729f16922a81e9cc438ab8",
+          "page11": "b4639728eef5ffd9e1bf96346818a8157bc8e5e1c21858d6fa5cfaa011d53b39",
+          "page12": "0fc13738d4a421537c099b310ba53b4e44ecb2cc4351b9055b09560b088f737b"
+        }
+      },
+      "original_image_sha256": "0a8f99c3d989f614b3779a991935b2a74827307cdd9d9e1df273fa1a32adcd77",
+      "persisted_to_live_order": false,
+      "generation_authorized": false,
+      "reservation_authorized": false,
+      "release_authorized": false,
+      "operator_review_required": true
+    },
+    {
+      "status": "DRAFT",
+      "page_id": "page08",
+      "expectations": {
+        "page_id": "page08",
+        "current_page": 8,
+        "required_ids": [
+          "cast_child",
+          "cast_mother",
+          "place_workroom",
+          "object_paper_bird",
+          "object_tape"
+        ],
+        "forbidden_ids": [
+          "object_live_bird"
+        ],
+        "scene": {
+          "cast_ids": [
+            "cast_child",
+            "cast_mother"
+          ],
+          "place_id": "place_workroom",
+          "object_ids": [
+            "object_paper_bird",
+            "object_tape"
+          ],
+          "action": "Ээж, хүүхэд хамт урагдсан цаасны буланг туузаар нааж засна.",
+          "state": {
+            "object_paper_bird": "repaired",
+            "object_tape": "ready",
+            "object_live_bird": "alive"
+          }
+        },
+        "allowed_changes": [
+          {
+            "object_id": "object_paper_bird",
+            "from": "torn",
+            "to": "repaired"
+          }
+        ]
+      },
+      "required_cast": [
+        {
+          "cast_id": "cast_child",
+          "label": "Зохиомол хүүхэд",
+          "fictional": true
+        },
+        {
+          "cast_id": "cast_mother",
+          "label": "Зохиомол ээж",
+          "fictional": true
+        }
+      ],
+      "objects": [
+        {
+          "object_id": "object_paper_bird",
+          "label": "Гараар эвхсэн цаасан шувуу",
+          "kind": "handmade_folded_paper_bird",
+          "states": [
+            "folding",
+            "torn",
+            "repaired",
+            "blue_wings"
+          ],
+          "initial_state": "folding",
+          "allowed_changes": [
+            {
+              "from": "folding",
+              "to": "torn"
+            },
+            {
+              "from": "torn",
+              "to": "repaired"
+            },
+            {
+              "from": "repaired",
+              "to": "blue_wings"
+            }
+          ]
+        },
+        {
+          "object_id": "object_tape",
+          "label": "Наалддаг цаасны тууз",
+          "kind": "prop",
+          "states": [
+            "ready"
+          ],
+          "initial_state": "ready",
+          "allowed_changes": []
+        },
+        {
+          "object_id": "object_live_bird",
+          "label": "Амьд шувуу",
+          "kind": "live_bird",
+          "states": [
+            "alive"
+          ],
+          "initial_state": "alive",
+          "allowed_changes": []
+        }
+      ],
+      "review_digest": "PENDING",
+      "binding_sha256": "5e0c8f963a9eba8e38f9362b85e82ace4d42ecb30811f187e1e5e632adf924c5",
+      "contract_revision": 0,
+      "contract_status": "EXPERIMENT_ONLY_NOT_PRODUCTION_APPROVAL",
+      "receipt_sha256": {
+        "moon": "96c0cec33c373f4de26823af31c9255ec028ed95fc9e95bf02fe19056e7d63f8",
+        "florence": "823bd94c757c8d88131af73faca712c107df941a0899dc9b51c69ad088e491d2",
+        "dino": "67598adfa4a8e3a7fbe0b80caab4492a462e901f44130b6657ab70caad06dec0"
+      },
+      "preserve": {
+        "features": [
+          "face",
+          "hair",
+          "clothing",
+          "apparent_age",
+          "body_proportions",
+          "style"
+        ],
+        "reference_sha256": {
+          "master": "85772ecb3c38aff0cd6680509e5ad6935825b11007ac153e181ffc50c85cb8b0",
+          "angle": "bf0f5a3b8fad87149846deb599dc6d83f15b9651eb040791edb0f81a8c13c05d"
+        },
+        "other_images_sha256": {
+          "master": "85772ecb3c38aff0cd6680509e5ad6935825b11007ac153e181ffc50c85cb8b0",
+          "angle": "bf0f5a3b8fad87149846deb599dc6d83f15b9651eb040791edb0f81a8c13c05d",
+          "cover": "3b6f5bc13e7d9e7e6cda3d8f3e410049053f65468cee44d3340d992ccaaad9a2",
+          "page01": "9bf2ea6bec7aaa409fee1151b1f8ac80e2f32fc1994c1a0e25e9f7b66ebf33d8",
+          "page02": "ab331c6f562ae0c41e42fa1d3de3391d8049adc3b87ce9fe45aa6121682709f5",
+          "page03": "e9981d410fc9e4f95fa3077664754ab7847fec3c49f14649b6843f8bc22a6316",
+          "page04": "2688f15c257f34b88c4fd18bb90a81a4a5b6193b30d9e211d7411c214ad6af6f",
+          "page05": "b942dc48da2f62a7d85c75eeec92abcdba7318a576b35b7f23293eac323dc253",
+          "page06": "caba8945b69b176353665f93522d5077630f28943dfac2078129d83ed3aaa8ae",
+          "page07": "0a8f99c3d989f614b3779a991935b2a74827307cdd9d9e1df273fa1a32adcd77",
+          "page09": "34067269762281f47c3fc13b28145dd02ba43e529878c080811a97f1c54c674b",
+          "page10": "f4950d5390fc9e91047863f9fa16ccd47d9e26c891729f16922a81e9cc438ab8",
+          "page11": "b4639728eef5ffd9e1bf96346818a8157bc8e5e1c21858d6fa5cfaa011d53b39",
+          "page12": "0fc13738d4a421537c099b310ba53b4e44ecb2cc4351b9055b09560b088f737b"
+        }
+      },
+      "original_image_sha256": "25878e8e6bb0a5bd14a5a64c008f0c05a30b1aedce9e64c13399c4315f225494",
+      "persisted_to_live_order": false,
+      "generation_authorized": false,
+      "reservation_authorized": false,
+      "release_authorized": false,
+      "operator_review_required": true
+    },
+    {
+      "status": "DRAFT",
+      "page_id": "page09",
+      "expectations": {
+        "page_id": "page09",
+        "current_page": 9,
+        "required_ids": [
+          "cast_child",
+          "place_workroom",
+          "object_paper_bird"
+        ],
+        "forbidden_ids": [
+          "object_live_bird"
+        ],
+        "scene": {
+          "cast_ids": [
+            "cast_child"
+          ],
+          "place_id": "place_workroom",
+          "object_ids": [
+            "object_paper_bird"
+          ],
+          "action": "Хүүхэд эвхсэн цаасан шувууны далавчинд цэнхэр тэмдэглэгээ зурна.",
+          "state": {
+            "object_paper_bird": "blue_wings",
+            "object_tape": "ready",
+            "object_live_bird": "alive"
+          }
+        },
+        "allowed_changes": [
+          {
+            "object_id": "object_paper_bird",
+            "from": "repaired",
+            "to": "blue_wings"
+          }
+        ]
+      },
+      "required_cast": [
+        {
+          "cast_id": "cast_child",
+          "label": "Зохиомол хүүхэд",
+          "fictional": true
+        }
+      ],
+      "objects": [
+        {
+          "object_id": "object_paper_bird",
+          "label": "Гараар эвхсэн цаасан шувуу",
+          "kind": "handmade_folded_paper_bird",
+          "states": [
+            "folding",
+            "torn",
+            "repaired",
+            "blue_wings"
+          ],
+          "initial_state": "folding",
+          "allowed_changes": [
+            {
+              "from": "folding",
+              "to": "torn"
+            },
+            {
+              "from": "torn",
+              "to": "repaired"
+            },
+            {
+              "from": "repaired",
+              "to": "blue_wings"
+            }
+          ]
+        },
+        {
+          "object_id": "object_tape",
+          "label": "Наалддаг цаасны тууз",
+          "kind": "prop",
+          "states": [
+            "ready"
+          ],
+          "initial_state": "ready",
+          "allowed_changes": []
+        },
+        {
+          "object_id": "object_live_bird",
+          "label": "Амьд шувуу",
+          "kind": "live_bird",
+          "states": [
+            "alive"
+          ],
+          "initial_state": "alive",
+          "allowed_changes": []
+        }
+      ],
+      "review_digest": "PENDING",
+      "binding_sha256": "5e0c8f963a9eba8e38f9362b85e82ace4d42ecb30811f187e1e5e632adf924c5",
+      "contract_revision": 0,
+      "contract_status": "EXPERIMENT_ONLY_NOT_PRODUCTION_APPROVAL",
+      "receipt_sha256": {
+        "moon": "77393c0d01f99659b395733df83376f7ff8a48befc514ef3b66172e8b791f2a7",
+        "florence": "9d4af21a148074c6b997a9cd5fb68bf4f362b26a6d9b064096d73b7910cda4aa",
+        "dino": "f015de9724f78cd86cb1447dd38cf052e3cb725e8cbe35c9de4ee265dcb64900"
+      },
+      "preserve": {
+        "features": [
+          "face",
+          "hair",
+          "clothing",
+          "apparent_age",
+          "body_proportions",
+          "style"
+        ],
+        "reference_sha256": {
+          "master": "85772ecb3c38aff0cd6680509e5ad6935825b11007ac153e181ffc50c85cb8b0",
+          "angle": "bf0f5a3b8fad87149846deb599dc6d83f15b9651eb040791edb0f81a8c13c05d"
+        },
+        "other_images_sha256": {
+          "master": "85772ecb3c38aff0cd6680509e5ad6935825b11007ac153e181ffc50c85cb8b0",
+          "angle": "bf0f5a3b8fad87149846deb599dc6d83f15b9651eb040791edb0f81a8c13c05d",
+          "cover": "3b6f5bc13e7d9e7e6cda3d8f3e410049053f65468cee44d3340d992ccaaad9a2",
+          "page01": "9bf2ea6bec7aaa409fee1151b1f8ac80e2f32fc1994c1a0e25e9f7b66ebf33d8",
+          "page02": "ab331c6f562ae0c41e42fa1d3de3391d8049adc3b87ce9fe45aa6121682709f5",
+          "page03": "e9981d410fc9e4f95fa3077664754ab7847fec3c49f14649b6843f8bc22a6316",
+          "page04": "2688f15c257f34b88c4fd18bb90a81a4a5b6193b30d9e211d7411c214ad6af6f",
+          "page05": "b942dc48da2f62a7d85c75eeec92abcdba7318a576b35b7f23293eac323dc253",
+          "page06": "caba8945b69b176353665f93522d5077630f28943dfac2078129d83ed3aaa8ae",
+          "page07": "0a8f99c3d989f614b3779a991935b2a74827307cdd9d9e1df273fa1a32adcd77",
+          "page08": "25878e8e6bb0a5bd14a5a64c008f0c05a30b1aedce9e64c13399c4315f225494",
+          "page10": "f4950d5390fc9e91047863f9fa16ccd47d9e26c891729f16922a81e9cc438ab8",
+          "page11": "b4639728eef5ffd9e1bf96346818a8157bc8e5e1c21858d6fa5cfaa011d53b39",
+          "page12": "0fc13738d4a421537c099b310ba53b4e44ecb2cc4351b9055b09560b088f737b"
+        }
+      },
+      "original_image_sha256": "34067269762281f47c3fc13b28145dd02ba43e529878c080811a97f1c54c674b",
+      "persisted_to_live_order": false,
+      "generation_authorized": false,
+      "reservation_authorized": false,
+      "release_authorized": false,
+      "operator_review_required": true
+    },
+    {
+      "status": "DRAFT",
+      "page_id": "page10",
+      "expectations": {
+        "page_id": "page10",
+        "current_page": 10,
+        "required_ids": [
+          "cast_child",
+          "place_workroom",
+          "object_paper_bird"
+        ],
+        "forbidden_ids": [
+          "object_live_bird"
+        ],
+        "scene": {
+          "cast_ids": [
+            "cast_child"
+          ],
+          "place_id": "place_workroom",
+          "object_ids": [
+            "object_paper_bird"
+          ],
+          "action": "Гараар эвхсэн цаасан шувууг цонхны дэргэд тавина. Амьд шувуу байхгүй.",
+          "state": {
+            "object_paper_bird": "blue_wings",
+            "object_tape": "ready",
+            "object_live_bird": "alive"
+          }
+        },
+        "allowed_changes": []
+      },
+      "required_cast": [
+        {
+          "cast_id": "cast_child",
+          "label": "Зохиомол хүүхэд",
+          "fictional": true
+        }
+      ],
+      "objects": [
+        {
+          "object_id": "object_paper_bird",
+          "label": "Гараар эвхсэн цаасан шувуу",
+          "kind": "handmade_folded_paper_bird",
+          "states": [
+            "folding",
+            "torn",
+            "repaired",
+            "blue_wings"
+          ],
+          "initial_state": "folding",
+          "allowed_changes": [
+            {
+              "from": "folding",
+              "to": "torn"
+            },
+            {
+              "from": "torn",
+              "to": "repaired"
+            },
+            {
+              "from": "repaired",
+              "to": "blue_wings"
+            }
+          ]
+        },
+        {
+          "object_id": "object_tape",
+          "label": "Наалддаг цаасны тууз",
+          "kind": "prop",
+          "states": [
+            "ready"
+          ],
+          "initial_state": "ready",
+          "allowed_changes": []
+        },
+        {
+          "object_id": "object_live_bird",
+          "label": "Амьд шувуу",
+          "kind": "live_bird",
+          "states": [
+            "alive"
+          ],
+          "initial_state": "alive",
+          "allowed_changes": []
+        }
+      ],
+      "review_digest": "PENDING",
+      "binding_sha256": "5e0c8f963a9eba8e38f9362b85e82ace4d42ecb30811f187e1e5e632adf924c5",
+      "contract_revision": 0,
+      "contract_status": "EXPERIMENT_ONLY_NOT_PRODUCTION_APPROVAL",
+      "receipt_sha256": {
+        "moon": "9017e6a007383a0bf0a71eaeedeaa0042bffe379e3e0b63347c7f050b8963a1b",
+        "florence": "f05a40e8ea4c773a5dae29b38c4f9450609f2af447da17f0975a712c9f5bdd19",
+        "dino": "b74016723afecba12d5b4b27e0ead42c73035e73cb55fdc89ea968355a49e16a"
+      },
+      "preserve": {
+        "features": [
+          "face",
+          "hair",
+          "clothing",
+          "apparent_age",
+          "body_proportions",
+          "style"
+        ],
+        "reference_sha256": {
+          "master": "85772ecb3c38aff0cd6680509e5ad6935825b11007ac153e181ffc50c85cb8b0",
+          "angle": "bf0f5a3b8fad87149846deb599dc6d83f15b9651eb040791edb0f81a8c13c05d"
+        },
+        "other_images_sha256": {
+          "master": "85772ecb3c38aff0cd6680509e5ad6935825b11007ac153e181ffc50c85cb8b0",
+          "angle": "bf0f5a3b8fad87149846deb599dc6d83f15b9651eb040791edb0f81a8c13c05d",
+          "cover": "3b6f5bc13e7d9e7e6cda3d8f3e410049053f65468cee44d3340d992ccaaad9a2",
+          "page01": "9bf2ea6bec7aaa409fee1151b1f8ac80e2f32fc1994c1a0e25e9f7b66ebf33d8",
+          "page02": "ab331c6f562ae0c41e42fa1d3de3391d8049adc3b87ce9fe45aa6121682709f5",
+          "page03": "e9981d410fc9e4f95fa3077664754ab7847fec3c49f14649b6843f8bc22a6316",
+          "page04": "2688f15c257f34b88c4fd18bb90a81a4a5b6193b30d9e211d7411c214ad6af6f",
+          "page05": "b942dc48da2f62a7d85c75eeec92abcdba7318a576b35b7f23293eac323dc253",
+          "page06": "caba8945b69b176353665f93522d5077630f28943dfac2078129d83ed3aaa8ae",
+          "page07": "0a8f99c3d989f614b3779a991935b2a74827307cdd9d9e1df273fa1a32adcd77",
+          "page08": "25878e8e6bb0a5bd14a5a64c008f0c05a30b1aedce9e64c13399c4315f225494",
+          "page09": "34067269762281f47c3fc13b28145dd02ba43e529878c080811a97f1c54c674b",
+          "page11": "b4639728eef5ffd9e1bf96346818a8157bc8e5e1c21858d6fa5cfaa011d53b39",
+          "page12": "0fc13738d4a421537c099b310ba53b4e44ecb2cc4351b9055b09560b088f737b"
+        }
+      },
+      "original_image_sha256": "f4950d5390fc9e91047863f9fa16ccd47d9e26c891729f16922a81e9cc438ab8",
+      "persisted_to_live_order": false,
+      "generation_authorized": false,
+      "reservation_authorized": false,
+      "release_authorized": false,
+      "operator_review_required": true
+    },
+    {
+      "status": "DRAFT",
+      "page_id": "page11",
+      "expectations": {
+        "page_id": "page11",
+        "current_page": 11,
+        "required_ids": [
+          "cast_child",
+          "place_workroom",
+          "object_paper_bird"
+        ],
+        "forbidden_ids": [
+          "object_live_bird"
+        ],
+        "scene": {
+          "cast_ids": [
+            "cast_child"
+          ],
+          "place_id": "place_workroom",
+          "object_ids": [
+            "object_paper_bird"
+          ],
+          "action": "Гараар эвхсэн цаасан шувууны далавч салхинд хөдөлнө. Амьд шувуу байхгүй.",
+          "state": {
+            "object_paper_bird": "blue_wings",
+            "object_tape": "ready",
+            "object_live_bird": "alive"
+          }
+        },
+        "allowed_changes": []
+      },
+      "required_cast": [
+        {
+          "cast_id": "cast_child",
+          "label": "Зохиомол хүүхэд",
+          "fictional": true
+        }
+      ],
+      "objects": [
+        {
+          "object_id": "object_paper_bird",
+          "label": "Гараар эвхсэн цаасан шувуу",
+          "kind": "handmade_folded_paper_bird",
+          "states": [
+            "folding",
+            "torn",
+            "repaired",
+            "blue_wings"
+          ],
+          "initial_state": "folding",
+          "allowed_changes": [
+            {
+              "from": "folding",
+              "to": "torn"
+            },
+            {
+              "from": "torn",
+              "to": "repaired"
+            },
+            {
+              "from": "repaired",
+              "to": "blue_wings"
+            }
+          ]
+        },
+        {
+          "object_id": "object_tape",
+          "label": "Наалддаг цаасны тууз",
+          "kind": "prop",
+          "states": [
+            "ready"
+          ],
+          "initial_state": "ready",
+          "allowed_changes": []
+        },
+        {
+          "object_id": "object_live_bird",
+          "label": "Амьд шувуу",
+          "kind": "live_bird",
+          "states": [
+            "alive"
+          ],
+          "initial_state": "alive",
+          "allowed_changes": []
+        }
+      ],
+      "review_digest": "PENDING",
+      "binding_sha256": "5e0c8f963a9eba8e38f9362b85e82ace4d42ecb30811f187e1e5e632adf924c5",
+      "contract_revision": 0,
+      "contract_status": "EXPERIMENT_ONLY_NOT_PRODUCTION_APPROVAL",
+      "receipt_sha256": {
+        "moon": "0873ad36c3fc01edff1878ebd107384bd70ad5eb5f8f45cd7a88532715dbc7e1",
+        "florence": "799da3c705a40882ea68e2e432657c0f353c83191cdd21e61ed2f00ec7760caa",
+        "dino": "f0288a1a42d3db83891ff48dc66c133207423aa9e21780c3c790da3bdccc2615"
+      },
+      "preserve": {
+        "features": [
+          "face",
+          "hair",
+          "clothing",
+          "apparent_age",
+          "body_proportions",
+          "style"
+        ],
+        "reference_sha256": {
+          "master": "85772ecb3c38aff0cd6680509e5ad6935825b11007ac153e181ffc50c85cb8b0",
+          "angle": "bf0f5a3b8fad87149846deb599dc6d83f15b9651eb040791edb0f81a8c13c05d"
+        },
+        "other_images_sha256": {
+          "master": "85772ecb3c38aff0cd6680509e5ad6935825b11007ac153e181ffc50c85cb8b0",
+          "angle": "bf0f5a3b8fad87149846deb599dc6d83f15b9651eb040791edb0f81a8c13c05d",
+          "cover": "3b6f5bc13e7d9e7e6cda3d8f3e410049053f65468cee44d3340d992ccaaad9a2",
+          "page01": "9bf2ea6bec7aaa409fee1151b1f8ac80e2f32fc1994c1a0e25e9f7b66ebf33d8",
+          "page02": "ab331c6f562ae0c41e42fa1d3de3391d8049adc3b87ce9fe45aa6121682709f5",
+          "page03": "e9981d410fc9e4f95fa3077664754ab7847fec3c49f14649b6843f8bc22a6316",
+          "page04": "2688f15c257f34b88c4fd18bb90a81a4a5b6193b30d9e211d7411c214ad6af6f",
+          "page05": "b942dc48da2f62a7d85c75eeec92abcdba7318a576b35b7f23293eac323dc253",
+          "page06": "caba8945b69b176353665f93522d5077630f28943dfac2078129d83ed3aaa8ae",
+          "page07": "0a8f99c3d989f614b3779a991935b2a74827307cdd9d9e1df273fa1a32adcd77",
+          "page08": "25878e8e6bb0a5bd14a5a64c008f0c05a30b1aedce9e64c13399c4315f225494",
+          "page09": "34067269762281f47c3fc13b28145dd02ba43e529878c080811a97f1c54c674b",
+          "page10": "f4950d5390fc9e91047863f9fa16ccd47d9e26c891729f16922a81e9cc438ab8",
+          "page12": "0fc13738d4a421537c099b310ba53b4e44ecb2cc4351b9055b09560b088f737b"
+        }
+      },
+      "original_image_sha256": "b4639728eef5ffd9e1bf96346818a8157bc8e5e1c21858d6fa5cfaa011d53b39",
+      "persisted_to_live_order": false,
+      "generation_authorized": false,
+      "reservation_authorized": false,
+      "release_authorized": false,
+      "operator_review_required": true
+    },
+    {
+      "status": "DRAFT",
+      "page_id": "page12",
+      "expectations": {
+        "page_id": "page12",
+        "current_page": 12,
+        "required_ids": [
+          "cast_child",
+          "cast_mother",
+          "place_workroom",
+          "object_paper_bird"
+        ],
+        "forbidden_ids": [
+          "object_live_bird"
+        ],
+        "scene": {
+          "cast_ids": [
+            "cast_child",
+            "cast_mother"
+          ],
+          "place_id": "place_workroom",
+          "object_ids": [
+            "object_paper_bird"
+          ],
+          "action": "Хүүхэд инээж, дэргэд нь байгаа ээждээ талархана.",
+          "state": {
+            "object_paper_bird": "blue_wings",
+            "object_tape": "ready",
+            "object_live_bird": "alive"
+          }
+        },
+        "allowed_changes": []
+      },
+      "required_cast": [
+        {
+          "cast_id": "cast_child",
+          "label": "Зохиомол хүүхэд",
+          "fictional": true
+        },
+        {
+          "cast_id": "cast_mother",
+          "label": "Зохиомол ээж",
+          "fictional": true
+        }
+      ],
+      "objects": [
+        {
+          "object_id": "object_paper_bird",
+          "label": "Гараар эвхсэн цаасан шувуу",
+          "kind": "handmade_folded_paper_bird",
+          "states": [
+            "folding",
+            "torn",
+            "repaired",
+            "blue_wings"
+          ],
+          "initial_state": "folding",
+          "allowed_changes": [
+            {
+              "from": "folding",
+              "to": "torn"
+            },
+            {
+              "from": "torn",
+              "to": "repaired"
+            },
+            {
+              "from": "repaired",
+              "to": "blue_wings"
+            }
+          ]
+        },
+        {
+          "object_id": "object_tape",
+          "label": "Наалддаг цаасны тууз",
+          "kind": "prop",
+          "states": [
+            "ready"
+          ],
+          "initial_state": "ready",
+          "allowed_changes": []
+        },
+        {
+          "object_id": "object_live_bird",
+          "label": "Амьд шувуу",
+          "kind": "live_bird",
+          "states": [
+            "alive"
+          ],
+          "initial_state": "alive",
+          "allowed_changes": []
+        }
+      ],
+      "review_digest": "PENDING",
+      "binding_sha256": "5e0c8f963a9eba8e38f9362b85e82ace4d42ecb30811f187e1e5e632adf924c5",
+      "contract_revision": 0,
+      "contract_status": "EXPERIMENT_ONLY_NOT_PRODUCTION_APPROVAL",
+      "receipt_sha256": {
+        "moon": "ef3b891c7e0d5ed748791b471e88e5dc19484c2164fbf5c593746c8e5a591654",
+        "florence": "333ee84455ed72ffdafa97687a008d10418b8c319e9985cedca13120c819e0a6",
+        "dino": "bb6dee0b435b4a21295c9ca6c81040303d13f3f45c9f82c3d4fae2903b548734"
+      },
+      "preserve": {
+        "features": [
+          "face",
+          "hair",
+          "clothing",
+          "apparent_age",
+          "body_proportions",
+          "style"
+        ],
+        "reference_sha256": {
+          "master": "85772ecb3c38aff0cd6680509e5ad6935825b11007ac153e181ffc50c85cb8b0",
+          "angle": "bf0f5a3b8fad87149846deb599dc6d83f15b9651eb040791edb0f81a8c13c05d"
+        },
+        "other_images_sha256": {
+          "master": "85772ecb3c38aff0cd6680509e5ad6935825b11007ac153e181ffc50c85cb8b0",
+          "angle": "bf0f5a3b8fad87149846deb599dc6d83f15b9651eb040791edb0f81a8c13c05d",
+          "cover": "3b6f5bc13e7d9e7e6cda3d8f3e410049053f65468cee44d3340d992ccaaad9a2",
+          "page01": "9bf2ea6bec7aaa409fee1151b1f8ac80e2f32fc1994c1a0e25e9f7b66ebf33d8",
+          "page02": "ab331c6f562ae0c41e42fa1d3de3391d8049adc3b87ce9fe45aa6121682709f5",
+          "page03": "e9981d410fc9e4f95fa3077664754ab7847fec3c49f14649b6843f8bc22a6316",
+          "page04": "2688f15c257f34b88c4fd18bb90a81a4a5b6193b30d9e211d7411c214ad6af6f",
+          "page05": "b942dc48da2f62a7d85c75eeec92abcdba7318a576b35b7f23293eac323dc253",
+          "page06": "caba8945b69b176353665f93522d5077630f28943dfac2078129d83ed3aaa8ae",
+          "page07": "0a8f99c3d989f614b3779a991935b2a74827307cdd9d9e1df273fa1a32adcd77",
+          "page08": "25878e8e6bb0a5bd14a5a64c008f0c05a30b1aedce9e64c13399c4315f225494",
+          "page09": "34067269762281f47c3fc13b28145dd02ba43e529878c080811a97f1c54c674b",
+          "page10": "f4950d5390fc9e91047863f9fa16ccd47d9e26c891729f16922a81e9cc438ab8",
+          "page11": "b4639728eef5ffd9e1bf96346818a8157bc8e5e1c21858d6fa5cfaa011d53b39"
+        }
+      },
+      "original_image_sha256": "0fc13738d4a421537c099b310ba53b4e44ecb2cc4351b9055b09560b088f737b",
+      "persisted_to_live_order": false,
+      "generation_authorized": false,
+      "reservation_authorized": false,
+      "release_authorized": false,
+      "operator_review_required": true
+    }
+  ],
+  "generation_authorized": false,
+  "reservation_authorized": false
+}

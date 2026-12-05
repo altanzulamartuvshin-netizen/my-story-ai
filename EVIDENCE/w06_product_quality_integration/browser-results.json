@@ -1,0 +1,71 @@
+{
+  "scope": "REAL_EXISTING_AI_IMAGES; SYNTHETIC_TEST_LABELS_ONLY",
+  "flows": {
+    "390": {
+      "status": "PASS",
+      "images": "REAL_SHA_BOUND_EXISTING_AI",
+      "page_groups": 13,
+      "imported_cases": 58,
+      "all_pages_rendered": true,
+      "blind_before_save": true,
+      "compare_only_after_save": true,
+      "keyboard_save_reload": true,
+      "stale_cas_and_pixel_guard": true,
+      "customer_isolation_and_logout_cleanup": true,
+      "draft_and_plan_only": true,
+      "dimensions": {
+        "viewport": 390,
+        "document": 390
+      },
+      "screenshot": "w06-review-390.png",
+      "external_browser_requests": 0,
+      "test_labels": "SYNTHETIC; discarded isolated database, not human annotations"
+    },
+    "768": {
+      "status": "PASS",
+      "images": "REAL_SHA_BOUND_EXISTING_AI",
+      "page_groups": 13,
+      "imported_cases": 58,
+      "all_pages_rendered": true,
+      "blind_before_save": true,
+      "compare_only_after_save": true,
+      "keyboard_save_reload": true,
+      "stale_cas_and_pixel_guard": true,
+      "customer_isolation_and_logout_cleanup": true,
+      "draft_and_plan_only": true,
+      "dimensions": {
+        "viewport": 768,
+        "document": 768
+      },
+      "screenshot": "w06-review-768.png",
+      "external_browser_requests": 0,
+      "test_labels": "SYNTHETIC; discarded isolated database, not human annotations"
+    },
+    "1440": {
+      "status": "PASS",
+      "images": "REAL_SHA_BOUND_EXISTING_AI",
+      "page_groups": 13,
+      "imported_cases": 58,
+      "all_pages_rendered": true,
+      "blind_before_save": true,
+      "compare_only_after_save": true,
+      "keyboard_save_reload": true,
+      "stale_cas_and_pixel_guard": true,
+      "customer_isolation_and_logout_cleanup": true,
+      "draft_and_plan_only": true,
+      "dimensions": {
+        "viewport": 1440,
+        "document": 1440
+      },
+      "screenshot": "w06-review-1440.png",
+      "external_browser_requests": 0,
+      "test_labels": "SYNTHETIC; discarded isolated database, not human annotations"
+    }
+  },
+  "browser": "158.0.8127.108",
+  "status": "PASS",
+  "paid_api_calls": 0,
+  "new_image_generations": 0,
+  "new_model_calls": 0,
+  "production": "NOT_READY"
+}

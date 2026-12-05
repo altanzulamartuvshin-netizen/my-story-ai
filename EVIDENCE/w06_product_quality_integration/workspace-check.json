@@ -1,0 +1,48 @@
+{
+  "initial_git_status": "CLEAN",
+  "canonical_base_commit": "8337155efdd11c977464f78272a1b0dd8e550693",
+  "canonical_base_tree": "c2899051e602f39eec55f7db894a3b3a4d6e4bc1",
+  "existing_python_pid_observed": 31716,
+  "existing_chrome_node_python_processes": "Inventoried without command-line/credential access; no existing process stopped or reused.",
+  "test_processes": "New isolated headless browser contexts and dynamic localhost server ports; owned test servers closed.",
+  "model_cache_inventory": {
+    "Moondream2": {
+      "exists": true,
+      "weights_bytes": 3854538376
+    },
+    "Florence-2-base": {
+      "exists": true,
+      "weights_bytes": 463221266
+    },
+    "DINOv2-small": {
+      "exists": true,
+      "weights_bytes": 88249960
+    }
+  },
+  "new_models_or_weights_downloaded": 0,
+  "new_model_calls": 0,
+  "new_paid_api_calls": 0,
+  "real_child_photos_used": false,
+  "source_image_hashes_after": {
+    "master": "85772ecb3c38aff0cd6680509e5ad6935825b11007ac153e181ffc50c85cb8b0",
+    "angle": "bf0f5a3b8fad87149846deb599dc6d83f15b9651eb040791edb0f81a8c13c05d",
+    "cover": "3b6f5bc13e7d9e7e6cda3d8f3e410049053f65468cee44d3340d992ccaaad9a2",
+    "page01": "9bf2ea6bec7aaa409fee1151b1f8ac80e2f32fc1994c1a0e25e9f7b66ebf33d8",
+    "page02": "ab331c6f562ae0c41e42fa1d3de3391d8049adc3b87ce9fe45aa6121682709f5",
+    "page03": "e9981d410fc9e4f95fa3077664754ab7847fec3c49f14649b6843f8bc22a6316",
+    "page04": "2688f15c257f34b88c4fd18bb90a81a4a5b6193b30d9e211d7411c214ad6af6f",
+    "page05": "b942dc48da2f62a7d85c75eeec92abcdba7318a576b35b7f23293eac323dc253",
+    "page06": "caba8945b69b176353665f93522d5077630f28943dfac2078129d83ed3aaa8ae",
+    "page07": "0a8f99c3d989f614b3779a991935b2a74827307cdd9d9e1df273fa1a32adcd77",
+    "page08": "25878e8e6bb0a5bd14a5a64c008f0c05a30b1aedce9e64c13399c4315f225494",
+    "page09": "34067269762281f47c3fc13b28145dd02ba43e529878c080811a97f1c54c674b",
+    "page10": "f4950d5390fc9e91047863f9fa16ccd47d9e26c891729f16922a81e9cc438ab8",
+    "page11": "b4639728eef5ffd9e1bf96346818a8157bc8e5e1c21858d6fa5cfaa011d53b39",
+    "page12": "0fc13738d4a421537c099b310ba53b4e44ecb2cc4351b9055b09560b088f737b"
+  },
+  "all_15_source_pixels_match_w04_manifest": true,
+  "new_local_review_store": ".venv/w06-review-workspace/studio.sqlite3",
+  "review_store_human_rows": 0,
+  "review_store_engine_orders": 0,
+  "unsaved_changes_touched": false
+}

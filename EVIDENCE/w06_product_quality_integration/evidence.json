@@ -1,0 +1,87 @@
+{
+  "work": "W06_PRODUCT_QUALITY_INTEGRATION",
+  "production": "NOT_READY",
+  "integration_acceptance": "PASS",
+  "parent_commit_sha": "8337155efdd11c977464f78272a1b0dd8e550693",
+  "parent_tree_sha": "c2899051e602f39eec55f7db894a3b3a4d6e4bc1",
+  "implementation_commit_sha": "3379f699a17042da33154a9c39f320a657a40b17",
+  "implementation_tree_sha": "a0b3eebbc9bcdd7558a0dfbd726590a44aec750d",
+  "branch": "codex/w06-product-quality-integration-20261205",
+  "publication": "Evidence-only commit follows tested implementation. No source change in evidence commit.",
+  "source_sha256": {
+    "docs/benchmarks/W06_PRODUCT_QUALITY_INTEGRATION.md": "6be6f1495ae31067d38c7806f79e923f8851690b00062459fdf8ddcf3033bd2c",
+    "migrations/007_product_quality.sql": "5f2e7713f3c38d900c9a0fbbeede61499ff683351c05f2c87b1f480e4394032a",
+    "product_quality.py": "0e9ddc1464126997cbf6d2067e877a2f81053a9287364ef2351cd3270dc07095",
+    "static/quality.js": "cde1eb38731e4000aad98b6873169f8abc017af0792bf9b6fb6e11ed42b76fac",
+    "static/studio.css": "e461193f681282ba6ee259aed8a07a8a19c263ca3f18156b6eca26fcce2de312",
+    "static/studio.html": "c0aaf3479352ecf0ca412fe3ef0f5168e9f0b87975ce09db8d4972d3082db7ae",
+    "static/studio.js": "89f7ecb2cce4d526c9215191f11aca7780fe14b62b56e6ef0dbdf1eb6572b2ef",
+    "studio.py": "4b49277a6d04415b4733e331dddc566f401c43db4bddd2fb9df42bd5c8fed096",
+    "tests/browser_product_quality.py": "138dab53c126ac2114e9589d8aea43b78f949753d7c9b3e01558970dfcdc3be6",
+    "tests/test_product_quality.py": "c505a8214837cd123a574f28c5efcb93627b5eb1d96e0428cc86d8707e3840b0"
+  },
+  "working_source_sha256": {
+    "docs/benchmarks/W06_PRODUCT_QUALITY_INTEGRATION.md": "6be6f1495ae31067d38c7806f79e923f8851690b00062459fdf8ddcf3033bd2c",
+    "migrations/007_product_quality.sql": "5f2e7713f3c38d900c9a0fbbeede61499ff683351c05f2c87b1f480e4394032a",
+    "product_quality.py": "0e9ddc1464126997cbf6d2067e877a2f81053a9287364ef2351cd3270dc07095",
+    "static/quality.js": "cde1eb38731e4000aad98b6873169f8abc017af0792bf9b6fb6e11ed42b76fac",
+    "static/studio.css": "13d8851f95f5185d933925da6fbd98896b4030a1a774f9915251fba6d40fbd24",
+    "static/studio.html": "c0aaf3479352ecf0ca412fe3ef0f5168e9f0b87975ce09db8d4972d3082db7ae",
+    "static/studio.js": "89f7ecb2cce4d526c9215191f11aca7780fe14b62b56e6ef0dbdf1eb6572b2ef",
+    "studio.py": "4b49277a6d04415b4733e331dddc566f401c43db4bddd2fb9df42bd5c8fed096",
+    "tests/browser_product_quality.py": "138dab53c126ac2114e9589d8aea43b78f949753d7c9b3e01558970dfcdc3be6",
+    "tests/test_product_quality.py": "c505a8214837cd123a574f28c5efcb93627b5eb1d96e0428cc86d8707e3840b0"
+  },
+  "artifact_hashes_excluding_this_index_and_readme": {
+    ".gitattributes": {
+      "sha256": "f4ac799794603f87c6f5dba935fcf29da222ce5350882a32243908e86c542528",
+      "bytes": 102
+    },
+    "browser-results.json": {
+      "sha256": "25d8fb90e12151b793c234f22f4fcef9ae4e36cc4025c1439dbbf6ce27fa1d7e",
+      "bytes": 2224
+    },
+    "checkpoint.json": {
+      "sha256": "ea81a66c781831bbcee3e52bf36e18d166c2b5dbaa586fa3eb34e47f17ea2d03",
+      "bytes": 4982
+    },
+    "pending-review-state.json": {
+      "sha256": "3daa766a0f14bc6f95b5b5a27e4256117d1a3c728c8de3166fedbc02d72dd7e4",
+      "bytes": 43719
+    },
+    "repair-drafts.json": {
+      "sha256": "a159cdc12685095994312da059f18a699063efaaad0913357fc17471e25fcef9",
+      "bytes": 38829
+    },
+    "unit-network.json": {
+      "sha256": "238f97a2811cc7dba46665ffb17536421cb357738feb222dada632bfd93a44c4",
+      "bytes": 142
+    },
+    "unit-results.xml": {
+      "sha256": "d4d928983a9c3d4862638f820ba75cd5d5a518c31cf38b91dd64e9ac65fcf18d",
+      "bytes": 1426
+    },
+    "unit-summary.json": {
+      "sha256": "639c2d68a60a10dad3b7d434fd183ba261905962cb9ce8c235ca3b76120fbb3b",
+      "bytes": 740
+    },
+    "w06-review-1440.png": {
+      "sha256": "fee5d861a678d154ff1477ca6f49a9fe17903830d7510543dfe9ab6acf81d006",
+      "bytes": 294372
+    },
+    "w06-review-390.png": {
+      "sha256": "826dfc1a6147dac382cf71a0f30e8bd072a01572f3962e1da698f9235bb82465",
+      "bytes": 183228
+    },
+    "w06-review-768.png": {
+      "sha256": "725a3e693ea712ca123e76ab00a1f648f197784ccbf633175493d42aaa732a29",
+      "bytes": 247274
+    },
+    "workspace-check.json": {
+      "sha256": "aa85fee2b8ac48fced5ce16290cecf4178c83a027b79c411e2b52ee305ce04e5",
+      "bytes": 2384
+    }
+  },
+  "screenshots": "Actual existing AI illustrations rendered in real Chromium; before any synthetic test label submission.",
+  "annotation_integrity": "Separate prepared review store:58 PENDING,0 human rows; browser/unit labels synthetic and discarded."
+}

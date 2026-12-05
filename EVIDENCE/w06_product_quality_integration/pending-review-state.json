@@ -1,0 +1,1703 @@
+{
+  "imported": true,
+  "dataset_id": "naran-w05",
+  "binding_sha256": "5e0c8f963a9eba8e38f9362b85e82ace4d42ecb30811f187e1e5e632adf924c5",
+  "scope": "EXPERIMENT_ONLY_NOT_PRODUCTION_APPROVAL",
+  "contract_revision": 0,
+  "production": "NOT_READY",
+  "identity": "UNKNOWN",
+  "entity_labels": {
+    "cast_child": "Зохиомол хүүхэд",
+    "cast_mother": "Зохиомол ээж",
+    "object_paper_bird": "Гараар эвхсэн цаасан шувуу",
+    "object_tape": "Наалддаг цаасны тууз",
+    "object_live_bird": "Амьд шувуу",
+    "place_workroom": "Цонхтой урлалын өрөө"
+  },
+  "release_authorized": false,
+  "generation_authorized": false,
+  "case_count": 58,
+  "pending": 58,
+  "current": true,
+  "errors": [],
+  "pages": [
+    {
+      "page_id": "cover",
+      "current": true,
+      "binding_sha256": "f2c8ddf66c88589f6a2aa9aba3cc72851e187c12051b8b6e778646c940f6cae9",
+      "version": 0,
+      "expected_scene": null,
+      "review_digest": null,
+      "cases": [
+        {
+          "id": "30b835c2cdb1e1decf0780bf43c7d5a7fd2b1ea4f2f0b432a9ee09b62bc27c5e",
+          "page_id": "cover",
+          "kind": "CHARACTER",
+          "feature": "face",
+          "box": [
+            378,
+            148,
+            632,
+            392
+          ],
+          "allowed_labels": [
+            "CONSISTENT",
+            "INCONSISTENT",
+            "UNKNOWN"
+          ],
+          "human_label": "UNKNOWN",
+          "status": "PENDING"
+        },
+        {
+          "id": "5cd66d7a12be87830e60b1d248ae739b5d4505df60621fb4072f54611d802c58",
+          "page_id": "cover",
+          "kind": "CHARACTER",
+          "feature": "hair_context",
+          "box": [
+            290,
+            26,
+            720,
+            392
+          ],
+          "allowed_labels": [
+            "CONSISTENT",
+            "INCONSISTENT",
+            "UNKNOWN"
+          ],
+          "human_label": "UNKNOWN",
+          "status": "PENDING"
+        },
+        {
+          "id": "947befef588855d5fa20ee6d9cbe4a0c520835041ac8fd2e3ad03ca71b0d23ec",
+          "page_id": "cover",
+          "kind": "CHARACTER",
+          "feature": "body",
+          "box": [
+            314,
+            41,
+            782,
+            993
+          ],
+          "allowed_labels": [
+            "CONSISTENT",
+            "INCONSISTENT",
+            "UNKNOWN"
+          ],
+          "human_label": "UNKNOWN",
+          "status": "PENDING"
+        },
+        {
+          "id": "d7225ccf0527b5ad004765d082e17c097ea31bd1c002da1ddd858913a1b22ba1",
+          "page_id": "cover",
+          "kind": "CHARACTER",
+          "feature": "clothing",
+          "box": [
+            314,
+            326,
+            782,
+            755
+          ],
+          "allowed_labels": [
+            "CONSISTENT",
+            "INCONSISTENT",
+            "UNKNOWN"
+          ],
+          "human_label": "UNKNOWN",
+          "status": "PENDING"
+        }
+      ],
+      "comparison": null,
+      "note": "",
+      "scene_verdict": "UNKNOWN",
+      "review_status": "PENDING",
+      "drafts": []
+    },
+    {
+      "page_id": "page01",
+      "current": true,
+      "binding_sha256": "c7aa91fe2cce1223efa39f673eb5b45045e8092e425427f7117d24d9125ae4b6",
+      "version": 0,
+      "expected_scene": {
+        "page_id": "page01",
+        "current_page": 1,
+        "required_ids": [
+          "cast_child",
+          "place_workroom",
+          "object_paper_bird"
+        ],
+        "forbidden_ids": [
+          "object_live_bird"
+        ],
+        "scene": {
+          "cast_ids": [
+            "cast_child"
+          ],
+          "place_id": "place_workroom",
+          "object_ids": [
+            "object_paper_bird"
+          ],
+          "action": "Цаасаар шувуу эвхэж эхэлнэ.",
+          "state": {
+            "object_paper_bird": "folding",
+            "object_tape": "ready",
+            "object_live_bird": "alive"
+          }
+        },
+        "allowed_changes": []
+      },
+      "review_digest": null,
+      "cases": [
+        {
+          "id": "471e842c6a9513744217f7c4f1e09d01b090a971984af2b46738117fe50dbaef",
+          "page_id": "page01",
+          "kind": "CHARACTER",
+          "feature": "body",
+          "box": [
+            269,
+            35,
+            747,
+            775
+          ],
+          "allowed_labels": [
+            "CONSISTENT",
+            "INCONSISTENT",
+            "UNKNOWN"
+          ],
+          "human_label": "UNKNOWN",
+          "status": "PENDING"
+        },
+        {
+          "id": "a21e208f89861549f698162bae8030a26629ace2c925778da4937733732b208f",
+          "page_id": "page01",
+          "kind": "CHARACTER",
+          "feature": "face",
+          "box": [
+            359,
+            202,
+            665,
+            514
+          ],
+          "allowed_labels": [
+            "CONSISTENT",
+            "INCONSISTENT",
+            "UNKNOWN"
+          ],
+          "human_label": "UNKNOWN",
+          "status": "PENDING"
+        },
+        {
+          "id": "c356fc4b908ef3a698599721e59e4e1ec985268e620da82606a3bd5c4f424b97",
+          "page_id": "page01",
+          "kind": "CHARACTER",
+          "feature": "hair_context",
+          "box": [
+            252,
+            46,
+            772,
+            514
+          ],
+          "allowed_labels": [
+            "CONSISTENT",
+            "INCONSISTENT",
+            "UNKNOWN"
+          ],
+          "human_label": "UNKNOWN",
+          "status": "PENDING"
+        },
+        {
+          "id": "fe38117c8e988582df10e4f2745bab38fdeb3e0ef3e985c4781c45e597b600d6",
+          "page_id": "page01",
+          "kind": "CHARACTER",
+          "feature": "clothing",
+          "box": [
+            269,
+            257,
+            747,
+            590
+          ],
+          "allowed_labels": [
+            "CONSISTENT",
+            "INCONSISTENT",
+            "UNKNOWN"
+          ],
+          "human_label": "UNKNOWN",
+          "status": "PENDING"
+        }
+      ],
+      "comparison": null,
+      "note": "",
+      "scene_verdict": "UNKNOWN",
+      "review_status": "PENDING",
+      "drafts": []
+    },
+    {
+      "page_id": "page02",
+      "current": true,
+      "binding_sha256": "89c8623843bf6a6ca742aff443719a39411080bc27cc3f06acdbf2f670b4937d",
+      "version": 0,
+      "expected_scene": {
+        "page_id": "page02",
+        "current_page": 2,
+        "required_ids": [
+          "cast_child",
+          "place_workroom",
+          "object_paper_bird"
+        ],
+        "forbidden_ids": [
+          "object_live_bird"
+        ],
+        "scene": {
+          "cast_ids": [
+            "cast_child"
+          ],
+          "place_id": "place_workroom",
+          "object_ids": [
+            "object_paper_bird"
+          ],
+          "action": "Цаас салхинд хийсэнэ.",
+          "state": {
+            "object_paper_bird": "folding",
+            "object_tape": "ready",
+            "object_live_bird": "alive"
+          }
+        },
+        "allowed_changes": []
+      },
+      "review_digest": null,
+      "cases": [
+        {
+          "id": "1bd41b31f4a9dcd1d76952be2f233efbb1736c4bdec295dd2b84b91bb8f55944",
+          "page_id": "page02",
+          "kind": "CHARACTER",
+          "feature": "clothing",
+          "box": [
+            288,
+            395,
+            750,
+            777
+          ],
+          "allowed_labels": [
+            "CONSISTENT",
+            "INCONSISTENT",
+            "UNKNOWN"
+          ],
+          "human_label": "UNKNOWN",
+          "status": "PENDING"
+        },
+        {
+          "id": "29ae5265f5048fc775f3b7d466a179b11e935a453db237bd7f15813b13690a1b",
+          "page_id": "page02",
+          "kind": "CHARACTER",
+          "feature": "face",
+          "box": [
+            415,
+            214,
+            629,
+            416
+          ],
+          "allowed_labels": [
+            "CONSISTENT",
+            "INCONSISTENT",
+            "UNKNOWN"
+          ],
+          "human_label": "UNKNOWN",
+          "status": "PENDING"
+        },
+        {
+          "id": "3dbc52d307aabee6cbc3d3c16f5bf605da5642b11d8dc31df687514c95dd937c",
+          "page_id": "page02",
+          "kind": "CHARACTER",
+          "feature": "hair_context",
+          "box": [
+            341,
+            113,
+            703,
+            416
+          ],
+          "allowed_labels": [
+            "CONSISTENT",
+            "INCONSISTENT",
+            "UNKNOWN"
+          ],
+          "human_label": "UNKNOWN",
+          "status": "PENDING"
+        },
+        {
+          "id": "a98158d93ddbc3c0701ec966a405d4c9deac609582f76b45bfd3d54a86215db9",
+          "page_id": "page02",
+          "kind": "CHARACTER",
+          "feature": "body",
+          "box": [
+            288,
+            141,
+            750,
+            989
+          ],
+          "allowed_labels": [
+            "CONSISTENT",
+            "INCONSISTENT",
+            "UNKNOWN"
+          ],
+          "human_label": "UNKNOWN",
+          "status": "PENDING"
+        }
+      ],
+      "comparison": null,
+      "note": "",
+      "scene_verdict": "UNKNOWN",
+      "review_status": "PENDING",
+      "drafts": []
+    },
+    {
+      "page_id": "page03",
+      "current": true,
+      "binding_sha256": "a95b770aaa34bb71a0366134fcc181720763bbd151579b21cd4a081d4b84bce1",
+      "version": 0,
+      "expected_scene": {
+        "page_id": "page03",
+        "current_page": 3,
+        "required_ids": [
+          "cast_child",
+          "place_workroom",
+          "object_paper_bird"
+        ],
+        "forbidden_ids": [
+          "object_live_bird"
+        ],
+        "scene": {
+          "cast_ids": [
+            "cast_child"
+          ],
+          "place_id": "place_workroom",
+          "object_ids": [
+            "object_paper_bird"
+          ],
+          "action": "Хүүхэд цаасаа барьж авна.",
+          "state": {
+            "object_paper_bird": "folding",
+            "object_tape": "ready",
+            "object_live_bird": "alive"
+          }
+        },
+        "allowed_changes": []
+      },
+      "review_digest": null,
+      "cases": [
+        {
+          "id": "5a0592eda23445ad172a9eb55f062f0a0a99dac615707daa1a83a16a2359895b",
+          "page_id": "page03",
+          "kind": "CHARACTER",
+          "feature": "body",
+          "box": [
+            308,
+            31,
+            822,
+            957
+          ],
+          "allowed_labels": [
+            "CONSISTENT",
+            "INCONSISTENT",
+            "UNKNOWN"
+          ],
+          "human_label": "UNKNOWN",
+          "status": "PENDING"
+        },
+        {
+          "id": "7c563d5904c827a94ec210fdf1cfc45ca8f0b44307c6c6861593d5fad3cf10c6",
+          "page_id": "page03",
+          "kind": "CHARACTER",
+          "feature": "clothing",
+          "box": [
+            308,
+            308,
+            822,
+            725
+          ],
+          "allowed_labels": [
+            "CONSISTENT",
+            "INCONSISTENT",
+            "UNKNOWN"
+          ],
+          "human_label": "UNKNOWN",
+          "status": "PENDING"
+        },
+        {
+          "id": "90bb4b2aa2bcc7cb257748818a3de9d299e3edad01679c380f7d7b0c27e598ce",
+          "page_id": "page03",
+          "kind": "CHARACTER",
+          "feature": "face",
+          "box": [
+            377,
+            160,
+            623,
+            404
+          ],
+          "allowed_labels": [
+            "CONSISTENT",
+            "INCONSISTENT",
+            "UNKNOWN"
+          ],
+          "human_label": "UNKNOWN",
+          "status": "PENDING"
+        },
+        {
+          "id": "aae2c8900b36231f78388060f000e9b45ef1a24f723e29f27bf14a4a670d77f0",
+          "page_id": "page03",
+          "kind": "CHARACTER",
+          "feature": "hair_context",
+          "box": [
+            291,
+            38,
+            709,
+            404
+          ],
+          "allowed_labels": [
+            "CONSISTENT",
+            "INCONSISTENT",
+            "UNKNOWN"
+          ],
+          "human_label": "UNKNOWN",
+          "status": "PENDING"
+        }
+      ],
+      "comparison": null,
+      "note": "",
+      "scene_verdict": "UNKNOWN",
+      "review_status": "PENDING",
+      "drafts": []
+    },
+    {
+      "page_id": "page04",
+      "current": true,
+      "binding_sha256": "733268258f15f5673192f8e65d9403e01e21c84faa97099807e827a03160d0cc",
+      "version": 0,
+      "expected_scene": {
+        "page_id": "page04",
+        "current_page": 4,
+        "required_ids": [
+          "cast_child",
+          "place_workroom",
+          "object_paper_bird"
+        ],
+        "forbidden_ids": [
+          "object_live_bird"
+        ],
+        "scene": {
+          "cast_ids": [
+            "cast_child"
+          ],
+          "place_id": "place_workroom",
+          "object_ids": [
+            "object_paper_bird"
+          ],
+          "action": "Цаасны булан урагдсан байна.",
+          "state": {
+            "object_paper_bird": "torn",
+            "object_tape": "ready",
+            "object_live_bird": "alive"
+          }
+        },
+        "allowed_changes": [
+          {
+            "object_id": "object_paper_bird",
+            "from": "folding",
+            "to": "torn"
+          }
+        ]
+      },
+      "review_digest": null,
+      "cases": [
+        {
+          "id": "2882244a72e4a29872d9a18abdb8ce9f958bfd2450c4918c1d04cd2351021740",
+          "page_id": "page04",
+          "kind": "CHARACTER",
+          "feature": "clothing",
+          "box": [
+            282,
+            309,
+            796,
+            715
+          ],
+          "allowed_labels": [
+            "CONSISTENT",
+            "INCONSISTENT",
+            "UNKNOWN"
+          ],
+          "human_label": "UNKNOWN",
+          "status": "PENDING"
+        },
+        {
+          "id": "75b0446e12c3873f0ab8a4312e7f1d4970818903a0028c268e3e70dde3a4c364",
+          "page_id": "page04",
+          "kind": "CHARACTER",
+          "feature": "hair_context",
+          "box": [
+            228,
+            85,
+            690,
+            487
+          ],
+          "allowed_labels": [
+            "CONSISTENT",
+            "INCONSISTENT",
+            "UNKNOWN"
+          ],
+          "human_label": "UNKNOWN",
+          "status": "PENDING"
+        },
+        {
+          "id": "8a512c211e9429d0dff44154988910e793fb61ea0ddb1361836ca3e79e8303b4",
+          "page_id": "page04",
+          "kind": "CHARACTER",
+          "feature": "face",
+          "box": [
+            323,
+            219,
+            595,
+            487
+          ],
+          "allowed_labels": [
+            "CONSISTENT",
+            "INCONSISTENT",
+            "UNKNOWN"
+          ],
+          "human_label": "UNKNOWN",
+          "status": "PENDING"
+        },
+        {
+          "id": "eeed9845754af8a91593c09eb79176ff9305ba677e70b739cba48da75e700f9c",
+          "page_id": "page04",
+          "kind": "CHARACTER",
+          "feature": "body",
+          "box": [
+            282,
+            39,
+            796,
+            941
+          ],
+          "allowed_labels": [
+            "CONSISTENT",
+            "INCONSISTENT",
+            "UNKNOWN"
+          ],
+          "human_label": "UNKNOWN",
+          "status": "PENDING"
+        }
+      ],
+      "comparison": null,
+      "note": "",
+      "scene_verdict": "UNKNOWN",
+      "review_status": "PENDING",
+      "drafts": []
+    },
+    {
+      "page_id": "page05",
+      "current": true,
+      "binding_sha256": "333c17dc3e189a1e0b26b0bc1ad95eca9f3e7b5bfb6fbb024a19b39da1842288",
+      "version": 0,
+      "expected_scene": {
+        "page_id": "page05",
+        "current_page": 5,
+        "required_ids": [
+          "cast_child",
+          "place_workroom",
+          "object_paper_bird"
+        ],
+        "forbidden_ids": [
+          "object_live_bird"
+        ],
+        "scene": {
+          "cast_ids": [
+            "cast_child"
+          ],
+          "place_id": "place_workroom",
+          "object_ids": [
+            "object_paper_bird"
+          ],
+          "action": "Хүүхэд гуниглана.",
+          "state": {
+            "object_paper_bird": "torn",
+            "object_tape": "ready",
+            "object_live_bird": "alive"
+          }
+        },
+        "allowed_changes": []
+      },
+      "review_digest": null,
+      "cases": [
+        {
+          "id": "0fef8a94ef8f9b30d30a47985d4d78b8ed109f9b83332ea9d5d09c5e69ae003e",
+          "page_id": "page05",
+          "kind": "CHARACTER",
+          "feature": "clothing",
+          "box": [
+            317,
+            318,
+            717,
+            747
+          ],
+          "allowed_labels": [
+            "CONSISTENT",
+            "INCONSISTENT",
+            "UNKNOWN"
+          ],
+          "human_label": "UNKNOWN",
+          "status": "PENDING"
+        },
+        {
+          "id": "a33c4f1d7c8548e5e02ba800245ff3655743fddc984ab8331c542bb437ab864f",
+          "page_id": "page05",
+          "kind": "CHARACTER",
+          "feature": "body",
+          "box": [
+            317,
+            33,
+            717,
+            985
+          ],
+          "allowed_labels": [
+            "CONSISTENT",
+            "INCONSISTENT",
+            "UNKNOWN"
+          ],
+          "human_label": "UNKNOWN",
+          "status": "PENDING"
+        },
+        {
+          "id": "a416547befeb9e23097eca0e74118aeaf900636c297bac54ba89c109fcf32e25",
+          "page_id": "page05",
+          "kind": "CHARACTER",
+          "feature": "face",
+          "box": [
+            381,
+            171,
+            643,
+            397
+          ],
+          "allowed_labels": [
+            "CONSISTENT",
+            "INCONSISTENT",
+            "UNKNOWN"
+          ],
+          "human_label": "UNKNOWN",
+          "status": "PENDING"
+        },
+        {
+          "id": "d390ef512be3e15551123b81",
+          "page_id": "page05",
+          "kind": "SIGNAL",
+          "feature": "torn_paper",
+          "box": null,
+          "allowed_labels": [
+            "ISSUE",
+            "NONISSUE",
+            "UNKNOWN"
+          ],
+          "human_label": "UNKNOWN",
+          "status": "PENDING"
+        },
+        {
+          "id": "d9811c277ddf4edc6aae43338c031e02e31d339940731996324a3104dad83c4a",
+          "page_id": "page05",
+          "kind": "CHARACTER",
+          "feature": "hair_context",
+          "box": [
+            290,
+            58,
+            734,
+            397
+          ],
+          "allowed_labels": [
+            "CONSISTENT",
+            "INCONSISTENT",
+            "UNKNOWN"
+          ],
+          "human_label": "UNKNOWN",
+          "status": "PENDING"
+        }
+      ],
+      "comparison": null,
+      "note": "",
+      "scene_verdict": "UNKNOWN",
+      "review_status": "PENDING",
+      "drafts": [
+        {
+          "kind": "REPAIR",
+          "current": false,
+          "payload": null
+        }
+      ]
+    },
+    {
+      "page_id": "page06",
+      "current": true,
+      "binding_sha256": "b0552b1880833e9f300d33ee9be162765b7821f7370a065802ad6c4d827152d7",
+      "version": 0,
+      "expected_scene": {
+        "page_id": "page06",
+        "current_page": 6,
+        "required_ids": [
+          "cast_child",
+          "place_workroom",
+          "object_paper_bird"
+        ],
+        "forbidden_ids": [
+          "object_live_bird"
+        ],
+        "scene": {
+          "cast_ids": [
+            "cast_child"
+          ],
+          "place_id": "place_workroom",
+          "object_ids": [
+            "object_paper_bird"
+          ],
+          "action": "Хүүхэд ээжээсээ тусламж хүснэ.",
+          "state": {
+            "object_paper_bird": "torn",
+            "object_tape": "ready",
+            "object_live_bird": "alive"
+          }
+        },
+        "allowed_changes": []
+      },
+      "review_digest": null,
+      "cases": [
+        {
+          "id": "08a9931ab6c6575c2ac775e5",
+          "page_id": "page06",
+          "kind": "SIGNAL",
+          "feature": "torn_paper",
+          "box": null,
+          "allowed_labels": [
+            "ISSUE",
+            "NONISSUE",
+            "UNKNOWN"
+          ],
+          "human_label": "UNKNOWN",
+          "status": "PENDING"
+        },
+        {
+          "id": "0ebc6cdf674c7006e0fcfde74fd9d18f4da1eff83a392a8b1ef933fab76d00bd",
+          "page_id": "page06",
+          "kind": "CHARACTER",
+          "feature": "clothing",
+          "box": [
+            233,
+            316,
+            791,
+            747
+          ],
+          "allowed_labels": [
+            "CONSISTENT",
+            "INCONSISTENT",
+            "UNKNOWN"
+          ],
+          "human_label": "UNKNOWN",
+          "status": "PENDING"
+        },
+        {
+          "id": "16a423d62c82f5333fd67901027d0836ff0910147ec04389d95ffa3d8d4fbd99",
+          "page_id": "page06",
+          "kind": "CHARACTER",
+          "feature": "hair_context",
+          "box": [
+            293,
+            15,
+            737,
+            375
+          ],
+          "allowed_labels": [
+            "CONSISTENT",
+            "INCONSISTENT",
+            "UNKNOWN"
+          ],
+          "human_label": "UNKNOWN",
+          "status": "PENDING"
+        },
+        {
+          "id": "60e1baf6f8f91ffc4cc4eb8bcf9c2dc5daf2d175e871e229b76cf15cda0bb932",
+          "page_id": "page06",
+          "kind": "CHARACTER",
+          "feature": "face",
+          "box": [
+            384,
+            135,
+            646,
+            375
+          ],
+          "allowed_labels": [
+            "CONSISTENT",
+            "INCONSISTENT",
+            "UNKNOWN"
+          ],
+          "human_label": "UNKNOWN",
+          "status": "PENDING"
+        },
+        {
+          "id": "da13dd9cb1797f5e2157bd38dcc09408f76ecb01e066f8070d6ed7617025a458",
+          "page_id": "page06",
+          "kind": "CHARACTER",
+          "feature": "body",
+          "box": [
+            233,
+            29,
+            791,
+            987
+          ],
+          "allowed_labels": [
+            "CONSISTENT",
+            "INCONSISTENT",
+            "UNKNOWN"
+          ],
+          "human_label": "UNKNOWN",
+          "status": "PENDING"
+        }
+      ],
+      "comparison": null,
+      "note": "",
+      "scene_verdict": "UNKNOWN",
+      "review_status": "PENDING",
+      "drafts": [
+        {
+          "kind": "REPAIR",
+          "current": false,
+          "payload": null
+        }
+      ]
+    },
+    {
+      "page_id": "page07",
+      "current": true,
+      "binding_sha256": "d79e3a240eba7697f16d11c87a2552f7d7bdf7dd0c33f627a19aa5992c905b1c",
+      "version": 0,
+      "expected_scene": {
+        "page_id": "page07",
+        "current_page": 7,
+        "required_ids": [
+          "cast_child",
+          "cast_mother",
+          "place_workroom",
+          "object_paper_bird",
+          "object_tape"
+        ],
+        "forbidden_ids": [
+          "object_live_bird"
+        ],
+        "scene": {
+          "cast_ids": [
+            "cast_child",
+            "cast_mother"
+          ],
+          "place_id": "place_workroom",
+          "object_ids": [
+            "object_paper_bird",
+            "object_tape"
+          ],
+          "action": "Ээж нь наалддаг цаасны тууз авчирна.",
+          "state": {
+            "object_paper_bird": "torn",
+            "object_tape": "ready",
+            "object_live_bird": "alive"
+          }
+        },
+        "allowed_changes": []
+      },
+      "review_digest": null,
+      "cases": [
+        {
+          "id": "2412dfca3b2b31e2b353623b45f5e94cacd6a1fd77f0938e33ff12153514ea8c",
+          "page_id": "page07",
+          "kind": "CHARACTER",
+          "feature": "body",
+          "box": [
+            191,
+            33,
+            817,
+            985
+          ],
+          "allowed_labels": [
+            "CONSISTENT",
+            "INCONSISTENT",
+            "UNKNOWN"
+          ],
+          "human_label": "UNKNOWN",
+          "status": "PENDING"
+        },
+        {
+          "id": "4e938ce26d47b933942a70f5e32100ed9e228ac2735cb77fec0505678d0ee6ce",
+          "page_id": "page07",
+          "kind": "CHARACTER",
+          "feature": "hair_context",
+          "box": [
+            279,
+            14,
+            697,
+            380
+          ],
+          "allowed_labels": [
+            "CONSISTENT",
+            "INCONSISTENT",
+            "UNKNOWN"
+          ],
+          "human_label": "UNKNOWN",
+          "status": "PENDING"
+        },
+        {
+          "id": "99339e4352a1e71b718609b1",
+          "page_id": "page07",
+          "kind": "SIGNAL",
+          "feature": "people_count",
+          "box": null,
+          "allowed_labels": [
+            "ISSUE",
+            "NONISSUE",
+            "UNKNOWN"
+          ],
+          "human_label": "UNKNOWN",
+          "status": "PENDING"
+        },
+        {
+          "id": "9fbda89fca68405e861b5f68aae9b108bbe39ae9e398853134c56783e061d013",
+          "page_id": "page07",
+          "kind": "CHARACTER",
+          "feature": "face",
+          "box": [
+            365,
+            136,
+            611,
+            380
+          ],
+          "allowed_labels": [
+            "CONSISTENT",
+            "INCONSISTENT",
+            "UNKNOWN"
+          ],
+          "human_label": "UNKNOWN",
+          "status": "PENDING"
+        },
+        {
+          "id": "d10283320ab1b32205985cc6d6b6b1048611c87cd4babd31f9d28847e658d646",
+          "page_id": "page07",
+          "kind": "CHARACTER",
+          "feature": "clothing",
+          "box": [
+            191,
+            318,
+            817,
+            747
+          ],
+          "allowed_labels": [
+            "CONSISTENT",
+            "INCONSISTENT",
+            "UNKNOWN"
+          ],
+          "human_label": "UNKNOWN",
+          "status": "PENDING"
+        },
+        {
+          "id": "e4682ca0db1bbf61408dd79b",
+          "page_id": "page07",
+          "kind": "SIGNAL",
+          "feature": "torn_paper",
+          "box": null,
+          "allowed_labels": [
+            "ISSUE",
+            "NONISSUE",
+            "UNKNOWN"
+          ],
+          "human_label": "UNKNOWN",
+          "status": "PENDING"
+        }
+      ],
+      "comparison": null,
+      "note": "",
+      "scene_verdict": "UNKNOWN",
+      "review_status": "PENDING",
+      "drafts": [
+        {
+          "kind": "REPAIR",
+          "current": false,
+          "payload": null
+        }
+      ]
+    },
+    {
+      "page_id": "page08",
+      "current": true,
+      "binding_sha256": "97e76c90a695a6a30be853dd3f80a853a38e7f95e71cda1a1fcb58b268507506",
+      "version": 0,
+      "expected_scene": {
+        "page_id": "page08",
+        "current_page": 8,
+        "required_ids": [
+          "cast_child",
+          "cast_mother",
+          "place_workroom",
+          "object_paper_bird",
+          "object_tape"
+        ],
+        "forbidden_ids": [
+          "object_live_bird"
+        ],
+        "scene": {
+          "cast_ids": [
+            "cast_child",
+            "cast_mother"
+          ],
+          "place_id": "place_workroom",
+          "object_ids": [
+            "object_paper_bird",
+            "object_tape"
+          ],
+          "action": "Ээж, хүүхэд хамт урагдсан цаасны буланг туузаар нааж засна.",
+          "state": {
+            "object_paper_bird": "repaired",
+            "object_tape": "ready",
+            "object_live_bird": "alive"
+          }
+        },
+        "allowed_changes": [
+          {
+            "object_id": "object_paper_bird",
+            "from": "torn",
+            "to": "repaired"
+          }
+        ]
+      },
+      "review_digest": null,
+      "cases": [
+        {
+          "id": "5d5abf7a0d0b39ce1d11539f",
+          "page_id": "page08",
+          "kind": "SIGNAL",
+          "feature": "people_count",
+          "box": null,
+          "allowed_labels": [
+            "ISSUE",
+            "NONISSUE",
+            "UNKNOWN"
+          ],
+          "human_label": "UNKNOWN",
+          "status": "PENDING"
+        },
+        {
+          "id": "8d50e8cdbfb9a70e373faec42061507c43e667650570795ba3522e0419a7e1ad",
+          "page_id": "page08",
+          "kind": "CHARACTER",
+          "feature": "hair_context",
+          "box": [
+            262,
+            115,
+            754,
+            496
+          ],
+          "allowed_labels": [
+            "CONSISTENT",
+            "INCONSISTENT",
+            "UNKNOWN"
+          ],
+          "human_label": "UNKNOWN",
+          "status": "PENDING"
+        },
+        {
+          "id": "95f1e45e9d38a606ba823e7259938015036327b2d96997f2d58eb77caeccb10c",
+          "page_id": "page08",
+          "kind": "CHARACTER",
+          "feature": "face",
+          "box": [
+            363,
+            242,
+            653,
+            496
+          ],
+          "allowed_labels": [
+            "CONSISTENT",
+            "INCONSISTENT",
+            "UNKNOWN"
+          ],
+          "human_label": "UNKNOWN",
+          "status": "PENDING"
+        },
+        {
+          "id": "b8280da7000b8981f02f6c44b3cc758c183b910c537a1acefda312a94a682b93",
+          "page_id": "page08",
+          "kind": "CHARACTER",
+          "feature": "body",
+          "box": [
+            237,
+            30,
+            733,
+            956
+          ],
+          "allowed_labels": [
+            "CONSISTENT",
+            "INCONSISTENT",
+            "UNKNOWN"
+          ],
+          "human_label": "UNKNOWN",
+          "status": "PENDING"
+        },
+        {
+          "id": "c892c537590c1fa49bb25bbc575f1ff3223b400e2bc7053cc3d59190a3e885fa",
+          "page_id": "page08",
+          "kind": "CHARACTER",
+          "feature": "clothing",
+          "box": [
+            237,
+            307,
+            733,
+            724
+          ],
+          "allowed_labels": [
+            "CONSISTENT",
+            "INCONSISTENT",
+            "UNKNOWN"
+          ],
+          "human_label": "UNKNOWN",
+          "status": "PENDING"
+        }
+      ],
+      "comparison": null,
+      "note": "",
+      "scene_verdict": "UNKNOWN",
+      "review_status": "PENDING",
+      "drafts": [
+        {
+          "kind": "REPAIR",
+          "current": false,
+          "payload": null
+        }
+      ]
+    },
+    {
+      "page_id": "page09",
+      "current": true,
+      "binding_sha256": "d27e389bf0270622827f46fad4c905305e1835b4a13fe92054302aff2f3e7933",
+      "version": 0,
+      "expected_scene": {
+        "page_id": "page09",
+        "current_page": 9,
+        "required_ids": [
+          "cast_child",
+          "place_workroom",
+          "object_paper_bird"
+        ],
+        "forbidden_ids": [
+          "object_live_bird"
+        ],
+        "scene": {
+          "cast_ids": [
+            "cast_child"
+          ],
+          "place_id": "place_workroom",
+          "object_ids": [
+            "object_paper_bird"
+          ],
+          "action": "Хүүхэд эвхсэн цаасан шувууны далавчинд цэнхэр тэмдэглэгээ зурна.",
+          "state": {
+            "object_paper_bird": "blue_wings",
+            "object_tape": "ready",
+            "object_live_bird": "alive"
+          }
+        },
+        "allowed_changes": [
+          {
+            "object_id": "object_paper_bird",
+            "from": "repaired",
+            "to": "blue_wings"
+          }
+        ]
+      },
+      "review_digest": null,
+      "cases": [
+        {
+          "id": "65570903a5a29cd47edaca12b538b307916d444a78683bfc5e8dc0e1a5a1aeda",
+          "page_id": "page09",
+          "kind": "CHARACTER",
+          "feature": "body",
+          "box": [
+            240,
+            42,
+            736,
+            1000
+          ],
+          "allowed_labels": [
+            "CONSISTENT",
+            "INCONSISTENT",
+            "UNKNOWN"
+          ],
+          "human_label": "UNKNOWN",
+          "status": "PENDING"
+        },
+        {
+          "id": "acf1ef39ec0fcf7afad9f8e4e3f54538030419f3987424b070e0b01c7952ee5a",
+          "page_id": "page09",
+          "kind": "CHARACTER",
+          "feature": "face",
+          "box": [
+            376,
+            179,
+            658,
+            445
+          ],
+          "allowed_labels": [
+            "CONSISTENT",
+            "INCONSISTENT",
+            "UNKNOWN"
+          ],
+          "human_label": "UNKNOWN",
+          "status": "PENDING"
+        },
+        {
+          "id": "c6b1a00868968499365b28d71f1230b971fa1e8a6bc302c9dc4d6b9ffd9635b5",
+          "page_id": "page09",
+          "kind": "CHARACTER",
+          "feature": "hair_context",
+          "box": [
+            278,
+            46,
+            756,
+            445
+          ],
+          "allowed_labels": [
+            "CONSISTENT",
+            "INCONSISTENT",
+            "UNKNOWN"
+          ],
+          "human_label": "UNKNOWN",
+          "status": "PENDING"
+        },
+        {
+          "id": "ec17a06c5824fa1b1a76d8628790d88d1ed7c985532e0b71f9bb2249fb3df18a",
+          "page_id": "page09",
+          "kind": "CHARACTER",
+          "feature": "clothing",
+          "box": [
+            240,
+            329,
+            736,
+            760
+          ],
+          "allowed_labels": [
+            "CONSISTENT",
+            "INCONSISTENT",
+            "UNKNOWN"
+          ],
+          "human_label": "UNKNOWN",
+          "status": "PENDING"
+        }
+      ],
+      "comparison": null,
+      "note": "",
+      "scene_verdict": "UNKNOWN",
+      "review_status": "PENDING",
+      "drafts": [
+        {
+          "kind": "REPAIR",
+          "current": false,
+          "payload": null
+        }
+      ]
+    },
+    {
+      "page_id": "page10",
+      "current": true,
+      "binding_sha256": "fc373dca6569d8624939453ac6fbc92c0fb6ae6dc55a3ea98c570e2fbc74d1de",
+      "version": 0,
+      "expected_scene": {
+        "page_id": "page10",
+        "current_page": 10,
+        "required_ids": [
+          "cast_child",
+          "place_workroom",
+          "object_paper_bird"
+        ],
+        "forbidden_ids": [
+          "object_live_bird"
+        ],
+        "scene": {
+          "cast_ids": [
+            "cast_child"
+          ],
+          "place_id": "place_workroom",
+          "object_ids": [
+            "object_paper_bird"
+          ],
+          "action": "Гараар эвхсэн цаасан шувууг цонхны дэргэд тавина. Амьд шувуу байхгүй.",
+          "state": {
+            "object_paper_bird": "blue_wings",
+            "object_tape": "ready",
+            "object_live_bird": "alive"
+          }
+        },
+        "allowed_changes": []
+      },
+      "review_digest": null,
+      "cases": [
+        {
+          "id": "6c78c5bbf9842dfefbfcbdacb081400a0273f97259825e96b700730bf8e93b23",
+          "page_id": "page10",
+          "kind": "CHARACTER",
+          "feature": "face",
+          "box": [
+            447,
+            238,
+            657,
+            468
+          ],
+          "allowed_labels": [
+            "CONSISTENT",
+            "INCONSISTENT",
+            "UNKNOWN"
+          ],
+          "human_label": "UNKNOWN",
+          "status": "PENDING"
+        },
+        {
+          "id": "ca2fb5915f4cc1eafa5a683762ac5d6b64300a3b6873e8cfa1c1aa80a17e48f6",
+          "page_id": "page10",
+          "kind": "CHARACTER",
+          "feature": "hair_context",
+          "box": [
+            374,
+            123,
+            730,
+            468
+          ],
+          "allowed_labels": [
+            "CONSISTENT",
+            "INCONSISTENT",
+            "UNKNOWN"
+          ],
+          "human_label": "UNKNOWN",
+          "status": "PENDING"
+        },
+        {
+          "id": "f283f2f4693113a25f7491fc2d972f96723ddff90a10bc903f205da10c314b8a",
+          "page_id": "page10",
+          "kind": "CHARACTER",
+          "feature": "body",
+          "box": [
+            217,
+            126,
+            913,
+            962
+          ],
+          "allowed_labels": [
+            "CONSISTENT",
+            "INCONSISTENT",
+            "UNKNOWN"
+          ],
+          "human_label": "UNKNOWN",
+          "status": "PENDING"
+        },
+        {
+          "id": "f6c79b3dae79ddc54175d382b39a8d30c433e4753046c4f4dabbee600d0f5932",
+          "page_id": "page10",
+          "kind": "CHARACTER",
+          "feature": "clothing",
+          "box": [
+            217,
+            376,
+            913,
+            753
+          ],
+          "allowed_labels": [
+            "CONSISTENT",
+            "INCONSISTENT",
+            "UNKNOWN"
+          ],
+          "human_label": "UNKNOWN",
+          "status": "PENDING"
+        }
+      ],
+      "comparison": null,
+      "note": "",
+      "scene_verdict": "UNKNOWN",
+      "review_status": "PENDING",
+      "drafts": [
+        {
+          "kind": "REPAIR",
+          "current": false,
+          "payload": null
+        }
+      ]
+    },
+    {
+      "page_id": "page11",
+      "current": true,
+      "binding_sha256": "07c77f32091bcb4e5da50931d954d4a62ae7580f7ed38434a66172d2f6f72a33",
+      "version": 0,
+      "expected_scene": {
+        "page_id": "page11",
+        "current_page": 11,
+        "required_ids": [
+          "cast_child",
+          "place_workroom",
+          "object_paper_bird"
+        ],
+        "forbidden_ids": [
+          "object_live_bird"
+        ],
+        "scene": {
+          "cast_ids": [
+            "cast_child"
+          ],
+          "place_id": "place_workroom",
+          "object_ids": [
+            "object_paper_bird"
+          ],
+          "action": "Гараар эвхсэн цаасан шувууны далавч салхинд хөдөлнө. Амьд шувуу байхгүй.",
+          "state": {
+            "object_paper_bird": "blue_wings",
+            "object_tape": "ready",
+            "object_live_bird": "alive"
+          }
+        },
+        "allowed_changes": []
+      },
+      "review_digest": null,
+      "cases": [
+        {
+          "id": "53c2c2f42c3458a374a6e7a45063fabf7e5d99162cfa597ed40179532dbcd1cd",
+          "page_id": "page11",
+          "kind": "CHARACTER",
+          "feature": "body",
+          "box": [
+            277,
+            48,
+            715,
+            980
+          ],
+          "allowed_labels": [
+            "CONSISTENT",
+            "INCONSISTENT",
+            "UNKNOWN"
+          ],
+          "human_label": "UNKNOWN",
+          "status": "PENDING"
+        },
+        {
+          "id": "b7f3278b56c4f963a648e4e61c09f24571af70ff9c2492e3f4ee866992dcaa71",
+          "page_id": "page11",
+          "kind": "CHARACTER",
+          "feature": "hair_context",
+          "box": [
+            274,
+            100,
+            668,
+            454
+          ],
+          "allowed_labels": [
+            "CONSISTENT",
+            "INCONSISTENT",
+            "UNKNOWN"
+          ],
+          "human_label": "UNKNOWN",
+          "status": "PENDING"
+        },
+        {
+          "id": "c921d772dc607a729481b6d2ee0d313b3834f8446dea7d150c1711d3c7984372",
+          "page_id": "page11",
+          "kind": "CHARACTER",
+          "feature": "face",
+          "box": [
+            355,
+            218,
+            587,
+            454
+          ],
+          "allowed_labels": [
+            "CONSISTENT",
+            "INCONSISTENT",
+            "UNKNOWN"
+          ],
+          "human_label": "UNKNOWN",
+          "status": "PENDING"
+        },
+        {
+          "id": "f46d667e8975c150f347d8cc38ad1a4a7c7e62421dd269e0d4425660cad32940",
+          "page_id": "page11",
+          "kind": "CHARACTER",
+          "feature": "clothing",
+          "box": [
+            277,
+            327,
+            715,
+            747
+          ],
+          "allowed_labels": [
+            "CONSISTENT",
+            "INCONSISTENT",
+            "UNKNOWN"
+          ],
+          "human_label": "UNKNOWN",
+          "status": "PENDING"
+        }
+      ],
+      "comparison": null,
+      "note": "",
+      "scene_verdict": "UNKNOWN",
+      "review_status": "PENDING",
+      "drafts": [
+        {
+          "kind": "REPAIR",
+          "current": false,
+          "payload": null
+        }
+      ]
+    },
+    {
+      "page_id": "page12",
+      "current": true,
+      "binding_sha256": "d7ea306c273aa1726fabead7d27d12adde16795203cfa1c87f2cc58e72cc627e",
+      "version": 0,
+      "expected_scene": {
+        "page_id": "page12",
+        "current_page": 12,
+        "required_ids": [
+          "cast_child",
+          "cast_mother",
+          "place_workroom",
+          "object_paper_bird"
+        ],
+        "forbidden_ids": [
+          "object_live_bird"
+        ],
+        "scene": {
+          "cast_ids": [
+            "cast_child",
+            "cast_mother"
+          ],
+          "place_id": "place_workroom",
+          "object_ids": [
+            "object_paper_bird"
+          ],
+          "action": "Хүүхэд инээж, дэргэд нь байгаа ээждээ талархана.",
+          "state": {
+            "object_paper_bird": "blue_wings",
+            "object_tape": "ready",
+            "object_live_bird": "alive"
+          }
+        },
+        "allowed_changes": []
+      },
+      "review_digest": null,
+      "cases": [
+        {
+          "id": "654467a6b595efc3dc622721a4e04bae956a73a907757b4801afd9d9cf941847",
+          "page_id": "page12",
+          "kind": "CHARACTER",
+          "feature": "hair_context",
+          "box": [
+            287,
+            80,
+            681,
+            428
+          ],
+          "allowed_labels": [
+            "CONSISTENT",
+            "INCONSISTENT",
+            "UNKNOWN"
+          ],
+          "human_label": "UNKNOWN",
+          "status": "PENDING"
+        },
+        {
+          "id": "7a47c72eaaee01100e2639b5e98db16aea4113a9eadf6b11d7c345d295b2edca",
+          "page_id": "page12",
+          "kind": "CHARACTER",
+          "feature": "body",
+          "box": [
+            233,
+            84,
+            821,
+            992
+          ],
+          "allowed_labels": [
+            "CONSISTENT",
+            "INCONSISTENT",
+            "UNKNOWN"
+          ],
+          "human_label": "UNKNOWN",
+          "status": "PENDING"
+        },
+        {
+          "id": "b6afdec7b96d07ada67e5993fca168dd98d5864d03048a45e6b7b7fdad16afa9",
+          "page_id": "page12",
+          "kind": "CHARACTER",
+          "feature": "clothing",
+          "box": [
+            233,
+            356,
+            821,
+            765
+          ],
+          "allowed_labels": [
+            "CONSISTENT",
+            "INCONSISTENT",
+            "UNKNOWN"
+          ],
+          "human_label": "UNKNOWN",
+          "status": "PENDING"
+        },
+        {
+          "id": "c476951972cfe9088679f857190554c0782a0452e5e1c81cde3476d0e7cd273a",
+          "page_id": "page12",
+          "kind": "CHARACTER",
+          "feature": "face",
+          "box": [
+            368,
+            196,
+            600,
+            428
+          ],
+          "allowed_labels": [
+            "CONSISTENT",
+            "INCONSISTENT",
+            "UNKNOWN"
+          ],
+          "human_label": "UNKNOWN",
+          "status": "PENDING"
+        },
+        {
+          "id": "c6c374720113087498bb5558",
+          "page_id": "page12",
+          "kind": "SIGNAL",
+          "feature": "people_count",
+          "box": null,
+          "allowed_labels": [
+            "ISSUE",
+            "NONISSUE",
+            "UNKNOWN"
+          ],
+          "human_label": "UNKNOWN",
+          "status": "PENDING"
+        }
+      ],
+      "comparison": null,
+      "note": "",
+      "scene_verdict": "UNKNOWN",
+      "review_status": "PENDING",
+      "drafts": [
+        {
+          "kind": "REPAIR",
+          "current": false,
+          "payload": null
+        }
+      ]
+    }
+  ],
+  "policy": {
+    "fast_checker": "moondream2",
+    "optional_models": [
+      "florence2",
+      "dinov2"
+    ],
+    "execution": "CACHED_RECEIPTS_ONLY",
+    "automatic_release_gate": false,
+    "image_attempts": 20,
+    "image_attempt_limit": 20
+  }
+}

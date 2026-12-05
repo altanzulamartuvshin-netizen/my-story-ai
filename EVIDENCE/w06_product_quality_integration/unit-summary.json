@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "tests_passed": 9,
+  "subtests_passed": 8,
+  "command": ".venv/test-env/Scripts/python.exe tests/run_w02_offline.py .venv/w06-unit-final-network.json -q tests/test_product_quality.py tests/test_studio.py::Studio::test_auth_and_consent tests/test_studio.py::Studio::test_isolation_and_idempotency --junitxml=.venv/w06-unit-final.xml",
+  "console": "9 passed, 8 subtests passed in 9.01s",
+  "javascript_syntax_checks": [
+    "node --check static/quality.js",
+    "node --check static/studio.js"
+  ],
+  "javascript_syntax_exit_codes": [
+    0,
+    0
+  ],
+  "old_full_suites_or_model_benchmarks_repeated": false,
+  "annotations_in_tests": "SYNTHETIC ONLY; discarded isolated databases; no real human labeling claimed"
+}
