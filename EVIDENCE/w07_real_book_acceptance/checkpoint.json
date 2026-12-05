@@ -1,0 +1,77 @@
+{
+  "status": "PENDING_OPERATOR",
+  "production": "NOT_READY",
+  "cases": 58,
+  "groups": 13,
+  "pending_cases": 58,
+  "current": true,
+  "actual_operator_page_review_rows": 0,
+  "actual_current_case_labels_saved": 0,
+  "saved_unknown_case_labels": 0,
+  "identity": "UNKNOWN",
+  "draft_links": [
+    {
+      "page_id": "page05",
+      "review_status": "PENDING",
+      "draft_exists": true,
+      "draft_linked_to_current_operator_review": false,
+      "status": "PENDING_OPERATOR"
+    },
+    {
+      "page_id": "page06",
+      "review_status": "PENDING",
+      "draft_exists": true,
+      "draft_linked_to_current_operator_review": false,
+      "status": "PENDING_OPERATOR"
+    },
+    {
+      "page_id": "page07",
+      "review_status": "PENDING",
+      "draft_exists": true,
+      "draft_linked_to_current_operator_review": false,
+      "status": "PENDING_OPERATOR"
+    },
+    {
+      "page_id": "page08",
+      "review_status": "PENDING",
+      "draft_exists": true,
+      "draft_linked_to_current_operator_review": false,
+      "status": "PENDING_OPERATOR"
+    },
+    {
+      "page_id": "page09",
+      "review_status": "PENDING",
+      "draft_exists": true,
+      "draft_linked_to_current_operator_review": false,
+      "status": "PENDING_OPERATOR"
+    },
+    {
+      "page_id": "page10",
+      "review_status": "PENDING",
+      "draft_exists": true,
+      "draft_linked_to_current_operator_review": false,
+      "status": "PENDING_OPERATOR"
+    },
+    {
+      "page_id": "page11",
+      "review_status": "PENDING",
+      "draft_exists": true,
+      "draft_linked_to_current_operator_review": false,
+      "status": "PENDING_OPERATOR"
+    },
+    {
+      "page_id": "page12",
+      "review_status": "PENDING",
+      "draft_exists": true,
+      "draft_linked_to_current_operator_review": false,
+      "status": "PENDING_OPERATOR"
+    }
+  ],
+  "human_approval_inferred": false,
+  "new_model_calls": 0,
+  "new_image_generations": 0,
+  "new_reservations": 0,
+  "paid_api_calls": 0,
+  "image_attempts": 20,
+  "image_attempt_limit": 20
+}

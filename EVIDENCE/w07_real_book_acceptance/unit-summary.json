@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "tests_passed": 9,
+  "subtests_passed": 11,
+  "command": ".venv/test-env/Scripts/python.exe tests/run_w02_offline.py .venv/w07-unit-final-network.json -q tests/test_w07_acceptance.py --junitxml=.venv/w07-unit-final.xml",
+  "console": "9 passed, 11 subtests passed in 0.37s",
+  "scope": "New W07 allowlist/cookie/read-only audit/post-review helper only.",
+  "synthetic_unit_stubs_are_actual_human_annotations": false,
+  "w06_browser_import_stale_tests_repeated": false,
+  "w04_w05_model_calls_repeated": false
+}

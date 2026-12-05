@@ -1,0 +1,55 @@
+{
+  "classification": "AI_ADVISORY_ONLY",
+  "human_approved": false,
+  "source": "USER_SUPPLIED_CHATGPT_PDF_OBSERVATIONS; no new inference performed",
+  "owner_decision": "LEAVE_58_REVIEWS_PENDING",
+  "written_to_human_review_database": false,
+  "displayed_in_blind_review": false,
+  "numbering": {
+    "cover_physical_pdf_page": 1,
+    "story_page_number_excludes_cover": true,
+    "physical_pdf_page_rule": "story_page + 1"
+  },
+  "observations": [
+    {
+      "story_page": 5,
+      "pdf_physical_page": 6,
+      "observation": "Урагдсан цаас байхгүй."
+    },
+    {
+      "story_page": 6,
+      "pdf_physical_page": 7,
+      "observation": "Урагдсан цаас байхгүй."
+    },
+    {
+      "story_page": 7,
+      "pdf_physical_page": 8,
+      "observation": "Ээж, тууз, цаас байхгүй."
+    },
+    {
+      "story_page": 8,
+      "pdf_physical_page": 9,
+      "observation": "Хамтдаа засах үйлдэл дутуу."
+    },
+    {
+      "story_page": 9,
+      "pdf_physical_page": 10,
+      "observation": "Эвхсэн шувууны оронд хавтгай цаас."
+    },
+    {
+      "story_page": 10,
+      "pdf_physical_page": 11,
+      "observation": "Амьд шувуу мэт дүрслэгдсэн."
+    },
+    {
+      "story_page": 11,
+      "pdf_physical_page": 12,
+      "observation": "Амьд шувуу мэт дүрслэгдсэн."
+    },
+    {
+      "story_page": 12,
+      "pdf_physical_page": 13,
+      "observation": "Ээж, шувуу байхгүй."
+    }
+  ]
+}

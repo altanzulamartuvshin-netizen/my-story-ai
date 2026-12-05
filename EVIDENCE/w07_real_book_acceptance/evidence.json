@@ -1,0 +1,68 @@
+{
+  "parent_commit_sha": "12fec641f1f98dd0877e234ce0032cb6db6efd5c",
+  "parent_tree_sha": "6b0d6dbcab074008a42700ead67ab72e5e307f1e",
+  "implementation_commit_sha": "ad0a84ef5b8fd98dc9da0324d473b21afdcffc57",
+  "implementation_tree_sha": "e67f21c2beb442669d38dad5b1e976c4c8cccabe",
+  "branch": "codex/w07-real-book-acceptance-20261205",
+  "source_sha256": {
+    "acceptance_runtime.py": "88b723b4de7ac3679e8c66e5028d135f7da60ef54866117bc83c849b36e5363d",
+    "docs/benchmarks/W07_REAL_BOOK_ACCEPTANCE.md": "e13b539f45fa50f668d2977b72ceebe44ed238b13d06796d7fab1544bf54da71",
+    "real_book_acceptance.py": "f010c42f701662b06b2590bf33775bb37e46190fbe640fd6e4b5ac138a476e3c",
+    "tests/test_w07_acceptance.py": "0bfa89f02c7ab6f84db2344db7dffcee0f30f98425cc0b325fbfa1c3ebe35a10"
+  },
+  "work": "W07_REAL_BOOK_ACCEPTANCE",
+  "status": "PENDING_OPERATOR_AND_BLOCKED_PROVENANCE",
+  "production": "NOT_READY",
+  "publication": "Evidence-only commit follows implementation; no human decisions invented.",
+  "artifact_hashes_excluding_this_index_and_readme": {
+    ".gitattributes": {
+      "sha256": "8a5aba6bb09e18ef2703c2b1a4250565280ab46b2cfc067a51dfb6b84f7abea7",
+      "bytes": 83
+    },
+    "acceptance-status.json": {
+      "sha256": "42e3e8762b57c538c27fb59b0a3d87a7ba7e2ba2422737229b0345d72347ddb7",
+      "bytes": 2167
+    },
+    "ai-advisory.json": {
+      "sha256": "319f339656820c1b31fa7761b385f4876d778d07a0129c720cf988099ff18d9a",
+      "bytes": 1554
+    },
+    "browser-opening.json": {
+      "sha256": "71b5f029753f9cafacfaccf214e91fe2464adb0374a144374915a491afae244b",
+      "bytes": 546
+    },
+    "checkpoint.json": {
+      "sha256": "4b6ffbc8ca26c4669d17908f2b3de81b4f5860d85f93eb74974e1fb44fdd9579",
+      "bytes": 2036
+    },
+    "continuity-drafts.json": {
+      "sha256": "85ea1e84ed19b0ccca1f3abac89aba5db8218ae906b53b1f18b5e8f055f928c6",
+      "bytes": 65659
+    },
+    "draft-updates.json": {
+      "sha256": "c37b69f014a3d4613f164f1343d7d1b0b76ff645f806a84f0e5fd09e61318279",
+      "bytes": 52
+    },
+    "live-order-reconciliation.json": {
+      "sha256": "2b33f6e70e03e2ced7027682fa66fd75343ac0cd19a94de773267837f930101b",
+      "bytes": 2300
+    },
+    "runtime-verification.json": {
+      "sha256": "d1b8ac498f81b28ee6c3073baacfd70ebb7f8c94f0c62f515a921ee0f3bb07a9",
+      "bytes": 573
+    },
+    "unit-network.json": {
+      "sha256": "238f97a2811cc7dba46665ffb17536421cb357738feb222dada632bfd93a44c4",
+      "bytes": 142
+    },
+    "unit-results.xml": {
+      "sha256": "77b096759409661a4bbeb486020cee0e005bc08697722144ad1291c0e102df36",
+      "bytes": 1591
+    },
+    "unit-summary.json": {
+      "sha256": "20dba0de44ac373d5f8bda95a33bb452d5e1efd08bf4f83580b96f582dea4773",
+      "bytes": 535
+    }
+  },
+  "private_credentials_database_original_artwork_not_committed": true
+}

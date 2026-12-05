@@ -1,0 +1,63 @@
+{
+  "status": "BLOCKED",
+  "checked_local_scopes": [
+    {
+      "root": "C:\\Users\\Muugi\\Tools\\MyStory-W02-20261205-102125\\data",
+      "exists": false
+    },
+    {
+      "root": "C:\\Users\\Muugi\\Tools\\MyStory-W02-20261205-102125\\.story-cloud-pilot",
+      "exists": false
+    },
+    {
+      "root": "C:\\Users\\Muugi\\Tools\\MyStory-W02-20261205-102125\\isolated_live_synthetic_data",
+      "exists": false
+    },
+    {
+      "root": "C:\\Users\\Muugi\\Tools\\MyStory-Research-20261205-095841\\data",
+      "exists": false
+    },
+    {
+      "root": "C:\\Users\\Muugi\\Tools\\MyStory-Research-20261205-095841\\.story-cloud-pilot",
+      "exists": false
+    },
+    {
+      "root": "C:\\Users\\Muugi\\Tools\\MyStory-Research-20261205-095841\\isolated_live_synthetic_data",
+      "exists": false
+    },
+    {
+      "root": "C:\\Users\\Muugi\\Tools\\MyStory-W02-20261205-102125\\.venv\\w06-review-workspace",
+      "exists": true
+    },
+    {
+      "root": "C:\\Users\\Muugi\\Tools\\MyStory-W02-20261205-102125\\.venv\\w06-review-workspace\\data",
+      "exists": false
+    },
+    {
+      "root": "C:\\Users\\Muugi\\Tools\\MyStory-W02-20261205-102125\\.venv\\w06-review-workspace\\.story-cloud-pilot",
+      "exists": false
+    },
+    {
+      "root": "C:\\Users\\Muugi\\Tools\\MyStory-W02-20261205-102125\\.venv\\w06-review-workspace\\isolated_live_synthetic_data",
+      "exists": false
+    }
+  ],
+  "sqlite_databases_inspected": [
+    {
+      "path": "C:\\Users\\Muugi\\Tools\\MyStory-W02-20261205-102125\\.venv\\w06-review-workspace\\orders.sqlite3",
+      "order_rows": 0,
+      "read_only": true
+    }
+  ],
+  "matching_original_orders": [],
+  "original_live_order_reconciled": false,
+  "original_approval_reconciled": false,
+  "original_usage_ledger_reconciled": false,
+  "master_angle_pixels": "VERIFIED_EXISTING_SHA256; original live provenance unresolved",
+  "cover_provenance": "HOLD_UNCHANGED; historical checkpoint reports master-only metadata; original order unavailable",
+  "historical_image_usage": 20,
+  "historical_limit": 20,
+  "quota_reset_or_increase": false,
+  "reason": "Original order/approval/review digest/usage ledger not found in checked local scopes; historical checkpoints are not a live ledger.",
+  "mode": "READ_ONLY; no remote runtime started, no ledger write"
+}

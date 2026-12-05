@@ -1,0 +1,12 @@
+{
+  "url": "http://127.0.0.1:8776/studio",
+  "http_verified": true,
+  "authenticated_58_case_13_group_access_verified": true,
+  "native_chrome_url_open_requested": true,
+  "native_url_open_command_exit_code": 0,
+  "visible_target_window_independently_verified": false,
+  "automation_helper_status": "BLOCKED",
+  "automation_error": "failed to write kernel assets: The system cannot find the path specified. (os error 3)",
+  "no_control_of_operator_decisions": true,
+  "prior_w06_visual_browser_evidence": "REUSED; no new viewport PASS claimed"
+}

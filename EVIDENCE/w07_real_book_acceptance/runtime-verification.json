@@ -1,0 +1,25 @@
+{
+  "url": "http://127.0.0.1:8776/studio",
+  "http_status": 200,
+  "authenticated_status": {
+    "runtime": "W07_REVIEW_ONLY",
+    "case_count": 58,
+    "pending": 58,
+    "human_review_rows": 0,
+    "current": true,
+    "new_model_calls": 0,
+    "new_image_generations": 0,
+    "new_reservations": 0,
+    "paid_api_calls": 0,
+    "worker_started": false,
+    "production": "NOT_READY"
+  },
+  "page_groups": 13,
+  "blind_before_save": true,
+  "images_served": [
+    "master",
+    "angle",
+    "page10"
+  ],
+  "operator_password_published": false
+}

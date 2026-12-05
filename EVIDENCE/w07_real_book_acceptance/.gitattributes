@@ -1,0 +1,2 @@
+# Preserve read-only snapshot and test receipt bytes.
+* -text whitespace=cr-at-eol

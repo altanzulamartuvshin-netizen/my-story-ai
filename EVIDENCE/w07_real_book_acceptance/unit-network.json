@@ -1,0 +1,6 @@
+{
+  "pytest_exit": 0,
+  "external_network_allowed": 0,
+  "external_network_attempts_blocked": [],
+  "live_inference_transmissions": 0
+}
