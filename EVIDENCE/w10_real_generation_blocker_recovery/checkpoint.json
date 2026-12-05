@@ -1,0 +1,140 @@
+{
+  "work": "W10_REAL_GENERATION_BLOCKER_RECOVERY",
+  "created_at_utc": "2026-12-05T11:03:35.159194+00:00",
+  "status": "RECOVERY_EXECUTED_REAL_GENERATION_BLOCKED",
+  "production": "NOT_READY",
+  "base_branch": "codex/w09-professional-illustration-engine-20261205",
+  "base_commit_sha": "32bac2585b7ea6c2f530ed157bf81a6ef067aa46",
+  "base_tree_sha": "1827ed86a2826a34bc8789c87dd2bc7b332e6a3c",
+  "candidate_branch": "codex/w10-real-generation-blocker-recovery-20261205",
+  "evidence_commit_sha": "de958e04283dad7e00a48df97bd48b4d8f14b7aa",
+  "evidence_tree_sha": "f2b101350df035d442b8e4258378218f40e9f157",
+  "checkpoint_commit": "The subsequent commit containing this checkpoint; resolve through this file history, not a self-referential embedded SHA.",
+  "artifact_index": "evidence.json",
+  "application_modules_changed": 0,
+  "new_ui_or_abstract_engine_added": false,
+  "existing_runtime": "http://127.0.0.1:8776/studio",
+  "runtime_http_status": 200,
+  "existing_runtime_restarted": false,
+  "original_data": {
+    "new_backup_archives_checked": 17,
+    "sqlite_archive_members": 16,
+    "unique_research_databases": 6,
+    "metadata_json_checked": 49,
+    "matching_original_live_order": 0,
+    "w07_original_search_scopes_repeated": false,
+    "original_approval_review_digest_ledger_reconciled": false,
+    "codespace_state": "UNKNOWN_AUTH_BLOCKED_MISSING_CODESPACE_SCOPE",
+    "codespace_started_or_created": false,
+    "scope_limitations": "Bounded Windows/WSL searches; not proof of global absence or data deletion"
+  },
+  "local_generation": {
+    "gpu_metadata": "RTX 3060 12GiB; CUDA available",
+    "framework_in_inspected_environment": "diffusers NOT_INSTALLED",
+    "generation_weights_in_inspected_caches": "NOT_FOUND",
+    "generation_code_weights_tokenizer_licenses": "NOT_VERIFIED_NO_LOCAL_GENERATOR_FOUND",
+    "mask_and_reference_runtime": "UNVERIFIED; mask adapter absent",
+    "weights_loaded": 0
+  },
+  "cloudflare": {
+    "connected_metadata_auth": "WORKS_READ_ONLY",
+    "hosted_model_schema_catalog": "AVAILABLE",
+    "application_credential_recovered": false,
+    "ai_run_permission_or_real_generation_tested": false,
+    "usage_snapshot_utc": "2026-12-05T10:45:49.552Z",
+    "reported_daily_usage_rows": 0,
+    "usage_lag_possible": true,
+    "original_order_account_link": "UNRECONCILED",
+    "new_inference": 0
+  },
+  "references": {
+    "historically_approved_sources": [
+      "master",
+      "angle"
+    ],
+    "candidate_crops": 4,
+    "full_sheets": 2,
+    "exact_511_wire_sheets": 2,
+    "variants": [
+      "A tight full-body two-view sheet, 1 child slot",
+      "B same full-body sheet plus face details, 2 child slots"
+    ],
+    "body_panel_wire_height_px_before": 236,
+    "body_panel_wire_height_px_after": 468,
+    "source_crop_layout_wire_sha_mapping": "reference-candidates.json",
+    "crop_approval": "PENDING",
+    "exact_511_operator_readback": "PENDING",
+    "sheet_generation_quality": "UNKNOWN_NOT_RUN",
+    "missing_mother_room_craft_tool_refs": "PENDING",
+    "unapproved_pages_canonized": false
+  },
+  "trial_pages": [
+    "page07",
+    "page09",
+    "page10"
+  ],
+  "trial_input_file": "page-trial-inputs-draft.json",
+  "trial_inputs_ready": 0,
+  "trial_inputs_draft": 3,
+  "current_executable_or_authorized_images": 0,
+  "historical_image_attempts": 20,
+  "historical_image_attempt_limit": 20,
+  "quota_reset_or_new_order_bypass": false,
+  "conditional_proposal_only": {
+    "order": [
+      "page10",
+      "page09",
+      "page07"
+    ],
+    "maximum_candidates": 3,
+    "first_stage": 1,
+    "automatic_retries": 0,
+    "reference_slots_A": {
+      "page07": 4,
+      "page09": 3,
+      "page10": 3
+    },
+    "provider_neurons_A_total": 366.3,
+    "status": "NOT_AUTHORIZED; all referenced missing approvals/quota/provider conditions must first be satisfied"
+  },
+  "verification": {
+    "offline_artifact_check_groups": 7,
+    "result": "PASS_OFFLINE_ARTIFACT_CHECKS_ONLY",
+    "receipt": "offline-verification.json",
+    "previous_regression_browser_model_benchmarks_repeated": false,
+    "real_generation_quality": "UNKNOWN_NOT_RUN"
+  },
+  "preservation": {
+    "character_values": 16,
+    "story_review_rows": 3,
+    "cases": 58,
+    "all_w09_protected_table_hashes_unchanged": true,
+    "original_files_unchanged": true,
+    "new_operator_reviews_or_approvals": 0,
+    "new_orders": 0,
+    "original_143_gates": "UNCHANGED_NOT_RERUN",
+    "raw_private_data_or_credentials_exported": false
+  },
+  "identity": "UNKNOWN",
+  "independent_calibration_holdout": "NOT_RUN",
+  "cover_provenance": "HOLD",
+  "mask_repair": "NOT_IMPLEMENTED_BLOCKED",
+  "new_ai_images": 0,
+  "new_model_inference_calls": 0,
+  "new_reservations": 0,
+  "paid_api_calls": 0,
+  "additional_cost_usd": 0,
+  "new_model_or_framework_downloads": 0,
+  "external_reads": "Owner-connected Cloudflare metadata and analytics only; no AI Run endpoint",
+  "merge_or_deploy": false,
+  "remaining_blockers": [
+    "Original live order/approval/review digest/ledger read-only access/export",
+    "Approved mother/room/window/furniture/craft/tool references",
+    "Exact crop/sheet operator readback and strict packed-sheet policy approval",
+    "Valid quota/execution authority under unchanged 20/20 guards",
+    "Explicit new inference permission tied to exact final input SHA",
+    "Working application credentials and actual provider sheet capability not yet proven",
+    "Mask-only repair unavailable; identity/calibration and cover HOLD unresolved"
+  ],
+  "owner_next_options": "recovery-decision.json"
+}
