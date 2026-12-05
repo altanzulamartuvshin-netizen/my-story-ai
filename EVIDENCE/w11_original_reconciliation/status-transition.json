@@ -1,0 +1,20 @@
+{
+  "previous_original_data_status": "BLOCKED_ORIGINAL_DATA / W10 missing original order approval ledger",
+  "current_original_data_status": "RECOVERED_RECONCILED_SNAPSHOT",
+  "evidence": "original-reconciliation.json",
+  "supersedes_original_data_blocker_only": true,
+  "old_w07_w10_evidence_rewritten": false,
+  "remote_codespace_live_access": "NOT_RETESTED_NOT_NEEDED_FOR_SUPPLIED_ARCHIVE_RECONCILIATION",
+  "current_remote_storage_or_post_snapshot_changes": "UNKNOWN",
+  "remaining": [
+    "COVER_MASTER_ONLY_PROVENANCE_HOLD",
+    "APPROVED_MOTHER_ROOM_CRAFT_REFERENCES_PENDING",
+    "CROP_SHEET_READBACK_AND_TRIAL_LOCK_APPROVAL_PENDING",
+    "QUOTA_20_OF_20_EXHAUSTED",
+    "NEW_INFERENCE_GENERATION_AUTHORIZATION_NOT_PROVIDED",
+    "MASK_ADAPTER_AND_AUTOMATIC_IDENTITY_ANATOMY_UNVERIFIED",
+    "INDEPENDENT_CALIBRATION_HOLDOUT_NOT_RUN"
+  ],
+  "generation_ready": false,
+  "production": "NOT_READY"
+}

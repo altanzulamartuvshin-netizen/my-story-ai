@@ -1,0 +1,188 @@
+{
+  "checked_at_utc": "2026-12-05T12:17:37.821056+00:00",
+  "status": "RECOVERED_RECONCILED_SNAPSHOT",
+  "archive": "MY_STORY_ORIGINAL_RECOVERY_pub_3vog.zip",
+  "archive_sha256": "489264937c1e42f493e5e9be6e8619a3a2d6becf4dd30a5313180015fff7d23e",
+  "archive_bytes": 16761,
+  "original_storage_path_supplied_by_owner": "/workspaces/my-story-ai/.story-cloud-pilot/",
+  "scope": "Supplied immutable backup snapshot; no current remote Codespace read or complete asset directory restore claimed.",
+  "databases": [
+    {
+      "file": "orders.sqlite3",
+      "bytes": 106496,
+      "sha256": "91fa4429130fc11f55dc52cc23763f68bb945735e165061b82ac12c00cf8eec0",
+      "integrity": "PASS",
+      "read_only_immutable": true
+    },
+    {
+      "file": "studio.sqlite3",
+      "bytes": 143360,
+      "sha256": "c0530dc9ae314961f477d5c1ddc36a08ca373b02e3dbc896ab90d8a6d26e8fdd",
+      "integrity": "PASS",
+      "read_only_immutable": true
+    }
+  ],
+  "original_orders": 1,
+  "order_ref_sha256": "7b319e70575c64afa6d3b430e7246ede153fbb058d9c6757619d27350e6f4939",
+  "revision": 2,
+  "mode": "FREE_CF_BOOK",
+  "state": "BOOK_REVIEW",
+  "asset_metadata_against_historical_checkpoint": {
+    "matched": 18,
+    "expected": 18,
+    "items": {
+      "master": {
+        "sha256": "85772ecb3c38aff0cd6680509e5ad6935825b11007ac153e181ffc50c85cb8b0",
+        "matches_recovered_order": true
+      },
+      "angle": {
+        "sha256": "bf0f5a3b8fad87149846deb599dc6d83f15b9651eb040791edb0f81a8c13c05d",
+        "matches_recovered_order": true
+      },
+      "cover": {
+        "sha256": "3b6f5bc13e7d9e7e6cda3d8f3e410049053f65468cee44d3340d992ccaaad9a2",
+        "matches_recovered_order": true
+      },
+      "page01": {
+        "sha256": "9bf2ea6bec7aaa409fee1151b1f8ac80e2f32fc1994c1a0e25e9f7b66ebf33d8",
+        "matches_recovered_order": true
+      },
+      "page02": {
+        "sha256": "ab331c6f562ae0c41e42fa1d3de3391d8049adc3b87ce9fe45aa6121682709f5",
+        "matches_recovered_order": true
+      },
+      "page03": {
+        "sha256": "e9981d410fc9e4f95fa3077664754ab7847fec3c49f14649b6843f8bc22a6316",
+        "matches_recovered_order": true
+      },
+      "page04": {
+        "sha256": "2688f15c257f34b88c4fd18bb90a81a4a5b6193b30d9e211d7411c214ad6af6f",
+        "matches_recovered_order": true
+      },
+      "page05": {
+        "sha256": "b942dc48da2f62a7d85c75eeec92abcdba7318a576b35b7f23293eac323dc253",
+        "matches_recovered_order": true
+      },
+      "page06": {
+        "sha256": "caba8945b69b176353665f93522d5077630f28943dfac2078129d83ed3aaa8ae",
+        "matches_recovered_order": true
+      },
+      "page07": {
+        "sha256": "0a8f99c3d989f614b3779a991935b2a74827307cdd9d9e1df273fa1a32adcd77",
+        "matches_recovered_order": true
+      },
+      "page08": {
+        "sha256": "25878e8e6bb0a5bd14a5a64c008f0c05a30b1aedce9e64c13399c4315f225494",
+        "matches_recovered_order": true
+      },
+      "page09": {
+        "sha256": "34067269762281f47c3fc13b28145dd02ba43e529878c080811a97f1c54c674b",
+        "matches_recovered_order": true
+      },
+      "page10": {
+        "sha256": "f4950d5390fc9e91047863f9fa16ccd47d9e26c891729f16922a81e9cc438ab8",
+        "matches_recovered_order": true
+      },
+      "page11": {
+        "sha256": "b4639728eef5ffd9e1bf96346818a8157bc8e5e1c21858d6fa5cfaa011d53b39",
+        "matches_recovered_order": true
+      },
+      "page12": {
+        "sha256": "0fc13738d4a421537c099b310ba53b4e44ecb2cc4351b9055b09560b088f737b",
+        "matches_recovered_order": true
+      },
+      "preview": {
+        "sha256": "9e2c38f29cbd36fd206394c4c7fcbb95d2d143d0edd067c508b1660c1f58611f",
+        "matches_recovered_order": true
+      },
+      "book": {
+        "sha256": "cccd0dc255e80005d35709fd9cbb83832abc2188245c7162bd0f96c8aa92d64c",
+        "matches_recovered_order": true
+      },
+      "flipbook": {
+        "sha256": "a51c8d8a37172d42aa5080704fb3cc806e83fc7335a90802fecd415e9d4f79c0",
+        "matches_recovered_order": true
+      }
+    }
+  },
+  "recovered_asset_metadata_total": 23,
+  "current_image_assets_with_matching_receipts": 18,
+  "independent_local_artwork_pixel_hashes": {
+    "matched": 15,
+    "keys": [
+      "master",
+      "angle",
+      "cover",
+      "page01",
+      "page02",
+      "page03",
+      "page04",
+      "page05",
+      "page06",
+      "page07",
+      "page08",
+      "page09",
+      "page10",
+      "page11",
+      "page12"
+    ]
+  },
+  "archive_contains_artwork_bytes": false,
+  "other_asset_bytes_not_rechecked": "styleA/B/C, print, guide and PDF/HTML outputs are metadata/previous evidence only in W11.",
+  "approval": {
+    "master_angle": "PASS",
+    "revision_source_and_plan_binding": "PASS",
+    "record_sha256": "852e1649b9d5f959620264d86fed6b4f1054640f3855c555cbea0a77f46bf159",
+    "original_plan_sha256": "5d869bf9d0196ce2f96385e3e290d40e007adea0a80efa5084f47cd53bcc6ab2",
+    "story": "PASS",
+    "separate_book_preview": "PASS",
+    "preview_visual_review_hash": "PASS",
+    "review_digest": "PASS",
+    "review_digest_sha256": "3d88f244edcf122590ab833ca021b5a049c5dcbf8d5262d86fece9bb359b73e3",
+    "preview_sha256": "9e2c38f29cbd36fd206394c4c7fcbb95d2d143d0edd067c508b1660c1f58611f",
+    "cover_and_sample_fields": null,
+    "null_fields_interpretation": "Expected for character approval before separate 12-page book preview; not missing book-preview approval."
+  },
+  "image_receipts": {
+    "validated": 20,
+    "total": 20,
+    "unique_receipt_ids": 20,
+    "current_assets_linked": 18,
+    "superseded_angle_and_cover_retained": 2,
+    "http_200_recorded": 20,
+    "actual_provider_response_bytes_in_archive": false
+  },
+  "ledger": {
+    "image_attempts": 20,
+    "image_limit_preserved": 20,
+    "all_rows_link_same_original_order": true,
+    "text_attempts": 0,
+    "rows_sha256": "4814cc25102bfe4f03d387e9a8b98008f79a8d6a8b9d4e25827438a87d6957ac",
+    "receipt_and_ledger_counts_match": true,
+    "per_receipt_id_foreign_key_in_usage": false,
+    "limitation": "Counts/order/timeline snapshot reconciliation; not independent provider billing proof."
+  },
+  "payment": {
+    "state": "PILOT_AUTHORIZED",
+    "invoices": 0,
+    "meaning": "Pilot authorization, not a settled customer payment."
+  },
+  "studio_record_state": "BOOK_REVIEW",
+  "studio_review_state": "NOT_REVIEWED",
+  "quality": {
+    "visual_status": "NOT_REVIEWED",
+    "reference_ok": false,
+    "technical_pass": false,
+    "not_overridden": true
+  },
+  "manuscript_text_matches_verified_pdf": 12,
+  "cloud_stop_rows": 0,
+  "fictional_only": true,
+  "real_child_photos": 0,
+  "public_export": "Allowlisted statuses/counts/digests only; no raw DB, IDs, engine token, token hashes, passwords, sessions or private notes.",
+  "current_studio_database_replaced": false,
+  "new_orders": 0,
+  "ledger_or_approval_mutations": 0,
+  "network_attempts": [],
+  "inference_calls": 0
+}

@@ -1,0 +1,24 @@
+{
+  "archive_sha256": "PASS",
+  "sqlite_integrity": "2/2 PASS",
+  "original_order": 1,
+  "metadata_hashes": "18/18 PASS",
+  "master_angle_story_preview_review_digest": "PASS",
+  "receipts_and_ledger": "20/20",
+  "cover": "HOLD_CONFIRMED_MASTER_ONLY_REPAIR",
+  "generation_allowed": 0,
+  "private_database_bytes_unchanged": true,
+  "network_attempts": [],
+  "draft_safety_checks": [
+    "Original-data blocker superseded only within verified immutable archive scope",
+    "Valid separate preview approval does not erase master-only cover provenance or invent wire bytes",
+    "Page10 DRAFT binds original approval/plan/review/image; old experiment not promoted to production approval",
+    "W10 A sheet unchanged and source approvals reconciled; missing refs/readback remain PENDING",
+    "One-call/zero-retry/$0 proposal is separate from unchanged 20/20 current authorization",
+    "Current Studio protected tables and all saved operator values remain unchanged",
+    "Public allowlist export contains no raw order IDs/access tokens/password hashes/sessions; DBs remain ignored",
+    "No application/quota/release source changes or network/inference in verifier"
+  ],
+  "status": "PASS_SNAPSHOT_RECONCILIATION_AND_OFFLINE_DRAFT_SAFETY_ONLY",
+  "actual_generation_quality": "UNKNOWN_NOT_RUN"
+}

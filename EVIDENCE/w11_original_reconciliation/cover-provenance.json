@@ -1,0 +1,40 @@
+{
+  "status": "HOLD_CONFIRMED_MASTER_ONLY_REPAIR",
+  "current_cover_sha256": "3b6f5bc13e7d9e7e6cda3d8f3e410049053f65468cee44d3340d992ccaaad9a2",
+  "current_cover_file": "r2-cover_candidate.png",
+  "recorded_source_reference_sha256": [
+    "85772ecb3c38aff0cd6680509e5ad6935825b11007ac153e181ffc50c85cb8b0"
+  ],
+  "recorded_wire_reference_sha256": [
+    "8d107cfe3034006dd12ce0d26db392ee2105eaa112a3bd791e3bb831ea58b8d6"
+  ],
+  "master_wire_recomputed_from_existing_approved_pixels": "8f0ef4cab55a8c4d0adb86ff864a54178c9aa929fc7a61a3f3dac5addff68597",
+  "historical_wire_digest_reproduced_by_current_encoder": false,
+  "historical_wire_png_bytes_in_archive": false,
+  "wire_reproduction_status": "UNKNOWN_REENCODE_DIGEST_DIFFERS_CAUSE_NOT_ESTABLISHED",
+  "wire_interpretation": "Recorded wire digest is retained truthfully. The historical PNG is not available for pixel/encoder comparison; a differing current re-encode does not prove an extra/missing reference or data tampering.",
+  "current_receipt_matches_current_cover_metadata": true,
+  "former_cover_sha256": "17dcba35b15cda9d560f1ddfdbdd0402837414402f1f3ed41e142597239457f8",
+  "former_cover_reference_sha256": [
+    "85772ecb3c38aff0cd6680509e5ad6935825b11007ac153e181ffc50c85cb8b0",
+    "bf0f5a3b8fad87149846deb599dc6d83f15b9651eb040791edb0f81a8c13c05d"
+  ],
+  "former_cover_is_not_current_approved_preview_cover": true,
+  "separate_preview_sha256": "9e2c38f29cbd36fd206394c4c7fcbb95d2d143d0edd067c508b1660c1f58611f",
+  "preview_approval_matches_repaired_preview": true,
+  "preview_visual_review_matches_repaired_preview": true,
+  "character_approval_null_cover_sample": "EXPECTED_12_PAGE_SEPARATE_PREVIEW_FLOW",
+  "source_path": "studio_pipeline.py:repair_book_preview_cover -> produce([master]); studio.py:approve_book_preview; character_qa.py:inspect",
+  "expected_quality_reference_set": [
+    "85772ecb3c38aff0cd6680509e5ad6935825b11007ac153e181ffc50c85cb8b0",
+    "bf0f5a3b8fad87149846deb599dc6d83f15b9651eb040791edb0f81a8c13c05d"
+  ],
+  "expected_references_satisfied": false,
+  "historical_single_master_scene_policy_present": false,
+  "quality_reference_and_technical_pass": false,
+  "final_visual_review": "NOT_REVIEWED",
+  "interpretation": "Origin is now explained and receipt-linked. A valid separate preview approval does not add an absent angle reference or satisfy the unchanged two-reference quality policy.",
+  "angle_reference_fabricated": false,
+  "cover_receipt_or_policy_modified": false,
+  "owner_decision_needed": "Keep HOLD. A future explicit provenance-policy decision or separately authorized new candidate must preserve the truthful master-only receipt; neither is approved or implemented."
+}

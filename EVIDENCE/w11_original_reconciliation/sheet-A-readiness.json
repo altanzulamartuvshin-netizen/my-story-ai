@@ -1,0 +1,109 @@
+{
+  "status": "PENDING_OPERATOR_CROP_AND_EXACT_WIRE_READBACK",
+  "reuse": "W10 variant A, unchanged bytes; no sheet re-rendered",
+  "source_receipt": "../w10_real_generation_blocker_recovery/reference-candidates.json",
+  "sheet_sha256": "92c39c6770b6a4951889d70e7ab0da613b87983295ebd9407d0b1247f677d517",
+  "provider_wire_sha256": "cd49e4f8cc103867667c06f1c834c21901b4b432cf2df76882e25f341d18c192",
+  "sheet_file": "../w10_real_generation_blocker_recovery/68819cb0fd8a000a522be8ce7b4f5d10a9a28f49a5180fa49d53b6a89b9e67e6.png",
+  "wire_file": "../w10_real_generation_blocker_recovery/68819cb0fd8a000a522be8ce7b4f5d10a9a28f49a5180fa49d53b6a89b9e67e6-511.png",
+  "provider_size": [
+    511,
+    511
+  ],
+  "child_slots": 1,
+  "entity_id": "cast_child",
+  "panels": [
+    {
+      "entity_ids": [
+        "cast_child"
+      ],
+      "asset_key": "master",
+      "source_sha256": "85772ecb3c38aff0cd6680509e5ad6935825b11007ac153e181ffc50c85cb8b0",
+      "source_size": [
+        1024,
+        1024
+      ],
+      "crop": [
+        312,
+        24,
+        736,
+        1000
+      ],
+      "focus_box": [
+        340,
+        48,
+        700,
+        400
+      ],
+      "approval_scope": "HISTORICAL_OWNER_APPROVED_MASTER_ANGLE",
+      "box": [
+        49,
+        48,
+        455,
+        984
+      ],
+      "wire_box": [
+        24,
+        23,
+        227,
+        491
+      ],
+      "technical_blockers": [],
+      "crop_png_sha256": "a143148a60a367e47a6fe03b6b055a3c5d31bc3a96de05e274ac1b26f54bd286"
+    },
+    {
+      "entity_ids": [
+        "cast_child"
+      ],
+      "asset_key": "angle",
+      "source_sha256": "bf0f5a3b8fad87149846deb599dc6d83f15b9651eb040791edb0f81a8c13c05d",
+      "source_size": [
+        1024,
+        1024
+      ],
+      "crop": [
+        308,
+        16,
+        752,
+        1016
+      ],
+      "focus_box": [
+        330,
+        34,
+        728,
+        440
+      ],
+      "approval_scope": "HISTORICAL_OWNER_APPROVED_MASTER_ANGLE",
+      "box": [
+        532,
+        48,
+        947,
+        984
+      ],
+      "wire_box": [
+        265,
+        23,
+        472,
+        491
+      ],
+      "technical_blockers": [],
+      "crop_png_sha256": "b44d2dcae5fa21e91ecaba15707701c78d7d5181229eafa79faafa896784c1eb"
+    }
+  ],
+  "recovered_master_angle_approval_matches_sources": true,
+  "source_approval_record_sha256": "852e1649b9d5f959620264d86fed6b4f1054640f3855c555cbea0a77f46bf159",
+  "numeric_geometry": "PASS_REUSED_W10",
+  "operator_crop_approval": "PENDING",
+  "operator_readback": "PENDING",
+  "packed_sheet_strict_policy": "NOT_VALIDATED_NOT_AN_IDENTITY_PASS",
+  "real_generation_quality": "UNKNOWN_NOT_RUN",
+  "conditions": [
+    "Approve both exact crops from the already approved sources; hair/hands/outfit/shoes retained",
+    "Inspect the exact wire PNG at native 511px, face/hair/outfit and body details readable",
+    "Bind exact sheet/wire/source SHA and entity mapping to one child, not two story characters",
+    "Explicitly approve packed-sheet trial transport; retain original master and angle, do not silently remove mandatory strict references",
+    "Prepare room and craft refs at slots1/2; overflow or tiny critical detail => BLOCKED",
+    "Record exact bytes/Pillow/encoder environment used for future transport; do not replace recorded historical wire hashes with local re-encodes"
+  ],
+  "generation_authorized": false
+}

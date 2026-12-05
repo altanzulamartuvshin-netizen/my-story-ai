@@ -1,0 +1,63 @@
+{
+  "status": "DECISION_PROPOSAL_ONLY_NOT_IMPLEMENTED",
+  "current_authorized_images": 0,
+  "current_additional_budget_usd": 0,
+  "current_recorded_image_attempts": 20,
+  "current_per_order_limit": 20,
+  "choice_hold": {
+    "images": 0,
+    "quota_changes": 0,
+    "cost_usd": 0,
+    "effect": "Preserve current 20/20 hard stop and all DRAFTs."
+  },
+  "future_one_candidate_proposal": {
+    "page_id": "page10",
+    "maximum_image_requests": 1,
+    "automatic_retries": 0,
+    "new_text_calls": 0,
+    "new_qa_model_calls": 0,
+    "additional_budget_usd": 0,
+    "existing_provider": "@cf/black-forest-labs/flux-2-klein-4b",
+    "output_size": [
+      1024,
+      1024
+    ],
+    "reference_slots_A": 3,
+    "expected_neurons": 120.31,
+    "conservative_quota_precheck_neurons": 125.68,
+    "cost_condition": "Only verified remaining free allocation, no paid fallback. If unavailable, HOLD. No model download or new Codespace.",
+    "quota_decision_required": {
+      "requested_total_original_order_attempt_ceiling": 21,
+      "increment": 1,
+      "status": "NOT_APPROVED_NOT_IMPLEMENTED",
+      "preserve_existing_usage_rows": 20,
+      "same_original_order": true,
+      "no_quota_reset_or_new_order": true,
+      "global_limit": "Must also have explicit valid headroom. Archive does not contain runtime environment caps; do not invent them. Current MAX_ORDER_IMAGES=20 still blocks.",
+      "implementation_constraint": "A separately approved, reviewed amendment must be scoped to this original order/one attempt and preserve all existing guards/history. No broad global override or direct-API bypass is provided in W11."
+    },
+    "attempt_accounting": "If later separately authorized and implemented, reserve the single attempt durably before transmission. Timeout/ambiguous response consumes that attempt and requires reconciliation; no automatic second call. Existing 20 rows remain; maximum total 21 under the proposed amendment, never reset.",
+    "owner_authorization_must_bind": [
+      "Original order ref, revision and current review digest",
+      "Exact final approved page10 contract/storyboard + source/wire/input SHA",
+      "One candidate only, $0 paid budget, no retry",
+      "Explicit limited quota amendment separately from inference permission",
+      "Append-only candidate workflow and full-scene/mask limitation acknowledgement; original assets retained"
+    ],
+    "conditions_before_execution": "Every page10 trial blocker in page10-trial-readiness.json resolved and recorded. A quota approval alone does not supply missing references, app route or inference permission."
+  },
+  "pricing_receipt": {
+    "url": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
+    "checked_on": "2026-12-05",
+    "input_neurons_per_512_tile": 5.37,
+    "output_neurons_per_512_tile": 26.05,
+    "free_neurons_per_day": 10000,
+    "formula": "4 * 26.05 + 3 * 5.37 = 120.31",
+    "not_a_billing_guarantee": true
+  },
+  "provider_account_snapshot": "W10 metadata only (2026-12-05T10:45:49.552Z); not refreshed/reserved by W11; not current usable quota proof. Require immediate preflight before any future authorized call.",
+  "existing_quota_guard": "provider_usage.check_flux_quota uses min(10000 daily free,5000 pilot cap) minus reported use and local reservation margin; must cover conservative 125.68 neuron next request. No new inference probe.",
+  "new_inference_images_reservations_or_quota_mutations": 0,
+  "generation_authorized": false,
+  "production": "NOT_READY"
+}

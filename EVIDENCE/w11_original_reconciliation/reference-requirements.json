@@ -1,0 +1,165 @@
+{
+  "status": "REVIEW_REQUIRED_DRAFT",
+  "new_approvals": 0,
+  "requirements": [
+    {
+      "entity_id": "cast_mother",
+      "label_mn": "Ээж",
+      "required_for_pages": [
+        "page07",
+        "page08",
+        "page12"
+      ],
+      "needed_for_page10": false,
+      "status": "PENDING_NO_APPROVED_REFERENCE",
+      "appearance": {
+        "face": "UNKNOWN",
+        "hair": "UNKNOWN",
+        "outfit": "UNKNOWN",
+        "proportions": "UNKNOWN"
+      },
+      "required_views": [
+        "Clear fictional adult reference, consistent face/hair/clothing/body proportions",
+        "Three-quarter or interaction view sufficient to inspect hands and child scale"
+      ],
+      "approval_checks": [
+        "Existing illustrated/fictional source with rights/provenance; no real child images",
+        "Explicit owner decision on stable appearance, exact source SHA and crop",
+        "Reuse the same entity on pages07/08/12; pose/emotion may vary"
+      ],
+      "source_file": null,
+      "source_sha256": null
+    },
+    {
+      "entity_id": "place_workroom",
+      "label_mn": "Урлалын өрөө, цонх, тавилга",
+      "required_for_pages": [
+        "cover",
+        "page01",
+        "page02",
+        "page03",
+        "page04",
+        "page05",
+        "page06",
+        "page07",
+        "page08",
+        "page09",
+        "page10",
+        "page11",
+        "page12"
+      ],
+      "needed_for_page10": true,
+      "status": "PENDING_CANONICAL_LAYOUT_NOT_CHOSEN",
+      "attributes": {
+        "room_layout": "UNKNOWN",
+        "window_frame_and_mullions": "UNKNOWN",
+        "sill": "UNKNOWN",
+        "furniture_ids_shapes_colors": "UNKNOWN"
+      },
+      "required_views": [
+        "Wide room view with window/table/furniture relationships",
+        "Window/sill detail readable at exact 511px transport size"
+      ],
+      "approval_checks": [
+        "Owner chooses one canonical architecture; cover/page02/page10 currently disagree per W09 owner observation",
+        "Record window panel count/frame geometry and fixed furniture; do not invent them",
+        "Keep camera/pose and explicitly allowed object moves flexible; they are not architectural errors"
+      ],
+      "existing_images_for_owner_decision_only": [
+        {
+          "asset_key": "cover",
+          "sha256": "3b6f5bc13e7d9e7e6cda3d8f3e410049053f65468cee44d3340d992ccaaad9a2",
+          "status": "NOT_APPROVED_ENVIRONMENT_CANON"
+        },
+        {
+          "asset_key": "page02",
+          "sha256": "ab331c6f562ae0c41e42fa1d3de3391d8049adc3b87ce9fe45aa6121682709f5",
+          "status": "NOT_APPROVED_ENVIRONMENT_CANON"
+        },
+        {
+          "asset_key": "page10",
+          "sha256": "f4950d5390fc9e91047863f9fa16ccd47d9e26c891729f16922a81e9cc438ab8",
+          "status": "NOT_APPROVED_ENVIRONMENT_CANON"
+        }
+      ],
+      "source_file": null,
+      "source_sha256": null
+    },
+    {
+      "entity_id": "object_paper_bird",
+      "label_mn": "Эвхмэл цаасан шувуу",
+      "needed_for_page10": true,
+      "status": "PENDING_NO_APPROVED_OBJECT_LOCK_REFERENCE",
+      "immutable_attributes": {
+        "material": "paper",
+        "shape": "folded paper bird",
+        "fold_pattern": "UNKNOWN_OWNER_CHOICE_REQUIRED",
+        "base_color": "white paper"
+      },
+      "states": {
+        "folding": "Paper being folded; same sheet and fold sequence",
+        "torn": "Visible torn corner; folded craft geometry retained",
+        "repaired": "Same torn corner repaired with approved tape placement",
+        "blue_wings": "Same repaired folded craft with blue marks on actual folded wing surfaces"
+      },
+      "allowed_transitions": [
+        {
+          "from": "folding",
+          "to": "torn"
+        },
+        {
+          "from": "torn",
+          "to": "repaired"
+        },
+        {
+          "from": "repaired",
+          "to": "blue_wings"
+        }
+      ],
+      "forbidden_transition": "Paper craft must not acquire animal tissue, feathers, autonomous flight or extra animal anatomy. Wind-driven paper-wing motion does not change material/entity.",
+      "required_views": [
+        "Silhouette/fold detail, size relative to child hand, blue wing placement",
+        "Tear location and repair detail visible in corresponding state; all states derive from the same design"
+      ],
+      "existing_source_candidate_only": {
+        "asset_key": "cover",
+        "sha256": "3b6f5bc13e7d9e7e6cda3d8f3e410049053f65468cee44d3340d992ccaaad9a2",
+        "status": "OWNER_OBJECT_CROP_DECISION_REQUIRED; cover remains provenance HOLD; preview approval is not object-lock approval"
+      },
+      "approval_checks": [
+        "Owner explicitly approves exact design and all required state appearances/source SHA",
+        "Current page09 flat paper and page10/11 animal-like object are defect observations, not canonical references",
+        "Any future crop records source pixel bounds, mapping, new SHA and exact-511 legibility; no silent reference omission"
+      ],
+      "source_file": null,
+      "source_sha256": null
+    },
+    {
+      "entity_id": "object_tape",
+      "label_mn": "Наалддаг тууз",
+      "needed_for_page10": false,
+      "status": "PENDING_TOOL_DESIGN_AND_REPAIR_MARK_REFERENCE",
+      "required_for_pages": [
+        "page07",
+        "page08"
+      ],
+      "appearance": "UNKNOWN; do not invent type/color/shape. The resulting approved repaired corner carries into pages09–11.",
+      "source_file": null,
+      "source_sha256": null
+    }
+  ],
+  "minimum_page10_missing_entities": [
+    "place_workroom",
+    "object_paper_bird"
+  ],
+  "book_wide_mother_reference_still_required": true,
+  "reference_approval_record_required": [
+    "entity_id",
+    "source SHA-256 and permitted rights/provenance",
+    "source pixel crop bounds",
+    "material/shape/color/state or architecture canon",
+    "exact wire SHA and layout/entity mapping",
+    "explicit operator approval with current original plan/review binding"
+  ],
+  "absence_is_not_approval": true
+}

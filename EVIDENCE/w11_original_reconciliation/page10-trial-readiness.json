@@ -1,0 +1,257 @@
+{
+  "status": "REVIEW_REQUIRED_DRAFT_NOT_EXECUTABLE",
+  "page_id": "page10",
+  "trial_candidates_max": 1,
+  "source_archive_sha256": "489264937c1e42f493e5e9be6e8619a3a2d6becf4dd30a5313180015fff7d23e",
+  "original_order_ref_sha256": "7b319e70575c64afa6d3b430e7246ede153fbb058d9c6757619d27350e6f4939",
+  "original_revision": 2,
+  "original_plan_sha256": "5d869bf9d0196ce2f96385e3e290d40e007adea0a80efa5084f47cd53bcc6ab2",
+  "original_approval_record_sha256": "852e1649b9d5f959620264d86fed6b4f1054640f3855c555cbea0a77f46bf159",
+  "original_review_digest": "3d88f244edcf122590ab833ca021b5a049c5dcbf8d5262d86fece9bb359b73e3",
+  "original_image_sha256": "f4950d5390fc9e91047863f9fa16ccd47d9e26c891729f16922a81e9cc438ab8",
+  "story_text_mn": "Бяцхан шувуугаа цонхны дэргэд тавилаа.",
+  "original_scene_en": "The child places the paper bird by the window.",
+  "previous_event": {
+    "page_id": "page09",
+    "text": "Наран шувуундаа цэнхэр далавч зурав.",
+    "image_sha256": "34067269762281f47c3fc13b28145dd02ba43e529878c080811a97f1c54c674b"
+  },
+  "next_event": {
+    "page_id": "page11",
+    "text": "Салхи үлээхэд шувууны далавч хөдөллөө.",
+    "image_sha256": "b4639728eef5ffd9e1bf96346818a8157bc8e5e1c21858d6fa5cfaa011d53b39"
+  },
+  "w10_draft_digest": "71299e48e2e762d3cc955d93d7025894bb69030766510ff6b95e3b5b90a08406",
+  "w09_experiment_plan_sha256": "4e335c2f445f67c2fd0a5f5b4229ee03f6cbdd475c52796a7ea85c94e0226bee",
+  "experiment_plan_equals_original": false,
+  "contract_rebinding": "PENDING: draft a page10-specific approved lock/storyboard under original plan; existing W09 experiment is not production approval. Original manuscript/approval not rewritten. Existing operator records stay unchanged, not re-attested.",
+  "w09_storyboard_draft": {
+    "page_id": "page10",
+    "anatomy": [
+      {
+        "entity_id": "cast_child",
+        "body_plan": "human",
+        "counts": {
+          "arms": 2,
+          "legs": 2,
+          "digits_per_hand": 5
+        },
+        "occlusion": "ALLOW_OCCLUSION"
+      }
+    ],
+    "emotion": {
+      "feeling": "happy",
+      "expression": "quiet pleased smile",
+      "gaze": "at the craft on the sill",
+      "gesture": "carefully place the folded craft near the window with natural arms and legs"
+    },
+    "interactions": [
+      {
+        "actor": "cast_child",
+        "target": "object_paper_bird",
+        "object": "object_paper_bird",
+        "action": "Show one child placing the repaired blue-winged paper craft beside the same window; retain the correct body plan and natural occlusion.",
+        "contact": "Make the current hand/object contact clear; do not substitute a generic standing pose."
+      }
+    ],
+    "composition": {
+      "shot": "MEDIUM",
+      "camera": "eye level side three-quarter",
+      "positions": {
+        "cast_child": "left of the work surface"
+      },
+      "environment": "REQUIRED",
+      "focal_action": "Show one child placing the repaired blue-winged paper craft beside the same window; retain the correct body plan and natural occlusion.",
+      "visual_focus": [
+        "cast_child",
+        "object_paper_bird"
+      ]
+    }
+  },
+  "reference_slots": [
+    {
+      "index": 0,
+      "entity_id": "cast_child",
+      "file": "../w10_real_generation_blocker_recovery/68819cb0fd8a000a522be8ce7b4f5d10a9a28f49a5180fa49d53b6a89b9e67e6-511.png",
+      "sha256": "cd49e4f8cc103867667c06f1c834c21901b4b432cf2df76882e25f341d18c192",
+      "status": "PENDING_CROP_READBACK_TRANSPORT_APPROVAL"
+    },
+    {
+      "index": 1,
+      "entity_id": "place_workroom",
+      "file": null,
+      "sha256": null,
+      "status": "MISSING_APPROVED_REFERENCE"
+    },
+    {
+      "index": 2,
+      "entity_id": "object_paper_bird",
+      "state": "blue_wings",
+      "file": null,
+      "sha256": null,
+      "status": "MISSING_APPROVED_REPAIRED_BLUE_WING_REFERENCE"
+    }
+  ],
+  "mother_in_page10": false,
+  "mother_reference": "Book-wide blocker, not an extra required entity/slot for this isolated page10 scene. Do not insert her solely to clear a book-level requirement.",
+  "prompt_draft_en": "DRAFT ONLY; not a provider request. Render ONE continuous fictional storybook scene. One fictional child gently places the same repaired folded white-paper bird with blue wing markings beside the approved window. Show natural hand-to-craft contact, a coherent body and the established window and sill. Preserve the historically approved child appearance from the two views, which depict ONE child. Use only the approved room and required entity references once supplied; do not invent missing appearances. Natural anatomy and occlusion; no extra or fused limbs. Reference panels describe entities, never the output layout. No text, collage or added characters.",
+  "provider_request": "NOT_BUILT: missing refs/current contract approval/execution authority; exact final prompt and wire digest must be re-bound after operator choices",
+  "exclusions_only": [
+    {
+      "entity_id": "object_live_bird",
+      "must_not_depict": true
+    }
+  ],
+  "comparison_criteria": [
+    {
+      "area": "anatomy",
+      "before_source": "USER_OBSERVATION: OWNER_W09_REQUEST_20261205; apparent extra leg, operator confirmation pending",
+      "compare_against": [
+        "old page10",
+        "approved master",
+        "approved angle"
+      ],
+      "acceptance": "One coherent child body, no extra/duplicated/fused limbs; plausible joints/hands and pose. Hidden limbs are not missing. Confirmed critical error = FAIL; uncertain = UNKNOWN."
+    },
+    {
+      "area": "paper_craft",
+      "before_source": "USER_OBSERVATION + AI_ADVISORY_ONLY, preserved separately",
+      "compare_against": [
+        "old page10",
+        "page09/11 for narrative context only",
+        "future approved object state reference"
+      ],
+      "acceptance": "Same repaired folded paper bird with visible folds, stable silhouette, white paper and blue marks on wing surfaces. No feathers/animal tissue; placement near the window with natural hand contact. Do not adopt faulty neighbors as canon."
+    },
+    {
+      "area": "environment",
+      "before_source": "USER_OBSERVATION: window/room differs between cover/page02/page10",
+      "compare_against": [
+        "old page10",
+        "future approved room/window/furniture reference"
+      ],
+      "acceptance": "Approved window panel/frame/sill structure and furniture relationships remain stable. Camera angle and declared craft placement may change; require environmental context, not a blank background pose."
+    },
+    {
+      "area": "character_consistency",
+      "before_source": "Historical master/angle approval plus preserved operator records; identity UNKNOWN",
+      "compare_against": [
+        "approved master",
+        "approved angle",
+        "old page10"
+      ],
+      "acceptance": "Manual separate checks for face, hair, outfit, apparent age and body proportions, allowing expression/pose/perspective. A face score or sheet geometry does not prove identity."
+    },
+    {
+      "area": "action_emotion_composition",
+      "before_source": "Original approved manuscript page10 and W09 storyboard DRAFT",
+      "compare_against": [
+        "original page10 text",
+        "original page09/page11 text",
+        "operator-approved revised storyboard"
+      ],
+      "acceptance": "Child places the crafted bird beside the window with readable contact and pleased expression; focal action and room context visible. Merely showing child and bird is insufficient."
+    }
+  ],
+  "observations_reused": [
+    {
+      "observation_id": "f96daaded96d81e5961f2b5f",
+      "page_id": "page10",
+      "image_sha256": "f4950d5390fc9e91047863f9fa16ccd47d9e26c891729f16922a81e9cc438ab8",
+      "category": "composition",
+      "feature": "environment_structure",
+      "claim": "Owner reports differing room/window architecture across these images.",
+      "severity": "MAJOR",
+      "source": "USER_OBSERVATION",
+      "source_ref": "OWNER_W09_REQUEST_20261205",
+      "confirmation": "NOT_OPERATOR_CONFIRMED",
+      "automatic_verdict": "UNKNOWN",
+      "binding_status": "CURRENT"
+    },
+    {
+      "observation_id": "21d0efcf93625644bfc3fe65",
+      "page_id": "page10",
+      "image_sha256": "f4950d5390fc9e91047863f9fa16ccd47d9e26c891729f16922a81e9cc438ab8",
+      "category": "interaction",
+      "feature": "paper_not_live_bird",
+      "claim": "Owner reports a live-looking bird instead of a paper craft.",
+      "severity": "MAJOR",
+      "source": "USER_OBSERVATION",
+      "source_ref": "OWNER_W09_REQUEST_20261205",
+      "confirmation": "NOT_OPERATOR_CONFIRMED",
+      "automatic_verdict": "UNKNOWN",
+      "binding_status": "CURRENT"
+    },
+    {
+      "observation_id": "7aef44882772846133c913fd",
+      "page_id": "page10",
+      "image_sha256": "f4950d5390fc9e91047863f9fa16ccd47d9e26c891729f16922a81e9cc438ab8",
+      "category": "anatomy",
+      "feature": "extra_limbs",
+      "claim": "Owner reports an apparent extra leg; exact anatomy awaits operator confirmation.",
+      "severity": "CRITICAL",
+      "source": "USER_OBSERVATION",
+      "source_ref": "OWNER_W09_REQUEST_20261205",
+      "confirmation": "NOT_OPERATOR_CONFIRMED",
+      "automatic_verdict": "UNKNOWN",
+      "binding_status": "CURRENT"
+    },
+    {
+      "observation_id": "c9958d1c1991ebd5e471ecf0",
+      "page_id": "page10",
+      "image_sha256": "f4950d5390fc9e91047863f9fa16ccd47d9e26c891729f16922a81e9cc438ab8",
+      "category": "interaction",
+      "feature": "live_bird_advisory",
+      "claim": "Prior ChatGPT PDF advisory describes a live-looking bird.",
+      "severity": "MAJOR",
+      "source": "AI_ADVISORY_ONLY",
+      "source_ref": "W07_USER_SUPPLIED_CHATGPT_PDF_ADVISORY",
+      "confirmation": "NOT_OPERATOR_CONFIRMED",
+      "automatic_verdict": "UNKNOWN",
+      "binding_status": "CURRENT"
+    }
+  ],
+  "observation_labels_not_promoted_to_human_approval": true,
+  "new_human_outcomes": "PENDING_NOT_FILLED",
+  "automatic_identity_anatomy": "UNKNOWN",
+  "output_quality": "NOT_RUN",
+  "non_target_artwork_sha256": {
+    "master": "85772ecb3c38aff0cd6680509e5ad6935825b11007ac153e181ffc50c85cb8b0",
+    "angle": "bf0f5a3b8fad87149846deb599dc6d83f15b9651eb040791edb0f81a8c13c05d",
+    "cover": "3b6f5bc13e7d9e7e6cda3d8f3e410049053f65468cee44d3340d992ccaaad9a2",
+    "page01": "9bf2ea6bec7aaa409fee1151b1f8ac80e2f32fc1994c1a0e25e9f7b66ebf33d8",
+    "page02": "ab331c6f562ae0c41e42fa1d3de3391d8049adc3b87ce9fe45aa6121682709f5",
+    "page03": "e9981d410fc9e4f95fa3077664754ab7847fec3c49f14649b6843f8bc22a6316",
+    "page04": "2688f15c257f34b88c4fd18bb90a81a4a5b6193b30d9e211d7411c214ad6af6f",
+    "page05": "b942dc48da2f62a7d85c75eeec92abcdba7318a576b35b7f23293eac323dc253",
+    "page06": "caba8945b69b176353665f93522d5077630f28943dfac2078129d83ed3aaa8ae",
+    "page07": "0a8f99c3d989f614b3779a991935b2a74827307cdd9d9e1df273fa1a32adcd77",
+    "page08": "25878e8e6bb0a5bd14a5a64c008f0c05a30b1aedce9e64c13399c4315f225494",
+    "page09": "34067269762281f47c3fc13b28145dd02ba43e529878c080811a97f1c54c674b",
+    "page11": "b4639728eef5ffd9e1bf96346818a8157bc8e5e1c21858d6fa5cfaa011d53b39",
+    "page12": "0fc13738d4a421537c099b310ba53b4e44ecb2cc4351b9055b09560b088f737b"
+  },
+  "preservation": "New future candidate is append-only and linked to this original order; original page10 and every other asset remain unchanged. No new order, release or deploy. Current enrolled repair routes are DRAFT-only; no alternate direct API runner is supplied.",
+  "repair_scope": "Full-scene reference candidate would change pixels; mask-only editing is unavailable. If only-region repair is required, remain BLOCKED. Owner must explicitly choose any separately reviewed candidate workflow before execution.",
+  "trial_blockers": [
+    "MISSING_APPROVED_ROOM_REFERENCE",
+    "MISSING_APPROVED_REPAIRED_BLUE_WING_PAPER_CRAFT_REFERENCE",
+    "SHEET_A_CROP_AND_511_READBACK_PENDING",
+    "ORIGINAL_PLAN_BOUND_LOCK_STORYBOARD_AND_PROVIDER_DESCRIPTIONS_PENDING",
+    "PACKED_SHEET_TRANSPORT_POLICY_UNVALIDATED",
+    "EXECUTABLE_APP_CANDIDATE_ROUTE_NOT_READY_DRAFT_ONLY",
+    "ORIGINAL_QUOTA_20_OF_20_EXHAUSTED",
+    "OWNER_INFERENCE_AND_QUOTA_PERMISSION_NOT_PROVIDED",
+    "FRESH_PROVIDER_FREE_QUOTA_APP_AUTH_AND_TERMS_PRECHECK_PENDING"
+  ],
+  "book_release_holds_not_cleared": [
+    "cover provenance",
+    "mother/reference continuity on other pages",
+    "final human book review NOT_REVIEWED",
+    "identity/calibration/holdout"
+  ],
+  "ready": false,
+  "generation_authorized": false,
+  "reservation_authorized": false,
+  "draft_sha256": "ae5c8372e280bdbd2943f512b054c86d45359975a9657e61fc9b11ce209ad8e1"
+}

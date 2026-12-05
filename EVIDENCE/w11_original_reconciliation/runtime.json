@@ -1,0 +1,11 @@
+{
+  "checked_at_utc": "2026-12-05T12:15:47.868099+00:00",
+  "url": "http://127.0.0.1:8776/studio",
+  "http_status": 200,
+  "existing_launcher_pid_observed": 2836,
+  "existing_child_pid_observed": 14132,
+  "review_only_ai_disabled": true,
+  "restarted_or_replaced": false,
+  "original_backup_not_imported": true,
+  "dubmn_access_or_process_changes": 0
+}
