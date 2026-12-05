@@ -1,0 +1,141 @@
+{
+  "operation": "W10_READ_ONLY_NEW_WINDOWS_BACKUP_SCOPES",
+  "archives": [
+    {
+      "source": "Downloads/MY_STORY_AI_COMPLETE_RESEARCH_REBUILT_20261203 (1).zip",
+      "bytes": 2816591,
+      "members": 139,
+      "original_data_candidates": [],
+      "source_read_only": true
+    },
+    {
+      "source": "Downloads/MY_STORY_AI_COMPLETE_RESEARCH_REBUILT_20261203 (2).zip",
+      "bytes": 2816591,
+      "members": 139,
+      "original_data_candidates": [],
+      "source_read_only": true
+    },
+    {
+      "source": "Downloads/MY_STORY_AI_COMPLETE_RESEARCH_REBUILT_20261203.zip",
+      "bytes": 2816591,
+      "members": 139,
+      "original_data_candidates": [],
+      "source_read_only": true
+    },
+    {
+      "source": "Downloads/MY_STORY_AI_EXEC06 (1).zip",
+      "bytes": 12772410,
+      "members": 198,
+      "original_data_candidates": [],
+      "source_read_only": true
+    },
+    {
+      "source": "Downloads/MY_STORY_AI_EXEC06.zip",
+      "bytes": 12772410,
+      "members": 198,
+      "original_data_candidates": [],
+      "source_read_only": true
+    },
+    {
+      "source": "Downloads/MY_STORY_AI_EXEC07.zip",
+      "bytes": 21141310,
+      "members": 194,
+      "original_data_candidates": [],
+      "source_read_only": true
+    },
+    {
+      "source": "Downloads/MY_STORY_AI_EXEC12_CONSOLIDATED_LOCAL (1).zip",
+      "bytes": 6994371,
+      "members": 152,
+      "original_data_candidates": [],
+      "source_read_only": true
+    },
+    {
+      "source": "Downloads/MY_STORY_AI_EXEC12_CONSOLIDATED_LOCAL.zip",
+      "bytes": 6994371,
+      "members": 152,
+      "original_data_candidates": [],
+      "source_read_only": true
+    },
+    {
+      "source": "Downloads/MY_STORY_AI_EXEC13_CLOUD_TEST_EVIDENCE.zip",
+      "bytes": 6826904,
+      "members": 21,
+      "original_data_candidates": [],
+      "source_read_only": true
+    },
+    {
+      "source": "Downloads/MY_STORY_AI_EXEC14_PRIVATE_CLOUD.zip",
+      "bytes": 661764,
+      "members": 105,
+      "original_data_candidates": [],
+      "source_read_only": true
+    },
+    {
+      "source": "Downloads/MY_STORY_AI_MASTER_INPUT_PACK_20261201.zip",
+      "bytes": 11917806,
+      "members": 16,
+      "original_data_candidates": [],
+      "source_read_only": true
+    },
+    {
+      "source": "Downloads/MY_STORY_AI_MONGOLIAN_STORY_LANGUAGE_RESEARCH_RECOVERED.zip",
+      "bytes": 536581,
+      "members": 24,
+      "original_data_candidates": [],
+      "source_read_only": true
+    },
+    {
+      "source": "Downloads/MY_STORY_AI_PERSONALIZED_CHARACTER_EXEC05.zip",
+      "bytes": 9372438,
+      "members": 168,
+      "original_data_candidates": [],
+      "source_read_only": true
+    },
+    {
+      "source": "Downloads/MY_STORY_AI_RESEARCH_SOURCE_RECOVERY.zip",
+      "bytes": 58268,
+      "members": 8,
+      "original_data_candidates": [],
+      "source_read_only": true
+    },
+    {
+      "source": "Downloads/NARAN_AI_IMAGES_BACKUP.zip",
+      "bytes": 5462592,
+      "members": 6,
+      "original_data_candidates": [],
+      "source_read_only": true
+    },
+    {
+      "source": "Downloads/NARAN_ANGLE_REPAIR.zip",
+      "bytes": 612274,
+      "members": 2,
+      "original_data_candidates": [],
+      "source_read_only": true
+    },
+    {
+      "source": "Downloads/NARAN_REAL_BOOK_QA.zip",
+      "bytes": 32189094,
+      "members": 19,
+      "original_data_candidates": [],
+      "source_read_only": true
+    }
+  ],
+  "databases": [],
+  "new_local_scopes": [
+    {
+      "scope": ".venv\\parent-source",
+      "exists": true,
+      "database_candidates": 0
+    },
+    {
+      "scope": ".venv\\parent-print",
+      "exists": true,
+      "database_candidates": 0
+    }
+  ],
+  "matches": [],
+  "w07_scopes_rescanned": false,
+  "archive_image_validation_repeated": false,
+  "original_restores_or_writes": 0
+}

@@ -1,0 +1,16 @@
+{
+  "base_commit": "32bac2585b7ea6c2f530ed157bf81a6ef067aa46",
+  "base_tree": "1827ed86a2826a34bc8789c87dd2bc7b332e6a3c",
+  "no_application_module_added": true,
+  "application_source_changed": false,
+  "previous_tests_or_459_model_calls_repeated": false,
+  "receipts_reused": [
+    "EVIDENCE/w04_real_image_quality/",
+    "EVIDENCE/w05_multi_model_quality/",
+    "EVIDENCE/w07_real_book_acceptance/live-order-reconciliation.json",
+    "EVIDENCE/w08_visual_continuity_engine/provider-reference-receipt.json",
+    "EVIDENCE/w09_professional_illustration_engine/checkpoint.json",
+    "EVIDENCE/w09_professional_illustration_engine/reference-sheet-manifests.json"
+  ],
+  "scope": "W10 source/backup/device/provider metadata recovery and existing-renderer reference derivatives only. Previous acceptance results are not re-reported as W10 tests."
+}

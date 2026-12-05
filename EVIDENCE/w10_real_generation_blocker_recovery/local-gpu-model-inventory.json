@@ -1,0 +1,81 @@
+{
+  "gpu": {
+    "cuda_available": true,
+    "torch_cuda_version": "12.6",
+    "model_weights_loaded": false,
+    "name": "NVIDIA GeForce RTX 3060",
+    "compute_capability": [
+      8,
+      6
+    ],
+    "bf16_supported": true
+  },
+  "packages": {
+    "torch": {
+      "version": "2.7.1+cu126",
+      "code_license": "BSD-3-Clause"
+    },
+    "diffusers": {
+      "installed": false
+    },
+    "transformers": {
+      "version": "4.44.2",
+      "code_license": "Apache 2.0 License"
+    },
+    "accelerate": {
+      "version": "1.7.0",
+      "code_license": "Apache"
+    },
+    "safetensors": {
+      "version": "0.5.3",
+      "code_license": null
+    },
+    "tokenizers": {
+      "version": "0.19.1",
+      "code_license": null
+    },
+    "huggingface-hub": {
+      "version": "0.34.4",
+      "code_license": "Apache"
+    },
+    "bitsandbytes": {
+      "installed": false
+    }
+  },
+  "adapter_exports": {},
+  "caches": [
+    {
+      "root": "<WINDOWS_HOME>\\.cache\\huggingface\\hub",
+      "repository_directories": [
+        ".locks",
+        "models--facebook--m2m100_418M",
+        "models--facebook--nllb-200-distilled-600M",
+        "models--Systran--faster-whisper-medium",
+        "models--Systran--faster-whisper-small",
+        "models--Systran--faster-whisper-tiny"
+      ],
+      "diffusers_indexes": []
+    },
+    {
+      "root": "<WORKSPACE>\\.venv\\w04-model",
+      "repository_directories": [
+        "797e1e4728e49ce676920e72e42cd0cb3948f504",
+        "9a7d4024050840e001defacec2b00727e89149e6"
+      ],
+      "diffusers_indexes": []
+    },
+    {
+      "root": "<WORKSPACE>\\.venv\\w05-models",
+      "repository_directories": [
+        "dinov2-small",
+        "Florence-2-base"
+      ],
+      "diffusers_indexes": []
+    }
+  ],
+  "generation_model_indexes": [],
+  "new_model_downloads": 0,
+  "model_weights_loaded": 0,
+  "inference_calls": 0,
+  "mask_support": "NOT_IMPLEMENTED_IN_EXISTING_MY_STORY_ADAPTER"
+}

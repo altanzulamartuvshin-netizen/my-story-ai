@@ -1,0 +1,28 @@
+{
+  "status": "NOT_READY_IN_INSPECTED_ENVIRONMENT",
+  "gpu": "RTX 3060 12 GiB; CUDA metadata available; no weights loaded",
+  "gpu_snapshot": {
+    "driver": "610.88",
+    "vram_total_mib": 12288,
+    "vram_free_mib": 10236,
+    "vram_used_mib": 1880,
+    "dynamic_snapshot_not_capacity_guarantee": true
+  },
+  "host_physical_ram_bytes": 34189160448,
+  "host_disk_free_approx_gib": 87,
+  "wsl_available_ram_mib_snapshot": 14921,
+  "wsl_disk_free_approx_gib": 783,
+  "generation_framework": "diffusers NOT_INSTALLED in inspected existing semantic environment",
+  "generation_weights": "No generation model_index.json in inspected caches; no local generator found in named roots",
+  "existing_qa_models": "Moondream2/Florence-2/DINOv2 receipts reused, not generators and not loaded",
+  "local_reference_support": "UNVERIFIED_NO_WORKING_GENERATOR",
+  "mask_support": "NOT_IMPLEMENTED_IN_EXISTING_MY_STORY_ADAPTER; local runtime capability unverified",
+  "license": {
+    "generation_code": "NOT_PRESENT_NOT_VERIFIED",
+    "generation_weights": "NOT_FOUND_NOT_VERIFIED",
+    "generation_tokenizer": "NOT_FOUND_NOT_VERIFIED",
+    "package_license_metadata": "local-gpu-model-inventory.json; null metadata remains UNKNOWN, not a commercial license clearance"
+  },
+  "new_weights_frameworks_downloaded": 0,
+  "limitations": "Bounded named-root/cache inventory, not an exhaustive whole-machine absence proof. WSL permission error recorded; the found comfyui directory is under a skills catalog, not evidence of installed runtime/weights."
+}

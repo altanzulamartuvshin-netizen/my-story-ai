@@ -1,0 +1,83 @@
+{
+  "status": "BLOCKED_NOT_AUTHORIZED",
+  "current_executable_images": 0,
+  "original_application_quota": "20/20 historical checkpoint; no valid live-ledger headroom demonstrated",
+  "provider": "@cf/black-forest-labs/flux-2-klein-4b",
+  "connected_account_metadata_auth": "WORKS_READ_ONLY; not a recovered application credential or AI Run permission proof",
+  "original_order_account_link": "UNRECONCILED",
+  "metadata_receipt": "cloudflare-read-preflight.json",
+  "usage_snapshot_utc": "2026-12-05T10:45:49.552Z",
+  "usage_rows": 0,
+  "usage_limitations": "Zero reported rows, subject to analytics lag; not current reserved or guaranteed usable quota.",
+  "subscription_read": "Only R2 Paid observed; no Workers Paid subscription in response. R2 subscription is not Workers AI paid permission.",
+  "official_daily_free_neurons": 10000,
+  "cost_policy": "Hard stop before leaving free allocation. $0 additional budget; paid fallback forbidden. Recheck current usage, free-plan eligibility, permissions and valid original order quota before any separately authorized run.",
+  "pricing_basis": {
+    "output": [
+      1024,
+      1024
+    ],
+    "output_512_tiles": 4,
+    "output_neurons_per_tile": 26.05,
+    "each_reference_max_edge": 511,
+    "input_neurons_per_512_tile": 5.37,
+    "formula": "4 * 26.05 + reference_slots * 5.37",
+    "estimates_not_billing_guarantee": true
+  },
+  "proposal_after_all_blockers_cleared": {
+    "sequence": [
+      "page10",
+      "page09",
+      "page07"
+    ],
+    "maximum_candidates": 3,
+    "first_stage_maximum": 1,
+    "automatic_retries": 0,
+    "variant": "A",
+    "reference_slots": {
+      "page07": 4,
+      "page09": 3,
+      "page10": 3
+    },
+    "neurons": {
+      "page07": 125.68,
+      "page09": 120.31,
+      "page10": 120.31
+    },
+    "total_estimated_neurons": 366.3,
+    "additional_usd_if_verified_within_free_allocation": 0,
+    "not_current_authorization": true
+  },
+  "variant_B": "page07 needs 5 slots => BLOCKED. page09 and page10 need 4 slots => 125.68 neurons each, subject to all missing references and readbacks. Never silently drop views.",
+  "mandatory_conditions": [
+    "Read-only original order/approval/review digest/ledger reconciliation",
+    "All required references and exact crops/sheets explicitly approved; mother/room/craft appearances not invented",
+    "Exact 511px readback including tiny tools/folds; no slot overflow",
+    "Existing locks/storyboards/current hashes approved and strict packed-sheet policy resolved without disabling guards",
+    "A legitimate available quota and execution authorization under preserved application guards; present 20/20 remains a hard stop",
+    "Owner permission tied to exact final input SHA and bounded number of images; $0 hard stop",
+    "Existing provider adapter/app credentials and AI Run permission verified without disclosing secrets",
+    "New candidates append-only; original assets and other pages preserved; no release or deploy"
+  ],
+  "mask_repair": "NOT_IMPLEMENTED; reference-based full-scene candidate cannot guarantee unchanged child/body/background pixels. If mask-only preservation is mandatory, trial remains BLOCKED.",
+  "provider_sheet_generation_quality": "UNKNOWN_NOT_PROBED",
+  "local_generation": "NOT_READY_MISSING_FRAMEWORK_AND_WEIGHTS_IN_INSPECTED_ENVIRONMENT",
+  "inference_this_work": 0,
+  "documentation": [
+    {
+      "url": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
+      "checked_on": "2026-12-05",
+      "facts": "10000 free neurons/day; FLUX.2 klein 4B input 5.37/output 26.05 neurons per 512 tile"
+    },
+    {
+      "url": "https://developers.cloudflare.com/workers-ai/models/flux-2-klein-4b/",
+      "checked_on": "2026-12-05",
+      "facts": "Current hosted model and multipart schema; model catalog/schema read only"
+    },
+    {
+      "url": "https://developers.cloudflare.com/changelog/post/2026-01-15-flux-2-klein-4b-workers-ai/",
+      "reused_receipt": "EVIDENCE/w08_visual_continuity_engine/provider-reference-receipt.json",
+      "facts": "Up to 4 image references; existing 511px adapter receipt reused, not live-probed"
+    }
+  ]
+}

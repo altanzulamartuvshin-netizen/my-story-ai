@@ -1,0 +1,386 @@
+{
+  "checked_at_utc": "2026-12-05T10:56:59.649249+00:00",
+  "additional_zip_metadata_inventory": [
+    {
+      "archive": "MY_STORY_AI_COMPLETE_RESEARCH_REBUILT_20261203 (1).zip",
+      "database_members": [
+        "MY_STORY_AI_RESEARCH_REBUILT_20261203/02_SOURCE_REGISTRY/UNIFIED_RESEARCH_KNOWLEDGE_BASE.sqlite",
+        "MY_STORY_AI_RESEARCH_REBUILT_20261203/03_DEVELOPMENT/CHILD_DEVELOPMENT_KNOWLEDGE_BASE.sqlite",
+        "MY_STORY_AI_RESEARCH_REBUILT_20261203/04_VISUAL/CHILD_VISUAL_KNOWLEDGE_BASE.sqlite",
+        "MY_STORY_AI_RESEARCH_REBUILT_20261203/05_LANGUAGE/STORY_LANGUAGE_KNOWLEDGE_BASE.sqlite",
+        "MY_STORY_AI_RESEARCH_REBUILT_20261203/06_BUSINESS/BUSINESS_TECHNOLOGY_KNOWLEDGE_BASE.sqlite"
+      ],
+      "metadata_members": [
+        {
+          "member": "MY_STORY_AI_RESEARCH_REBUILT_20261203/01_ORIGINALS/source_recovery/MANIFEST_SHA256.json",
+          "bytes": 659
+        },
+        {
+          "member": "MY_STORY_AI_RESEARCH_REBUILT_20261203/04_VISUAL/VALIDATION_LEDGER.json",
+          "bytes": 899
+        },
+        {
+          "member": "MY_STORY_AI_RESEARCH_REBUILT_20261203/MANIFEST_SHA256.json",
+          "bytes": 24647
+        }
+      ]
+    },
+    {
+      "archive": "MY_STORY_AI_COMPLETE_RESEARCH_REBUILT_20261203 (2).zip",
+      "database_members": [
+        "MY_STORY_AI_RESEARCH_REBUILT_20261203/02_SOURCE_REGISTRY/UNIFIED_RESEARCH_KNOWLEDGE_BASE.sqlite",
+        "MY_STORY_AI_RESEARCH_REBUILT_20261203/03_DEVELOPMENT/CHILD_DEVELOPMENT_KNOWLEDGE_BASE.sqlite",
+        "MY_STORY_AI_RESEARCH_REBUILT_20261203/04_VISUAL/CHILD_VISUAL_KNOWLEDGE_BASE.sqlite",
+        "MY_STORY_AI_RESEARCH_REBUILT_20261203/05_LANGUAGE/STORY_LANGUAGE_KNOWLEDGE_BASE.sqlite",
+        "MY_STORY_AI_RESEARCH_REBUILT_20261203/06_BUSINESS/BUSINESS_TECHNOLOGY_KNOWLEDGE_BASE.sqlite"
+      ],
+      "metadata_members": [
+        {
+          "member": "MY_STORY_AI_RESEARCH_REBUILT_20261203/01_ORIGINALS/source_recovery/MANIFEST_SHA256.json",
+          "bytes": 659
+        },
+        {
+          "member": "MY_STORY_AI_RESEARCH_REBUILT_20261203/04_VISUAL/VALIDATION_LEDGER.json",
+          "bytes": 899
+        },
+        {
+          "member": "MY_STORY_AI_RESEARCH_REBUILT_20261203/MANIFEST_SHA256.json",
+          "bytes": 24647
+        }
+      ]
+    },
+    {
+      "archive": "MY_STORY_AI_COMPLETE_RESEARCH_REBUILT_20261203.zip",
+      "database_members": [
+        "MY_STORY_AI_RESEARCH_REBUILT_20261203/02_SOURCE_REGISTRY/UNIFIED_RESEARCH_KNOWLEDGE_BASE.sqlite",
+        "MY_STORY_AI_RESEARCH_REBUILT_20261203/03_DEVELOPMENT/CHILD_DEVELOPMENT_KNOWLEDGE_BASE.sqlite",
+        "MY_STORY_AI_RESEARCH_REBUILT_20261203/04_VISUAL/CHILD_VISUAL_KNOWLEDGE_BASE.sqlite",
+        "MY_STORY_AI_RESEARCH_REBUILT_20261203/05_LANGUAGE/STORY_LANGUAGE_KNOWLEDGE_BASE.sqlite",
+        "MY_STORY_AI_RESEARCH_REBUILT_20261203/06_BUSINESS/BUSINESS_TECHNOLOGY_KNOWLEDGE_BASE.sqlite"
+      ],
+      "metadata_members": [
+        {
+          "member": "MY_STORY_AI_RESEARCH_REBUILT_20261203/01_ORIGINALS/source_recovery/MANIFEST_SHA256.json",
+          "bytes": 659
+        },
+        {
+          "member": "MY_STORY_AI_RESEARCH_REBUILT_20261203/04_VISUAL/VALIDATION_LEDGER.json",
+          "bytes": 899
+        },
+        {
+          "member": "MY_STORY_AI_RESEARCH_REBUILT_20261203/MANIFEST_SHA256.json",
+          "bytes": 24647
+        }
+      ]
+    },
+    {
+      "archive": "MY_STORY_AI_EXEC06 (1).zip",
+      "database_members": [],
+      "metadata_members": [
+        {
+          "member": "MY_STORY_AI/evidence/INPUT_MANIFEST.json",
+          "bytes": 4372
+        },
+        {
+          "member": "MY_STORY_AI/evidence/exec05/predecessor/EXEC02_MASTER_CHECKPOINT.json",
+          "bytes": 8880
+        },
+        {
+          "member": "MY_STORY_AI/evidence/exec05/predecessor/EXEC03_MASTER_CHECKPOINT.json",
+          "bytes": 13166
+        },
+        {
+          "member": "MY_STORY_AI/evidence/exec06/predecessor/EXEC05_MASTER_CHECKPOINT.json",
+          "bytes": 14418
+        },
+        {
+          "member": "MY_STORY_AI/evidence/exec02/PRIOR_CHECKPOINT.json",
+          "bytes": 6794
+        },
+        {
+          "member": "MY_STORY_AI/MASTER_CHECKPOINT.json",
+          "bytes": 18694
+        }
+      ]
+    },
+    {
+      "archive": "MY_STORY_AI_EXEC06.zip",
+      "database_members": [],
+      "metadata_members": [
+        {
+          "member": "MY_STORY_AI/evidence/INPUT_MANIFEST.json",
+          "bytes": 4372
+        },
+        {
+          "member": "MY_STORY_AI/evidence/exec05/predecessor/EXEC02_MASTER_CHECKPOINT.json",
+          "bytes": 8880
+        },
+        {
+          "member": "MY_STORY_AI/evidence/exec05/predecessor/EXEC03_MASTER_CHECKPOINT.json",
+          "bytes": 13166
+        },
+        {
+          "member": "MY_STORY_AI/evidence/exec06/predecessor/EXEC05_MASTER_CHECKPOINT.json",
+          "bytes": 14418
+        },
+        {
+          "member": "MY_STORY_AI/evidence/exec02/PRIOR_CHECKPOINT.json",
+          "bytes": 6794
+        },
+        {
+          "member": "MY_STORY_AI/MASTER_CHECKPOINT.json",
+          "bytes": 18694
+        }
+      ]
+    },
+    {
+      "archive": "MY_STORY_AI_EXEC07.zip",
+      "database_members": [],
+      "metadata_members": [
+        {
+          "member": "MY_STORY_AI/MASTER_CHECKPOINT.json",
+          "bytes": 19618
+        },
+        {
+          "member": "MY_STORY_AI/evidence/INPUT_MANIFEST.json",
+          "bytes": 4372
+        },
+        {
+          "member": "MY_STORY_AI/evidence/exec02/PRIOR_CHECKPOINT.json",
+          "bytes": 6794
+        },
+        {
+          "member": "MY_STORY_AI/evidence/exec05/predecessor/EXEC02_MASTER_CHECKPOINT.json",
+          "bytes": 8880
+        },
+        {
+          "member": "MY_STORY_AI/evidence/exec05/predecessor/EXEC03_MASTER_CHECKPOINT.json",
+          "bytes": 13166
+        },
+        {
+          "member": "MY_STORY_AI/evidence/exec06/predecessor/EXEC05_MASTER_CHECKPOINT.json",
+          "bytes": 14418
+        }
+      ]
+    },
+    {
+      "archive": "MY_STORY_AI_EXEC12_CONSOLIDATED_LOCAL (1).zip",
+      "database_members": [],
+      "metadata_members": [
+        {
+          "member": "HISTORY/ARCHIVED_BASE_METADATA/MASTER_CHECKPOINT.json",
+          "bytes": 19982
+        },
+        {
+          "member": "HISTORY/MASTER_CHECKPOINT_EXEC11.json",
+          "bytes": 12762
+        },
+        {
+          "member": "LOCAL_SNAPSHOT/research/quarantine/IMPORT_RECEIPT.json",
+          "bytes": 629
+        },
+        {
+          "member": "MASTER_CHECKPOINT_EXEC12.json",
+          "bytes": 16060
+        }
+      ]
+    },
+    {
+      "archive": "MY_STORY_AI_EXEC12_CONSOLIDATED_LOCAL.zip",
+      "database_members": [],
+      "metadata_members": [
+        {
+          "member": "HISTORY/ARCHIVED_BASE_METADATA/MASTER_CHECKPOINT.json",
+          "bytes": 19982
+        },
+        {
+          "member": "HISTORY/MASTER_CHECKPOINT_EXEC11.json",
+          "bytes": 12762
+        },
+        {
+          "member": "LOCAL_SNAPSHOT/research/quarantine/IMPORT_RECEIPT.json",
+          "bytes": 629
+        },
+        {
+          "member": "MASTER_CHECKPOINT_EXEC12.json",
+          "bytes": 16060
+        }
+      ]
+    },
+    {
+      "archive": "MY_STORY_AI_EXEC13_CLOUD_TEST_EVIDENCE.zip",
+      "database_members": [],
+      "metadata_members": [
+        {
+          "member": "PROVIDER_LEDGER.json",
+          "bytes": 93
+        }
+      ]
+    },
+    {
+      "archive": "MY_STORY_AI_EXEC14_PRIVATE_CLOUD.zip",
+      "database_members": [],
+      "metadata_members": [
+        {
+          "member": "MASTER_CHECKPOINT_EXEC14.json",
+          "bytes": 5916
+        },
+        {
+          "member": "research/quarantine/IMPORT_RECEIPT.json",
+          "bytes": 629
+        }
+      ]
+    },
+    {
+      "archive": "MY_STORY_AI_MASTER_INPUT_PACK_20261201.zip",
+      "database_members": [],
+      "metadata_members": [
+        {
+          "member": "SOURCE_MANIFEST.json",
+          "bytes": 4372
+        }
+      ]
+    },
+    {
+      "archive": "MY_STORY_AI_MONGOLIAN_STORY_LANGUAGE_RESEARCH_RECOVERED.zip",
+      "database_members": [
+        "STORY_LANGUAGE_KNOWLEDGE_BASE.sqlite"
+      ],
+      "metadata_members": [
+        {
+          "member": "MANIFEST_SHA256.json",
+          "bytes": 3654
+        }
+      ]
+    },
+    {
+      "archive": "MY_STORY_AI_PERSONALIZED_CHARACTER_EXEC05.zip",
+      "database_members": [],
+      "metadata_members": [
+        {
+          "member": "MY_STORY_AI/MASTER_CHECKPOINT.json",
+          "bytes": 14418
+        },
+        {
+          "member": "MY_STORY_AI/evidence/INPUT_MANIFEST.json",
+          "bytes": 4372
+        },
+        {
+          "member": "MY_STORY_AI/evidence/exec02/PRIOR_CHECKPOINT.json",
+          "bytes": 6794
+        },
+        {
+          "member": "MY_STORY_AI/evidence/exec05/predecessor/EXEC02_MASTER_CHECKPOINT.json",
+          "bytes": 8880
+        },
+        {
+          "member": "MY_STORY_AI/evidence/exec05/predecessor/EXEC03_MASTER_CHECKPOINT.json",
+          "bytes": 13166
+        }
+      ]
+    },
+    {
+      "archive": "MY_STORY_AI_RESEARCH_SOURCE_RECOVERY.zip",
+      "database_members": [],
+      "metadata_members": [
+        {
+          "member": "MANIFEST_SHA256.json",
+          "bytes": 659
+        }
+      ]
+    },
+    {
+      "archive": "NARAN_AI_IMAGES_BACKUP.zip",
+      "database_members": [],
+      "metadata_members": [
+        {
+          "member": "manifest.json",
+          "bytes": 643
+        }
+      ]
+    },
+    {
+      "archive": "NARAN_ANGLE_REPAIR.zip",
+      "database_members": [],
+      "metadata_members": [
+        {
+          "member": "manifest.json",
+          "bytes": 129
+        }
+      ]
+    },
+    {
+      "archive": "NARAN_REAL_BOOK_QA.zip",
+      "database_members": [],
+      "metadata_members": [
+        {
+          "member": "manifest.json",
+          "bytes": 3254
+        }
+      ]
+    }
+  ],
+  "windows_named_generator_roots": [
+    {
+      "path": "C:\\AI",
+      "exists": false,
+      "is_directory": false
+    },
+    {
+      "path": "C:\\Models",
+      "exists": false,
+      "is_directory": false
+    },
+    {
+      "path": "C:\\ComfyUI",
+      "exists": false,
+      "is_directory": false
+    },
+    {
+      "path": "C:\\stable-diffusion-webui",
+      "exists": false,
+      "is_directory": false
+    },
+    {
+      "path": "C:\\Fooocus",
+      "exists": false,
+      "is_directory": false
+    }
+  ],
+  "wsl_returncode": 0,
+  "wsl": {
+    "bounded_search": {
+      "bases": [
+        "/home",
+        "/opt",
+        "/workspaces"
+      ],
+      "max_depth": 5,
+      "my_story_or_generator_directories": [
+        "<WSL_HOME>/.hermes/skills/creative/comfyui"
+      ],
+      "errors": [
+        {
+          "type": "PermissionError"
+        }
+      ],
+      "excluded_unrelated_projects": true
+    },
+    "existing_hf_cache_model_names": [
+      "models--btsee--oron-tts",
+      "models--charactr--vocos-mel-24khz",
+      "models--myshell-ai--OpenVoiceV2"
+    ],
+    "codespace": {
+      "operation": "GET_EXISTING_CODESPACE_METADATA",
+      "exit_code": 1,
+      "requires_codespace_scope": true,
+      "state": "UNKNOWN_AUTH_BLOCKED",
+      "started_or_created": false
+    }
+  },
+  "w07_scopes_rescanned": false,
+  "original_data_modified": false,
+  "downloads": 0,
+  "inference": 0
+}

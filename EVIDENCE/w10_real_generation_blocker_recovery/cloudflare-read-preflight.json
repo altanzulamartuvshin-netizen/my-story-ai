@@ -1,0 +1,102 @@
+{
+  "checked_at_utc": "2026-12-05T10:45:49.552Z",
+  "day": "2026-12-05",
+  "operation": "READ_ONLY_METADATA_NO_AI_RUN",
+  "inference_calls": 0,
+  "schema": {
+    "success": true,
+    "result": {
+      "input": {
+        "type": "object",
+        "properties": {
+          "multipart": {
+            "type": "object",
+            "properties": {
+              "body": {
+                "type": "object"
+              },
+              "contentType": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "required": [
+          "multipart"
+        ]
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "image": {
+            "type": "string",
+            "description": "Generated image as Base64 string."
+          }
+        }
+      }
+    }
+  },
+  "models": {
+    "success": true,
+    "result": [
+      {
+        "name": "@cf/black-forest-labs/flux-2-klein-4b",
+        "task": "Text-to-Image",
+        "created_at": "2026-01-14 12:54:55.024",
+        "properties": [
+          {
+            "property_id": "partner",
+            "value": "true"
+          },
+          {
+            "property_id": "terms",
+            "value": "https://bfl.ai/legal/terms-of-service"
+          }
+        ]
+      }
+    ],
+    "errors": [],
+    "messages": [],
+    "result_info": {
+      "count": 1,
+      "page": 1,
+      "per_page": 10,
+      "total_count": 342
+    }
+  },
+  "subscriptions": {
+    "success": true,
+    "total_subscriptions": 1,
+    "workers_plans": []
+  },
+  "usage": {
+    "data": {
+      "viewer": {
+        "accounts": [
+          {
+            "today": []
+          }
+        ]
+      }
+    },
+    "errors": null
+  },
+  "connection_scope": "EXISTING_OWNER_CONNECTED_CLOUDFLARE; not a recovered application credential",
+  "account_to_original_order_link": "UNRECONCILED",
+  "no_ai_run_endpoint_called": true,
+  "quota_interpretation": "Empty analytics rows = zero reported usage at snapshot, subject to analytics lag; not original order attempt quota.",
+  "plan_read": {
+    "success": true,
+    "plans": [
+      {
+        "state": "Paid",
+        "public_name": "R2 Paid",
+        "plan_id": "r2_paid",
+        "scope": "account",
+        "price_usd": 0,
+        "currency": "USD"
+      }
+    ],
+    "inference_calls": 0
+  }
+}

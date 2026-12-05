@@ -1,0 +1,9 @@
+{
+  "canonical_base_commit": "32bac2585b7ea6c2f530ed157bf81a6ef067aa46",
+  "tracked_files_changed_outside_w10_evidence": [],
+  "application_modules_added": 0,
+  "quota_release_payment_privacy_guard_source_changed": false,
+  "new_review_database_or_operator_writes": 0,
+  "method": "Git diff against canonical W09 excluding only this new evidence folder; separate read-only SQLite/source artwork hashes in preservation.json",
+  "original_143_release_criteria": "UNCHANGED_NOT_RERUN"
+}

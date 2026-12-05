@@ -1,0 +1,104 @@
+{
+  "tables": {
+    "audit": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "child_photos": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "child_questionnaires": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "children": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "continuity_registries": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "illustration_reviews": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "illustration_sheet_reviews": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "illustration_storyboards": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "invoices": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "jobs": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "live_drafts": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "live_order_drafts": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "offline_visual_qa": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "orders": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "quality_cases": {
+      "rows": 58,
+      "sha256": "c4c6a586083a62275169c6bc94828f872aab987455ab04bf242eb6eaf25948f3"
+    },
+    "quality_datasets": {
+      "rows": 1,
+      "sha256": "b52cad9a7d7d06ce59040a527e09f5e5f6bbf6fbb278c84097926935f09f123b"
+    },
+    "quality_page_reviews": {
+      "rows": 4,
+      "sha256": "2478423ceb6202346935bea2d11a16d00f8c8bf0b2120eb93c41a95c44c47d0e"
+    },
+    "quality_story_reviews": {
+      "rows": 3,
+      "sha256": "362465ad13c15856a175af2b0888a02cddbcd763d73156c996ae84db7202dce7"
+    },
+    "quality_work_drafts": {
+      "rows": 12,
+      "sha256": "7d4a25aba005548f164c965829f570fcb4eb48cbe3a6305f1fc46354839de354"
+    },
+    "scene_contract_drafts": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "scene_repair_drafts": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "settings": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "users": {
+      "rows": 1,
+      "sha256": "cdcb7f735143781eb25f653cdc837e6f3665a65cf07a44fccd69aa06d34c9e85"
+    }
+  },
+  "existing_character_values": 16,
+  "story_review_rows": 3,
+  "all_w09_protected_table_hashes_unchanged": true,
+  "original_approved_files_unchanged": true,
+  "new_real_orders": 0,
+  "new_review_or_approval_writes": 0,
+  "read_only_sqlite": true,
+  "no_raw_rows_or_private_notes_exported": true
+}

@@ -1,0 +1,16 @@
+{
+  "status": "PASS_OFFLINE_ARTIFACT_CHECKS_ONLY",
+  "checks": [
+    "Four crops reproduced byte-for-byte from actual historical source pixels and SHA",
+    "Two exact provider-wire transforms, PNG hashes, bounds and source mappings verified; human readback remains PENDING",
+    "Three SHA-bound trial DRAFTs have missing refs, no live approval, zero quota and execution disabled",
+    "Page07 detail variant exceeds four slots and is BLOCKED, without dropping references",
+    "Conditional provider estimate reconciles; it does not override original application cap",
+    "Read-only preservation receipt retains 16 character values, 3 story reviews and 58 cases",
+    "Research database candidates distinguished from original orders; Codespace access remains auth-blocked"
+  ],
+  "network_attempts": [],
+  "inference_calls": 0,
+  "real_generation_quality": "UNKNOWN_NOT_RUN",
+  "executed_at_utc": "2026-12-05T11:01:52.852162+00:00"
+}

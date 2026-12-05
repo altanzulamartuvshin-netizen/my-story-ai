@@ -1,0 +1,44 @@
+{
+  "operation": "READ_ONLY_ACCOUNT_MODEL_QUOTA_METADATA",
+  "application_token_recovered": false,
+  "account_identity_redacted": true,
+  "operations": [
+    {
+      "method": "GET",
+      "path": "/accounts",
+      "purpose": "Owner connected-account inventory"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/<REDACTED>/ai/models/schema?model=@cf/black-forest-labs/flux-2-klein-4b",
+      "purpose": "Hosted model schema"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/<REDACTED>/ai/models/search?search=flux-2-klein-4b",
+      "purpose": "Hosted model catalog"
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/<REDACTED>/subscriptions",
+      "purpose": "Plan metadata, not paid permission"
+    },
+    {
+      "method": "POST",
+      "path": "/graphql",
+      "purpose": "READ-ONLY usage query; no mutation",
+      "query": "query PilotUsage($account: string!, $day: Date!) { viewer { accounts(filter: {accountTag: $account}) { today: aiInferenceAdaptiveGroups(limit:1,filter:{date:$day}) { count sum {totalNeurons} } } } }"
+    }
+  ],
+  "ai_run_endpoint_called": false,
+  "inference": 0,
+  "new_ai_images": 0,
+  "paid_api_calls": 0,
+  "reservations": 0,
+  "billing_or_resource_mutations": 0,
+  "additional_cost_usd": 0,
+  "new_codespaces_or_starts": 0,
+  "new_model_downloads": 0,
+  "usage_response": "cloudflare-read-preflight.json",
+  "note": "Official documentation and connector identity/OpenAPI lookups were also read; no zero-external-HTTP-call claim."
+}

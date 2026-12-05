@@ -1,0 +1,335 @@
+{
+  "renderer": "REUSED reference_sheets.py at W09 canonical commit; no new renderer",
+  "source_checkpoint": "EVIDENCE/master_final_20261204/naran_real_book_review_checkpoint.json",
+  "sheets": {
+    "tight-body": {
+      "version": 1,
+      "size": [
+        1024,
+        1024
+      ],
+      "provider_size": [
+        511,
+        511
+      ],
+      "panels": [
+        {
+          "entity_ids": [
+            "cast_child"
+          ],
+          "asset_key": "master",
+          "source_sha256": "85772ecb3c38aff0cd6680509e5ad6935825b11007ac153e181ffc50c85cb8b0",
+          "source_size": [
+            1024,
+            1024
+          ],
+          "crop": [
+            312,
+            24,
+            736,
+            1000
+          ],
+          "focus_box": [
+            340,
+            48,
+            700,
+            400
+          ],
+          "approval_scope": "HISTORICAL_OWNER_APPROVED_MASTER_ANGLE",
+          "box": [
+            49,
+            48,
+            455,
+            984
+          ],
+          "wire_box": [
+            24,
+            23,
+            227,
+            491
+          ],
+          "technical_blockers": [],
+          "crop_png_sha256": "a143148a60a367e47a6fe03b6b055a3c5d31bc3a96de05e274ac1b26f54bd286"
+        },
+        {
+          "entity_ids": [
+            "cast_child"
+          ],
+          "asset_key": "angle",
+          "source_sha256": "bf0f5a3b8fad87149846deb599dc6d83f15b9651eb040791edb0f81a8c13c05d",
+          "source_size": [
+            1024,
+            1024
+          ],
+          "crop": [
+            308,
+            16,
+            752,
+            1016
+          ],
+          "focus_box": [
+            330,
+            34,
+            728,
+            440
+          ],
+          "approval_scope": "HISTORICAL_OWNER_APPROVED_MASTER_ANGLE",
+          "box": [
+            532,
+            48,
+            947,
+            984
+          ],
+          "wire_box": [
+            265,
+            23,
+            472,
+            491
+          ],
+          "technical_blockers": [],
+          "crop_png_sha256": "b44d2dcae5fa21e91ecaba15707701c78d7d5181229eafa79faafa896784c1eb"
+        }
+      ],
+      "sheet_id": "68819cb0fd8a000a522be8ce7b4f5d10a9a28f49a5180fa49d53b6a89b9e67e6",
+      "technical_blockers": [],
+      "sheet_sha256": "92c39c6770b6a4951889d70e7ab0da613b87983295ebd9407d0b1247f677d517",
+      "provider_wire_sha256": "cd49e4f8cc103867667c06f1c834c21901b4b432cf2df76882e25f341d18c192",
+      "font_license": {
+        "sha256": "7da195a74c55bef988d0d48f9508bd5d849425c1770dba5d7bfc6ce9ed848954",
+        "postscript_name": "DejaVuSans",
+        "license": "Bitstream Vera / DejaVu license (permissive)",
+        "license_sha256": "7a083b136e64d064794c3419751e5c7dd10d2f64c108fe5ba161eae5e5958a93",
+        "source": "DejaVu 2.37 upstream release"
+      },
+      "kind": "OFFLINE_DERIVED_REFERENCE_SHEET_NOT_NEW_AI_ART",
+      "generation_quality": "UNKNOWN_NOT_TESTED",
+      "readback_status": "PENDING",
+      "file": "68819cb0fd8a000a522be8ce7b4f5d10a9a28f49a5180fa49d53b6a89b9e67e6.png",
+      "wire_file": "68819cb0fd8a000a522be8ce7b4f5d10a9a28f49a5180fa49d53b6a89b9e67e6-511.png"
+    },
+    "face-detail": {
+      "version": 1,
+      "size": [
+        1024,
+        1024
+      ],
+      "provider_size": [
+        511,
+        511
+      ],
+      "panels": [
+        {
+          "entity_ids": [
+            "cast_child"
+          ],
+          "asset_key": "master",
+          "source_sha256": "85772ecb3c38aff0cd6680509e5ad6935825b11007ac153e181ffc50c85cb8b0",
+          "source_size": [
+            1024,
+            1024
+          ],
+          "crop": [
+            320,
+            24,
+            720,
+            430
+          ],
+          "focus_box": [
+            340,
+            48,
+            700,
+            400
+          ],
+          "approval_scope": "HISTORICAL_OWNER_APPROVED_MASTER_ANGLE",
+          "box": [
+            16,
+            276,
+            488,
+            755
+          ],
+          "wire_box": [
+            7,
+            137,
+            243,
+            376
+          ],
+          "technical_blockers": [],
+          "crop_png_sha256": "c3abe4e0db0564c6579ee3fdc5d269c17fe0c9edc84cf441684084319ea26810"
+        },
+        {
+          "entity_ids": [
+            "cast_child"
+          ],
+          "asset_key": "angle",
+          "source_sha256": "bf0f5a3b8fad87149846deb599dc6d83f15b9651eb040791edb0f81a8c13c05d",
+          "source_size": [
+            1024,
+            1024
+          ],
+          "crop": [
+            310,
+            12,
+            748,
+            472
+          ],
+          "focus_box": [
+            330,
+            34,
+            728,
+            440
+          ],
+          "approval_scope": "HISTORICAL_OWNER_APPROVED_MASTER_ANGLE",
+          "box": [
+            504,
+            268,
+            976,
+            763
+          ],
+          "wire_box": [
+            251,
+            133,
+            487,
+            380
+          ],
+          "technical_blockers": [],
+          "crop_png_sha256": "0bc221af0ea980acbc3a5d48b209495be14203825375854dd7a4fe3b17ae38e0"
+        }
+      ],
+      "sheet_id": "229ec2ba40b2a511b9e91f845a65edac84beb5710f1311b9679452936ffd6f6d",
+      "technical_blockers": [],
+      "sheet_sha256": "231543cf222363c969d5e0bacb38ea2a8f617ec2bfcde3dde64834ce92862d6e",
+      "provider_wire_sha256": "6730cafe7337181adca98e23ee1ab06b9cfc406da1806281ea3fcf3248f4aca3",
+      "font_license": {
+        "sha256": "7da195a74c55bef988d0d48f9508bd5d849425c1770dba5d7bfc6ce9ed848954",
+        "postscript_name": "DejaVuSans",
+        "license": "Bitstream Vera / DejaVu license (permissive)",
+        "license_sha256": "7a083b136e64d064794c3419751e5c7dd10d2f64c108fe5ba161eae5e5958a93",
+        "source": "DejaVu 2.37 upstream release"
+      },
+      "kind": "OFFLINE_DERIVED_REFERENCE_SHEET_NOT_NEW_AI_ART",
+      "generation_quality": "UNKNOWN_NOT_TESTED",
+      "readback_status": "PENDING",
+      "file": "229ec2ba40b2a511b9e91f845a65edac84beb5710f1311b9679452936ffd6f6d.png",
+      "wire_file": "229ec2ba40b2a511b9e91f845a65edac84beb5710f1311b9679452936ffd6f6d-511.png"
+    }
+  },
+  "standalone_crops": [
+    {
+      "file": "tight-body-master-crop.png",
+      "sha256": "a143148a60a367e47a6fe03b6b055a3c5d31bc3a96de05e274ac1b26f54bd286",
+      "source_sha256": "85772ecb3c38aff0cd6680509e5ad6935825b11007ac153e181ffc50c85cb8b0",
+      "crop": [
+        312,
+        24,
+        736,
+        1000
+      ],
+      "size": [
+        424,
+        976
+      ],
+      "source_approval": "HISTORICAL_OWNER_APPROVED_MASTER_ANGLE",
+      "crop_approval": "PENDING"
+    },
+    {
+      "file": "tight-body-angle-crop.png",
+      "sha256": "b44d2dcae5fa21e91ecaba15707701c78d7d5181229eafa79faafa896784c1eb",
+      "source_sha256": "bf0f5a3b8fad87149846deb599dc6d83f15b9651eb040791edb0f81a8c13c05d",
+      "crop": [
+        308,
+        16,
+        752,
+        1016
+      ],
+      "size": [
+        444,
+        1000
+      ],
+      "source_approval": "HISTORICAL_OWNER_APPROVED_MASTER_ANGLE",
+      "crop_approval": "PENDING"
+    },
+    {
+      "file": "face-detail-master-crop.png",
+      "sha256": "c3abe4e0db0564c6579ee3fdc5d269c17fe0c9edc84cf441684084319ea26810",
+      "source_sha256": "85772ecb3c38aff0cd6680509e5ad6935825b11007ac153e181ffc50c85cb8b0",
+      "crop": [
+        320,
+        24,
+        720,
+        430
+      ],
+      "size": [
+        400,
+        406
+      ],
+      "source_approval": "HISTORICAL_OWNER_APPROVED_MASTER_ANGLE",
+      "crop_approval": "PENDING"
+    },
+    {
+      "file": "face-detail-angle-crop.png",
+      "sha256": "0bc221af0ea980acbc3a5d48b209495be14203825375854dd7a4fe3b17ae38e0",
+      "source_sha256": "bf0f5a3b8fad87149846deb599dc6d83f15b9651eb040791edb0f81a8c13c05d",
+      "crop": [
+        310,
+        12,
+        748,
+        472
+      ],
+      "size": [
+        438,
+        460
+      ],
+      "source_approval": "HISTORICAL_OWNER_APPROVED_MASTER_ANGLE",
+      "crop_approval": "PENDING"
+    }
+  ],
+  "variants": {
+    "A": {
+      "sheets": [
+        "tight-body"
+      ],
+      "child_reference_slots": 1,
+      "description": "Both historically approved views, tight full-body crops retaining hair/hands/outfit/shoes"
+    },
+    "B": {
+      "sheets": [
+        "tight-body",
+        "face-detail"
+      ],
+      "child_reference_slots": 2,
+      "description": "Same full bodies plus two face/hair details; no full-body reference removed"
+    }
+  },
+  "body_panel_wire_heights": {
+    "master": 468,
+    "angle": 468
+  },
+  "w09_full_square_panel_wire_height": 236,
+  "technical_geometry_checks": "PASS_ONLY_NOT_SEMANTIC_READABILITY",
+  "exact_511_human_readback": "PENDING",
+  "crop_owner_approval": "PENDING",
+  "generation_quality": "UNKNOWN_NOT_TESTED",
+  "identity": "UNKNOWN",
+  "missing_approved_references": [
+    "cast_mother",
+    "object_paper_bird",
+    "place_workroom",
+    "tape_or_drawing_tool_details_if_required"
+  ],
+  "no_unapproved_page_used_as_canonical_reference": true,
+  "source_files_unchanged": true,
+  "new_ai_images": 0,
+  "inference_calls": 0,
+  "network_attempts": [],
+  "generation_authorized": false,
+  "agent_visual_readback": {
+    "source": "AI_ADVISORY_ONLY",
+    "native_size": [
+      511,
+      511
+    ],
+    "observed": "Tight full-body sheet visibly retains hair, both hands, outfit and shoes from both historical views. Detail sheet retains faces/hair. No new human approval or identity verdict.",
+    "operator_readback": "PENDING",
+    "real_generation": "NOT_RUN"
+  }
+}

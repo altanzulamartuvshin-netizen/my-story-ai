@@ -1,0 +1,719 @@
+{
+  "pages": [
+    {
+      "status": "REVIEW_REQUIRED_DRAFT_NOT_EXECUTABLE",
+      "page_id": "page07",
+      "story_page": 7,
+      "pdf_page": 8,
+      "original_image_sha256": "0a8f99c3d989f614b3779a991935b2a74827307cdd9d9e1df273fa1a32adcd77",
+      "original_order_id": null,
+      "original_review_digest": null,
+      "reconciled_live_approval": null,
+      "source_checkpoint": "EVIDENCE/master_final_20261204/naran_real_book_review_checkpoint.json",
+      "w09_input_sha256": "a110ee103dabb0c5fa418b0074f4ef32b182c4a2cdefdac86a591f3449df5f1b",
+      "storyboard_sha256": "350fd78d94b448865673a9e65d4b348519e6152127d33833180274a1d1d582b9",
+      "registry_sha256": "20e8ac3d1bee8b1cb03fc17241a3717643b9c16c70ece4ad90e9825516c1d54c",
+      "experiment_plan_sha256": "4e335c2f445f67c2fd0a5f5b4229ee03f6cbdd475c52796a7ea85c94e0226bee",
+      "experiment_plan_is_production_approval": false,
+      "story_text_mn": "Ээж нь наалддаг тууз авчрав.",
+      "previous_event": {
+        "page_id": "page06",
+        "action": "Хүүхэд ээжээсээ тусламж хүснэ.",
+        "text": "«Ээж ээ, надад туслаач!» гэж дуудлаа."
+      },
+      "next_event": {
+        "page_id": "page08",
+        "text": "Тэд хамтдаа урагдсан буланг наалаа."
+      },
+      "required_entities_and_states": [
+        {
+          "entity_id": "cast_child",
+          "kind": "CHARACTER",
+          "label": "Зохиомол хүүхэд",
+          "prompt_label": "fictional main child",
+          "attributes": {
+            "face": "UNKNOWN",
+            "hair": "UNKNOWN",
+            "outfit": "UNKNOWN",
+            "proportions": "UNKNOWN"
+          },
+          "state": null,
+          "placement": null
+        },
+        {
+          "entity_id": "cast_mother",
+          "kind": "CHARACTER",
+          "label": "Зохиомол ээж",
+          "prompt_label": "UNKNOWN",
+          "attributes": {
+            "face": "UNKNOWN",
+            "hair": "UNKNOWN",
+            "outfit": "UNKNOWN",
+            "proportions": "UNKNOWN"
+          },
+          "state": null,
+          "placement": null
+        },
+        {
+          "entity_id": "place_workroom",
+          "kind": "ENVIRONMENT",
+          "label": "Цонхтой урлалын өрөө",
+          "prompt_label": "UNKNOWN",
+          "attributes": {
+            "furniture": "UNKNOWN",
+            "room": "UNKNOWN",
+            "window_structure": "UNKNOWN"
+          },
+          "state": null,
+          "placement": null
+        },
+        {
+          "entity_id": "object_paper_bird",
+          "kind": "OBJECT",
+          "label": "Гараар эвхсэн цаасан шувуу",
+          "prompt_label": "UNKNOWN",
+          "attributes": {
+            "color": "white paper",
+            "material": "paper",
+            "shape": "folded paper bird",
+            "fold_pattern": "UNKNOWN"
+          },
+          "state": "torn",
+          "placement": null
+        },
+        {
+          "entity_id": "object_tape",
+          "kind": "OBJECT",
+          "label": "Наалддаг цаасны тууз",
+          "prompt_label": "UNKNOWN",
+          "attributes": {
+            "color": "UNKNOWN",
+            "material": "UNKNOWN",
+            "shape": "UNKNOWN"
+          },
+          "state": "ready",
+          "placement": null
+        }
+      ],
+      "additional_entity_requirement": null,
+      "w09_controls_draft": {
+        "page_id": "page07",
+        "anatomy": [
+          {
+            "entity_id": "cast_child",
+            "body_plan": "human",
+            "counts": {
+              "arms": 2,
+              "legs": 2,
+              "digits_per_hand": 5
+            },
+            "occlusion": "ALLOW_OCCLUSION"
+          },
+          {
+            "entity_id": "cast_mother",
+            "body_plan": "human",
+            "counts": {
+              "arms": 2,
+              "legs": 2,
+              "digits_per_hand": 5
+            },
+            "occlusion": "ALLOW_OCCLUSION"
+          }
+        ],
+        "emotion": {
+          "feeling": "relieved",
+          "expression": "softening face, tentative smile",
+          "gaze": "between the adult and the tape",
+          "gesture": "child leans toward the adult offering tape"
+        },
+        "interactions": [
+          {
+            "actor": "cast_child",
+            "target": "object_paper_bird",
+            "object": "object_paper_bird",
+            "action": "The mother approaches the child at the same table with adhesive tape; the torn craft remains visible.",
+            "contact": "Make the current hand/object contact clear; do not substitute a generic standing pose."
+          },
+          {
+            "actor": "cast_child",
+            "target": "cast_mother",
+            "object": "object_paper_bird",
+            "action": "The mother approaches the child at the same table with adhesive tape; the torn craft remains visible.",
+            "contact": "Show reciprocal gaze and shared action; presence alone is insufficient."
+          }
+        ],
+        "composition": {
+          "shot": "WIDE",
+          "camera": "eye level",
+          "positions": {
+            "cast_child": "left of the work surface",
+            "cast_mother": "right of the work surface, facing the child"
+          },
+          "environment": "REQUIRED",
+          "focal_action": "The mother approaches the child at the same table with adhesive tape; the torn craft remains visible.",
+          "visual_focus": [
+            "cast_child",
+            "cast_mother",
+            "object_paper_bird",
+            "object_tape"
+          ]
+        }
+      },
+      "reference_slots_proposal_A": [
+        {
+          "slot": 0,
+          "entities": [
+            "cast_child"
+          ],
+          "sheet": "tight-body",
+          "status": "DRAFT_HISTORICAL_SOURCES_ONLY",
+          "file": "68819cb0fd8a000a522be8ce7b4f5d10a9a28f49a5180fa49d53b6a89b9e67e6-511.png",
+          "sha256": "cd49e4f8cc103867667c06f1c834c21901b4b432cf2df76882e25f341d18c192",
+          "source_sha256": [
+            "85772ecb3c38aff0cd6680509e5ad6935825b11007ac153e181ffc50c85cb8b0",
+            "bf0f5a3b8fad87149846deb599dc6d83f15b9651eb040791edb0f81a8c13c05d"
+          ]
+        },
+        {
+          "slot": 1,
+          "entities": [
+            "cast_mother"
+          ],
+          "sheet": null,
+          "status": "MISSING_APPROVED_REFERENCE",
+          "file": null,
+          "sha256": null,
+          "source_sha256": []
+        },
+        {
+          "slot": 2,
+          "entities": [
+            "place_workroom"
+          ],
+          "sheet": null,
+          "status": "MISSING_APPROVED_REFERENCE",
+          "file": null,
+          "sha256": null,
+          "source_sha256": []
+        },
+        {
+          "slot": 3,
+          "entities": [
+            "object_paper_bird",
+            "object_tape"
+          ],
+          "sheet": null,
+          "status": "MISSING_TORN_CRAFT_AND_TAPE_DETAIL_SHEET",
+          "file": null,
+          "sha256": null,
+          "source_sha256": []
+        }
+      ],
+      "reference_slot_capacity": 4,
+      "reference_variant_B": {
+        "addition": "face-detail sheet in addition to all A slots",
+        "required_slots": 5,
+        "capacity_status": "BLOCKED_REFERENCE_CAPACITY_EXCEEDED"
+      },
+      "reference_capacity_note": "Future object-pair detail sheets do not exist. Must pass source/panel/focus size and exact-511 human readback; if details do not fit, BLOCKED. Never drop a required reference.",
+      "prompt_draft_en": "DRAFT ONLY; not a provider request. Render ONE continuous fictional storybook scene. One fictional child at the established craft table turns toward the approved mother, who brings adhesive tape for the same torn folded paper craft. The torn corner remains visible; repair has not yet happened. Show the tape in the mother's hand and reciprocal attention. Preserve the historically approved child appearance from the two views, which depict ONE child. Use only the approved room and required entity references once supplied; do not invent missing appearances. Natural anatomy and occlusion; no extra or fused limbs. Reference panels describe entities, never the output layout. No text, collage or added characters.",
+      "prompt_sha256": "126c73db79a309a65148c1e501cd27fd9b2cfc75823e4cf650bb0ab40b06c87b",
+      "exclusions_only": [
+        {
+          "entity_id": "object_live_bird",
+          "must_not_depict": true
+        }
+      ],
+      "forbidden_entities_are_not_required_objects": true,
+      "acceptance_operator_required": [
+        "Operator compares child face/hair/outfit/body proportions against BOTH original master/angle, with exact image SHA; similarity is not identity proof.",
+        "Anatomy: no extra/duplicated/fused limbs; plausible joints/hands; occluded limbs are not missing. Confirmed critical defect = FAIL, uncertain = UNKNOWN.",
+        "Same approved room/window mullions/sill/furniture geometry; allowed camera and placement changes are not defects. No blank-background portrait substitution.",
+        "Paper material, fold geometry, tear/repair and blue-wing state match approved object reference and previous event. No feathers, flesh or autonomous animal anatomy.",
+        "Current action, contact, emotion and focal composition are reviewed separately from character consistency; entity presence alone cannot PASS.",
+        "New candidate stays separate from originals; verify every non-target original asset SHA remains unchanged. No release, overwrite or automatic approval.",
+        "Record human outcome and UNKNOWN separately from model/AI advisory; no independent accuracy or generalization claim from this known-issue book.",
+        "Exactly one child and the approved mother; mother is bringing recognizable tape, not standing without the required interaction.",
+        "Same torn paper craft remains visible, not prematurely repaired; relief/help interaction readable.",
+        "Mother appearance UNKNOWN until a reference is explicitly approved."
+      ],
+      "workflow": "Future full-scene candidate proposal, not implemented mask repair. Existing originals untouched; current strict sheet/pipeline gates remain blocked. No raw connector bypass.",
+      "quota": {
+        "historical_used": 20,
+        "historical_limit": 20,
+        "current_permitted_images": 0,
+        "live_ledger_reconciliation": "BLOCKED",
+        "reset_or_new_order_bypass": false
+      },
+      "estimated_provider_neurons_A": 125.68,
+      "estimated_provider_neurons_B": null,
+      "blockers": [
+        "EXACT_511_READBACK_PENDING:e8f3f9d30e7bd82966d41acaa79658f4d928f8cf681333f90314235f8f5c4e9a",
+        "HISTORICAL_ATTEMPTS_20_OF_20",
+        "MISSING_APPROVED_REFERENCE:cast_mother",
+        "MISSING_APPROVED_REFERENCE:object_paper_bird",
+        "MISSING_APPROVED_REFERENCE:object_tape",
+        "MISSING_APPROVED_REFERENCE:place_workroom",
+        "NEW_CROP_AND_EXACT_511_READBACK_PENDING",
+        "NO_VALID_EXECUTION_AUTHORIZATION_OR_RESERVATION",
+        "ORIGINAL_LIVE_ORDER_APPROVAL_REVIEW_DIGEST_LEDGER_UNRECONCILED",
+        "OWNER_NEW_INFERENCE_PERMISSION_NOT_PROVIDED",
+        "PACKED_SHEET_STRICT_CHARACTER_PROTOCOL_UNVALIDATED",
+        "REAL_PROVIDER_IMAGE_AND_SHEET_CAPABILITY_NOT_PROBED",
+        "REVIEWED_PROVIDER_DESCRIPTION_PENDING",
+        "STORYBOARD_APPROVAL_PENDING",
+        "STORY_CONTINUITY_LOCK_PENDING",
+        "cast_child:PENDING",
+        "cast_mother:PENDING",
+        "object_paper_bird:PENDING",
+        "object_tape:PENDING",
+        "place_workroom:PENDING"
+      ],
+      "identity": "UNKNOWN",
+      "automatic_anatomy": "UNKNOWN",
+      "actual_output_quality": "NOT_TESTED",
+      "ready": false,
+      "owner_approved": false,
+      "generation_authorized": false,
+      "reservation_authorized": false,
+      "draft_digest_sha256": "614349da713a63a9e4e11afd530efbcf96322154c36d9c93d6e004bfac3016c2"
+    },
+    {
+      "status": "REVIEW_REQUIRED_DRAFT_NOT_EXECUTABLE",
+      "page_id": "page09",
+      "story_page": 9,
+      "pdf_page": 10,
+      "original_image_sha256": "34067269762281f47c3fc13b28145dd02ba43e529878c080811a97f1c54c674b",
+      "original_order_id": null,
+      "original_review_digest": null,
+      "reconciled_live_approval": null,
+      "source_checkpoint": "EVIDENCE/master_final_20261204/naran_real_book_review_checkpoint.json",
+      "w09_input_sha256": "956ff877697480a79b52f109b5d012f6ad4c7d311aed483f5ccf816f64f1b856",
+      "storyboard_sha256": "350fd78d94b448865673a9e65d4b348519e6152127d33833180274a1d1d582b9",
+      "registry_sha256": "20e8ac3d1bee8b1cb03fc17241a3717643b9c16c70ece4ad90e9825516c1d54c",
+      "experiment_plan_sha256": "4e335c2f445f67c2fd0a5f5b4229ee03f6cbdd475c52796a7ea85c94e0226bee",
+      "experiment_plan_is_production_approval": false,
+      "story_text_mn": "Наран шувуундаа цэнхэр далавч зурав.",
+      "previous_event": {
+        "page_id": "page08",
+        "action": "Ээж, хүүхэд хамт урагдсан цаасны буланг туузаар нааж засна.",
+        "text": "Тэд хамтдаа урагдсан буланг наалаа."
+      },
+      "next_event": {
+        "page_id": "page10",
+        "text": "Бяцхан шувуугаа цонхны дэргэд тавилаа."
+      },
+      "required_entities_and_states": [
+        {
+          "entity_id": "cast_child",
+          "kind": "CHARACTER",
+          "label": "Зохиомол хүүхэд",
+          "prompt_label": "fictional main child",
+          "attributes": {
+            "face": "UNKNOWN",
+            "hair": "UNKNOWN",
+            "outfit": "UNKNOWN",
+            "proportions": "UNKNOWN"
+          },
+          "state": null,
+          "placement": null
+        },
+        {
+          "entity_id": "place_workroom",
+          "kind": "ENVIRONMENT",
+          "label": "Цонхтой урлалын өрөө",
+          "prompt_label": "UNKNOWN",
+          "attributes": {
+            "furniture": "UNKNOWN",
+            "room": "UNKNOWN",
+            "window_structure": "UNKNOWN"
+          },
+          "state": null,
+          "placement": null
+        },
+        {
+          "entity_id": "object_paper_bird",
+          "kind": "OBJECT",
+          "label": "Гараар эвхсэн цаасан шувуу",
+          "prompt_label": "UNKNOWN",
+          "attributes": {
+            "color": "white paper with blue wings",
+            "material": "paper",
+            "shape": "folded paper bird",
+            "fold_pattern": "UNKNOWN"
+          },
+          "state": "blue_wings",
+          "placement": null
+        }
+      ],
+      "additional_entity_requirement": {
+        "entity_id": "object_blue_drawing_tool",
+        "status": "PENDING_OWNER_REVIEW_NOT_IN_APPROVED_REGISTRY",
+        "appearance": null
+      },
+      "w09_controls_draft": {
+        "page_id": "page09",
+        "anatomy": [
+          {
+            "entity_id": "cast_child",
+            "body_plan": "human",
+            "counts": {
+              "arms": 2,
+              "legs": 2,
+              "digits_per_hand": 5
+            },
+            "occlusion": "ALLOW_OCCLUSION"
+          }
+        ],
+        "emotion": {
+          "feeling": "focused",
+          "expression": "small attentive smile",
+          "gaze": "at the folded wings",
+          "gesture": "guide the blue drawing marks along the folded wings"
+        },
+        "interactions": [
+          {
+            "actor": "cast_child",
+            "target": "object_paper_bird",
+            "object": "object_paper_bird",
+            "action": "Blue marks belong to the wings of the repaired folded paper bird, not a drawing on an unrelated flat rectangle.",
+            "contact": "Make the current hand/object contact clear; do not substitute a generic standing pose."
+          }
+        ],
+        "composition": {
+          "shot": "CLOSE",
+          "camera": "over shoulder three-quarter",
+          "positions": {
+            "cast_child": "left of the work surface"
+          },
+          "environment": "DETAIL_WITH_CONTEXT",
+          "focal_action": "Blue marks belong to the wings of the repaired folded paper bird, not a drawing on an unrelated flat rectangle.",
+          "visual_focus": [
+            "cast_child",
+            "object_paper_bird"
+          ]
+        }
+      },
+      "reference_slots_proposal_A": [
+        {
+          "slot": 0,
+          "entities": [
+            "cast_child"
+          ],
+          "sheet": "tight-body",
+          "status": "DRAFT_HISTORICAL_SOURCES_ONLY",
+          "file": "68819cb0fd8a000a522be8ce7b4f5d10a9a28f49a5180fa49d53b6a89b9e67e6-511.png",
+          "sha256": "cd49e4f8cc103867667c06f1c834c21901b4b432cf2df76882e25f341d18c192",
+          "source_sha256": [
+            "85772ecb3c38aff0cd6680509e5ad6935825b11007ac153e181ffc50c85cb8b0",
+            "bf0f5a3b8fad87149846deb599dc6d83f15b9651eb040791edb0f81a8c13c05d"
+          ]
+        },
+        {
+          "slot": 1,
+          "entities": [
+            "place_workroom"
+          ],
+          "sheet": null,
+          "status": "MISSING_APPROVED_REFERENCE",
+          "file": null,
+          "sha256": null,
+          "source_sha256": []
+        },
+        {
+          "slot": 2,
+          "entities": [
+            "object_paper_bird",
+            "object_blue_drawing_tool"
+          ],
+          "sheet": null,
+          "status": "MISSING_REPAIRED_FOLD_AND_BLUE_TOOL_DETAIL_SHEET",
+          "file": null,
+          "sha256": null,
+          "source_sha256": []
+        }
+      ],
+      "reference_slot_capacity": 4,
+      "reference_variant_B": {
+        "addition": "face-detail sheet in addition to all A slots",
+        "required_slots": 4,
+        "capacity_status": "NUMERICALLY_FITS_ONLY_MISSING_REFS_AND_READBACK_PENDING"
+      },
+      "reference_capacity_note": "Future object-pair detail sheets do not exist. Must pass source/panel/focus size and exact-511 human readback; if details do not fit, BLOCKED. Never drop a required reference.",
+      "prompt_draft_en": "DRAFT ONLY; not a provider request. Render ONE continuous fictional storybook scene. One fictional child uses the approved blue drawing tool on the wings of the same repaired folded paper bird at the established table. Show visible folds and the repaired corner; the blue marks belong to the folded wings, with tool-to-wing contact. Preserve the historically approved child appearance from the two views, which depict ONE child. Use only the approved room and required entity references once supplied; do not invent missing appearances. Natural anatomy and occlusion; no extra or fused limbs. Reference panels describe entities, never the output layout. No text, collage or added characters.",
+      "prompt_sha256": "70dfffd83cf2e03343d9875ba9a6d5ba41290f8a791f8efd46dcc2a92e1198b9",
+      "exclusions_only": [
+        {
+          "entity_id": "object_live_bird",
+          "must_not_depict": true
+        }
+      ],
+      "forbidden_entities_are_not_required_objects": true,
+      "acceptance_operator_required": [
+        "Operator compares child face/hair/outfit/body proportions against BOTH original master/angle, with exact image SHA; similarity is not identity proof.",
+        "Anatomy: no extra/duplicated/fused limbs; plausible joints/hands; occluded limbs are not missing. Confirmed critical defect = FAIL, uncertain = UNKNOWN.",
+        "Same approved room/window mullions/sill/furniture geometry; allowed camera and placement changes are not defects. No blank-background portrait substitution.",
+        "Paper material, fold geometry, tear/repair and blue-wing state match approved object reference and previous event. No feathers, flesh or autonomous animal anatomy.",
+        "Current action, contact, emotion and focal composition are reviewed separately from character consistency; entity presence alone cannot PASS.",
+        "New candidate stays separate from originals; verify every non-target original asset SHA remains unchanged. No release, overwrite or automatic approval.",
+        "Record human outcome and UNKNOWN separately from model/AI advisory; no independent accuracy or generalization claim from this known-issue book.",
+        "Visible 3D folded wing surfaces receive blue marks, not a flat unrelated rectangle.",
+        "Taped/repaired corner carries forward from page08; drawing tool appearance/type remains PENDING until owner review."
+      ],
+      "workflow": "Future full-scene candidate proposal, not implemented mask repair. Existing originals untouched; current strict sheet/pipeline gates remain blocked. No raw connector bypass.",
+      "quota": {
+        "historical_used": 20,
+        "historical_limit": 20,
+        "current_permitted_images": 0,
+        "live_ledger_reconciliation": "BLOCKED",
+        "reset_or_new_order_bypass": false
+      },
+      "estimated_provider_neurons_A": 120.31,
+      "estimated_provider_neurons_B": 125.68,
+      "blockers": [
+        "DRAWING_TOOL_ENTITY_AND_REFERENCE_NOT_REGISTERED_OR_APPROVED",
+        "EXACT_511_READBACK_PENDING:e8f3f9d30e7bd82966d41acaa79658f4d928f8cf681333f90314235f8f5c4e9a",
+        "HISTORICAL_ATTEMPTS_20_OF_20",
+        "MISSING_APPROVED_REFERENCE:object_paper_bird",
+        "MISSING_APPROVED_REFERENCE:place_workroom",
+        "NEW_CROP_AND_EXACT_511_READBACK_PENDING",
+        "NO_VALID_EXECUTION_AUTHORIZATION_OR_RESERVATION",
+        "ORIGINAL_LIVE_ORDER_APPROVAL_REVIEW_DIGEST_LEDGER_UNRECONCILED",
+        "OWNER_NEW_INFERENCE_PERMISSION_NOT_PROVIDED",
+        "PACKED_SHEET_STRICT_CHARACTER_PROTOCOL_UNVALIDATED",
+        "REAL_PROVIDER_IMAGE_AND_SHEET_CAPABILITY_NOT_PROBED",
+        "REVIEWED_PROVIDER_DESCRIPTION_PENDING",
+        "STORYBOARD_APPROVAL_PENDING",
+        "STORY_CONTINUITY_LOCK_PENDING",
+        "cast_child:PENDING",
+        "object_paper_bird:PENDING",
+        "place_workroom:PENDING"
+      ],
+      "identity": "UNKNOWN",
+      "automatic_anatomy": "UNKNOWN",
+      "actual_output_quality": "NOT_TESTED",
+      "ready": false,
+      "owner_approved": false,
+      "generation_authorized": false,
+      "reservation_authorized": false,
+      "draft_digest_sha256": "e9d802e7943d82bf6935aa4055b1f4d814ffda43502e44c79f930ebbb8ae1d71"
+    },
+    {
+      "status": "REVIEW_REQUIRED_DRAFT_NOT_EXECUTABLE",
+      "page_id": "page10",
+      "story_page": 10,
+      "pdf_page": 11,
+      "original_image_sha256": "f4950d5390fc9e91047863f9fa16ccd47d9e26c891729f16922a81e9cc438ab8",
+      "original_order_id": null,
+      "original_review_digest": null,
+      "reconciled_live_approval": null,
+      "source_checkpoint": "EVIDENCE/master_final_20261204/naran_real_book_review_checkpoint.json",
+      "w09_input_sha256": "5b4eb29a554796156165b997379fa7aa0bc84b06ca787b30802afe7d7d718b17",
+      "storyboard_sha256": "350fd78d94b448865673a9e65d4b348519e6152127d33833180274a1d1d582b9",
+      "registry_sha256": "20e8ac3d1bee8b1cb03fc17241a3717643b9c16c70ece4ad90e9825516c1d54c",
+      "experiment_plan_sha256": "4e335c2f445f67c2fd0a5f5b4229ee03f6cbdd475c52796a7ea85c94e0226bee",
+      "experiment_plan_is_production_approval": false,
+      "story_text_mn": "Бяцхан шувуугаа цонхны дэргэд тавилаа.",
+      "previous_event": {
+        "page_id": "page09",
+        "action": "Хүүхэд эвхсэн цаасан шувууны далавчинд цэнхэр тэмдэглэгээ зурна.",
+        "text": "Наран шувуундаа цэнхэр далавч зурав."
+      },
+      "next_event": {
+        "page_id": "page11",
+        "text": "Салхи үлээхэд шувууны далавч хөдөллөө."
+      },
+      "required_entities_and_states": [
+        {
+          "entity_id": "cast_child",
+          "kind": "CHARACTER",
+          "label": "Зохиомол хүүхэд",
+          "prompt_label": "fictional main child",
+          "attributes": {
+            "face": "UNKNOWN",
+            "hair": "UNKNOWN",
+            "outfit": "UNKNOWN",
+            "proportions": "UNKNOWN"
+          },
+          "state": null,
+          "placement": null
+        },
+        {
+          "entity_id": "place_workroom",
+          "kind": "ENVIRONMENT",
+          "label": "Цонхтой урлалын өрөө",
+          "prompt_label": "UNKNOWN",
+          "attributes": {
+            "furniture": "UNKNOWN",
+            "room": "UNKNOWN",
+            "window_structure": "UNKNOWN"
+          },
+          "state": null,
+          "placement": null
+        },
+        {
+          "entity_id": "object_paper_bird",
+          "kind": "OBJECT",
+          "label": "Гараар эвхсэн цаасан шувуу",
+          "prompt_label": "UNKNOWN",
+          "attributes": {
+            "color": "white paper with blue wings",
+            "material": "paper",
+            "shape": "folded paper bird",
+            "fold_pattern": "UNKNOWN"
+          },
+          "state": "blue_wings",
+          "placement": null
+        }
+      ],
+      "additional_entity_requirement": null,
+      "w09_controls_draft": {
+        "page_id": "page10",
+        "anatomy": [
+          {
+            "entity_id": "cast_child",
+            "body_plan": "human",
+            "counts": {
+              "arms": 2,
+              "legs": 2,
+              "digits_per_hand": 5
+            },
+            "occlusion": "ALLOW_OCCLUSION"
+          }
+        ],
+        "emotion": {
+          "feeling": "happy",
+          "expression": "quiet pleased smile",
+          "gaze": "at the craft on the sill",
+          "gesture": "carefully place the folded craft near the window with natural arms and legs"
+        },
+        "interactions": [
+          {
+            "actor": "cast_child",
+            "target": "object_paper_bird",
+            "object": "object_paper_bird",
+            "action": "Show one child placing the repaired blue-winged paper craft beside the same window; retain the correct body plan and natural occlusion.",
+            "contact": "Make the current hand/object contact clear; do not substitute a generic standing pose."
+          }
+        ],
+        "composition": {
+          "shot": "MEDIUM",
+          "camera": "eye level side three-quarter",
+          "positions": {
+            "cast_child": "left of the work surface"
+          },
+          "environment": "REQUIRED",
+          "focal_action": "Show one child placing the repaired blue-winged paper craft beside the same window; retain the correct body plan and natural occlusion.",
+          "visual_focus": [
+            "cast_child",
+            "object_paper_bird"
+          ]
+        }
+      },
+      "reference_slots_proposal_A": [
+        {
+          "slot": 0,
+          "entities": [
+            "cast_child"
+          ],
+          "sheet": "tight-body",
+          "status": "DRAFT_HISTORICAL_SOURCES_ONLY",
+          "file": "68819cb0fd8a000a522be8ce7b4f5d10a9a28f49a5180fa49d53b6a89b9e67e6-511.png",
+          "sha256": "cd49e4f8cc103867667c06f1c834c21901b4b432cf2df76882e25f341d18c192",
+          "source_sha256": [
+            "85772ecb3c38aff0cd6680509e5ad6935825b11007ac153e181ffc50c85cb8b0",
+            "bf0f5a3b8fad87149846deb599dc6d83f15b9651eb040791edb0f81a8c13c05d"
+          ]
+        },
+        {
+          "slot": 1,
+          "entities": [
+            "place_workroom"
+          ],
+          "sheet": null,
+          "status": "MISSING_APPROVED_REFERENCE",
+          "file": null,
+          "sha256": null,
+          "source_sha256": []
+        },
+        {
+          "slot": 2,
+          "entities": [
+            "object_paper_bird"
+          ],
+          "sheet": null,
+          "status": "MISSING_REPAIRED_BLUE_WING_CRAFT_REFERENCE",
+          "file": null,
+          "sha256": null,
+          "source_sha256": []
+        }
+      ],
+      "reference_slot_capacity": 4,
+      "reference_variant_B": {
+        "addition": "face-detail sheet in addition to all A slots",
+        "required_slots": 4,
+        "capacity_status": "NUMERICALLY_FITS_ONLY_MISSING_REFS_AND_READBACK_PENDING"
+      },
+      "reference_capacity_note": "Future object-pair detail sheets do not exist. Must pass source/panel/focus size and exact-511 human readback; if details do not fit, BLOCKED. Never drop a required reference.",
+      "prompt_draft_en": "DRAFT ONLY; not a provider request. Render ONE continuous fictional storybook scene. One fictional child gently places the same repaired folded white-paper bird with blue wing markings beside the approved window. Show natural hand-to-craft contact, a coherent body and the established window and sill. Preserve the historically approved child appearance from the two views, which depict ONE child. Use only the approved room and required entity references once supplied; do not invent missing appearances. Natural anatomy and occlusion; no extra or fused limbs. Reference panels describe entities, never the output layout. No text, collage or added characters.",
+      "prompt_sha256": "7d2747eeec3b4f9c7e029dd8c6a2e4645cc63653a0877bb6da76b11a950a3066",
+      "exclusions_only": [
+        {
+          "entity_id": "object_live_bird",
+          "must_not_depict": true
+        }
+      ],
+      "forbidden_entities_are_not_required_objects": true,
+      "acceptance_operator_required": [
+        "Operator compares child face/hair/outfit/body proportions against BOTH original master/angle, with exact image SHA; similarity is not identity proof.",
+        "Anatomy: no extra/duplicated/fused limbs; plausible joints/hands; occluded limbs are not missing. Confirmed critical defect = FAIL, uncertain = UNKNOWN.",
+        "Same approved room/window mullions/sill/furniture geometry; allowed camera and placement changes are not defects. No blank-background portrait substitution.",
+        "Paper material, fold geometry, tear/repair and blue-wing state match approved object reference and previous event. No feathers, flesh or autonomous animal anatomy.",
+        "Current action, contact, emotion and focal composition are reviewed separately from character consistency; entity presence alone cannot PASS.",
+        "New candidate stays separate from originals; verify every non-target original asset SHA remains unchanged. No release, overwrite or automatic approval.",
+        "Record human outcome and UNKNOWN separately from model/AI advisory; no independent accuracy or generalization claim from this known-issue book.",
+        "Exactly one coherent child body; inspect reported extra-leg region with master/angle, natural occlusion allowed.",
+        "Paper folds and repaired blue wings remain; craft is set beside the same window, not an animal perched there.",
+        "Page11 material/window continuity must still hold; page10-only test cannot validate page11."
+      ],
+      "workflow": "Future full-scene candidate proposal, not implemented mask repair. Existing originals untouched; current strict sheet/pipeline gates remain blocked. No raw connector bypass.",
+      "quota": {
+        "historical_used": 20,
+        "historical_limit": 20,
+        "current_permitted_images": 0,
+        "live_ledger_reconciliation": "BLOCKED",
+        "reset_or_new_order_bypass": false
+      },
+      "estimated_provider_neurons_A": 120.31,
+      "estimated_provider_neurons_B": 125.68,
+      "blockers": [
+        "EXACT_511_READBACK_PENDING:e8f3f9d30e7bd82966d41acaa79658f4d928f8cf681333f90314235f8f5c4e9a",
+        "HISTORICAL_ATTEMPTS_20_OF_20",
+        "MISSING_APPROVED_REFERENCE:object_paper_bird",
+        "MISSING_APPROVED_REFERENCE:place_workroom",
+        "NEW_CROP_AND_EXACT_511_READBACK_PENDING",
+        "NO_VALID_EXECUTION_AUTHORIZATION_OR_RESERVATION",
+        "ORIGINAL_LIVE_ORDER_APPROVAL_REVIEW_DIGEST_LEDGER_UNRECONCILED",
+        "OWNER_NEW_INFERENCE_PERMISSION_NOT_PROVIDED",
+        "PACKED_SHEET_STRICT_CHARACTER_PROTOCOL_UNVALIDATED",
+        "REAL_PROVIDER_IMAGE_AND_SHEET_CAPABILITY_NOT_PROBED",
+        "REVIEWED_PROVIDER_DESCRIPTION_PENDING",
+        "STORYBOARD_APPROVAL_PENDING",
+        "STORY_CONTINUITY_LOCK_PENDING",
+        "cast_child:PENDING",
+        "object_paper_bird:PENDING",
+        "place_workroom:PENDING"
+      ],
+      "identity": "UNKNOWN",
+      "automatic_anatomy": "UNKNOWN",
+      "actual_output_quality": "NOT_TESTED",
+      "ready": false,
+      "owner_approved": false,
+      "generation_authorized": false,
+      "reservation_authorized": false,
+      "draft_digest_sha256": "71299e48e2e762d3cc955d93d7025894bb69030766510ff6b95e3b5b90a08406"
+    }
+  ],
+  "new_human_decisions": 0,
+  "execution_included": false
+}

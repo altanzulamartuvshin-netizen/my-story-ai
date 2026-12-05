@@ -1,0 +1,31 @@
+{
+  "status": "BLOCKED",
+  "original_live_order": "NOT_FOUND_IN_NEW_WINDOWS_BACKUP_SCOPES",
+  "original_approval_review_digest_usage_ledger": "UNRECONCILED",
+  "existing_codespace": "refactored-capybara-4q7qrw79jwxvfqqq",
+  "historical_repository": "altanzulamartuvshin-netizen/gol-ai-workspace",
+  "current_codespace_state": "UNKNOWN_AUTH_BLOCKED",
+  "read_request": "GET metadata denied; current CLI lacks codespace scope",
+  "codespace_started_or_created": false,
+  "auth_expanded": false,
+  "owner_options": [
+    {
+      "option": "Read-only original data export from the existing Codespace or original storage",
+      "needed": "Original orders.sqlite3 and corresponding studio.sqlite3 plus order/approval/review digest/usage ledger and asset receipts; owner-authenticated access. No tokens in chat or Git. Do not start/resume paid runtime without separate permission.",
+      "why": "Historical image checkpoints and archive manifests cannot establish original live approval/remaining quota."
+    },
+    {
+      "option": "Identify another existing Windows/WSL backup path containing original live data",
+      "needed": "A precise existing path or read-only export; do not overwrite current review workspace.",
+      "why": "The bounded search found research databases and image manifests, not a live order/ledger."
+    },
+    {
+      "option": "Approve existing fictional mother/craft/room reference sources and exact crop/sheet candidates",
+      "needed": "Actual approved source hashes and appearance/state choices; if none exist, references remain PENDING.",
+      "why": "No new art or inference authorized; unapproved page crops cannot become canon automatically."
+    }
+  ],
+  "limits": "Even recovered provider free quota does not remove the preserved 20/20 application stop. No quota reset, new-order bypass or direct connector inference.",
+  "browser_access_attempt": "Both enabled browser helpers failed to initialize (kernel assets path missing); no login changed or manual takeover pending.",
+  "production": "NOT_READY"
+}
