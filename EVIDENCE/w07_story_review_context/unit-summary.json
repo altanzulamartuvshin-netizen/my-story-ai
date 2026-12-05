@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "tests_passed": 24,
+  "subtests_passed": 23,
+  "console": "24 passed, 23 subtests passed in 15.94s",
+  "command": ".venv/test-env/Scripts/python.exe tests/run_w02_offline.py .venv/w07-context-unit-final-network.json -q tests/test_story_review.py tests/test_product_quality.py tests/test_w07_acceptance.py --junitxml=.venv/w07-context-unit-final.xml",
+  "javascript_syntax": "node --check static/quality.js: exit0",
+  "actual_human_annotations_created_by_tests": 0,
+  "isolated_browser_labels": "SYNTHETIC; fixture discarded",
+  "actual_running_service_browser": "Read-only navigation/screenshots plus login/logout; no review submissions"
+}

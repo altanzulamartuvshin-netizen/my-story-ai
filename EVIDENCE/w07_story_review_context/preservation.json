@@ -1,0 +1,20 @@
+{
+  "status": "VERIFIED",
+  "pre_change_private_backup_exists": true,
+  "rows": [
+    {
+      "page_id": "page12",
+      "character_values_preserved": 4,
+      "row_sha256_before": "2a7e476d7f00a3d1bacbdfaecf78590f215e25ea17c53444052dba3f9716adf8",
+      "row_sha256_after": "2a7e476d7f00a3d1bacbdfaecf78590f215e25ea17c53444052dba3f9716adf8",
+      "version_before": 2,
+      "version_after": 2,
+      "complete_row_unchanged": true
+    }
+  ],
+  "actual_character_review_rows": 1,
+  "actual_story_review_rows": 0,
+  "live_browser_review_writes": 0,
+  "private_note_or_raw_row_payload_exported": false,
+  "database_or_credentials_exported": false
+}

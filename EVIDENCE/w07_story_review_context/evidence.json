@@ -1,0 +1,67 @@
+{
+  "parent_commit_sha": "9088f94c91c32fbec2cfee8d0b0bde1432cb1676",
+  "implementation_commit_sha": "0a58f6ab78bc69ab32f2542ee325ae2c7acbcda2",
+  "implementation_tree_sha": "9b50e89d71d3ef3ac7851ed678114ce0f0f995c1",
+  "branch": "codex/w07-real-book-acceptance-20261205",
+  "source_sha256": {
+    ".gitattributes": "7e1aa017f47f117e87c7cfaa1aab8ac83552a93fb58e2f09f0bd4d2d7b030afe",
+    "acceptance_runtime.py": "01b28c9ce0a0c51eb68814e88cd21cb1f916d6419fe60e1ae8fbf2c1c15a959d",
+    "docs/benchmarks/W07_STORY_REVIEW_CONTEXT.md": "d9bfae19c54277cda93fbaa09414ee50039fea2cf46e0b2b326134e60bcdf311",
+    "migrations/008_story_quality_review.sql": "923810c070db7db61b1fdede737a011f40a47a4042e5811a62526327dbe863ec",
+    "product_quality.py": "dea0dbce42091172c44535648a460bcbeda1cbfbddabc7f1d6e03003ab0e74e0",
+    "real_book_acceptance.py": "5c9c667fc2bd83986c391e57c3c1b29902a9012a126249d7773854ea2978d79d",
+    "samples/naran_verified_manuscript.json": "7c5e5b3ceffb3ab62bd3ed9da92ff2686a467dd94f9ccf9df1966714130221c8",
+    "static/quality.js": "2be3d1af40c9769e7c2f179004e8a14ef48153efbb87b3eda284301e97f3a8ab",
+    "static/studio.css": "8f4ee15603ac56915a95aba59e8cb950903f6d5764ac70780720cd6c7f41a8df",
+    "story_review.py": "b02cee7d4f0f161cd2e128d2550b46adc4665a41f1e486bb8e523b3488ab4b7c",
+    "studio.py": "ddaab797f1c01706c1fc49b7606e6f5d6cbe4a583e7fb2a2322d6e24f76573d3",
+    "tests/browser_story_context.py": "4b5590430dd791c946a39db3af042a52e32467da1ed3b664e35877af5c49509d",
+    "tests/test_story_review.py": "587bc64ff0db7a8f532c3c1e14cea01247e1e3a0e33a658f4af3a9cdd7d4bff7"
+  },
+  "work": "W07_STORY_REVIEW_CONTEXT",
+  "production": "NOT_READY",
+  "publication": "Evidence-only commit follows tested implementation; screenshots are from running local W07 service.",
+  "artifact_hashes_excluding_this_index_and_readme": {
+    ".gitattributes": {
+      "sha256": "26c7b2cc176638a8f433a74b9ef77f9f20c7e61006c7aaf413789f924bcc59d1",
+      "bytes": 86
+    },
+    "browser-results.json": {
+      "sha256": "2fcb5c6f668b47e7fb330740ec4faab907fea756f2592253042bfaa359fd316c",
+      "bytes": 1688
+    },
+    "checkpoint.json": {
+      "sha256": "c431c38764a15e0e0a22c17681d601073dc4f84682391f4da9582203c19329ca",
+      "bytes": 3105
+    },
+    "preservation.json": {
+      "sha256": "082f92cddb9c1dc331ae96b5df8cead37bd485503501b6a5dd7e88f4f71aab5b",
+      "bytes": 648
+    },
+    "unit-network.json": {
+      "sha256": "238f97a2811cc7dba46665ffb17536421cb357738feb222dada632bfd93a44c4",
+      "bytes": 142
+    },
+    "unit-results.xml": {
+      "sha256": "0c52500ff750ee90f144cf1b37cb29d9d83b819d9927f26b43a417cd6ceeba2e",
+      "bytes": 3698
+    },
+    "unit-summary.json": {
+      "sha256": "690c567f4394e936c75da22717ebc2feb83a15e67bff6284c3c91e2b9ab30c15",
+      "bytes": 664
+    },
+    "w07-context-live-1440.png": {
+      "sha256": "5e4c7bc995ff3947fc897e38774c7885354cc42614ff979a5f524416150e6784",
+      "bytes": 354130
+    },
+    "w07-context-live-390.png": {
+      "sha256": "c2c43e6640a76a7a6573355611e81138dc763a5c0a25bdd1509697f5866e912c",
+      "bytes": 242883
+    },
+    "w07-context-live-768.png": {
+      "sha256": "4f873d09ae76ed2a22c22405370e20bf86d0f79926446fc1b330a90a03cb0d90",
+      "bytes": 307952
+    }
+  },
+  "actual_operator_notes_credentials_database_not_published": true
+}

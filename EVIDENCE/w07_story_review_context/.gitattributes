@@ -1,0 +1,2 @@
+# Preserve actual browser screenshots and receipt bytes.
+* -text whitespace=cr-at-eol

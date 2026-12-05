@@ -1,0 +1,60 @@
+{
+  "isolated": {
+    "status": "PASS",
+    "save_reload_story_separate": true,
+    "legacy_character_row_unchanged": true,
+    "stale_story_CAS": true,
+    "all_13_manuscripts_and_requirements_rendered": true,
+    "labels": "SYNTHETIC ONLY; fixture discarded"
+  },
+  "live": {
+    "390": {
+      "status": "PASS",
+      "url": "http://127.0.0.1:8776/studio",
+      "dimensions": {
+        "viewport": 390,
+        "document": 390
+      },
+      "four_saved_character_values_visible": true,
+      "context_and_neighbors": true,
+      "unapproved_mother_placeholder": true,
+      "review_writes": 0,
+      "screenshot": "w07-context-live-390.png"
+    },
+    "768": {
+      "status": "PASS",
+      "url": "http://127.0.0.1:8776/studio",
+      "dimensions": {
+        "viewport": 768,
+        "document": 768
+      },
+      "four_saved_character_values_visible": true,
+      "context_and_neighbors": true,
+      "unapproved_mother_placeholder": true,
+      "review_writes": 0,
+      "screenshot": "w07-context-live-768.png"
+    },
+    "1440": {
+      "status": "PASS",
+      "url": "http://127.0.0.1:8776/studio",
+      "dimensions": {
+        "viewport": 1440,
+        "document": 1440
+      },
+      "four_saved_character_values_visible": true,
+      "context_and_neighbors": true,
+      "unapproved_mother_placeholder": true,
+      "review_writes": 0,
+      "screenshot": "w07-context-live-1440.png"
+    }
+  },
+  "actual_human_reviews_written_by_test": 0,
+  "browser": "158.0.8127.108",
+  "status": "PASS",
+  "actual_character_rows_unchanged": true,
+  "actual_story_rows_unchanged": true,
+  "new_ai_images": 0,
+  "paid_api_calls": 0,
+  "new_model_calls": 0,
+  "production": "NOT_READY"
+}
