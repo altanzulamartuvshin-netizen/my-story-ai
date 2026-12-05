@@ -1,0 +1,272 @@
+{
+  "status": "DRAFT_ONLY",
+  "generation_authorized": false,
+  "drafts": [
+    {
+      "page_id": "page05",
+      "status": "DRAFT",
+      "source": "UNCALIBRATED_LOCAL_MODEL",
+      "observation": "UNKNOWN",
+      "operator_review_required": true,
+      "target_ids": [
+        "object_paper_bird"
+      ],
+      "reason": "Локал загварын туршилтын зөрүү. Зурагтай тулгаж оператор баталгаажуулна.",
+      "suggested_expectations": {
+        "page_id": "page05",
+        "current_page": 5,
+        "required_ids": [
+          "cast_child",
+          "place_workroom",
+          "object_paper_bird"
+        ],
+        "forbidden_ids": [
+          "object_live_bird"
+        ],
+        "scene": {
+          "cast_ids": [
+            "cast_child"
+          ],
+          "place_id": "place_workroom",
+          "object_ids": [
+            "object_paper_bird"
+          ],
+          "action": "Хүүхэд гуниглана.",
+          "state": {
+            "object_paper_bird": "torn",
+            "object_tape": "ready",
+            "object_live_bird": "alive"
+          }
+        },
+        "allowed_changes": []
+      },
+      "failed_features": [
+        "torn_paper"
+      ],
+      "input_manifest_sha256": "f82836638b95cb7d87d5afb84996de589dff5677d5ac080d24c822b0b1876515",
+      "protocol_sha256": "5cfb7cdb3383fec1871660e5d7525d7cc9ec012e3a590b1b993bcfef3a2d3310",
+      "plan_sha256": "3b09f285b361787eaed48a5e514ae25ae06e52ad7a2f27f039f2b53a9c4d5436",
+      "revision": 0,
+      "generation_authorized": false,
+      "persisted_to_live_order": false
+    },
+    {
+      "page_id": "page06",
+      "status": "DRAFT",
+      "source": "UNCALIBRATED_LOCAL_MODEL",
+      "observation": "UNKNOWN",
+      "operator_review_required": true,
+      "target_ids": [
+        "object_paper_bird"
+      ],
+      "reason": "Локал загварын туршилтын зөрүү. Зурагтай тулгаж оператор баталгаажуулна.",
+      "suggested_expectations": {
+        "page_id": "page06",
+        "current_page": 6,
+        "required_ids": [
+          "cast_child",
+          "place_workroom",
+          "object_paper_bird"
+        ],
+        "forbidden_ids": [
+          "object_live_bird"
+        ],
+        "scene": {
+          "cast_ids": [
+            "cast_child"
+          ],
+          "place_id": "place_workroom",
+          "object_ids": [
+            "object_paper_bird"
+          ],
+          "action": "Хүүхэд ээжээсээ тусламж хүснэ.",
+          "state": {
+            "object_paper_bird": "torn",
+            "object_tape": "ready",
+            "object_live_bird": "alive"
+          }
+        },
+        "allowed_changes": []
+      },
+      "failed_features": [
+        "torn_paper"
+      ],
+      "input_manifest_sha256": "f82836638b95cb7d87d5afb84996de589dff5677d5ac080d24c822b0b1876515",
+      "protocol_sha256": "5cfb7cdb3383fec1871660e5d7525d7cc9ec012e3a590b1b993bcfef3a2d3310",
+      "plan_sha256": "3b09f285b361787eaed48a5e514ae25ae06e52ad7a2f27f039f2b53a9c4d5436",
+      "revision": 0,
+      "generation_authorized": false,
+      "persisted_to_live_order": false
+    },
+    {
+      "page_id": "page07",
+      "status": "DRAFT",
+      "source": "UNCALIBRATED_LOCAL_MODEL",
+      "observation": "UNKNOWN",
+      "operator_review_required": true,
+      "target_ids": [
+        "cast_child",
+        "cast_mother",
+        "object_paper_bird"
+      ],
+      "reason": "Локал загварын туршилтын зөрүү. Зурагтай тулгаж оператор баталгаажуулна.",
+      "suggested_expectations": {
+        "page_id": "page07",
+        "current_page": 7,
+        "required_ids": [
+          "cast_child",
+          "cast_mother",
+          "place_workroom",
+          "object_paper_bird",
+          "object_tape"
+        ],
+        "forbidden_ids": [
+          "object_live_bird"
+        ],
+        "scene": {
+          "cast_ids": [
+            "cast_child",
+            "cast_mother"
+          ],
+          "place_id": "place_workroom",
+          "object_ids": [
+            "object_paper_bird",
+            "object_tape"
+          ],
+          "action": "Ээж нь наалддаг цаасны тууз авчирна.",
+          "state": {
+            "object_paper_bird": "torn",
+            "object_tape": "ready",
+            "object_live_bird": "alive"
+          }
+        },
+        "allowed_changes": []
+      },
+      "failed_features": [
+        "people_count",
+        "adult_woman",
+        "torn_paper"
+      ],
+      "input_manifest_sha256": "f82836638b95cb7d87d5afb84996de589dff5677d5ac080d24c822b0b1876515",
+      "protocol_sha256": "5cfb7cdb3383fec1871660e5d7525d7cc9ec012e3a590b1b993bcfef3a2d3310",
+      "plan_sha256": "3b09f285b361787eaed48a5e514ae25ae06e52ad7a2f27f039f2b53a9c4d5436",
+      "revision": 0,
+      "generation_authorized": false,
+      "persisted_to_live_order": false
+    },
+    {
+      "page_id": "page08",
+      "status": "DRAFT",
+      "source": "UNCALIBRATED_LOCAL_MODEL",
+      "observation": "UNKNOWN",
+      "operator_review_required": true,
+      "target_ids": [
+        "cast_child",
+        "cast_mother"
+      ],
+      "reason": "Локал загварын туршилтын зөрүү. Зурагтай тулгаж оператор баталгаажуулна.",
+      "suggested_expectations": {
+        "page_id": "page08",
+        "current_page": 8,
+        "required_ids": [
+          "cast_child",
+          "cast_mother",
+          "place_workroom",
+          "object_paper_bird",
+          "object_tape"
+        ],
+        "forbidden_ids": [
+          "object_live_bird"
+        ],
+        "scene": {
+          "cast_ids": [
+            "cast_child",
+            "cast_mother"
+          ],
+          "place_id": "place_workroom",
+          "object_ids": [
+            "object_paper_bird",
+            "object_tape"
+          ],
+          "action": "Ээж, хүүхэд хамт урагдсан цаасны буланг туузаар нааж засна.",
+          "state": {
+            "object_paper_bird": "repaired",
+            "object_tape": "ready",
+            "object_live_bird": "alive"
+          }
+        },
+        "allowed_changes": [
+          {
+            "object_id": "object_paper_bird",
+            "from": "torn",
+            "to": "repaired"
+          }
+        ]
+      },
+      "failed_features": [
+        "people_count",
+        "adult_woman"
+      ],
+      "input_manifest_sha256": "f82836638b95cb7d87d5afb84996de589dff5677d5ac080d24c822b0b1876515",
+      "protocol_sha256": "5cfb7cdb3383fec1871660e5d7525d7cc9ec012e3a590b1b993bcfef3a2d3310",
+      "plan_sha256": "3b09f285b361787eaed48a5e514ae25ae06e52ad7a2f27f039f2b53a9c4d5436",
+      "revision": 0,
+      "generation_authorized": false,
+      "persisted_to_live_order": false
+    },
+    {
+      "page_id": "page12",
+      "status": "DRAFT",
+      "source": "UNCALIBRATED_LOCAL_MODEL",
+      "observation": "UNKNOWN",
+      "operator_review_required": true,
+      "target_ids": [
+        "cast_child",
+        "cast_mother",
+        "object_paper_bird"
+      ],
+      "reason": "Локал загварын туршилтын зөрүү. Зурагтай тулгаж оператор баталгаажуулна.",
+      "suggested_expectations": {
+        "page_id": "page12",
+        "current_page": 12,
+        "required_ids": [
+          "cast_child",
+          "cast_mother",
+          "place_workroom",
+          "object_paper_bird"
+        ],
+        "forbidden_ids": [
+          "object_live_bird"
+        ],
+        "scene": {
+          "cast_ids": [
+            "cast_child",
+            "cast_mother"
+          ],
+          "place_id": "place_workroom",
+          "object_ids": [
+            "object_paper_bird"
+          ],
+          "action": "Хүүхэд инээж, дэргэд нь байгаа ээждээ талархана.",
+          "state": {
+            "object_paper_bird": "blue_wings",
+            "object_tape": "ready",
+            "object_live_bird": "alive"
+          }
+        },
+        "allowed_changes": []
+      },
+      "failed_features": [
+        "people_count",
+        "adult_woman",
+        "adult_child_interaction"
+      ],
+      "input_manifest_sha256": "f82836638b95cb7d87d5afb84996de589dff5677d5ac080d24c822b0b1876515",
+      "protocol_sha256": "5cfb7cdb3383fec1871660e5d7525d7cc9ec012e3a590b1b993bcfef3a2d3310",
+      "plan_sha256": "3b09f285b361787eaed48a5e514ae25ae06e52ad7a2f27f039f2b53a9c4d5436",
+      "revision": 0,
+      "generation_authorized": false,
+      "persisted_to_live_order": false
+    }
+  ]
+}

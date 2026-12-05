@@ -1,0 +1,215 @@
+{
+  "entities": {
+    "object_paper_bird": {
+      "neutral_label": "bird",
+      "detections": [],
+      "regions": [
+        {
+          "box": [
+            0,
+            0,
+            665,
+            665
+          ],
+          "source": "FIXED_OVERLAPPING_TILE",
+          "calls": {
+            "description": {
+              "answer": " The main visible object is a child's drawing of a boy. The surface texture is smooth and appears to be created with simple lines and shading.",
+              "seconds": 0.8750117999989016
+            },
+            "material": {
+              "answer": " paper",
+              "seconds": 0.08403580000231159
+            },
+            "feathers": {
+              "answer": " NO",
+              "seconds": 0.0819422000022314
+            },
+            "folds": {
+              "answer": " NO",
+              "seconds": 0.07086189999972703
+            }
+          }
+        },
+        {
+          "box": [
+            358,
+            0,
+            1024,
+            665
+          ],
+          "source": "FIXED_OVERLAPPING_TILE",
+          "calls": {
+            "description": {
+              "answer": " The main visible object is a child's head and shoulders. The surface texture is smooth.",
+              "seconds": 0.5633108000001812
+            },
+            "material": {
+              "answer": " paper",
+              "seconds": 0.06513840000116033
+            },
+            "feathers": {
+              "answer": " NO",
+              "seconds": 0.09290659999896889
+            },
+            "folds": {
+              "answer": " NO",
+              "seconds": 0.07365740000022925
+            }
+          }
+        },
+        {
+          "box": [
+            0,
+            358,
+            665,
+            1024
+          ],
+          "source": "FIXED_OVERLAPPING_TILE",
+          "calls": {
+            "description": {
+              "answer": " The main visible object is a child's torso. The surface texture is smooth. The child is wearing a blue sweater and gray pants.",
+              "seconds": 0.9518521999998484
+            },
+            "material": {
+              "answer": " fabric",
+              "seconds": 0.09496000000217464
+            },
+            "feathers": {
+              "answer": " NO",
+              "seconds": 0.08128989999750047
+            },
+            "folds": {
+              "answer": " NO",
+              "seconds": 0.08338659999935771
+            }
+          }
+        },
+        {
+          "box": [
+            358,
+            358,
+            1024,
+            1024
+          ],
+          "source": "FIXED_OVERLAPPING_TILE",
+          "calls": {
+            "description": {
+              "answer": " The main visible object is a child's torso and arms. The surface texture is smooth.",
+              "seconds": 0.6316856999983429
+            },
+            "material": {
+              "answer": " fabric",
+              "seconds": 0.05838950000179466
+            },
+            "feathers": {
+              "answer": " NO",
+              "seconds": 0.07330070000170963
+            },
+            "folds": {
+              "answer": " NO",
+              "seconds": 0.08373329999812995
+            }
+          }
+        }
+      ]
+    },
+    "object_tape": {
+      "neutral_label": "adhesive tape",
+      "detections": [],
+      "regions": [
+        {
+          "box": [
+            0,
+            0,
+            665,
+            665
+          ],
+          "source": "FIXED_OVERLAPPING_TILE",
+          "calls": {
+            "description": {
+              "answer": " The image does not contain any small objects.",
+              "seconds": 0.3175559000010253
+            },
+            "tape": {
+              "answer": " UNKNOWN",
+              "seconds": 0.09585409999999683
+            }
+          }
+        },
+        {
+          "box": [
+            358,
+            0,
+            1024,
+            665
+          ],
+          "source": "FIXED_OVERLAPPING_TILE",
+          "calls": {
+            "description": {
+              "answer": " The image does not contain any small objects.",
+              "seconds": 0.33113620000222
+            },
+            "tape": {
+              "answer": " UNKNOWN",
+              "seconds": 0.0961950999990222
+            }
+          }
+        },
+        {
+          "box": [
+            0,
+            358,
+            665,
+            1024
+          ],
+          "source": "FIXED_OVERLAPPING_TILE",
+          "calls": {
+            "description": {
+              "answer": " The image shows a cartoon child. The child is wearing a blue sweater, dark gray pants, brown shoes, and has dark hair.",
+              "seconds": 0.7808913999979268
+            },
+            "tape": {
+              "answer": " UNKNOWN",
+              "seconds": 0.07991039999978966
+            }
+          }
+        },
+        {
+          "box": [
+            358,
+            358,
+            1024,
+            1024
+          ],
+          "source": "FIXED_OVERLAPPING_TILE",
+          "calls": {
+            "description": {
+              "answer": " Child\nBlue sweater\nGray pants\nBrown shoes",
+              "seconds": 0.30103930000041146
+            },
+            "tape": {
+              "answer": " NO",
+              "seconds": 0.06407630000103381
+            }
+          }
+        }
+      ]
+    }
+  },
+  "face_boxes": [
+    {
+      "x_min": 0.36004190891981125,
+      "y_min": 0.19207315891981125,
+      "x_max": 0.5852705910801888,
+      "y_max": 0.41730184108018875
+    }
+  ],
+  "actions": {
+    "answer": " The image shows a cartoon boy standing with his arms outstretched. He is wearing a blue sweater and gray pants.",
+    "seconds": 0.7114546000011615
+  },
+  "seconds": 11.582057900002837,
+  "image_sha256": "0fc13738d4a421537c099b310ba53b4e44ecb2cc4351b9055b09560b088f737b",
+  "blind": true
+}

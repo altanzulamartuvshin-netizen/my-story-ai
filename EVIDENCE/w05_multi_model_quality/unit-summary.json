@@ -1,0 +1,10 @@
+{
+  "exit_code": 0,
+  "tests_passed": 10,
+  "subtests_passed": 10,
+  "command": ".venv/test-env/Scripts/python.exe tests/run_w02_offline.py .venv/w05-unit-network-final.json -q tests/test_w05_quality.py --junitxml=.venv/w05-unit-final.xml",
+  "console": "10 passed, 10 subtests passed in 0.14s",
+  "synthetic_tests_are_recognition_evidence": false,
+  "browser": "NOT_RUN; no UI change",
+  "previous_full_suites": "NOT_RERUN; prior evidence unchanged"
+}

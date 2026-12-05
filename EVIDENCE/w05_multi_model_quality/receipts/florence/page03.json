@@ -1,0 +1,120 @@
+{
+  "caption": {
+    "task": "<MORE_DETAILED_CAPTION>",
+    "answer": "</s><s>The image is a cartoon illustration of a young boy running. He is wearing a blue sweater, grey pants, and brown shoes. He has black hair and is holding a piece of paper in his right hand. The boy has a big smile on his face and appears to be happy and excited. The background is plain white.</s>",
+    "parsed": {
+      "<MORE_DETAILED_CAPTION>": "The image is a cartoon illustration of a young boy running. He is wearing a blue sweater, grey pants, and brown shoes. He has black hair and is holding a piece of paper in his right hand. The boy has a big smile on his face and appears to be happy and excited. The background is plain white."
+    },
+    "seconds": 0.5116822999989381
+  },
+  "objects": {
+    "task": "<OD>",
+    "answer": "</s><s>boy<loc_240><loc_32><loc_805><loc_933>footwear<loc_307><loc_812><loc_433><loc_933><loc_729><loc_691><loc_795><loc_828>human face<loc_367><loc_154><loc_616><loc_394></s>",
+    "parsed": {
+      "<OD>": {
+        "bboxes": [
+          [
+            246.2720184326172,
+            33.28000259399414,
+            824.83203125,
+            955.904052734375
+          ],
+          [
+            314.8800048828125,
+            832.0000610351562,
+            443.9040222167969,
+            955.904052734375
+          ],
+          [
+            747.008056640625,
+            708.0960083007812,
+            814.592041015625,
+            848.384033203125
+          ],
+          [
+            376.32000732421875,
+            158.2080078125,
+            631.2960205078125,
+            403.968017578125
+          ]
+        ],
+        "labels": [
+          "boy",
+          "footwear",
+          "footwear",
+          "human face"
+        ]
+      }
+    },
+    "seconds": 0.25629900000058115
+  },
+  "bird_crops": [
+    {
+      "box": [
+        0,
+        0,
+        665,
+        665
+      ],
+      "caption": {
+        "task": "<MORE_DETAILED_CAPTION>",
+        "answer": "</s><s>The image is a cartoon illustration of a young boy holding a piece of paper in his right hand. He is wearing a blue sweater and has black hair and a big smile on his face. The paper appears to be a letter or a note, with a blank space for the boy to write his name. The background is plain white.</s>",
+        "parsed": {
+          "<MORE_DETAILED_CAPTION>": "The image is a cartoon illustration of a young boy holding a piece of paper in his right hand. He is wearing a blue sweater and has black hair and a big smile on his face. The paper appears to be a letter or a note, with a blank space for the boy to write his name. The background is plain white."
+        },
+        "seconds": 0.6012689000017417
+      }
+    },
+    {
+      "box": [
+        358,
+        0,
+        1024,
+        665
+      ],
+      "caption": {
+        "task": "<MORE_DETAILED_CAPTION>",
+        "answer": "</s><s>The image is a cartoon illustration of a young boy with black hair and big, round eyes. He is wearing a blue sweater and has a big smile on his face. His arms are stretched out to the sides and his legs are slightly bent at the knees. He appears to be dancing or celebrating. The background is plain white.</s>",
+        "parsed": {
+          "<MORE_DETAILED_CAPTION>": "The image is a cartoon illustration of a young boy with black hair and big, round eyes. He is wearing a blue sweater and has a big smile on his face. His arms are stretched out to the sides and his legs are slightly bent at the knees. He appears to be dancing or celebrating. The background is plain white."
+        },
+        "seconds": 0.5702576000003319
+      }
+    },
+    {
+      "box": [
+        0,
+        358,
+        665,
+        1024
+      ],
+      "caption": {
+        "task": "<MORE_DETAILED_CAPTION>",
+        "answer": "</s><s>The image shows a young boy running with a piece of paper in his hand. He is wearing a blue sweater, grey pants, and brown shoes. The boy has black hair and is smiling as he runs. The background is plain white. The image appears to be an illustration of a child's face and body.</s>",
+        "parsed": {
+          "<MORE_DETAILED_CAPTION>": "The image shows a young boy running with a piece of paper in his hand. He is wearing a blue sweater, grey pants, and brown shoes. The boy has black hair and is smiling as he runs. The background is plain white. The image appears to be an illustration of a child's face and body."
+        },
+        "seconds": 0.5083866999993916
+      }
+    },
+    {
+      "box": [
+        358,
+        358,
+        1024,
+        1024
+      ],
+      "caption": {
+        "task": "<MORE_DETAILED_CAPTION>",
+        "answer": "</s><s>The image is a cartoon illustration of a young boy running. He is wearing a blue sweater, grey pants, and brown shoes. His arms are stretched out to the sides and his legs are bent at the knees. He appears to be in mid-stride, with his arms and legs slightly bent at an angle. The background is plain white. The boy's face is not visible in the image.</s>",
+        "parsed": {
+          "<MORE_DETAILED_CAPTION>": "The image is a cartoon illustration of a young boy running. He is wearing a blue sweater, grey pants, and brown shoes. His arms are stretched out to the sides and his legs are bent at the knees. He appears to be in mid-stride, with his arms and legs slightly bent at an angle. The background is plain white. The boy's face is not visible in the image."
+        },
+        "seconds": 0.6246172999999544
+      }
+    }
+  ],
+  "seconds": 3.097665400000551,
+  "image_sha256": "e9981d410fc9e4f95fa3077664754ab7847fec3c49f14649b6843f8bc22a6316",
+  "blind": true
+}

@@ -1,0 +1,113 @@
+{
+  "caption": {
+    "task": "<MORE_DETAILED_CAPTION>",
+    "answer": "</s><s>The image is a cartoon illustration of a young boy sitting on the floor and drawing on a piece of paper. He is wearing a blue sweater and grey pants. He has black hair and is holding a red crayon in his right hand and a pencil in his left hand. The boy is smiling and appears to be focused on his work. The background is plain white.</s>",
+    "parsed": {
+      "<MORE_DETAILED_CAPTION>": "The image is a cartoon illustration of a young boy sitting on the floor and drawing on a piece of paper. He is wearing a blue sweater and grey pants. He has black hair and is holding a red crayon in his right hand and a pencil in his left hand. The boy is smiling and appears to be focused on his work. The background is plain white."
+    },
+    "seconds": 0.6111947999997938
+  },
+  "objects": {
+    "task": "<OD>",
+    "answer": "</s><s>boy<loc_231><loc_40><loc_729><loc_980>footwear<loc_500><loc_880><loc_631><loc_980>human face<loc_373><loc_170><loc_637><loc_434></s>",
+    "parsed": {
+      "<OD>": {
+        "bboxes": [
+          [
+            237.05601501464844,
+            41.47200012207031,
+            747.008056640625,
+            1004.0320434570312
+          ],
+          [
+            512.5120239257812,
+            901.6320190429688,
+            646.656005859375,
+            1004.0320434570312
+          ],
+          [
+            382.4640197753906,
+            174.59201049804688,
+            652.800048828125,
+            444.9280090332031
+          ]
+        ],
+        "labels": [
+          "boy",
+          "footwear",
+          "human face"
+        ]
+      }
+    },
+    "seconds": 0.20798410000134027
+  },
+  "bird_crops": [
+    {
+      "box": [
+        0,
+        0,
+        665,
+        665
+      ],
+      "caption": {
+        "task": "<MORE_DETAILED_CAPTION>",
+        "answer": "</s><s>The image is a cartoon illustration of a young boy sitting at a desk and writing on a piece of paper. He is holding a red crayon in his right hand and is focused on his work. The boy has black hair and is wearing a blue sweater. He has a big smile on his face and appears to be happy and excited. The background is plain white.</s>",
+        "parsed": {
+          "<MORE_DETAILED_CAPTION>": "The image is a cartoon illustration of a young boy sitting at a desk and writing on a piece of paper. He is holding a red crayon in his right hand and is focused on his work. The boy has black hair and is wearing a blue sweater. He has a big smile on his face and appears to be happy and excited. The background is plain white."
+        },
+        "seconds": 0.6177909999969415
+      }
+    },
+    {
+      "box": [
+        358,
+        0,
+        1024,
+        665
+      ],
+      "caption": {
+        "task": "<MORE_DETAILED_CAPTION>",
+        "answer": "</s><s>The image is a cartoon illustration of a young boy with black hair and big eyes. He is wearing a blue sweater and is sitting at a desk with a white background. The boy is holding a yellow pencil and appears to be writing or drawing on a piece of paper. He has a big smile on his face and is looking directly at the camera. The image is simple and cartoon-like.</s>",
+        "parsed": {
+          "<MORE_DETAILED_CAPTION>": "The image is a cartoon illustration of a young boy with black hair and big eyes. He is wearing a blue sweater and is sitting at a desk with a white background. The boy is holding a yellow pencil and appears to be writing or drawing on a piece of paper. He has a big smile on his face and is looking directly at the camera. The image is simple and cartoon-like."
+        },
+        "seconds": 0.6440857000015967
+      }
+    },
+    {
+      "box": [
+        0,
+        358,
+        665,
+        1024
+      ],
+      "caption": {
+        "task": "<MORE_DETAILED_CAPTION>",
+        "answer": "</s><s>The image shows a young boy sitting on the floor and drawing on a piece of paper. He is wearing a blue sweater and black pants. He has black hair and is holding a red crayon in his right hand and a blue pencil in his left hand. The paper is white and has a drawing of a flower on it. The boy is smiling and appears to be focused on his work. The background is plain white.</s>",
+        "parsed": {
+          "<MORE_DETAILED_CAPTION>": "The image shows a young boy sitting on the floor and drawing on a piece of paper. He is wearing a blue sweater and black pants. He has black hair and is holding a red crayon in his right hand and a blue pencil in his left hand. The paper is white and has a drawing of a flower on it. The boy is smiling and appears to be focused on his work. The background is plain white."
+        },
+        "seconds": 0.7396719999997003
+      }
+    },
+    {
+      "box": [
+        358,
+        358,
+        1024,
+        1024
+      ],
+      "caption": {
+        "task": "<MORE_DETAILED_CAPTION>",
+        "answer": "</s><s>The image shows a young boy sitting on the floor and drawing on a piece of paper. He is wearing a blue sweater and black pants. He has black hair and is holding a yellow pencil in his right hand and a red crayon in his left hand. The paper is white and has a colorful illustration of a flower on it. The boy is smiling and appears to be focused on his work. The background is plain white.</s>",
+        "parsed": {
+          "<MORE_DETAILED_CAPTION>": "The image shows a young boy sitting on the floor and drawing on a piece of paper. He is wearing a blue sweater and black pants. He has black hair and is holding a yellow pencil in his right hand and a red crayon in his left hand. The paper is white and has a colorful illustration of a flower on it. The boy is smiling and appears to be focused on his work. The background is plain white."
+        },
+        "seconds": 0.7007095000008121
+      }
+    }
+  ],
+  "seconds": 3.5397106999989774,
+  "image_sha256": "34067269762281f47c3fc13b28145dd02ba43e529878c080811a97f1c54c674b",
+  "blind": true
+}

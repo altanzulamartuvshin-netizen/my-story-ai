@@ -1,0 +1,25 @@
+{
+  "stage": "moon",
+  "status": "COMPLETE_EXPERIMENT",
+  "production": "NOT_READY",
+  "paid_api_calls": 0,
+  "new_image_generations": 0,
+  "image_attempts": 20,
+  "image_attempt_limit": 20,
+  "source_sha256": {
+    "scene_quality_protocol.py": "8a224cf00c4f67efe5b46fb0031d6501b62c0ea157682647d6a73879857d6f94",
+    "local_quality_models.py": "a7cae89e010c5a4883ddf379f40a7f2425b3fd1e727e69e0ddc5c398aabfc0ae",
+    "run_multimodel_quality.py": "bc47b76692d3c635dd1b07aee07811c523e529122cf3dd8477a4e58ccea15f88"
+  },
+  "resources": {
+    "gpu_name": "NVIDIA GeForce RTX 3060",
+    "gpu_peak_allocated_bytes": 4725691904,
+    "gpu_peak_reserved_bytes": 4917821440,
+    "process_peak_rss_bytes": 4505513984,
+    "network_attempts_blocked": [],
+    "local_model_calls": 326
+  },
+  "model_load_seconds": 2.156548799997836,
+  "real_images_processed": 15,
+  "wall_seconds": 160.17886989999897
+}

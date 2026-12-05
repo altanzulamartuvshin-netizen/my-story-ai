@@ -1,0 +1,86 @@
+{
+  "caption": {
+    "task": "<MORE_DETAILED_CAPTION>",
+    "answer": "</s><s>The image shows a young boy sitting on the floor in front of a large window. He is wearing a blue sweater, grey pants, and brown shoes. He has black hair and is holding a white dove in his hand. The boy is looking out the window with a smile on his face. The window has wooden blinds and there is a view of trees and a blue sky outside. The overall mood of the image is peaceful and serene.</s>",
+    "parsed": {
+      "<MORE_DETAILED_CAPTION>": "The image shows a young boy sitting on the floor in front of a large window. He is wearing a blue sweater, grey pants, and brown shoes. He has black hair and is holding a white dove in his hand. The boy is looking out the window with a smile on his face. The window has wooden blinds and there is a view of trees and a blue sky outside. The overall mood of the image is peaceful and serene."
+    },
+    "seconds": 0.7595725999999559
+  },
+  "objects": {
+    "task": "<OD>",
+    "answer": "</s><s>boy<loc_195><loc_121><loc_894><loc_943>footwear<loc_773><loc_763><loc_894><loc_888><loc_467><loc_867><loc_586><loc_944><loc_411><loc_847><loc_524><loc_912>human face<loc_441><loc_227><loc_641><loc_454>window<loc_0><loc_0><loc_349><loc_758></s>",
+    "parsed": {
+      "<OD>": {
+        "bboxes": [
+          [
+            200.1920166015625,
+            124.41600799560547,
+            915.968017578125,
+            966.14404296875
+          ],
+          [
+            792.0640258789062,
+            781.8240356445312,
+            915.968017578125,
+            909.8240356445312
+          ],
+          [
+            478.72003173828125,
+            888.320068359375,
+            600.5760498046875,
+            967.1680297851562
+          ],
+          [
+            421.3760070800781,
+            867.8400268554688,
+            537.0880126953125,
+            934.4000244140625
+          ],
+          [
+            452.09600830078125,
+            232.9600067138672,
+            656.8960571289062,
+            465.40802001953125
+          ],
+          [
+            0.5120000243186951,
+            0.5120000243186951,
+            357.8880310058594,
+            776.7040405273438
+          ]
+        ],
+        "labels": [
+          "boy",
+          "footwear",
+          "footwear",
+          "footwear",
+          "human face",
+          "window"
+        ]
+      }
+    },
+    "seconds": 0.3297046000006958
+  },
+  "bird_crops": [
+    {
+      "box": [
+        121,
+        314,
+        361,
+        486
+      ],
+      "caption": {
+        "task": "<MORE_DETAILED_CAPTION>",
+        "answer": "</s><s>The image shows a hand holding a white bird with a yellow beak. The bird appears to be a dove, with its wings spread wide and its head turned to the side. The background is a window with a view of the ocean and a blue sky. The hand is wearing a blue shirt and the bird is perched on the palm of the hand. The image is animated, giving it a lively and cheerful feel.</s>",
+        "parsed": {
+          "<MORE_DETAILED_CAPTION>": "The image shows a hand holding a white bird with a yellow beak. The bird appears to be a dove, with its wings spread wide and its head turned to the side. The background is a window with a view of the ocean and a blue sky. The hand is wearing a blue shirt and the bird is perched on the palm of the hand. The image is animated, giving it a lively and cheerful feel."
+        },
+        "seconds": 0.705481899996812
+      }
+    }
+  ],
+  "seconds": 1.812858999997843,
+  "image_sha256": "f4950d5390fc9e91047863f9fa16ccd47d9e26c891729f16922a81e9cc438ab8",
+  "blind": true
+}

@@ -1,0 +1,113 @@
+{
+  "caption": {
+    "task": "<MORE_DETAILED_CAPTION>",
+    "answer": "</s><s>The image is a cartoon illustration of a young boy sitting at a table. He is wearing a blue sweater and has short black hair. He has a sad expression on his face and is holding a small piece of paper in his hands. The paper appears to be a crumpled piece of yellow paper with a small hole in it. The boy is looking down at the paper with his eyes closed and his mouth slightly open. The background is plain white.</s>",
+    "parsed": {
+      "<MORE_DETAILED_CAPTION>": "The image is a cartoon illustration of a young boy sitting at a table. He is wearing a blue sweater and has short black hair. He has a sad expression on his face and is holding a small piece of paper in his hands. The paper appears to be a crumpled piece of yellow paper with a small hole in it. The boy is looking down at the paper with his eyes closed and his mouth slightly open. The background is plain white."
+    },
+    "seconds": 0.7291083999989496
+  },
+  "objects": {
+    "task": "<OD>",
+    "answer": "</s><s>boy<loc_261><loc_32><loc_738><loc_762>human face<loc_354><loc_199><loc_650><loc_498>human head<loc_291><loc_35><loc_729><loc_497></s>",
+    "parsed": {
+      "<OD>": {
+        "bboxes": [
+          [
+            267.7760009765625,
+            33.28000259399414,
+            756.2240600585938,
+            780.800048828125
+          ],
+          [
+            363.0080261230469,
+            204.2880096435547,
+            666.112060546875,
+            510.4640197753906
+          ],
+          [
+            298.4960021972656,
+            36.35200119018555,
+            747.008056640625,
+            509.4400329589844
+          ]
+        ],
+        "labels": [
+          "boy",
+          "human face",
+          "human head"
+        ]
+      }
+    },
+    "seconds": 0.21898499999952037
+  },
+  "bird_crops": [
+    {
+      "box": [
+        0,
+        0,
+        665,
+        665
+      ],
+      "caption": {
+        "task": "<MORE_DETAILED_CAPTION>",
+        "answer": "</s><s>The image is a digital illustration of a young boy with black hair and a blue sweater. He is holding a small yellow bird in his hands and appears to be looking at it intently. The boy has a sad expression on his face and is looking down at the bird with a concerned expression. The background is plain white.</s>",
+        "parsed": {
+          "<MORE_DETAILED_CAPTION>": "The image is a digital illustration of a young boy with black hair and a blue sweater. He is holding a small yellow bird in his hands and appears to be looking at it intently. The boy has a sad expression on his face and is looking down at the bird with a concerned expression. The background is plain white."
+        },
+        "seconds": 0.5275575999985449
+      }
+    },
+    {
+      "box": [
+        358,
+        0,
+        1024,
+        665
+      ],
+      "caption": {
+        "task": "<MORE_DETAILED_CAPTION>",
+        "answer": "</s><s>The image is a digital illustration of a young boy with black hair and a blue sweater. He is sitting on a chair and is holding a small yellow bird in his hands. The boy has a sad expression on his face and is looking down at the bird with a concerned expression. The background is plain white.</s>",
+        "parsed": {
+          "<MORE_DETAILED_CAPTION>": "The image is a digital illustration of a young boy with black hair and a blue sweater. He is sitting on a chair and is holding a small yellow bird in his hands. The boy has a sad expression on his face and is looking down at the bird with a concerned expression. The background is plain white."
+        },
+        "seconds": 0.5043951999978162
+      }
+    },
+    {
+      "box": [
+        0,
+        358,
+        665,
+        1024
+      ],
+      "caption": {
+        "task": "<MORE_DETAILED_CAPTION>",
+        "answer": "</s><s>The image is an illustration of a young boy sitting at a desk. He is wearing a blue sweater and has short black hair. The boy is holding a small yellow bird in his hands and appears to be looking at it intently. The background is plain white and the desk is brown. The overall mood of the image is playful and cheerful.</s>",
+        "parsed": {
+          "<MORE_DETAILED_CAPTION>": "The image is an illustration of a young boy sitting at a desk. He is wearing a blue sweater and has short black hair. The boy is holding a small yellow bird in his hands and appears to be looking at it intently. The background is plain white and the desk is brown. The overall mood of the image is playful and cheerful."
+        },
+        "seconds": 0.5521860000008019
+      }
+    },
+    {
+      "box": [
+        358,
+        358,
+        1024,
+        1024
+      ],
+      "caption": {
+        "task": "<MORE_DETAILED_CAPTION>",
+        "answer": "</s><s>The image is an illustration of a young boy sitting at a table. He is wearing a blue sweater and has short black hair. The boy is holding a small yellow bird in his hands and appears to be playing with it. The background is a plain white wall. The image is in a cartoon-like style with a brown table and a brown chair.</s>",
+        "parsed": {
+          "<MORE_DETAILED_CAPTION>": "The image is an illustration of a young boy sitting at a table. He is wearing a blue sweater and has short black hair. The boy is holding a small yellow bird in his hands and appears to be playing with it. The background is a plain white wall. The image is in a cartoon-like style with a brown table and a brown chair."
+        },
+        "seconds": 0.5810520999984874
+      }
+    }
+  ],
+  "seconds": 3.1362313000026916,
+  "image_sha256": "9bf2ea6bec7aaa409fee1151b1f8ac80e2f32fc1994c1a0e25e9f7b66ebf33d8",
+  "blind": true
+}

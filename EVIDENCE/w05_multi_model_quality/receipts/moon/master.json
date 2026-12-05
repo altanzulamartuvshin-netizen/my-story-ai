@@ -1,0 +1,18 @@
+{
+  "entities": {},
+  "face_boxes": [
+    {
+      "x_min": 0.37618012726306915,
+      "y_min": 0.15332355350255966,
+      "x_max": 0.6238198727369308,
+      "y_max": 0.37402019649744034
+    }
+  ],
+  "actions": {
+    "answer": " The image shows a cartoon child standing with their hands at their sides. They are wearing a blue sweater, dark pants, and brown shoes.",
+    "seconds": 0.8848460000008345
+  },
+  "seconds": 3.366513799999666,
+  "image_sha256": "85772ecb3c38aff0cd6680509e5ad6935825b11007ac153e181ffc50c85cb8b0",
+  "blind": true
+}

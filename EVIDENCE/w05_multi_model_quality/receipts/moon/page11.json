@@ -1,0 +1,141 @@
+{
+  "entities": {
+    "object_paper_bird": {
+      "neutral_label": "bird",
+      "detections": [
+        {
+          "x_min": 0.13774405419826508,
+          "y_min": 0.3193940594792366,
+          "x_max": 0.3974121958017349,
+          "y_max": 0.4911528155207634
+        }
+      ],
+      "regions": [
+        {
+          "box": [
+            93,
+            295,
+            455,
+            535
+          ],
+          "source": "MODEL_DETECTION",
+          "calls": {
+            "description": {
+              "answer": " The main visible object is a white bird with a yellow beak and feet. It appears to be made of a smooth, possibly plastic or paper-like material.",
+              "seconds": 0.8990357000002405
+            },
+            "material": {
+              "answer": " paper",
+              "seconds": 0.08595430000059423
+            },
+            "feathers": {
+              "answer": " YES",
+              "seconds": 0.076311100001476
+            },
+            "folds": {
+              "answer": " YES",
+              "seconds": 0.07966139999916777
+            }
+          }
+        }
+      ]
+    },
+    "object_tape": {
+      "neutral_label": "adhesive tape",
+      "detections": [],
+      "regions": [
+        {
+          "box": [
+            0,
+            0,
+            665,
+            665
+          ],
+          "source": "FIXED_OVERLAPPING_TILE",
+          "calls": {
+            "description": {
+              "answer": " The image shows a small child holding a white bird. The child is wearing a blue sweater. The bird has wings, a beak, and feet. The background is a plain light beige color.",
+              "seconds": 1.0930488000012701
+            },
+            "tape": {
+              "answer": " UNKNOWN",
+              "seconds": 0.09722880000117584
+            }
+          }
+        },
+        {
+          "box": [
+            358,
+            0,
+            1024,
+            665
+          ],
+          "source": "FIXED_OVERLAPPING_TILE",
+          "calls": {
+            "description": {
+              "answer": " The image shows a cartoon child holding a small white flower. The child has short black hair and is wearing a blue sweater.",
+              "seconds": 0.7636576000004425
+            },
+            "tape": {
+              "answer": " UNKNOWN",
+              "seconds": 0.11663720000069588
+            }
+          }
+        },
+        {
+          "box": [
+            0,
+            358,
+            665,
+            1024
+          ],
+          "source": "FIXED_OVERLAPPING_TILE",
+          "calls": {
+            "description": {
+              "answer": " [\n  \"bird\",\n  \"person\",\n  \"pants\",\n  \"shoes\"\n]",
+              "seconds": 1.0752571999983047
+            },
+            "tape": {
+              "answer": " UNKNOWN",
+              "seconds": 0.13230920000205515
+            }
+          }
+        },
+        {
+          "box": [
+            358,
+            358,
+            1024,
+            1024
+          ],
+          "source": "FIXED_OVERLAPPING_TILE",
+          "calls": {
+            "description": {
+              "answer": " [\n  \"flower\",\n  \"hand\",\n  \"legs\",\n  \"shoes\"\n]",
+              "seconds": 0.8337904999971215
+            },
+            "tape": {
+              "answer": " NO",
+              "seconds": 0.06746699999712291
+            }
+          }
+        }
+      ]
+    }
+  },
+  "face_boxes": [
+    {
+      "x_min": 0.34734659641981125,
+      "y_min": 0.21319813281297684,
+      "x_max": 0.5725752785801888,
+      "y_max": 0.44305186718702316
+    }
+  ],
+  "actions": {
+    "answer": " A boy is holding a small white bird.",
+    "seconds": 0.37154529999679653
+  },
+  "seconds": 8.788766900001065,
+  "image_sha256": "b4639728eef5ffd9e1bf96346818a8157bc8e5e1c21858d6fa5cfaa011d53b39",
+  "blind": true
+}

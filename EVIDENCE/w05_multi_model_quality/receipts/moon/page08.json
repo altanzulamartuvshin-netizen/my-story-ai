@@ -1,0 +1,165 @@
+{
+  "entities": {
+    "object_paper_bird": {
+      "neutral_label": "bird",
+      "detections": [],
+      "regions": [
+        {
+          "box": [
+            0,
+            0,
+            665,
+            665
+          ],
+          "source": "FIXED_OVERLAPPING_TILE",
+          "calls": {
+            "description": {
+              "answer": " The main visible object is a child's head and shoulders. The surface texture appears smooth.",
+              "seconds": 0.554106600000523
+            },
+            "material": {
+              "answer": " paper",
+              "seconds": 0.05975449999823468
+            },
+            "feathers": {
+              "answer": " NO",
+              "seconds": 0.05998609999733162
+            },
+            "folds": {
+              "answer": " NO",
+              "seconds": 0.056802900002367096
+            }
+          }
+        },
+        {
+          "box": [
+            358,
+            0,
+            1024,
+            665
+          ],
+          "source": "FIXED_OVERLAPPING_TILE",
+          "calls": {
+            "description": {
+              "answer": " The main visible object is a child's head and shoulders. The surface texture is smooth and appears to be a solid color.",
+              "seconds": 0.7625934999996389
+            },
+            "material": {
+              "answer": " paper",
+              "seconds": 0.0749056999993627
+            },
+            "feathers": {
+              "answer": " NO",
+              "seconds": 0.06016029999955208
+            },
+            "folds": {
+              "answer": " NO",
+              "seconds": 0.0783186000007845
+            }
+          }
+        },
+        {
+          "box": [
+            0,
+            358,
+            665,
+            1024
+          ],
+          "source": "FIXED_OVERLAPPING_TILE",
+          "calls": {
+            "description": {
+              "answer": " The main visible object is a piece of paper. Its surface texture is rough and cracked.",
+              "seconds": 0.5645769000002474
+            },
+            "material": {
+              "answer": " paper",
+              "seconds": 0.08957369999916409
+            },
+            "feathers": {
+              "answer": " NO",
+              "seconds": 0.06889000000228407
+            },
+            "folds": {
+              "answer": " YES",
+              "seconds": 0.0663048999995226
+            }
+          }
+        },
+        {
+          "box": [
+            358,
+            358,
+            1024,
+            1024
+          ],
+          "source": "FIXED_OVERLAPPING_TILE",
+          "calls": {
+            "description": {
+              "answer": " A piece of torn paper lying on a flat surface. The paper is light brown and appears to be made of a thin material.",
+              "seconds": 0.7673572000021522
+            },
+            "material": {
+              "answer": " paper",
+              "seconds": 0.05748640000092564
+            },
+            "feathers": {
+              "answer": " NO",
+              "seconds": 0.08542300000044634
+            },
+            "folds": {
+              "answer": " YES",
+              "seconds": 0.06201420000070357
+            }
+          }
+        }
+      ]
+    },
+    "object_tape": {
+      "neutral_label": "adhesive tape",
+      "detections": [
+        {
+          "x_min": 0.41645778343081474,
+          "y_min": 0.8639133721590042,
+          "x_max": 0.5190890915691853,
+          "y_max": 0.9231960028409958
+        }
+      ],
+      "regions": [
+        {
+          "box": [
+            407,
+            873,
+            551,
+            957
+          ],
+          "source": "MODEL_DETECTION",
+          "calls": {
+            "description": {
+              "answer": " [\n  \"hand\",\n  \"finger\",\n  \"paper\",\n  \"crack\"\n]",
+              "seconds": 0.7769595999998273
+            },
+            "tape": {
+              "answer": " YES",
+              "seconds": 0.06243539999923087
+            }
+          }
+        }
+      ]
+    }
+  },
+  "face_boxes": [
+    {
+      "x_min": 0.3552621603012085,
+      "y_min": 0.23653168976306915,
+      "x_max": 0.6369253396987915,
+      "y_max": 0.48417143523693085
+    }
+  ],
+  "actions": {
+    "answer": " A child is kneeling and cutting a piece of paper with a pair of scissors.",
+    "seconds": 0.5406411000003573
+  },
+  "seconds": 7.9014053999999305,
+  "image_sha256": "25878e8e6bb0a5bd14a5a64c008f0c05a30b1aedce9e64c13399c4315f225494",
+  "blind": true
+}

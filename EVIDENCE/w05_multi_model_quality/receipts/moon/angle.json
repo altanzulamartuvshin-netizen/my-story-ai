@@ -1,0 +1,18 @@
+{
+  "entities": {},
+  "face_boxes": [
+    {
+      "x_min": 0.34055185317993164,
+      "y_min": 0.1581520438194275,
+      "x_max": 0.5949950218200684,
+      "y_max": 0.4160667061805725
+    }
+  ],
+  "actions": {
+    "answer": " The image shows a cartoon boy standing and smiling.",
+    "seconds": 0.3398011999997834
+  },
+  "seconds": 0.9469055999979901,
+  "image_sha256": "bf0f5a3b8fad87149846deb599dc6d83f15b9651eb040791edb0f81a8c13c05d",
+  "blind": true
+}

@@ -1,0 +1,1105 @@
+{
+  "status": "AWAITING_REGION_SPECIFIC_HUMAN_LABELS",
+  "identity": "UNKNOWN",
+  "reference_hashes": {
+    "master": "85772ecb3c38aff0cd6680509e5ad6935825b11007ac153e181ffc50c85cb8b0",
+    "angle": "bf0f5a3b8fad87149846deb599dc6d83f15b9651eb040791edb0f81a8c13c05d"
+  },
+  "items": [
+    {
+      "image": "cover",
+      "image_sha256": "3b6f5bc13e7d9e7e6cda3d8f3e410049053f65468cee44d3340d992ccaaad9a2",
+      "region": "body",
+      "box": [
+        314,
+        41,
+        782,
+        993
+      ],
+      "human_label": "UNKNOWN",
+      "status": "PENDING",
+      "independence_group": "NARAN_SAME_BOOK_SUBJECT",
+      "split": "CALIBRATION",
+      "allowed_labels": [
+        "CONSISTENT",
+        "INCONSISTENT",
+        "UNKNOWN"
+      ],
+      "model_score_hidden_in_annotation_view": true
+    },
+    {
+      "image": "cover",
+      "image_sha256": "3b6f5bc13e7d9e7e6cda3d8f3e410049053f65468cee44d3340d992ccaaad9a2",
+      "region": "clothing",
+      "box": [
+        314,
+        326,
+        782,
+        755
+      ],
+      "human_label": "UNKNOWN",
+      "status": "PENDING",
+      "independence_group": "NARAN_SAME_BOOK_SUBJECT",
+      "split": "CALIBRATION",
+      "allowed_labels": [
+        "CONSISTENT",
+        "INCONSISTENT",
+        "UNKNOWN"
+      ],
+      "model_score_hidden_in_annotation_view": true
+    },
+    {
+      "image": "cover",
+      "image_sha256": "3b6f5bc13e7d9e7e6cda3d8f3e410049053f65468cee44d3340d992ccaaad9a2",
+      "region": "face",
+      "box": [
+        378,
+        148,
+        632,
+        392
+      ],
+      "human_label": "UNKNOWN",
+      "status": "PENDING",
+      "independence_group": "NARAN_SAME_BOOK_SUBJECT",
+      "split": "CALIBRATION",
+      "allowed_labels": [
+        "CONSISTENT",
+        "INCONSISTENT",
+        "UNKNOWN"
+      ],
+      "model_score_hidden_in_annotation_view": true
+    },
+    {
+      "image": "cover",
+      "image_sha256": "3b6f5bc13e7d9e7e6cda3d8f3e410049053f65468cee44d3340d992ccaaad9a2",
+      "region": "hair_context",
+      "box": [
+        290,
+        26,
+        720,
+        392
+      ],
+      "human_label": "UNKNOWN",
+      "status": "PENDING",
+      "independence_group": "NARAN_SAME_BOOK_SUBJECT",
+      "split": "CALIBRATION",
+      "allowed_labels": [
+        "CONSISTENT",
+        "INCONSISTENT",
+        "UNKNOWN"
+      ],
+      "model_score_hidden_in_annotation_view": true
+    },
+    {
+      "image": "page01",
+      "image_sha256": "9bf2ea6bec7aaa409fee1151b1f8ac80e2f32fc1994c1a0e25e9f7b66ebf33d8",
+      "region": "body",
+      "box": [
+        269,
+        35,
+        747,
+        775
+      ],
+      "human_label": "UNKNOWN",
+      "status": "PENDING",
+      "independence_group": "NARAN_SAME_BOOK_SUBJECT",
+      "split": "CALIBRATION",
+      "allowed_labels": [
+        "CONSISTENT",
+        "INCONSISTENT",
+        "UNKNOWN"
+      ],
+      "model_score_hidden_in_annotation_view": true
+    },
+    {
+      "image": "page01",
+      "image_sha256": "9bf2ea6bec7aaa409fee1151b1f8ac80e2f32fc1994c1a0e25e9f7b66ebf33d8",
+      "region": "clothing",
+      "box": [
+        269,
+        257,
+        747,
+        590
+      ],
+      "human_label": "UNKNOWN",
+      "status": "PENDING",
+      "independence_group": "NARAN_SAME_BOOK_SUBJECT",
+      "split": "CALIBRATION",
+      "allowed_labels": [
+        "CONSISTENT",
+        "INCONSISTENT",
+        "UNKNOWN"
+      ],
+      "model_score_hidden_in_annotation_view": true
+    },
+    {
+      "image": "page01",
+      "image_sha256": "9bf2ea6bec7aaa409fee1151b1f8ac80e2f32fc1994c1a0e25e9f7b66ebf33d8",
+      "region": "face",
+      "box": [
+        359,
+        202,
+        665,
+        514
+      ],
+      "human_label": "UNKNOWN",
+      "status": "PENDING",
+      "independence_group": "NARAN_SAME_BOOK_SUBJECT",
+      "split": "CALIBRATION",
+      "allowed_labels": [
+        "CONSISTENT",
+        "INCONSISTENT",
+        "UNKNOWN"
+      ],
+      "model_score_hidden_in_annotation_view": true
+    },
+    {
+      "image": "page01",
+      "image_sha256": "9bf2ea6bec7aaa409fee1151b1f8ac80e2f32fc1994c1a0e25e9f7b66ebf33d8",
+      "region": "hair_context",
+      "box": [
+        252,
+        46,
+        772,
+        514
+      ],
+      "human_label": "UNKNOWN",
+      "status": "PENDING",
+      "independence_group": "NARAN_SAME_BOOK_SUBJECT",
+      "split": "CALIBRATION",
+      "allowed_labels": [
+        "CONSISTENT",
+        "INCONSISTENT",
+        "UNKNOWN"
+      ],
+      "model_score_hidden_in_annotation_view": true
+    },
+    {
+      "image": "page02",
+      "image_sha256": "ab331c6f562ae0c41e42fa1d3de3391d8049adc3b87ce9fe45aa6121682709f5",
+      "region": "body",
+      "box": [
+        288,
+        141,
+        750,
+        989
+      ],
+      "human_label": "UNKNOWN",
+      "status": "PENDING",
+      "independence_group": "NARAN_SAME_BOOK_SUBJECT",
+      "split": "CALIBRATION",
+      "allowed_labels": [
+        "CONSISTENT",
+        "INCONSISTENT",
+        "UNKNOWN"
+      ],
+      "model_score_hidden_in_annotation_view": true
+    },
+    {
+      "image": "page02",
+      "image_sha256": "ab331c6f562ae0c41e42fa1d3de3391d8049adc3b87ce9fe45aa6121682709f5",
+      "region": "clothing",
+      "box": [
+        288,
+        395,
+        750,
+        777
+      ],
+      "human_label": "UNKNOWN",
+      "status": "PENDING",
+      "independence_group": "NARAN_SAME_BOOK_SUBJECT",
+      "split": "CALIBRATION",
+      "allowed_labels": [
+        "CONSISTENT",
+        "INCONSISTENT",
+        "UNKNOWN"
+      ],
+      "model_score_hidden_in_annotation_view": true
+    },
+    {
+      "image": "page02",
+      "image_sha256": "ab331c6f562ae0c41e42fa1d3de3391d8049adc3b87ce9fe45aa6121682709f5",
+      "region": "face",
+      "box": [
+        415,
+        214,
+        629,
+        416
+      ],
+      "human_label": "UNKNOWN",
+      "status": "PENDING",
+      "independence_group": "NARAN_SAME_BOOK_SUBJECT",
+      "split": "CALIBRATION",
+      "allowed_labels": [
+        "CONSISTENT",
+        "INCONSISTENT",
+        "UNKNOWN"
+      ],
+      "model_score_hidden_in_annotation_view": true
+    },
+    {
+      "image": "page02",
+      "image_sha256": "ab331c6f562ae0c41e42fa1d3de3391d8049adc3b87ce9fe45aa6121682709f5",
+      "region": "hair_context",
+      "box": [
+        341,
+        113,
+        703,
+        416
+      ],
+      "human_label": "UNKNOWN",
+      "status": "PENDING",
+      "independence_group": "NARAN_SAME_BOOK_SUBJECT",
+      "split": "CALIBRATION",
+      "allowed_labels": [
+        "CONSISTENT",
+        "INCONSISTENT",
+        "UNKNOWN"
+      ],
+      "model_score_hidden_in_annotation_view": true
+    },
+    {
+      "image": "page03",
+      "image_sha256": "e9981d410fc9e4f95fa3077664754ab7847fec3c49f14649b6843f8bc22a6316",
+      "region": "body",
+      "box": [
+        308,
+        31,
+        822,
+        957
+      ],
+      "human_label": "UNKNOWN",
+      "status": "PENDING",
+      "independence_group": "NARAN_SAME_BOOK_SUBJECT",
+      "split": "CALIBRATION",
+      "allowed_labels": [
+        "CONSISTENT",
+        "INCONSISTENT",
+        "UNKNOWN"
+      ],
+      "model_score_hidden_in_annotation_view": true
+    },
+    {
+      "image": "page03",
+      "image_sha256": "e9981d410fc9e4f95fa3077664754ab7847fec3c49f14649b6843f8bc22a6316",
+      "region": "clothing",
+      "box": [
+        308,
+        308,
+        822,
+        725
+      ],
+      "human_label": "UNKNOWN",
+      "status": "PENDING",
+      "independence_group": "NARAN_SAME_BOOK_SUBJECT",
+      "split": "CALIBRATION",
+      "allowed_labels": [
+        "CONSISTENT",
+        "INCONSISTENT",
+        "UNKNOWN"
+      ],
+      "model_score_hidden_in_annotation_view": true
+    },
+    {
+      "image": "page03",
+      "image_sha256": "e9981d410fc9e4f95fa3077664754ab7847fec3c49f14649b6843f8bc22a6316",
+      "region": "face",
+      "box": [
+        377,
+        160,
+        623,
+        404
+      ],
+      "human_label": "UNKNOWN",
+      "status": "PENDING",
+      "independence_group": "NARAN_SAME_BOOK_SUBJECT",
+      "split": "CALIBRATION",
+      "allowed_labels": [
+        "CONSISTENT",
+        "INCONSISTENT",
+        "UNKNOWN"
+      ],
+      "model_score_hidden_in_annotation_view": true
+    },
+    {
+      "image": "page03",
+      "image_sha256": "e9981d410fc9e4f95fa3077664754ab7847fec3c49f14649b6843f8bc22a6316",
+      "region": "hair_context",
+      "box": [
+        291,
+        38,
+        709,
+        404
+      ],
+      "human_label": "UNKNOWN",
+      "status": "PENDING",
+      "independence_group": "NARAN_SAME_BOOK_SUBJECT",
+      "split": "CALIBRATION",
+      "allowed_labels": [
+        "CONSISTENT",
+        "INCONSISTENT",
+        "UNKNOWN"
+      ],
+      "model_score_hidden_in_annotation_view": true
+    },
+    {
+      "image": "page04",
+      "image_sha256": "2688f15c257f34b88c4fd18bb90a81a4a5b6193b30d9e211d7411c214ad6af6f",
+      "region": "body",
+      "box": [
+        282,
+        39,
+        796,
+        941
+      ],
+      "human_label": "UNKNOWN",
+      "status": "PENDING",
+      "independence_group": "NARAN_SAME_BOOK_SUBJECT",
+      "split": "CALIBRATION",
+      "allowed_labels": [
+        "CONSISTENT",
+        "INCONSISTENT",
+        "UNKNOWN"
+      ],
+      "model_score_hidden_in_annotation_view": true
+    },
+    {
+      "image": "page04",
+      "image_sha256": "2688f15c257f34b88c4fd18bb90a81a4a5b6193b30d9e211d7411c214ad6af6f",
+      "region": "clothing",
+      "box": [
+        282,
+        309,
+        796,
+        715
+      ],
+      "human_label": "UNKNOWN",
+      "status": "PENDING",
+      "independence_group": "NARAN_SAME_BOOK_SUBJECT",
+      "split": "CALIBRATION",
+      "allowed_labels": [
+        "CONSISTENT",
+        "INCONSISTENT",
+        "UNKNOWN"
+      ],
+      "model_score_hidden_in_annotation_view": true
+    },
+    {
+      "image": "page04",
+      "image_sha256": "2688f15c257f34b88c4fd18bb90a81a4a5b6193b30d9e211d7411c214ad6af6f",
+      "region": "face",
+      "box": [
+        323,
+        219,
+        595,
+        487
+      ],
+      "human_label": "UNKNOWN",
+      "status": "PENDING",
+      "independence_group": "NARAN_SAME_BOOK_SUBJECT",
+      "split": "CALIBRATION",
+      "allowed_labels": [
+        "CONSISTENT",
+        "INCONSISTENT",
+        "UNKNOWN"
+      ],
+      "model_score_hidden_in_annotation_view": true
+    },
+    {
+      "image": "page04",
+      "image_sha256": "2688f15c257f34b88c4fd18bb90a81a4a5b6193b30d9e211d7411c214ad6af6f",
+      "region": "hair_context",
+      "box": [
+        228,
+        85,
+        690,
+        487
+      ],
+      "human_label": "UNKNOWN",
+      "status": "PENDING",
+      "independence_group": "NARAN_SAME_BOOK_SUBJECT",
+      "split": "CALIBRATION",
+      "allowed_labels": [
+        "CONSISTENT",
+        "INCONSISTENT",
+        "UNKNOWN"
+      ],
+      "model_score_hidden_in_annotation_view": true
+    },
+    {
+      "image": "page05",
+      "image_sha256": "b942dc48da2f62a7d85c75eeec92abcdba7318a576b35b7f23293eac323dc253",
+      "region": "body",
+      "box": [
+        317,
+        33,
+        717,
+        985
+      ],
+      "human_label": "UNKNOWN",
+      "status": "PENDING",
+      "independence_group": "NARAN_SAME_BOOK_SUBJECT",
+      "split": "CALIBRATION",
+      "allowed_labels": [
+        "CONSISTENT",
+        "INCONSISTENT",
+        "UNKNOWN"
+      ],
+      "model_score_hidden_in_annotation_view": true
+    },
+    {
+      "image": "page05",
+      "image_sha256": "b942dc48da2f62a7d85c75eeec92abcdba7318a576b35b7f23293eac323dc253",
+      "region": "clothing",
+      "box": [
+        317,
+        318,
+        717,
+        747
+      ],
+      "human_label": "UNKNOWN",
+      "status": "PENDING",
+      "independence_group": "NARAN_SAME_BOOK_SUBJECT",
+      "split": "CALIBRATION",
+      "allowed_labels": [
+        "CONSISTENT",
+        "INCONSISTENT",
+        "UNKNOWN"
+      ],
+      "model_score_hidden_in_annotation_view": true
+    },
+    {
+      "image": "page05",
+      "image_sha256": "b942dc48da2f62a7d85c75eeec92abcdba7318a576b35b7f23293eac323dc253",
+      "region": "face",
+      "box": [
+        381,
+        171,
+        643,
+        397
+      ],
+      "human_label": "UNKNOWN",
+      "status": "PENDING",
+      "independence_group": "NARAN_SAME_BOOK_SUBJECT",
+      "split": "CALIBRATION",
+      "allowed_labels": [
+        "CONSISTENT",
+        "INCONSISTENT",
+        "UNKNOWN"
+      ],
+      "model_score_hidden_in_annotation_view": true
+    },
+    {
+      "image": "page05",
+      "image_sha256": "b942dc48da2f62a7d85c75eeec92abcdba7318a576b35b7f23293eac323dc253",
+      "region": "hair_context",
+      "box": [
+        290,
+        58,
+        734,
+        397
+      ],
+      "human_label": "UNKNOWN",
+      "status": "PENDING",
+      "independence_group": "NARAN_SAME_BOOK_SUBJECT",
+      "split": "CALIBRATION",
+      "allowed_labels": [
+        "CONSISTENT",
+        "INCONSISTENT",
+        "UNKNOWN"
+      ],
+      "model_score_hidden_in_annotation_view": true
+    },
+    {
+      "image": "page06",
+      "image_sha256": "caba8945b69b176353665f93522d5077630f28943dfac2078129d83ed3aaa8ae",
+      "region": "body",
+      "box": [
+        233,
+        29,
+        791,
+        987
+      ],
+      "human_label": "UNKNOWN",
+      "status": "PENDING",
+      "independence_group": "NARAN_SAME_BOOK_SUBJECT",
+      "split": "CALIBRATION",
+      "allowed_labels": [
+        "CONSISTENT",
+        "INCONSISTENT",
+        "UNKNOWN"
+      ],
+      "model_score_hidden_in_annotation_view": true
+    },
+    {
+      "image": "page06",
+      "image_sha256": "caba8945b69b176353665f93522d5077630f28943dfac2078129d83ed3aaa8ae",
+      "region": "clothing",
+      "box": [
+        233,
+        316,
+        791,
+        747
+      ],
+      "human_label": "UNKNOWN",
+      "status": "PENDING",
+      "independence_group": "NARAN_SAME_BOOK_SUBJECT",
+      "split": "CALIBRATION",
+      "allowed_labels": [
+        "CONSISTENT",
+        "INCONSISTENT",
+        "UNKNOWN"
+      ],
+      "model_score_hidden_in_annotation_view": true
+    },
+    {
+      "image": "page06",
+      "image_sha256": "caba8945b69b176353665f93522d5077630f28943dfac2078129d83ed3aaa8ae",
+      "region": "face",
+      "box": [
+        384,
+        135,
+        646,
+        375
+      ],
+      "human_label": "UNKNOWN",
+      "status": "PENDING",
+      "independence_group": "NARAN_SAME_BOOK_SUBJECT",
+      "split": "CALIBRATION",
+      "allowed_labels": [
+        "CONSISTENT",
+        "INCONSISTENT",
+        "UNKNOWN"
+      ],
+      "model_score_hidden_in_annotation_view": true
+    },
+    {
+      "image": "page06",
+      "image_sha256": "caba8945b69b176353665f93522d5077630f28943dfac2078129d83ed3aaa8ae",
+      "region": "hair_context",
+      "box": [
+        293,
+        15,
+        737,
+        375
+      ],
+      "human_label": "UNKNOWN",
+      "status": "PENDING",
+      "independence_group": "NARAN_SAME_BOOK_SUBJECT",
+      "split": "CALIBRATION",
+      "allowed_labels": [
+        "CONSISTENT",
+        "INCONSISTENT",
+        "UNKNOWN"
+      ],
+      "model_score_hidden_in_annotation_view": true
+    },
+    {
+      "image": "page07",
+      "image_sha256": "0a8f99c3d989f614b3779a991935b2a74827307cdd9d9e1df273fa1a32adcd77",
+      "region": "body",
+      "box": [
+        191,
+        33,
+        817,
+        985
+      ],
+      "human_label": "UNKNOWN",
+      "status": "PENDING",
+      "independence_group": "NARAN_SAME_BOOK_SUBJECT",
+      "split": "CALIBRATION",
+      "allowed_labels": [
+        "CONSISTENT",
+        "INCONSISTENT",
+        "UNKNOWN"
+      ],
+      "model_score_hidden_in_annotation_view": true
+    },
+    {
+      "image": "page07",
+      "image_sha256": "0a8f99c3d989f614b3779a991935b2a74827307cdd9d9e1df273fa1a32adcd77",
+      "region": "clothing",
+      "box": [
+        191,
+        318,
+        817,
+        747
+      ],
+      "human_label": "UNKNOWN",
+      "status": "PENDING",
+      "independence_group": "NARAN_SAME_BOOK_SUBJECT",
+      "split": "CALIBRATION",
+      "allowed_labels": [
+        "CONSISTENT",
+        "INCONSISTENT",
+        "UNKNOWN"
+      ],
+      "model_score_hidden_in_annotation_view": true
+    },
+    {
+      "image": "page07",
+      "image_sha256": "0a8f99c3d989f614b3779a991935b2a74827307cdd9d9e1df273fa1a32adcd77",
+      "region": "face",
+      "box": [
+        365,
+        136,
+        611,
+        380
+      ],
+      "human_label": "UNKNOWN",
+      "status": "PENDING",
+      "independence_group": "NARAN_SAME_BOOK_SUBJECT",
+      "split": "CALIBRATION",
+      "allowed_labels": [
+        "CONSISTENT",
+        "INCONSISTENT",
+        "UNKNOWN"
+      ],
+      "model_score_hidden_in_annotation_view": true
+    },
+    {
+      "image": "page07",
+      "image_sha256": "0a8f99c3d989f614b3779a991935b2a74827307cdd9d9e1df273fa1a32adcd77",
+      "region": "hair_context",
+      "box": [
+        279,
+        14,
+        697,
+        380
+      ],
+      "human_label": "UNKNOWN",
+      "status": "PENDING",
+      "independence_group": "NARAN_SAME_BOOK_SUBJECT",
+      "split": "CALIBRATION",
+      "allowed_labels": [
+        "CONSISTENT",
+        "INCONSISTENT",
+        "UNKNOWN"
+      ],
+      "model_score_hidden_in_annotation_view": true
+    },
+    {
+      "image": "page08",
+      "image_sha256": "25878e8e6bb0a5bd14a5a64c008f0c05a30b1aedce9e64c13399c4315f225494",
+      "region": "body",
+      "box": [
+        237,
+        30,
+        733,
+        956
+      ],
+      "human_label": "UNKNOWN",
+      "status": "PENDING",
+      "independence_group": "NARAN_SAME_BOOK_SUBJECT",
+      "split": "CALIBRATION",
+      "allowed_labels": [
+        "CONSISTENT",
+        "INCONSISTENT",
+        "UNKNOWN"
+      ],
+      "model_score_hidden_in_annotation_view": true
+    },
+    {
+      "image": "page08",
+      "image_sha256": "25878e8e6bb0a5bd14a5a64c008f0c05a30b1aedce9e64c13399c4315f225494",
+      "region": "clothing",
+      "box": [
+        237,
+        307,
+        733,
+        724
+      ],
+      "human_label": "UNKNOWN",
+      "status": "PENDING",
+      "independence_group": "NARAN_SAME_BOOK_SUBJECT",
+      "split": "CALIBRATION",
+      "allowed_labels": [
+        "CONSISTENT",
+        "INCONSISTENT",
+        "UNKNOWN"
+      ],
+      "model_score_hidden_in_annotation_view": true
+    },
+    {
+      "image": "page08",
+      "image_sha256": "25878e8e6bb0a5bd14a5a64c008f0c05a30b1aedce9e64c13399c4315f225494",
+      "region": "face",
+      "box": [
+        363,
+        242,
+        653,
+        496
+      ],
+      "human_label": "UNKNOWN",
+      "status": "PENDING",
+      "independence_group": "NARAN_SAME_BOOK_SUBJECT",
+      "split": "CALIBRATION",
+      "allowed_labels": [
+        "CONSISTENT",
+        "INCONSISTENT",
+        "UNKNOWN"
+      ],
+      "model_score_hidden_in_annotation_view": true
+    },
+    {
+      "image": "page08",
+      "image_sha256": "25878e8e6bb0a5bd14a5a64c008f0c05a30b1aedce9e64c13399c4315f225494",
+      "region": "hair_context",
+      "box": [
+        262,
+        115,
+        754,
+        496
+      ],
+      "human_label": "UNKNOWN",
+      "status": "PENDING",
+      "independence_group": "NARAN_SAME_BOOK_SUBJECT",
+      "split": "CALIBRATION",
+      "allowed_labels": [
+        "CONSISTENT",
+        "INCONSISTENT",
+        "UNKNOWN"
+      ],
+      "model_score_hidden_in_annotation_view": true
+    },
+    {
+      "image": "page09",
+      "image_sha256": "34067269762281f47c3fc13b28145dd02ba43e529878c080811a97f1c54c674b",
+      "region": "body",
+      "box": [
+        240,
+        42,
+        736,
+        1000
+      ],
+      "human_label": "UNKNOWN",
+      "status": "PENDING",
+      "independence_group": "NARAN_SAME_BOOK_SUBJECT",
+      "split": "CALIBRATION",
+      "allowed_labels": [
+        "CONSISTENT",
+        "INCONSISTENT",
+        "UNKNOWN"
+      ],
+      "model_score_hidden_in_annotation_view": true
+    },
+    {
+      "image": "page09",
+      "image_sha256": "34067269762281f47c3fc13b28145dd02ba43e529878c080811a97f1c54c674b",
+      "region": "clothing",
+      "box": [
+        240,
+        329,
+        736,
+        760
+      ],
+      "human_label": "UNKNOWN",
+      "status": "PENDING",
+      "independence_group": "NARAN_SAME_BOOK_SUBJECT",
+      "split": "CALIBRATION",
+      "allowed_labels": [
+        "CONSISTENT",
+        "INCONSISTENT",
+        "UNKNOWN"
+      ],
+      "model_score_hidden_in_annotation_view": true
+    },
+    {
+      "image": "page09",
+      "image_sha256": "34067269762281f47c3fc13b28145dd02ba43e529878c080811a97f1c54c674b",
+      "region": "face",
+      "box": [
+        376,
+        179,
+        658,
+        445
+      ],
+      "human_label": "UNKNOWN",
+      "status": "PENDING",
+      "independence_group": "NARAN_SAME_BOOK_SUBJECT",
+      "split": "CALIBRATION",
+      "allowed_labels": [
+        "CONSISTENT",
+        "INCONSISTENT",
+        "UNKNOWN"
+      ],
+      "model_score_hidden_in_annotation_view": true
+    },
+    {
+      "image": "page09",
+      "image_sha256": "34067269762281f47c3fc13b28145dd02ba43e529878c080811a97f1c54c674b",
+      "region": "hair_context",
+      "box": [
+        278,
+        46,
+        756,
+        445
+      ],
+      "human_label": "UNKNOWN",
+      "status": "PENDING",
+      "independence_group": "NARAN_SAME_BOOK_SUBJECT",
+      "split": "CALIBRATION",
+      "allowed_labels": [
+        "CONSISTENT",
+        "INCONSISTENT",
+        "UNKNOWN"
+      ],
+      "model_score_hidden_in_annotation_view": true
+    },
+    {
+      "image": "page10",
+      "image_sha256": "f4950d5390fc9e91047863f9fa16ccd47d9e26c891729f16922a81e9cc438ab8",
+      "region": "body",
+      "box": [
+        217,
+        126,
+        913,
+        962
+      ],
+      "human_label": "UNKNOWN",
+      "status": "PENDING",
+      "independence_group": "NARAN_SAME_BOOK_SUBJECT",
+      "split": "CALIBRATION",
+      "allowed_labels": [
+        "CONSISTENT",
+        "INCONSISTENT",
+        "UNKNOWN"
+      ],
+      "model_score_hidden_in_annotation_view": true
+    },
+    {
+      "image": "page10",
+      "image_sha256": "f4950d5390fc9e91047863f9fa16ccd47d9e26c891729f16922a81e9cc438ab8",
+      "region": "clothing",
+      "box": [
+        217,
+        376,
+        913,
+        753
+      ],
+      "human_label": "UNKNOWN",
+      "status": "PENDING",
+      "independence_group": "NARAN_SAME_BOOK_SUBJECT",
+      "split": "CALIBRATION",
+      "allowed_labels": [
+        "CONSISTENT",
+        "INCONSISTENT",
+        "UNKNOWN"
+      ],
+      "model_score_hidden_in_annotation_view": true
+    },
+    {
+      "image": "page10",
+      "image_sha256": "f4950d5390fc9e91047863f9fa16ccd47d9e26c891729f16922a81e9cc438ab8",
+      "region": "face",
+      "box": [
+        447,
+        238,
+        657,
+        468
+      ],
+      "human_label": "UNKNOWN",
+      "status": "PENDING",
+      "independence_group": "NARAN_SAME_BOOK_SUBJECT",
+      "split": "CALIBRATION",
+      "allowed_labels": [
+        "CONSISTENT",
+        "INCONSISTENT",
+        "UNKNOWN"
+      ],
+      "model_score_hidden_in_annotation_view": true
+    },
+    {
+      "image": "page10",
+      "image_sha256": "f4950d5390fc9e91047863f9fa16ccd47d9e26c891729f16922a81e9cc438ab8",
+      "region": "hair_context",
+      "box": [
+        374,
+        123,
+        730,
+        468
+      ],
+      "human_label": "UNKNOWN",
+      "status": "PENDING",
+      "independence_group": "NARAN_SAME_BOOK_SUBJECT",
+      "split": "CALIBRATION",
+      "allowed_labels": [
+        "CONSISTENT",
+        "INCONSISTENT",
+        "UNKNOWN"
+      ],
+      "model_score_hidden_in_annotation_view": true
+    },
+    {
+      "image": "page11",
+      "image_sha256": "b4639728eef5ffd9e1bf96346818a8157bc8e5e1c21858d6fa5cfaa011d53b39",
+      "region": "body",
+      "box": [
+        277,
+        48,
+        715,
+        980
+      ],
+      "human_label": "UNKNOWN",
+      "status": "PENDING",
+      "independence_group": "NARAN_SAME_BOOK_SUBJECT",
+      "split": "CALIBRATION",
+      "allowed_labels": [
+        "CONSISTENT",
+        "INCONSISTENT",
+        "UNKNOWN"
+      ],
+      "model_score_hidden_in_annotation_view": true
+    },
+    {
+      "image": "page11",
+      "image_sha256": "b4639728eef5ffd9e1bf96346818a8157bc8e5e1c21858d6fa5cfaa011d53b39",
+      "region": "clothing",
+      "box": [
+        277,
+        327,
+        715,
+        747
+      ],
+      "human_label": "UNKNOWN",
+      "status": "PENDING",
+      "independence_group": "NARAN_SAME_BOOK_SUBJECT",
+      "split": "CALIBRATION",
+      "allowed_labels": [
+        "CONSISTENT",
+        "INCONSISTENT",
+        "UNKNOWN"
+      ],
+      "model_score_hidden_in_annotation_view": true
+    },
+    {
+      "image": "page11",
+      "image_sha256": "b4639728eef5ffd9e1bf96346818a8157bc8e5e1c21858d6fa5cfaa011d53b39",
+      "region": "face",
+      "box": [
+        355,
+        218,
+        587,
+        454
+      ],
+      "human_label": "UNKNOWN",
+      "status": "PENDING",
+      "independence_group": "NARAN_SAME_BOOK_SUBJECT",
+      "split": "CALIBRATION",
+      "allowed_labels": [
+        "CONSISTENT",
+        "INCONSISTENT",
+        "UNKNOWN"
+      ],
+      "model_score_hidden_in_annotation_view": true
+    },
+    {
+      "image": "page11",
+      "image_sha256": "b4639728eef5ffd9e1bf96346818a8157bc8e5e1c21858d6fa5cfaa011d53b39",
+      "region": "hair_context",
+      "box": [
+        274,
+        100,
+        668,
+        454
+      ],
+      "human_label": "UNKNOWN",
+      "status": "PENDING",
+      "independence_group": "NARAN_SAME_BOOK_SUBJECT",
+      "split": "CALIBRATION",
+      "allowed_labels": [
+        "CONSISTENT",
+        "INCONSISTENT",
+        "UNKNOWN"
+      ],
+      "model_score_hidden_in_annotation_view": true
+    },
+    {
+      "image": "page12",
+      "image_sha256": "0fc13738d4a421537c099b310ba53b4e44ecb2cc4351b9055b09560b088f737b",
+      "region": "body",
+      "box": [
+        233,
+        84,
+        821,
+        992
+      ],
+      "human_label": "UNKNOWN",
+      "status": "PENDING",
+      "independence_group": "NARAN_SAME_BOOK_SUBJECT",
+      "split": "CALIBRATION",
+      "allowed_labels": [
+        "CONSISTENT",
+        "INCONSISTENT",
+        "UNKNOWN"
+      ],
+      "model_score_hidden_in_annotation_view": true
+    },
+    {
+      "image": "page12",
+      "image_sha256": "0fc13738d4a421537c099b310ba53b4e44ecb2cc4351b9055b09560b088f737b",
+      "region": "clothing",
+      "box": [
+        233,
+        356,
+        821,
+        765
+      ],
+      "human_label": "UNKNOWN",
+      "status": "PENDING",
+      "independence_group": "NARAN_SAME_BOOK_SUBJECT",
+      "split": "CALIBRATION",
+      "allowed_labels": [
+        "CONSISTENT",
+        "INCONSISTENT",
+        "UNKNOWN"
+      ],
+      "model_score_hidden_in_annotation_view": true
+    },
+    {
+      "image": "page12",
+      "image_sha256": "0fc13738d4a421537c099b310ba53b4e44ecb2cc4351b9055b09560b088f737b",
+      "region": "face",
+      "box": [
+        368,
+        196,
+        600,
+        428
+      ],
+      "human_label": "UNKNOWN",
+      "status": "PENDING",
+      "independence_group": "NARAN_SAME_BOOK_SUBJECT",
+      "split": "CALIBRATION",
+      "allowed_labels": [
+        "CONSISTENT",
+        "INCONSISTENT",
+        "UNKNOWN"
+      ],
+      "model_score_hidden_in_annotation_view": true
+    },
+    {
+      "image": "page12",
+      "image_sha256": "0fc13738d4a421537c099b310ba53b4e44ecb2cc4351b9055b09560b088f737b",
+      "region": "hair_context",
+      "box": [
+        287,
+        80,
+        681,
+        428
+      ],
+      "human_label": "UNKNOWN",
+      "status": "PENDING",
+      "independence_group": "NARAN_SAME_BOOK_SUBJECT",
+      "split": "CALIBRATION",
+      "allowed_labels": [
+        "CONSISTENT",
+        "INCONSISTENT",
+        "UNKNOWN"
+      ],
+      "model_score_hidden_in_annotation_view": true
+    }
+  ],
+  "holdout": [],
+  "threshold_fitted": false,
+  "generation_authorized": false
+}

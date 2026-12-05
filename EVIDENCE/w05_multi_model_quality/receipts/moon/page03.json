@@ -1,0 +1,215 @@
+{
+  "entities": {
+    "object_paper_bird": {
+      "neutral_label": "bird",
+      "detections": [],
+      "regions": [
+        {
+          "box": [
+            0,
+            0,
+            665,
+            665
+          ],
+          "source": "FIXED_OVERLAPPING_TILE",
+          "calls": {
+            "description": {
+              "answer": " The main visible object is a piece of paper. Its surface texture appears smooth.",
+              "seconds": 0.519557799998438
+            },
+            "material": {
+              "answer": " paper",
+              "seconds": 0.06953430000066874
+            },
+            "feathers": {
+              "answer": " NO",
+              "seconds": 0.08833360000062385
+            },
+            "folds": {
+              "answer": " YES",
+              "seconds": 0.06013939999684226
+            }
+          }
+        },
+        {
+          "box": [
+            358,
+            0,
+            1024,
+            665
+          ],
+          "source": "FIXED_OVERLAPPING_TILE",
+          "calls": {
+            "description": {
+              "answer": " The main visible object is a child's drawing of a boy. The surface texture is smooth and appears to be created with a simple line drawing style.",
+              "seconds": 1.0460363999991387
+            },
+            "material": {
+              "answer": " fabric",
+              "seconds": 0.09115309999833698
+            },
+            "feathers": {
+              "answer": " NO",
+              "seconds": 0.06276950000028592
+            },
+            "folds": {
+              "answer": " NO",
+              "seconds": 0.06161380000048666
+            }
+          }
+        },
+        {
+          "box": [
+            0,
+            358,
+            665,
+            1024
+          ],
+          "source": "FIXED_OVERLAPPING_TILE",
+          "calls": {
+            "description": {
+              "answer": " The main visible object is a piece of paper. Its surface texture is smooth.",
+              "seconds": 0.5249089999997523
+            },
+            "material": {
+              "answer": " paper",
+              "seconds": 0.08332069999960368
+            },
+            "feathers": {
+              "answer": " NO",
+              "seconds": 0.09805629999755183
+            },
+            "folds": {
+              "answer": " YES",
+              "seconds": 0.06460339999830467
+            }
+          }
+        },
+        {
+          "box": [
+            358,
+            358,
+            1024,
+            1024
+          ],
+          "source": "FIXED_OVERLAPPING_TILE",
+          "calls": {
+            "description": {
+              "answer": " The main visible object is a child's torso and legs. The surface texture is smooth. The torso is covered by a blue sweater with a ribbed cuff. The legs are covered by dark blue pants.",
+              "seconds": 1.2512816000016755
+            },
+            "material": {
+              "answer": " fabric",
+              "seconds": 0.08707789999971283
+            },
+            "feathers": {
+              "answer": " NO",
+              "seconds": 0.08713010000064969
+            },
+            "folds": {
+              "answer": " NO",
+              "seconds": 0.07383569999728934
+            }
+          }
+        }
+      ]
+    },
+    "object_tape": {
+      "neutral_label": "adhesive tape",
+      "detections": [],
+      "regions": [
+        {
+          "box": [
+            0,
+            0,
+            665,
+            665
+          ],
+          "source": "FIXED_OVERLAPPING_TILE",
+          "calls": {
+            "description": {
+              "answer": " Child\nPaper\nPencil",
+              "seconds": 0.2408566999984032
+            },
+            "tape": {
+              "answer": " NO",
+              "seconds": 0.0648235000007844
+            }
+          }
+        },
+        {
+          "box": [
+            358,
+            0,
+            1024,
+            665
+          ],
+          "source": "FIXED_OVERLAPPING_TILE",
+          "calls": {
+            "description": {
+              "answer": " The image shows a cartoon child. The child has short black hair, brown eyes, rosy cheeks, and is wearing a blue sweater. The child appears to be smiling and is in a dynamic pose, possibly running or skipping.",
+              "seconds": 1.4112822999995842
+            },
+            "tape": {
+              "answer": " NO",
+              "seconds": 0.07256280000001425
+            }
+          }
+        },
+        {
+          "box": [
+            0,
+            358,
+            665,
+            1024
+          ],
+          "source": "FIXED_OVERLAPPING_TILE",
+          "calls": {
+            "description": {
+              "answer": " [\n  \"paper\",\n  \"hand\",\n  \"shoe\",\n  \"pants\",\n  \"sweater\"\n]",
+              "seconds": 0.9695124000027135
+            },
+            "tape": {
+              "answer": " NO",
+              "seconds": 0.08231420000083745
+            }
+          }
+        },
+        {
+          "box": [
+            358,
+            358,
+            1024,
+            1024
+          ],
+          "source": "FIXED_OVERLAPPING_TILE",
+          "calls": {
+            "description": {
+              "answer": " [\n  \"Sweater\",\n  \"Pants\",\n  \"Shoes\",\n  \"Shoulder\",\n  \"Hand\"\n]",
+              "seconds": 1.0293147000011231
+            },
+            "tape": {
+              "answer": " NO",
+              "seconds": 0.0695793999984744
+            }
+          }
+        }
+      ]
+    }
+  },
+  "face_boxes": [
+    {
+      "x_min": 0.36858590692281723,
+      "y_min": 0.15650355070829391,
+      "x_max": 0.6079765930771828,
+      "y_max": 0.3942776992917061
+    }
+  ],
+  "actions": {
+    "answer": " A child is running while holding a piece of paper.",
+    "seconds": 0.37824280000131694
+  },
+  "seconds": 13.400908499999787,
+  "image_sha256": "e9981d410fc9e4f95fa3077664754ab7847fec3c49f14649b6843f8bc22a6316",
+  "blind": true
+}

@@ -1,0 +1,120 @@
+{
+  "caption": {
+    "task": "<MORE_DETAILED_CAPTION>",
+    "answer": "</s><s>The image is a digital illustration of a young boy sitting on the floor with his knees bent and his hands clasped together in front of him. He is wearing a blue sweater, grey pants, and brown shoes. His hair is black and short, and he has a sad expression on his face. There are several pieces of paper scattered around him, suggesting that he is in the process of writing or drawing something. The background is plain white.</s>",
+    "parsed": {
+      "<MORE_DETAILED_CAPTION>": "The image is a digital illustration of a young boy sitting on the floor with his knees bent and his hands clasped together in front of him. He is wearing a blue sweater, grey pants, and brown shoes. His hair is black and short, and he has a sad expression on his face. There are several pieces of paper scattered around him, suggesting that he is in the process of writing or drawing something. The background is plain white."
+    },
+    "seconds": 0.7264681999986351
+  },
+  "objects": {
+    "task": "<OD>",
+    "answer": "</s><s>boy<loc_272><loc_37><loc_779><loc_921>footwear<loc_537><loc_835><loc_696><loc_921><loc_389><loc_812><loc_551><loc_887>human face<loc_317><loc_219><loc_576><loc_474></s>",
+    "parsed": {
+      "<OD>": {
+        "bboxes": [
+          [
+            279.0400085449219,
+            38.400001525878906,
+            798.2080078125,
+            943.6160278320312
+          ],
+          [
+            550.4000244140625,
+            855.5520629882812,
+            713.2160034179688,
+            943.6160278320312
+          ],
+          [
+            398.8480224609375,
+            832.0000610351562,
+            564.7360229492188,
+            908.800048828125
+          ],
+          [
+            325.1200256347656,
+            224.76800537109375,
+            590.3359985351562,
+            485.8880310058594
+          ]
+        ],
+        "labels": [
+          "boy",
+          "footwear",
+          "footwear",
+          "human face"
+        ]
+      }
+    },
+    "seconds": 0.21558120000190684
+  },
+  "bird_crops": [
+    {
+      "box": [
+        0,
+        0,
+        665,
+        665
+      ],
+      "caption": {
+        "task": "<MORE_DETAILED_CAPTION>",
+        "answer": "</s><s>The image is a digital illustration of a young boy with black hair. He is wearing a blue sweater and has a sad or upset expression on his face. His eyes are closed and his mouth is slightly open, as if he is deep in thought. His hands are clasped together in front of him, and he appears to be deep in a prayer or contemplation. The background is plain white.</s>",
+        "parsed": {
+          "<MORE_DETAILED_CAPTION>": "The image is a digital illustration of a young boy with black hair. He is wearing a blue sweater and has a sad or upset expression on his face. His eyes are closed and his mouth is slightly open, as if he is deep in thought. His hands are clasped together in front of him, and he appears to be deep in a prayer or contemplation. The background is plain white."
+        },
+        "seconds": 0.5665279000022565
+      }
+    },
+    {
+      "box": [
+        358,
+        0,
+        1024,
+        665
+      ],
+      "caption": {
+        "task": "<MORE_DETAILED_CAPTION>",
+        "answer": "</s><s>The image is a digital illustration of a young boy with black hair. He is wearing a blue sweater and has a sad or upset expression on his face. His eyes are closed and his mouth is slightly open, as if he is deep in thought. His hands are clasped together in front of him, and he appears to be resting his chin on his hand. The background is plain white.</s>",
+        "parsed": {
+          "<MORE_DETAILED_CAPTION>": "The image is a digital illustration of a young boy with black hair. He is wearing a blue sweater and has a sad or upset expression on his face. His eyes are closed and his mouth is slightly open, as if he is deep in thought. His hands are clasped together in front of him, and he appears to be resting his chin on his hand. The background is plain white."
+        },
+        "seconds": 0.5835245999987819
+      }
+    },
+    {
+      "box": [
+        0,
+        358,
+        665,
+        1024
+      ],
+      "caption": {
+        "task": "<MORE_DETAILED_CAPTION>",
+        "answer": "</s><s>The image shows a young boy sitting on the floor with his knees bent and his hands clasped together in front of him. He is wearing a blue sweater, grey pants, and brown shoes. His eyes are closed and he appears to be deep in thought. There are several pieces of paper scattered around him, some of which are broken and some are lying on the ground. The background is plain white. The overall mood of the image is one of sadness or despair.</s>",
+        "parsed": {
+          "<MORE_DETAILED_CAPTION>": "The image shows a young boy sitting on the floor with his knees bent and his hands clasped together in front of him. He is wearing a blue sweater, grey pants, and brown shoes. His eyes are closed and he appears to be deep in thought. There are several pieces of paper scattered around him, some of which are broken and some are lying on the ground. The background is plain white. The overall mood of the image is one of sadness or despair."
+        },
+        "seconds": 0.693359099997906
+      }
+    },
+    {
+      "box": [
+        358,
+        358,
+        1024,
+        1024
+      ],
+      "caption": {
+        "task": "<MORE_DETAILED_CAPTION>",
+        "answer": "</s><s>The image shows a young boy sitting on the floor with his knees bent and his hands clasped together in front of him. He is wearing a blue sweater, grey pants, and brown shoes. His eyes are closed and his mouth is slightly open, as if he is deep in thought. There are a few pieces of paper scattered around him, suggesting that he is in the process of making a decision or making a point. The background is plain white.</s>",
+        "parsed": {
+          "<MORE_DETAILED_CAPTION>": "The image shows a young boy sitting on the floor with his knees bent and his hands clasped together in front of him. He is wearing a blue sweater, grey pants, and brown shoes. His eyes are closed and his mouth is slightly open, as if he is deep in thought. There are a few pieces of paper scattered around him, suggesting that he is in the process of making a decision or making a point. The background is plain white."
+        },
+        "seconds": 0.6882222999993246
+      }
+    }
+  ],
+  "seconds": 3.490896799998154,
+  "image_sha256": "2688f15c257f34b88c4fd18bb90a81a4a5b6193b30d9e211d7411c214ad6af6f",
+  "blind": true
+}

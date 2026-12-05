@@ -1,0 +1,26 @@
+{
+  "base_commit": "bccd842d5409ed18aab1d9bc9cb2405a6029c3b0",
+  "base_tree": "60a582578f27164549a6c631e6c80abcdb6b7d19",
+  "baseline_evidence_path": "EVIDENCE/w04_real_image_quality",
+  "baseline_checkpoint_sha256": "79edb1e8c24a8c9636af56a420814811df59e3db4e1ec00a6435dd9e89baa70f",
+  "baseline_raw_receipts_reused": true,
+  "w04_baseline_inference_repeated": false,
+  "archive_discovery_or_extraction_repeated": false,
+  "existing_image_hashes_checked_before_each_stage": true,
+  "raw_images_archives_models_not_committed": true,
+  "final_source_sha256": {
+    "scene_quality_protocol.py": "b14114e5a1381285853b913db2b24eb882a688f784bbef7e89dad23373e7fcec",
+    "local_quality_models.py": "a7cae89e010c5a4883ddf379f40a7f2425b3fd1e727e69e0ddc5c398aabfc0ae",
+    "run_multimodel_quality.py": "5df1a9ee5f858a7d3c924949173219f6c2567e16e74f12d42ea4960f5660fb32"
+  },
+  "core_inference_adapter_sha256": "a7cae89e010c5a4883ddf379f40a7f2425b3fd1e727e69e0ddc5c398aabfc0ae",
+  "inference_adapter_identical_across_completed_stages_and_final_commit": true,
+  "reporting_and_generic_job_refactor_after_raw_observations": true,
+  "post_observation_parser_fixes": [
+    "Ignore unrelated caption negation",
+    "Simultaneous feathers YES and folded edges YES => UNKNOWN"
+  ],
+  "no_model_or_question_tuning_after_new_observations": true,
+  "per_stage_source_hashes": "See receipts/*/stage.json; orchestrator/protocol source evolved, model adapter did not.",
+  "independent_accuracy_claimed": false
+}

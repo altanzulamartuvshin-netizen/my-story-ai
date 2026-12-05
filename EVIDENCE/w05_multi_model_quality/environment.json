@@ -1,0 +1,15 @@
+{
+  "system": "Windows",
+  "python": "3.11.15",
+  "system_ram_bytes": 34189160448,
+  "gpu": "NVIDIA GeForce RTX 3060",
+  "vram_mib": 12288,
+  "model_stage_policy": "SEQUENTIAL_SEPARATE_PROCESSES",
+  "disk_free_after_bytes": 8364752896,
+  "new_dependency": "timm==1.0.15, installed with --no-deps; core W04 packages unchanged",
+  "network_attempts_during_inference": [],
+  "paid_inference_api_calls": 0,
+  "real_child_photos_used": false,
+  "new_codespaces": 0,
+  "guard_scope": "Local artifact loading + offline library flags + Python socket audit deny; not an OS firewall."
+}

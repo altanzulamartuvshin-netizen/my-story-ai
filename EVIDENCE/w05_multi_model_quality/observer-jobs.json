@@ -1,0 +1,39 @@
+{
+  "entities": {
+    "object_paper_bird": {
+      "neutral_label": "bird",
+      "questions": {
+        "description": "Describe the main visible object, its surface texture and how it is constructed. If unclear say UNKNOWN.",
+        "material": "What material is the main visible object made of? Answer briefly, or UNKNOWN if uncertain.",
+        "feathers": "Are distinct feathers visibly present on the main object? Answer only YES, NO, or UNKNOWN.",
+        "folds": "Are distinct folded paper edges visibly present on the main object? Answer only YES, NO, or UNKNOWN."
+      }
+    },
+    "object_tape": {
+      "neutral_label": "adhesive tape",
+      "questions": {
+        "description": "List the small objects visible in this crop, describing their shapes and materials. If unclear say UNKNOWN.",
+        "tape": "Is a roll or strip of adhesive tape visibly present? Answer only YES, NO, or UNKNOWN."
+      }
+    }
+  },
+  "sha256": "fbd62dc190679e45843978eed7190a1381268af6106b0b9563185f961f6a9136",
+  "scope": "Neutral object/attribute questions; expected scene values excluded.",
+  "provenance": "Identical questions were initially inline in the Moon runner, then moved to the sidecar. Inference adapter unchanged; stage-specific source hashes retained.",
+  "parameters": {
+    "temperature": 0,
+    "maximum_answer_tokens": 64,
+    "maximum_detected_crops": 2,
+    "crop_padding": 0.18,
+    "fallback_tiles": 4
+  },
+  "florence_tasks": [
+    "<MORE_DETAILED_CAPTION>",
+    "<OD>"
+  ],
+  "florence_parameters": {
+    "max_new_tokens": 256,
+    "num_beams": 1,
+    "do_sample": false
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "entities": {
+    "object_paper_bird": {
+      "neutral_label": "bird",
+      "detections": [
+        {
+          "x_min": 0.1494721844792366,
+          "y_min": 0.32942408695816994,
+          "x_max": 0.3212309405207634,
+          "y_max": 0.45182591304183006
+        }
+      ],
+      "regions": [
+        {
+          "box": [
+            121,
+            314,
+            361,
+            486
+          ],
+          "source": "MODEL_DETECTION",
+          "calls": {
+            "description": {
+              "answer": " The main visible object is a small, white bird. Its surface texture appears smooth.",
+              "seconds": 0.576252700000623
+            },
+            "material": {
+              "answer": " paper",
+              "seconds": 0.06824179999966873
+            },
+            "feathers": {
+              "answer": " YES",
+              "seconds": 0.07203870000012103
+            },
+            "folds": {
+              "answer": " YES",
+              "seconds": 0.056302500001038425
+            }
+          }
+        }
+      ]
+    },
+    "object_tape": {
+      "neutral_label": "adhesive tape",
+      "detections": [],
+      "regions": [
+        {
+          "box": [
+            0,
+            0,
+            665,
+            665
+          ],
+          "source": "FIXED_OVERLAPPING_TILE",
+          "calls": {
+            "description": {
+              "answer": " The image shows a child holding a small white bird. The bird appears to be made of paper or a similar material. The child is wearing a blue sweater. The background shows a window with a view of trees and a blue sky.",
+              "seconds": 1.459210199998779
+            },
+            "tape": {
+              "answer": " NO",
+              "seconds": 0.08045839999977034
+            }
+          }
+        },
+        {
+          "box": [
+            358,
+            0,
+            1024,
+            665
+          ],
+          "source": "FIXED_OVERLAPPING_TILE",
+          "calls": {
+            "description": {
+              "answer": " The image does not contain any small objects.",
+              "seconds": 0.2633452000009129
+            },
+            "tape": {
+              "answer": " UNKNOWN",
+              "seconds": 0.08748719999857713
+            }
+          }
+        },
+        {
+          "box": [
+            0,
+            358,
+            665,
+            1024
+          ],
+          "source": "FIXED_OVERLAPPING_TILE",
+          "calls": {
+            "description": {
+              "answer": " Bird: Small, white, with orange beak and feet.\nPerson: Human-like figure, wearing a blue sweater, gray pants, and brown shoes.\nWindow: Rectangular, divided into panes by wooden frames.\nWindow sill: Light-colored, rectangular, and appears to be made of wood",
+              "seconds": 1.9401185999995505
+            },
+            "tape": {
+              "answer": " NO",
+              "seconds": 0.0825315000001865
+            }
+          }
+        },
+        {
+          "box": [
+            358,
+            358,
+            1024,
+            1024
+          ],
+          "source": "FIXED_OVERLAPPING_TILE",
+          "calls": {
+            "description": {
+              "answer": " Child\nBlue sweater\nDark pants\nBrown shoes\nWall",
+              "seconds": 0.40377129999978933
+            },
+            "tape": {
+              "answer": " NO",
+              "seconds": 0.07882640000025276
+            }
+          }
+        }
+      ]
+    }
+  },
+  "face_boxes": [
+    {
+      "x_min": 0.43733126670122147,
+      "y_min": 0.23287267237901688,
+      "x_max": 0.6407937332987785,
+      "y_max": 0.4565804526209831
+    }
+  ],
+  "actions": {
+    "answer": " A boy is sitting on the floor, holding a small white bird in his hand. He is looking at the bird through a window.",
+    "seconds": 0.8853116000027512
+  },
+  "seconds": 9.120360800003255,
+  "image_sha256": "f4950d5390fc9e91047863f9fa16ccd47d9e26c891729f16922a81e9cc438ab8",
+  "blind": true
+}

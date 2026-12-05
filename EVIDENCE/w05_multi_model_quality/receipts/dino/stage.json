@@ -1,0 +1,24 @@
+{
+  "stage": "dino",
+  "status": "COMPLETE_EXPERIMENT",
+  "production": "NOT_READY",
+  "paid_api_calls": 0,
+  "new_image_generations": 0,
+  "image_attempts": 20,
+  "image_attempt_limit": 20,
+  "source_sha256": {
+    "scene_quality_protocol.py": "506c81fff08da5dd1af508937aba704277e5fdeb429bf47063d6e4f64bbd9c4d",
+    "local_quality_models.py": "a7cae89e010c5a4883ddf379f40a7f2425b3fd1e727e69e0ddc5c398aabfc0ae",
+    "run_multimodel_quality.py": "8033c1535be8756f0d06b436a37c7d01d471cdf33c14006a3d6c13f218afa923"
+  },
+  "resources": {
+    "local_calls": 60,
+    "peak_vram_allocated_bytes": 57619456,
+    "peak_vram_reserved_bytes": 62914560,
+    "peak_rss_bytes": 1294082048,
+    "network_attempts": []
+  },
+  "model_load_seconds": 5.993730700000015,
+  "real_images_processed": 15,
+  "wall_seconds": 7.565976599998976
+}

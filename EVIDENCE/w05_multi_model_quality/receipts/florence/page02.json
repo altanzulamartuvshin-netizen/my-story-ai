@@ -1,0 +1,127 @@
+{
+  "caption": {
+    "task": "<MORE_DETAILED_CAPTION>",
+    "answer": "</s><s>The image shows a young boy standing in front of a window with his arms stretched out to the sides. He is wearing a blue sweater, grey pants, and brown shoes. He has black hair and is looking up at the sky with a surprised expression on his face. The window has a white paper airplane hanging on the wall next to it. The background is a beige wall and the floor is made of light-colored tiles.</s>",
+    "parsed": {
+      "<MORE_DETAILED_CAPTION>": "The image shows a young boy standing in front of a window with his arms stretched out to the sides. He is wearing a blue sweater, grey pants, and brown shoes. He has black hair and is looking up at the sky with a surprised expression on his face. The window has a white paper airplane hanging on the wall next to it. The background is a beige wall and the floor is made of light-colored tiles."
+    },
+    "seconds": 0.6627775999986625
+  },
+  "objects": {
+    "task": "<OD>",
+    "answer": "</s><s>boy<loc_274><loc_137><loc_753><loc_964>footwear<loc_355><loc_889><loc_492><loc_952><loc_537><loc_901><loc_643><loc_965>human face<loc_408><loc_215><loc_613><loc_396>window<loc_48><loc_5><loc_378><loc_587></s>",
+    "parsed": {
+      "<OD>": {
+        "bboxes": [
+          [
+            281.0880126953125,
+            140.8000030517578,
+            771.5840454101562,
+            987.6480712890625
+          ],
+          [
+            364.0320129394531,
+            910.8480224609375,
+            504.3200378417969,
+            975.3600463867188
+          ],
+          [
+            550.4000244140625,
+            923.1360473632812,
+            658.9440307617188,
+            988.6720581054688
+          ],
+          [
+            418.30401611328125,
+            220.67201232910156,
+            628.2240600585938,
+            406.0160217285156
+          ],
+          [
+            49.66400146484375,
+            5.63200044631958,
+            387.5840148925781,
+            601.6000366210938
+          ]
+        ],
+        "labels": [
+          "boy",
+          "footwear",
+          "footwear",
+          "human face",
+          "window"
+        ]
+      }
+    },
+    "seconds": 0.2666055999980017
+  },
+  "bird_crops": [
+    {
+      "box": [
+        0,
+        0,
+        665,
+        665
+      ],
+      "caption": {
+        "task": "<MORE_DETAILED_CAPTION>",
+        "answer": "</s><s>The image shows a young boy standing in front of a window. He is wearing a blue sweater and has black hair. The boy is looking up at the window with a curious expression on his face. His right hand is raised in the air, as if he is reaching for something. The window is open and the light from outside is shining through it. The background is a beige wall.</s>",
+        "parsed": {
+          "<MORE_DETAILED_CAPTION>": "The image shows a young boy standing in front of a window. He is wearing a blue sweater and has black hair. The boy is looking up at the window with a curious expression on his face. His right hand is raised in the air, as if he is reaching for something. The window is open and the light from outside is shining through it. The background is a beige wall."
+        },
+        "seconds": 0.6551035000011325
+      }
+    },
+    {
+      "box": [
+        358,
+        0,
+        1024,
+        665
+      ],
+      "caption": {
+        "task": "<MORE_DETAILED_CAPTION>",
+        "answer": "</s><s>The image shows a young boy with black hair and a blue sweater. He is standing in front of a beige wall and is holding a white paper in his right hand. The boy has a surprised expression on his face and his eyes are wide open. He appears to be looking up at the paper with his left hand.</s>",
+        "parsed": {
+          "<MORE_DETAILED_CAPTION>": "The image shows a young boy with black hair and a blue sweater. He is standing in front of a beige wall and is holding a white paper in his right hand. The boy has a surprised expression on his face and his eyes are wide open. He appears to be looking up at the paper with his left hand."
+        },
+        "seconds": 0.5505810999966343
+      }
+    },
+    {
+      "box": [
+        0,
+        358,
+        665,
+        1024
+      ],
+      "caption": {
+        "task": "<MORE_DETAILED_CAPTION>",
+        "answer": "</s><s>The image shows a young boy standing in front of a window with his arms raised above his head. He is wearing a blue sweater, grey pants, and brown shoes. The boy appears to be looking out the window with a curious expression on his face. The window is open and the sunlight is shining through it, creating a warm glow on the boy's face.</s>",
+        "parsed": {
+          "<MORE_DETAILED_CAPTION>": "The image shows a young boy standing in front of a window with his arms raised above his head. He is wearing a blue sweater, grey pants, and brown shoes. The boy appears to be looking out the window with a curious expression on his face. The window is open and the sunlight is shining through it, creating a warm glow on the boy's face."
+        },
+        "seconds": 0.6145543999991787
+      }
+    },
+    {
+      "box": [
+        358,
+        358,
+        1024,
+        1024
+      ],
+      "caption": {
+        "task": "<MORE_DETAILED_CAPTION>",
+        "answer": "</s><s>The image shows a young boy standing in a room with a beige wall and a wooden floor. He is wearing a blue sweater, grey pants, and brown shoes. His arms are stretched out to the sides and his head is tilted upwards, as if he is reaching for something. He has a big smile on his face and his eyes are closed. The image appears to be an illustration of a child's face.</s>",
+        "parsed": {
+          "<MORE_DETAILED_CAPTION>": "The image shows a young boy standing in a room with a beige wall and a wooden floor. He is wearing a blue sweater, grey pants, and brown shoes. His arms are stretched out to the sides and his head is tilted upwards, as if he is reaching for something. He has a big smile on his face and his eyes are closed. The image appears to be an illustration of a child's face."
+        },
+        "seconds": 0.6828660999999556
+      }
+    }
+  ],
+  "seconds": 3.4609225999993214,
+  "image_sha256": "ab331c6f562ae0c41e42fa1d3de3391d8049adc3b87ce9fe45aa6121682709f5",
+  "blind": true
+}

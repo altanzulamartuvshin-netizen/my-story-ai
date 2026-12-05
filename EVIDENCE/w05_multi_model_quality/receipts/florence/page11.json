@@ -1,0 +1,79 @@
+{
+  "caption": {
+    "task": "<MORE_DETAILED_CAPTION>",
+    "answer": "</s><s>The image is a cartoon illustration of a young boy holding a white dove in his hand. The boy is wearing a blue sweater, grey pants, and brown shoes. He has short black hair and is looking down at the dove with a sad expression on his face. The dove is perched on the boy's arm and its wings are spread out as if it is about to take flight. The background is plain white.</s>",
+    "parsed": {
+      "<MORE_DETAILED_CAPTION>": "The image is a cartoon illustration of a young boy holding a white dove in his hand. The boy is wearing a blue sweater, grey pants, and brown shoes. He has short black hair and is looking down at the dove with a sad expression on his face. The dove is perched on the boy's arm and its wings are spread out as if it is about to take flight. The background is plain white."
+    },
+    "seconds": 0.717068099998869
+  },
+  "objects": {
+    "task": "<OD>",
+    "answer": "</s><s>boy<loc_268><loc_44><loc_705><loc_959>bird<loc_138><loc_321><loc_401><loc_492>footwear<loc_375><loc_879><loc_520><loc_943><loc_559><loc_893><loc_691><loc_959>human face<loc_347><loc_207><loc_570><loc_440></s>",
+    "parsed": {
+      "<OD>": {
+        "bboxes": [
+          [
+            274.9440002441406,
+            45.56800079345703,
+            722.4320068359375,
+            982.528076171875
+          ],
+          [
+            141.82400512695312,
+            329.21600341796875,
+            411.1360168457031,
+            504.3200378417969
+          ],
+          [
+            384.51202392578125,
+            900.6080322265625,
+            532.9920043945312,
+            966.14404296875
+          ],
+          [
+            572.9280395507812,
+            914.9440307617188,
+            708.0960083007812,
+            982.528076171875
+          ],
+          [
+            355.84002685546875,
+            212.48001098632812,
+            584.1920166015625,
+            451.072021484375
+          ]
+        ],
+        "labels": [
+          "boy",
+          "bird",
+          "footwear",
+          "footwear",
+          "human face"
+        ]
+      }
+    },
+    "seconds": 0.3483970999986923
+  },
+  "bird_crops": [
+    {
+      "box": [
+        93,
+        295,
+        455,
+        535
+      ],
+      "caption": {
+        "task": "<MORE_DETAILED_CAPTION>",
+        "answer": "</s><s>The image shows a cartoon illustration of a young man holding a white dove in his hand. The man is wearing a blue shirt and has black hair. The dove is flying towards the man's face with its wings spread wide. The background is plain white. The image appears to be a close-up of the man and the dove.</s>",
+        "parsed": {
+          "<MORE_DETAILED_CAPTION>": "The image shows a cartoon illustration of a young man holding a white dove in his hand. The man is wearing a blue shirt and has black hair. The dove is flying towards the man's face with its wings spread wide. The background is plain white. The image appears to be a close-up of the man and the dove."
+        },
+        "seconds": 0.5730270000021846
+      }
+    }
+  ],
+  "seconds": 1.6543803999993543,
+  "image_sha256": "b4639728eef5ffd9e1bf96346818a8157bc8e5e1c21858d6fa5cfaa011d53b39",
+  "blind": true
+}

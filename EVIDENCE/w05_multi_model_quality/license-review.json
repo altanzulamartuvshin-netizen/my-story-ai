@@ -1,0 +1,52 @@
+{
+  "models": {
+    "Florence-2-base": {
+      "revision": "5ca5edf5bd017b9919c05d08aebef5e4c7ac3bac",
+      "weights_license": "MIT",
+      "code_license": "Apache-2.0",
+      "tokenizer": {
+        "license": "MIT",
+        "note": "Bundled BartTokenizerFast JSON; repository MIT notice. Runtime code Apache-2.0."
+      },
+      "sources": {
+        "weights": "https://huggingface.co/microsoft/Florence-2-base/blob/5ca5edf5bd017b9919c05d08aebef5e4c7ac3bac/README.md",
+        "code": "https://huggingface.co/microsoft/Florence-2-base/blob/5ca5edf5bd017b9919c05d08aebef5e4c7ac3bac/modeling_florence2.py"
+      },
+      "weights": {
+        "sha256": "03075d2d2d2bbd3e180b9ba0afae4aa8563226e2d32911656966e05b2f2ee060",
+        "bytes": 463221266
+      },
+      "model_source_files_verified": 14,
+      "library_sources": {}
+    },
+    "dinov2-small": {
+      "revision": "ed25f3a31f01632728cabb09d1542f84ab7b0056",
+      "weights_license": "Apache-2.0",
+      "code_license": "Apache-2.0",
+      "tokenizer": {
+        "license": "NOT_APPLICABLE",
+        "note": "Image-only encoder, no tokenizer."
+      },
+      "sources": {
+        "weights": "https://huggingface.co/facebook/dinov2-small/blob/ed25f3a31f01632728cabb09d1542f84ab7b0056/README.md",
+        "code": "https://github.com/huggingface/transformers/blob/v4.44.2/LICENSE"
+      },
+      "weights": {
+        "sha256": "ae1e99fcefd534ed978cdeb8326f08030c96e28b7a81ffcbc98a857c84d14be1",
+        "bytes": 88249960
+      },
+      "model_source_files_verified": 4,
+      "library_sources": {
+        "models/dinov2/modeling_dinov2.py": "d1865bbd1c92e94f04835a7516a98b090d9a688ca4262387bddbe49a4517bdb5",
+        "models/dinov2/configuration_dinov2.py": "f6fae9c8e0f7769a44cb952174b7b93cff4848ca31f2c20f7dfc64568fb50762",
+        "models/bit/image_processing_bit.py": "58c4ae02cb560fb72901719b631037f1b74fd140eabadf7fd70de6517d0ce001"
+      }
+    }
+  },
+  "moondream": "W04 registration reused; no repeated licensing audit.",
+  "commercial_use_declarations_checked_separately": true,
+  "new_weight_bytes": 551471226,
+  "upstream_code_or_weights_redistributed": false,
+  "florence_notice_detail": "Repository LICENSE/model card MIT; executable Python source headers Apache-2.0. Both retained as separate declarations.",
+  "dino_tokenizer": "NOT_APPLICABLE; image-only encoder; image processor config and native code SHA pinned."
+}

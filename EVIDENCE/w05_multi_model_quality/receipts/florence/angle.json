@@ -1,0 +1,54 @@
+{
+  "caption": {
+    "task": "<MORE_DETAILED_CAPTION>",
+    "answer": "</s><s>The image is a digital illustration of a young boy standing with his hands in his pockets. He is wearing a blue sweater, grey pants, and brown shoes. He has short black hair and is looking off to the side with a slight smile on his face. The background is plain white.</s>",
+    "parsed": {
+      "<MORE_DETAILED_CAPTION>": "The image is a digital illustration of a young boy standing with his hands in his pockets. He is wearing a blue sweater, grey pants, and brown shoes. He has short black hair and is looking off to the side with a slight smile on his face. The background is plain white."
+    },
+    "seconds": 0.4895001000004413
+  },
+  "objects": {
+    "task": "<OD>",
+    "answer": "</s><s>boy<loc_315><loc_31><loc_713><loc_978>footwear<loc_355><loc_883><loc_497><loc_943><loc_491><loc_916><loc_622><loc_978>human face<loc_346><loc_152><loc_587><loc_415></s>",
+    "parsed": {
+      "<OD>": {
+        "bboxes": [
+          [
+            323.072021484375,
+            32.25600051879883,
+            730.6240234375,
+            1001.9840698242188
+          ],
+          [
+            364.0320129394531,
+            904.7040405273438,
+            509.4400329589844,
+            966.14404296875
+          ],
+          [
+            503.2960205078125,
+            938.4960327148438,
+            637.4400024414062,
+            1001.9840698242188
+          ],
+          [
+            354.8160095214844,
+            156.16000366210938,
+            601.6000366210938,
+            425.4720153808594
+          ]
+        ],
+        "labels": [
+          "boy",
+          "footwear",
+          "footwear",
+          "human face"
+        ]
+      }
+    },
+    "seconds": 0.23993920000066282
+  },
+  "seconds": 0.7407171999984712,
+  "image_sha256": "bf0f5a3b8fad87149846deb599dc6d83f15b9651eb040791edb0f81a8c13c05d",
+  "blind": true
+}

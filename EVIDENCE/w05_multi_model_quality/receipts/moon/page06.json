@@ -1,0 +1,215 @@
+{
+  "entities": {
+    "object_paper_bird": {
+      "neutral_label": "bird",
+      "detections": [],
+      "regions": [
+        {
+          "box": [
+            0,
+            0,
+            665,
+            665
+          ],
+          "source": "FIXED_OVERLAPPING_TILE",
+          "calls": {
+            "description": {
+              "answer": " The main visible object is a child's drawing of a person. The surface texture is smooth and appears to be a flat, two-dimensional representation.",
+              "seconds": 1.0129826000011235
+            },
+            "material": {
+              "answer": " fabric",
+              "seconds": 0.0711873000000196
+            },
+            "feathers": {
+              "answer": " NO",
+              "seconds": 0.06683419999899343
+            },
+            "folds": {
+              "answer": " NO",
+              "seconds": 0.06540259999746922
+            }
+          }
+        },
+        {
+          "box": [
+            358,
+            0,
+            1024,
+            665
+          ],
+          "source": "FIXED_OVERLAPPING_TILE",
+          "calls": {
+            "description": {
+              "answer": " The main visible object is a child's drawing of a boy. The surface texture is smooth and appears to be created with a simple line drawing style.",
+              "seconds": 0.9953863000009733
+            },
+            "material": {
+              "answer": " fabric",
+              "seconds": 0.09397689999968861
+            },
+            "feathers": {
+              "answer": " NO",
+              "seconds": 0.06660319999718922
+            },
+            "folds": {
+              "answer": " NO",
+              "seconds": 0.06793489999836311
+            }
+          }
+        },
+        {
+          "box": [
+            0,
+            358,
+            665,
+            1024
+          ],
+          "source": "FIXED_OVERLAPPING_TILE",
+          "calls": {
+            "description": {
+              "answer": " The main visible object is a pair of legs and feet, wearing a blue sweater and gray pants. The surface texture is smooth, and the sweater appears to be knitted.",
+              "seconds": 1.1149641000010888
+            },
+            "material": {
+              "answer": " fabric",
+              "seconds": 0.07299330000023474
+            },
+            "feathers": {
+              "answer": " NO",
+              "seconds": 0.06862959999853047
+            },
+            "folds": {
+              "answer": " NO",
+              "seconds": 0.09814399999959278
+            }
+          }
+        },
+        {
+          "box": [
+            358,
+            358,
+            1024,
+            1024
+          ],
+          "source": "FIXED_OVERLAPPING_TILE",
+          "calls": {
+            "description": {
+              "answer": " The main visible object is a pair of legs and feet. The surface texture appears smooth.",
+              "seconds": 0.6045771999997669
+            },
+            "material": {
+              "answer": " fabric",
+              "seconds": 0.09078589999990072
+            },
+            "feathers": {
+              "answer": " NO",
+              "seconds": 0.07104080000135582
+            },
+            "folds": {
+              "answer": " NO",
+              "seconds": 0.08091829999830225
+            }
+          }
+        }
+      ]
+    },
+    "object_tape": {
+      "neutral_label": "adhesive tape",
+      "detections": [],
+      "regions": [
+        {
+          "box": [
+            0,
+            0,
+            665,
+            665
+          ],
+          "source": "FIXED_OVERLAPPING_TILE",
+          "calls": {
+            "description": {
+              "answer": " The image shows a cartoon child with dark hair, a blue sweater, and a gray collar. The child is smiling and has their arms raised.",
+              "seconds": 0.9262328000004345
+            },
+            "tape": {
+              "answer": " UNKNOWN",
+              "seconds": 0.12400389999675099
+            }
+          }
+        },
+        {
+          "box": [
+            358,
+            0,
+            1024,
+            665
+          ],
+          "source": "FIXED_OVERLAPPING_TILE",
+          "calls": {
+            "description": {
+              "answer": " Child\nBlue sweater\nBlack hair\nBrown eyes\nPink cheeks",
+              "seconds": 0.40746000000217464
+            },
+            "tape": {
+              "answer": " NO",
+              "seconds": 0.06956069999796455
+            }
+          }
+        },
+        {
+          "box": [
+            0,
+            358,
+            665,
+            1024
+          ],
+          "source": "FIXED_OVERLAPPING_TILE",
+          "calls": {
+            "description": {
+              "answer": " [\n  \"head\",\n  \"arms\",\n  \"hands\",\n  \"pants\",\n  \"shoes\"\n]",
+              "seconds": 0.8523096999997506
+            },
+            "tape": {
+              "answer": " NO",
+              "seconds": 0.07469029999992927
+            }
+          }
+        },
+        {
+          "box": [
+            358,
+            358,
+            1024,
+            1024
+          ],
+          "source": "FIXED_OVERLAPPING_TILE",
+          "calls": {
+            "description": {
+              "answer": " [\n  \"blue sweater\",\n  \"gray pants\",\n  \"brown shoes\"\n]",
+              "seconds": 0.6414882999997644
+            },
+            "tape": {
+              "answer": " NO",
+              "seconds": 0.057270199999038596
+            }
+          }
+        }
+      ]
+    }
+  },
+  "face_boxes": [
+    {
+      "x_min": 0.37570810317993164,
+      "y_min": 0.13252856582403183,
+      "x_max": 0.6301512718200684,
+      "y_max": 0.36551830917596817
+    }
+  ],
+  "actions": {
+    "answer": " The image shows a cartoon child with dark hair, wearing a blue sweater and gray pants. The child has their arms raised in the air.",
+    "seconds": 0.7543170000026294
+  },
+  "seconds": 13.383185599999706,
+  "image_sha256": "caba8945b69b176353665f93522d5077630f28943dfac2078129d83ed3aaa8ae",
+  "blind": true
+}

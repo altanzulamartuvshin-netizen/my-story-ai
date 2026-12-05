@@ -1,0 +1,48 @@
+{
+  "stages": {
+    "moon": {
+      "processing_seconds": 150.9078229000079,
+      "median_seconds_per_image": 11.582057900002837,
+      "stage_wall_seconds": 160.17886989999897,
+      "load_seconds": 2.156548799997836,
+      "resources": {
+        "gpu_name": "NVIDIA GeForce RTX 3060",
+        "gpu_peak_allocated_bytes": 4725691904,
+        "gpu_peak_reserved_bytes": 4917821440,
+        "process_peak_rss_bytes": 4505513984,
+        "network_attempts_blocked": [],
+        "local_model_calls": 326
+      }
+    },
+    "florence": {
+      "processing_seconds": 38.67927939999936,
+      "median_seconds_per_image": 2.8698645000004035,
+      "stage_wall_seconds": 48.17413760000272,
+      "load_seconds": 9.42414700000154,
+      "resources": {
+        "local_calls": 73,
+        "peak_vram_allocated_bytes": 649013760,
+        "peak_vram_reserved_bytes": 717225984,
+        "peak_rss_bytes": 1600024576,
+        "network_attempts": []
+      }
+    },
+    "dino": {
+      "processing_seconds": 1.4357797000011487,
+      "median_seconds_per_image": 0.07506680000005872,
+      "stage_wall_seconds": 7.565976599998976,
+      "load_seconds": 5.993730700000015,
+      "resources": {
+        "local_calls": 60,
+        "peak_vram_allocated_bytes": 57619456,
+        "peak_vram_reserved_bytes": 62914560,
+        "peak_rss_bytes": 1294082048,
+        "network_attempts": []
+      }
+    }
+  },
+  "total_new_local_calls": 459,
+  "sum_stage_wall_seconds": 215.91898410000067,
+  "sum_processing_seconds": 191.0228820000084,
+  "scope": "Separate processes sequentially; excludes preparation, Python startup before timer and operator gaps; DINO is character analysis."
+}

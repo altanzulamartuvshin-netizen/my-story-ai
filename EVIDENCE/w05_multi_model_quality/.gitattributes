@@ -1,0 +1,2 @@
+# Preserve original Windows receipt bytes and recognize CRLF endings.
+* -text whitespace=cr-at-eol

@@ -1,0 +1,120 @@
+{
+  "caption": {
+    "task": "<MORE_DETAILED_CAPTION>",
+    "answer": "</s><s>The image is an illustration of a young boy with black hair and a blue sweater. He is kneeling on the floor and is holding a piece of paper in his hands. The boy appears to be engrossed in reading or writing something on the paper. He has a sad expression on his face and his eyes are closed. The background is plain white.</s>",
+    "parsed": {
+      "<MORE_DETAILED_CAPTION>": "The image is an illustration of a young boy with black hair and a blue sweater. He is kneeling on the floor and is holding a piece of paper in his hands. The boy appears to be engrossed in reading or writing something on the paper. He has a sad expression on his face and his eyes are closed. The background is plain white."
+    },
+    "seconds": 0.6023949999980687
+  },
+  "objects": {
+    "task": "<OD>",
+    "answer": "</s><s>boy<loc_229><loc_31><loc_723><loc_940>footwear<loc_506><loc_778><loc_676><loc_867><loc_264><loc_774><loc_378><loc_879>human face<loc_360><loc_233><loc_632><loc_484></s>",
+    "parsed": {
+      "<OD>": {
+        "bboxes": [
+          [
+            235.0080108642578,
+            32.25600051879883,
+            740.864013671875,
+            963.072021484375
+          ],
+          [
+            518.656005859375,
+            797.1840209960938,
+            692.7360229492188,
+            888.320068359375
+          ],
+          [
+            270.8480224609375,
+            793.0880126953125,
+            387.5840148925781,
+            900.6080322265625
+          ],
+          [
+            369.1520080566406,
+            239.10400390625,
+            647.6800537109375,
+            496.1280212402344
+          ]
+        ],
+        "labels": [
+          "boy",
+          "footwear",
+          "footwear",
+          "human face"
+        ]
+      }
+    },
+    "seconds": 0.23007259999940288
+  },
+  "bird_crops": [
+    {
+      "box": [
+        0,
+        0,
+        665,
+        665
+      ],
+      "caption": {
+        "task": "<MORE_DETAILED_CAPTION>",
+        "answer": "</s><s>The image is a digital illustration of a young boy with black hair. He is wearing a blue sweater and has a sad expression on his face. His eyes are closed and his mouth is slightly open, as if he is crying or upset. The background is plain white. The boy appears to be sitting on a chair or a table.</s>",
+        "parsed": {
+          "<MORE_DETAILED_CAPTION>": "The image is a digital illustration of a young boy with black hair. He is wearing a blue sweater and has a sad expression on his face. His eyes are closed and his mouth is slightly open, as if he is crying or upset. The background is plain white. The boy appears to be sitting on a chair or a table."
+        },
+        "seconds": 0.5751491999981226
+      }
+    },
+    {
+      "box": [
+        358,
+        0,
+        1024,
+        665
+      ],
+      "caption": {
+        "task": "<MORE_DETAILED_CAPTION>",
+        "answer": "</s><s>The image is a digital illustration of a young boy with black hair. He is wearing a blue sweater and appears to be deep in thought. His eyes are closed and his head is tilted downwards, as if he is crying or upset. The background is plain white. The overall mood of the image is one of sadness or despair.</s>",
+        "parsed": {
+          "<MORE_DETAILED_CAPTION>": "The image is a digital illustration of a young boy with black hair. He is wearing a blue sweater and appears to be deep in thought. His eyes are closed and his head is tilted downwards, as if he is crying or upset. The background is plain white. The overall mood of the image is one of sadness or despair."
+        },
+        "seconds": 0.55772799999977
+      }
+    },
+    {
+      "box": [
+        0,
+        358,
+        665,
+        1024
+      ],
+      "caption": {
+        "task": "<MORE_DETAILED_CAPTION>",
+        "answer": "</s><s>The image shows a young boy kneeling on the floor and drawing on a piece of paper. He is wearing a blue long-sleeved shirt and brown pants. His eyes are closed and his hands are holding a small piece of white paper with a criss-cross pattern on it. The boy appears to be focused on his work. The background is plain white.</s>",
+        "parsed": {
+          "<MORE_DETAILED_CAPTION>": "The image shows a young boy kneeling on the floor and drawing on a piece of paper. He is wearing a blue long-sleeved shirt and brown pants. His eyes are closed and his hands are holding a small piece of white paper with a criss-cross pattern on it. The boy appears to be focused on his work. The background is plain white."
+        },
+        "seconds": 0.6608459000017319
+      }
+    },
+    {
+      "box": [
+        358,
+        358,
+        1024,
+        1024
+      ],
+      "caption": {
+        "task": "<MORE_DETAILED_CAPTION>",
+        "answer": "</s><s>The image shows a young boy kneeling on the floor and drawing on a piece of paper. He is wearing a blue long-sleeved shirt and brown shoes. His hands are on the paper and he is using a pencil to cut through it. The boy has dark hair and is looking down at the paper with a sad expression on his face. The background is plain white.</s>",
+        "parsed": {
+          "<MORE_DETAILED_CAPTION>": "The image shows a young boy kneeling on the floor and drawing on a piece of paper. He is wearing a blue long-sleeved shirt and brown shoes. His hands are on the paper and he is using a pencil to cut through it. The boy has dark hair and is looking down at the paper with a sad expression on his face. The background is plain white."
+        },
+        "seconds": 0.5779803000004904
+      }
+    }
+  ],
+  "seconds": 3.2227421999996295,
+  "image_sha256": "25878e8e6bb0a5bd14a5a64c008f0c05a30b1aedce9e64c13399c4315f225494",
+  "blind": true
+}

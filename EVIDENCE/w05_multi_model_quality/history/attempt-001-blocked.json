@@ -1,0 +1,12 @@
+{
+  "stage": "moon",
+  "status": "BLOCKED",
+  "production": "NOT_READY",
+  "paid_api_calls": 0,
+  "new_image_generations": 0,
+  "image_attempts": 20,
+  "image_attempt_limit": 20,
+  "reason_class": "NameError",
+  "reason": "name 'specs' is not defined",
+  "wall_seconds": 9.651213800003461
+}

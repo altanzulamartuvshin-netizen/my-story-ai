@@ -1,0 +1,120 @@
+{
+  "caption": {
+    "task": "<MORE_DETAILED_CAPTION>",
+    "answer": "</s><s>The image is a cartoon illustration of a young boy with black hair and a big smile on his face. He is wearing a blue sweater, grey pants, and brown shoes. His arms are stretched out to the sides and his hands are open in front of him, as if he is shrugging his shoulders. The background is plain white. The boy appears to be happy and relaxed.</s>",
+    "parsed": {
+      "<MORE_DETAILED_CAPTION>": "The image is a cartoon illustration of a young boy with black hair and a big smile on his face. He is wearing a blue sweater, grey pants, and brown shoes. His arms are stretched out to the sides and his hands are open in front of him, as if he is shrugging his shoulders. The background is plain white. The boy appears to be happy and relaxed."
+    },
+    "seconds": 0.7310418999986723
+  },
+  "objects": {
+    "task": "<OD>",
+    "answer": "</s><s>boy<loc_229><loc_83><loc_801><loc_967>footwear<loc_355><loc_888><loc_494><loc_948><loc_498><loc_906><loc_624><loc_967>human face<loc_361><loc_192><loc_569><loc_414></s>",
+    "parsed": {
+      "<OD>": {
+        "bboxes": [
+          [
+            235.0080108642578,
+            85.5040054321289,
+            820.7360229492188,
+            990.7200317382812
+          ],
+          [
+            364.0320129394531,
+            909.8240356445312,
+            506.3680114746094,
+            971.2640380859375
+          ],
+          [
+            510.4640197753906,
+            928.2560424804688,
+            639.488037109375,
+            990.7200317382812
+          ],
+          [
+            370.176025390625,
+            197.12001037597656,
+            583.1680297851562,
+            424.4480285644531
+          ]
+        ],
+        "labels": [
+          "boy",
+          "footwear",
+          "footwear",
+          "human face"
+        ]
+      }
+    },
+    "seconds": 0.21500559999913094
+  },
+  "bird_crops": [
+    {
+      "box": [
+        0,
+        0,
+        665,
+        665
+      ],
+      "caption": {
+        "task": "<MORE_DETAILED_CAPTION>",
+        "answer": "</s><s>The image is a digital illustration of a young boy with black hair. He is wearing a blue sweater and has a big smile on his face. His eyes are closed and his mouth is slightly open, as if he is shrugging his shoulders. His right hand is stretched out to the side, with his left hand pointing towards something. The background is plain white.</s>",
+        "parsed": {
+          "<MORE_DETAILED_CAPTION>": "The image is a digital illustration of a young boy with black hair. He is wearing a blue sweater and has a big smile on his face. His eyes are closed and his mouth is slightly open, as if he is shrugging his shoulders. His right hand is stretched out to the side, with his left hand pointing towards something. The background is plain white."
+        },
+        "seconds": 0.601486899999145
+      }
+    },
+    {
+      "box": [
+        358,
+        0,
+        1024,
+        665
+      ],
+      "caption": {
+        "task": "<MORE_DETAILED_CAPTION>",
+        "answer": "</s><s>The image is a cartoon illustration of a young boy with black hair. He is wearing a blue sweater and has a big smile on his face. His right hand is stretched out to the side, as if he is waving or gesturing with his left hand. The background is plain white.</s>",
+        "parsed": {
+          "<MORE_DETAILED_CAPTION>": "The image is a cartoon illustration of a young boy with black hair. He is wearing a blue sweater and has a big smile on his face. His right hand is stretched out to the side, as if he is waving or gesturing with his left hand. The background is plain white."
+        },
+        "seconds": 0.4666405999996641
+      }
+    },
+    {
+      "box": [
+        0,
+        358,
+        665,
+        1024
+      ],
+      "caption": {
+        "task": "<MORE_DETAILED_CAPTION>",
+        "answer": "</s><s>The image is a cartoon illustration of a young boy standing with his arms stretched out to the side. He is wearing a blue sweater, grey pants, and brown shoes. He has a big smile on his face and his eyes are closed. The background is plain white. The boy appears to be happy and relaxed.</s>",
+        "parsed": {
+          "<MORE_DETAILED_CAPTION>": "The image is a cartoon illustration of a young boy standing with his arms stretched out to the side. He is wearing a blue sweater, grey pants, and brown shoes. He has a big smile on his face and his eyes are closed. The background is plain white. The boy appears to be happy and relaxed."
+        },
+        "seconds": 0.48228890000245883
+      }
+    },
+    {
+      "box": [
+        358,
+        358,
+        1024,
+        1024
+      ],
+      "caption": {
+        "task": "<MORE_DETAILED_CAPTION>",
+        "answer": "</s><s>The image is a cartoon illustration of a young boy standing with his arms stretched out to the side. He is wearing a blue sweater, grey pants, and brown shoes. His hair is black and he has a big smile on his face. The background is plain white. The boy appears to be happy and relaxed.</s>",
+        "parsed": {
+          "<MORE_DETAILED_CAPTION>": "The image is a cartoon illustration of a young boy standing with his arms stretched out to the side. He is wearing a blue sweater, grey pants, and brown shoes. His hair is black and he has a big smile on his face. The background is plain white. The boy appears to be happy and relaxed."
+        },
+        "seconds": 0.5105313000021852
+      }
+    }
+  ],
+  "seconds": 3.0240143000009994,
+  "image_sha256": "0fc13738d4a421537c099b310ba53b4e44ecb2cc4351b9055b09560b088f737b",
+  "blind": true
+}

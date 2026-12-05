@@ -1,0 +1,215 @@
+{
+  "entities": {
+    "object_paper_bird": {
+      "neutral_label": "bird",
+      "detections": [],
+      "regions": [
+        {
+          "box": [
+            0,
+            0,
+            665,
+            665
+          ],
+          "source": "FIXED_OVERLAPPING_TILE",
+          "calls": {
+            "description": {
+              "answer": " The main visible object is a child's head and shoulders. The surface texture appears smooth.",
+              "seconds": 0.5415895000005548
+            },
+            "material": {
+              "answer": " paper",
+              "seconds": 0.05668829999922309
+            },
+            "feathers": {
+              "answer": " NO",
+              "seconds": 0.056167399998230394
+            },
+            "folds": {
+              "answer": " NO",
+              "seconds": 0.05668580000201473
+            }
+          }
+        },
+        {
+          "box": [
+            358,
+            0,
+            1024,
+            665
+          ],
+          "source": "FIXED_OVERLAPPING_TILE",
+          "calls": {
+            "description": {
+              "answer": " The main visible object is a child's head and shoulders. The surface texture is smooth.",
+              "seconds": 0.48738109999976587
+            },
+            "material": {
+              "answer": " paper",
+              "seconds": 0.0660701999986486
+            },
+            "feathers": {
+              "answer": " NO",
+              "seconds": 0.07346099999995204
+            },
+            "folds": {
+              "answer": " NO",
+              "seconds": 0.05972470000051544
+            }
+          }
+        },
+        {
+          "box": [
+            0,
+            358,
+            665,
+            1024
+          ],
+          "source": "FIXED_OVERLAPPING_TILE",
+          "calls": {
+            "description": {
+              "answer": " The main visible object is a piece of paper. Its surface texture is rough and uneven, with torn edges.",
+              "seconds": 0.6592457999977341
+            },
+            "material": {
+              "answer": " paper",
+              "seconds": 0.07206800000130897
+            },
+            "feathers": {
+              "answer": " NO",
+              "seconds": 0.05569119999927352
+            },
+            "folds": {
+              "answer": " YES",
+              "seconds": 0.06992539999919245
+            }
+          }
+        },
+        {
+          "box": [
+            358,
+            358,
+            1024,
+            1024
+          ],
+          "source": "FIXED_OVERLAPPING_TILE",
+          "calls": {
+            "description": {
+              "answer": " The main visible object is a piece of paper. Its surface texture is rough and torn.",
+              "seconds": 0.5007479000014428
+            },
+            "material": {
+              "answer": " paper",
+              "seconds": 0.07569399999920279
+            },
+            "feathers": {
+              "answer": " NO",
+              "seconds": 0.07048990000112099
+            },
+            "folds": {
+              "answer": " YES",
+              "seconds": 0.07802319999973406
+            }
+          }
+        }
+      ]
+    },
+    "object_tape": {
+      "neutral_label": "adhesive tape",
+      "detections": [],
+      "regions": [
+        {
+          "box": [
+            0,
+            0,
+            665,
+            665
+          ],
+          "source": "FIXED_OVERLAPPING_TILE",
+          "calls": {
+            "description": {
+              "answer": " The image does not contain any small objects.",
+              "seconds": 0.35809270000027027
+            },
+            "tape": {
+              "answer": " UNKNOWN",
+              "seconds": 0.09671309999976074
+            }
+          }
+        },
+        {
+          "box": [
+            358,
+            0,
+            1024,
+            665
+          ],
+          "source": "FIXED_OVERLAPPING_TILE",
+          "calls": {
+            "description": {
+              "answer": " The image does not contain any small objects.",
+              "seconds": 0.3080396999976074
+            },
+            "tape": {
+              "answer": " UNKNOWN",
+              "seconds": 0.08135760000004666
+            }
+          }
+        },
+        {
+          "box": [
+            0,
+            358,
+            665,
+            1024
+          ],
+          "source": "FIXED_OVERLAPPING_TILE",
+          "calls": {
+            "description": {
+              "answer": " [\n  \"paper\",\n  \"shoes\",\n  \"pants\",\n  \"shirt\",\n  \"hair\"\n]",
+              "seconds": 0.8992554999967979
+            },
+            "tape": {
+              "answer": " NO",
+              "seconds": 0.07094199999846751
+            }
+          }
+        },
+        {
+          "box": [
+            358,
+            358,
+            1024,
+            1024
+          ],
+          "source": "FIXED_OVERLAPPING_TILE",
+          "calls": {
+            "description": {
+              "answer": " [\n  \"boy\",\n  \"blue sweater\",\n  \"dark pants\",\n  \"brown shoes\",\n  \"white paper\",\n  \"light beige background\"\n]",
+              "seconds": 1.268989000000147
+            },
+            "tape": {
+              "answer": " NO",
+              "seconds": 0.09139370000048075
+            }
+          }
+        }
+      ]
+    }
+  },
+  "face_boxes": [
+    {
+      "x_min": 0.31574198603630066,
+      "y_min": 0.21400980651378632,
+      "x_max": 0.5807423889636993,
+      "y_max": 0.4754433184862137
+    }
+  ],
+  "actions": {
+    "answer": " A boy is crouching down, looking down at a piece of paper that has been torn in half.",
+    "seconds": 0.7481698999981745
+  },
+  "seconds": 11.65067839999756,
+  "image_sha256": "2688f15c257f34b88c4fd18bb90a81a4a5b6193b30d9e211d7411c214ad6af6f",
+  "blind": true
+}

@@ -1,0 +1,852 @@
+{
+  "rows": [
+    {
+      "image": "master",
+      "cosine_to_approved_references": {
+        "body": {
+          "master": 0.9999999358018941,
+          "angle": 0.8419623341357539
+        },
+        "clothing": {
+          "master": 0.9999999433259815,
+          "angle": 0.857969059764036
+        },
+        "face": {
+          "master": 0.9999999153525545,
+          "angle": 0.9236977500594781
+        },
+        "hair_context": {
+          "master": 1.000000028852588,
+          "angle": 0.918945041317853
+        }
+      },
+      "regions": {
+        "body": [
+          322,
+          49,
+          712,
+          975
+        ],
+        "clothing": [
+          322,
+          326,
+          712,
+          743
+        ],
+        "face": [
+          385,
+          157,
+          639,
+          383
+        ],
+        "hair_context": [
+          297,
+          44,
+          727,
+          383
+        ]
+      },
+      "body_box_height_width_ratio": 2.3743589743589744,
+      "face_height_to_body_height": 0.24406047516198703,
+      "identity": "UNKNOWN",
+      "calibrated": false,
+      "region_semantics": "Approximate detector face and geometric clothing/hair regions; not anatomical validation."
+    },
+    {
+      "image": "angle",
+      "cosine_to_approved_references": {
+        "body": {
+          "master": 0.8419623341357539,
+          "angle": 0.9999999738725538
+        },
+        "clothing": {
+          "master": 0.857969059764036,
+          "angle": 0.9999999415764904
+        },
+        "face": {
+          "master": 0.9236977500594781,
+          "angle": 1.0000001285343987
+        },
+        "hair_context": {
+          "master": 0.918945041317853,
+          "angle": 0.9999999664690543
+        }
+      },
+      "regions": {
+        "body": [
+          333,
+          34,
+          727,
+          998
+        ],
+        "clothing": [
+          333,
+          323,
+          727,
+          757
+        ],
+        "face": [
+          348,
+          161,
+          610,
+          427
+        ],
+        "hair_context": [
+          257,
+          28,
+          701,
+          427
+        ]
+      },
+      "body_box_height_width_ratio": 2.446700507614213,
+      "face_height_to_body_height": 0.27593360995850624,
+      "identity": "UNKNOWN",
+      "calibrated": false,
+      "region_semantics": "Approximate detector face and geometric clothing/hair regions; not anatomical validation."
+    },
+    {
+      "image": "cover",
+      "cosine_to_approved_references": {
+        "body": {
+          "master": 0.8248184281021445,
+          "angle": 0.7719811638466973
+        },
+        "clothing": {
+          "master": 0.7967338438477153,
+          "angle": 0.7439412054423975
+        },
+        "face": {
+          "master": 0.9706207713572577,
+          "angle": 0.9180659606617374
+        },
+        "hair_context": {
+          "master": 0.8501019493391412,
+          "angle": 0.8061379105493945
+        }
+      },
+      "regions": {
+        "body": [
+          314,
+          41,
+          782,
+          993
+        ],
+        "clothing": [
+          314,
+          326,
+          782,
+          755
+        ],
+        "face": [
+          378,
+          148,
+          632,
+          392
+        ],
+        "hair_context": [
+          290,
+          26,
+          720,
+          392
+        ]
+      },
+      "body_box_height_width_ratio": 2.034188034188034,
+      "face_height_to_body_height": 0.25630252100840334,
+      "identity": "UNKNOWN",
+      "calibrated": false,
+      "region_semantics": "Approximate detector face and geometric clothing/hair regions; not anatomical validation."
+    },
+    {
+      "image": "page01",
+      "cosine_to_approved_references": {
+        "body": {
+          "master": 0.7928397769237417,
+          "angle": 0.8255920214387806
+        },
+        "clothing": {
+          "master": 0.7186324616969566,
+          "angle": 0.785216365046494
+        },
+        "face": {
+          "master": 0.9226349183379804,
+          "angle": 0.9216459896852598
+        },
+        "hair_context": {
+          "master": 0.9553709306450215,
+          "angle": 0.918758711889203
+        }
+      },
+      "regions": {
+        "body": [
+          269,
+          35,
+          747,
+          775
+        ],
+        "clothing": [
+          269,
+          257,
+          747,
+          590
+        ],
+        "face": [
+          359,
+          202,
+          665,
+          514
+        ],
+        "hair_context": [
+          252,
+          46,
+          772,
+          514
+        ]
+      },
+      "body_box_height_width_ratio": 1.5481171548117154,
+      "face_height_to_body_height": 0.42162162162162165,
+      "identity": "UNKNOWN",
+      "calibrated": false,
+      "region_semantics": "Approximate detector face and geometric clothing/hair regions; not anatomical validation."
+    },
+    {
+      "image": "page02",
+      "cosine_to_approved_references": {
+        "body": {
+          "master": 0.6703239093379603,
+          "angle": 0.6769409749325033
+        },
+        "clothing": {
+          "master": 0.6054398577264225,
+          "angle": 0.6392555615297386
+        },
+        "face": {
+          "master": 0.8802643925217123,
+          "angle": 0.910404660618777
+        },
+        "hair_context": {
+          "master": 0.7685189255806872,
+          "angle": 0.7533987297061256
+        }
+      },
+      "regions": {
+        "body": [
+          288,
+          141,
+          750,
+          989
+        ],
+        "clothing": [
+          288,
+          395,
+          750,
+          777
+        ],
+        "face": [
+          415,
+          214,
+          629,
+          416
+        ],
+        "hair_context": [
+          341,
+          113,
+          703,
+          416
+        ]
+      },
+      "body_box_height_width_ratio": 1.8354978354978355,
+      "face_height_to_body_height": 0.23820754716981132,
+      "identity": "UNKNOWN",
+      "calibrated": false,
+      "region_semantics": "Approximate detector face and geometric clothing/hair regions; not anatomical validation."
+    },
+    {
+      "image": "page03",
+      "cosine_to_approved_references": {
+        "body": {
+          "master": 0.8511086638554126,
+          "angle": 0.8312650447089754
+        },
+        "clothing": {
+          "master": 0.8023399779083494,
+          "angle": 0.8041228349882203
+        },
+        "face": {
+          "master": 0.9238213825768039,
+          "angle": 0.9401802394232232
+        },
+        "hair_context": {
+          "master": 0.964845849036985,
+          "angle": 0.9468465727025991
+        }
+      },
+      "regions": {
+        "body": [
+          308,
+          31,
+          822,
+          957
+        ],
+        "clothing": [
+          308,
+          308,
+          822,
+          725
+        ],
+        "face": [
+          377,
+          160,
+          623,
+          404
+        ],
+        "hair_context": [
+          291,
+          38,
+          709,
+          404
+        ]
+      },
+      "body_box_height_width_ratio": 1.801556420233463,
+      "face_height_to_body_height": 0.2634989200863931,
+      "identity": "UNKNOWN",
+      "calibrated": false,
+      "region_semantics": "Approximate detector face and geometric clothing/hair regions; not anatomical validation."
+    },
+    {
+      "image": "page04",
+      "cosine_to_approved_references": {
+        "body": {
+          "master": 0.699924656586998,
+          "angle": 0.8012295761007643
+        },
+        "clothing": {
+          "master": 0.7176698812408207,
+          "angle": 0.8366412811338415
+        },
+        "face": {
+          "master": 0.8310731601700866,
+          "angle": 0.8905351821144822
+        },
+        "hair_context": {
+          "master": 0.8455236899099898,
+          "angle": 0.8965793544494697
+        }
+      },
+      "regions": {
+        "body": [
+          282,
+          39,
+          796,
+          941
+        ],
+        "clothing": [
+          282,
+          309,
+          796,
+          715
+        ],
+        "face": [
+          323,
+          219,
+          595,
+          487
+        ],
+        "hair_context": [
+          228,
+          85,
+          690,
+          487
+        ]
+      },
+      "body_box_height_width_ratio": 1.754863813229572,
+      "face_height_to_body_height": 0.29711751662971175,
+      "identity": "UNKNOWN",
+      "calibrated": false,
+      "region_semantics": "Approximate detector face and geometric clothing/hair regions; not anatomical validation."
+    },
+    {
+      "image": "page05",
+      "cosine_to_approved_references": {
+        "body": {
+          "master": 0.9651797377217092,
+          "angle": 0.8451344149990039
+        },
+        "clothing": {
+          "master": 0.9332038963930059,
+          "angle": 0.8750875916843137
+        },
+        "face": {
+          "master": 0.8825072642897545,
+          "angle": 0.8250126787573895
+        },
+        "hair_context": {
+          "master": 0.9210470390142467,
+          "angle": 0.8577270869367027
+        }
+      },
+      "regions": {
+        "body": [
+          317,
+          33,
+          717,
+          985
+        ],
+        "clothing": [
+          317,
+          318,
+          717,
+          747
+        ],
+        "face": [
+          381,
+          171,
+          643,
+          397
+        ],
+        "hair_context": [
+          290,
+          58,
+          734,
+          397
+        ]
+      },
+      "body_box_height_width_ratio": 2.38,
+      "face_height_to_body_height": 0.23739495798319327,
+      "identity": "UNKNOWN",
+      "calibrated": false,
+      "region_semantics": "Approximate detector face and geometric clothing/hair regions; not anatomical validation."
+    },
+    {
+      "image": "page06",
+      "cosine_to_approved_references": {
+        "body": {
+          "master": 0.8470050017405246,
+          "angle": 0.8314790210619601
+        },
+        "clothing": {
+          "master": 0.805977778943747,
+          "angle": 0.8079730282483645
+        },
+        "face": {
+          "master": 0.9742048837926338,
+          "angle": 0.8997908944855383
+        },
+        "hair_context": {
+          "master": 0.9626842660277507,
+          "angle": 0.92921846899894
+        }
+      },
+      "regions": {
+        "body": [
+          233,
+          29,
+          791,
+          987
+        ],
+        "clothing": [
+          233,
+          316,
+          791,
+          747
+        ],
+        "face": [
+          384,
+          135,
+          646,
+          375
+        ],
+        "hair_context": [
+          293,
+          15,
+          737,
+          375
+        ]
+      },
+      "body_box_height_width_ratio": 1.7168458781362008,
+      "face_height_to_body_height": 0.25052192066805845,
+      "identity": "UNKNOWN",
+      "calibrated": false,
+      "region_semantics": "Approximate detector face and geometric clothing/hair regions; not anatomical validation."
+    },
+    {
+      "image": "page07",
+      "cosine_to_approved_references": {
+        "body": {
+          "master": 0.8840880722915408,
+          "angle": 0.8376049956455741
+        },
+        "clothing": {
+          "master": 0.8766049012522436,
+          "angle": 0.8420688413307563
+        },
+        "face": {
+          "master": 0.9252645957515899,
+          "angle": 0.9214761746672596
+        },
+        "hair_context": {
+          "master": 0.9356575688658858,
+          "angle": 0.9372862075829779
+        }
+      },
+      "regions": {
+        "body": [
+          191,
+          33,
+          817,
+          985
+        ],
+        "clothing": [
+          191,
+          318,
+          817,
+          747
+        ],
+        "face": [
+          365,
+          136,
+          611,
+          380
+        ],
+        "hair_context": [
+          279,
+          14,
+          697,
+          380
+        ]
+      },
+      "body_box_height_width_ratio": 1.5207667731629393,
+      "face_height_to_body_height": 0.25630252100840334,
+      "identity": "UNKNOWN",
+      "calibrated": false,
+      "region_semantics": "Approximate detector face and geometric clothing/hair regions; not anatomical validation."
+    },
+    {
+      "image": "page08",
+      "cosine_to_approved_references": {
+        "body": {
+          "master": 0.6800087480726448,
+          "angle": 0.7254556747817442
+        },
+        "clothing": {
+          "master": 0.6442985757458584,
+          "angle": 0.7049751017107122
+        },
+        "face": {
+          "master": 0.8666907782011071,
+          "angle": 0.8477180199536777
+        },
+        "hair_context": {
+          "master": 0.8930759522798987,
+          "angle": 0.8403424578743973
+        }
+      },
+      "regions": {
+        "body": [
+          237,
+          30,
+          733,
+          956
+        ],
+        "clothing": [
+          237,
+          307,
+          733,
+          724
+        ],
+        "face": [
+          363,
+          242,
+          653,
+          496
+        ],
+        "hair_context": [
+          262,
+          115,
+          754,
+          496
+        ]
+      },
+      "body_box_height_width_ratio": 1.8669354838709677,
+      "face_height_to_body_height": 0.27429805615550756,
+      "identity": "UNKNOWN",
+      "calibrated": false,
+      "region_semantics": "Approximate detector face and geometric clothing/hair regions; not anatomical validation."
+    },
+    {
+      "image": "page09",
+      "cosine_to_approved_references": {
+        "body": {
+          "master": 0.6749583317982624,
+          "angle": 0.7047071954958453
+        },
+        "clothing": {
+          "master": 0.580102671971341,
+          "angle": 0.6001499601075816
+        },
+        "face": {
+          "master": 0.9633471556593104,
+          "angle": 0.939068069264782
+        },
+        "hair_context": {
+          "master": 0.9683649602390567,
+          "angle": 0.9452448009231801
+        }
+      },
+      "regions": {
+        "body": [
+          240,
+          42,
+          736,
+          1000
+        ],
+        "clothing": [
+          240,
+          329,
+          736,
+          760
+        ],
+        "face": [
+          376,
+          179,
+          658,
+          445
+        ],
+        "hair_context": [
+          278,
+          46,
+          756,
+          445
+        ]
+      },
+      "body_box_height_width_ratio": 1.9314516129032258,
+      "face_height_to_body_height": 0.2776617954070981,
+      "identity": "UNKNOWN",
+      "calibrated": false,
+      "region_semantics": "Approximate detector face and geometric clothing/hair regions; not anatomical validation."
+    },
+    {
+      "image": "page10",
+      "cosine_to_approved_references": {
+        "body": {
+          "master": 0.6127089839924955,
+          "angle": 0.6954580245409989
+        },
+        "clothing": {
+          "master": 0.6315129021648886,
+          "angle": 0.7267889722498683
+        },
+        "face": {
+          "master": 0.8516028643460338,
+          "angle": 0.9195133713670683
+        },
+        "hair_context": {
+          "master": 0.8880371147847695,
+          "angle": 0.9189576762400563
+        }
+      },
+      "regions": {
+        "body": [
+          217,
+          126,
+          913,
+          962
+        ],
+        "clothing": [
+          217,
+          376,
+          913,
+          753
+        ],
+        "face": [
+          447,
+          238,
+          657,
+          468
+        ],
+        "hair_context": [
+          374,
+          123,
+          730,
+          468
+        ]
+      },
+      "body_box_height_width_ratio": 1.2011494252873562,
+      "face_height_to_body_height": 0.2751196172248804,
+      "identity": "UNKNOWN",
+      "calibrated": false,
+      "region_semantics": "Approximate detector face and geometric clothing/hair regions; not anatomical validation."
+    },
+    {
+      "image": "page11",
+      "cosine_to_approved_references": {
+        "body": {
+          "master": 0.6891403533256365,
+          "angle": 0.7808501443120774
+        },
+        "clothing": {
+          "master": 0.6692283556980445,
+          "angle": 0.7745553739196719
+        },
+        "face": {
+          "master": 0.8458254962560895,
+          "angle": 0.8683856815069877
+        },
+        "hair_context": {
+          "master": 0.8624482011297888,
+          "angle": 0.8777294978196488
+        }
+      },
+      "regions": {
+        "body": [
+          277,
+          48,
+          715,
+          980
+        ],
+        "clothing": [
+          277,
+          327,
+          715,
+          747
+        ],
+        "face": [
+          355,
+          218,
+          587,
+          454
+        ],
+        "hair_context": [
+          274,
+          100,
+          668,
+          454
+        ]
+      },
+      "body_box_height_width_ratio": 2.127853881278539,
+      "face_height_to_body_height": 0.2532188841201717,
+      "identity": "UNKNOWN",
+      "calibrated": false,
+      "region_semantics": "Approximate detector face and geometric clothing/hair regions; not anatomical validation."
+    },
+    {
+      "image": "page12",
+      "cosine_to_approved_references": {
+        "body": {
+          "master": 0.8621011816058427,
+          "angle": 0.8610624178146625
+        },
+        "clothing": {
+          "master": 0.8666554569401105,
+          "angle": 0.8916026853022048
+        },
+        "face": {
+          "master": 0.8751632096665165,
+          "angle": 0.935487904585741
+        },
+        "hair_context": {
+          "master": 0.9048026276279459,
+          "angle": 0.939203434319876
+        }
+      },
+      "regions": {
+        "body": [
+          233,
+          84,
+          821,
+          992
+        ],
+        "clothing": [
+          233,
+          356,
+          821,
+          765
+        ],
+        "face": [
+          368,
+          196,
+          600,
+          428
+        ],
+        "hair_context": [
+          287,
+          80,
+          681,
+          428
+        ]
+      },
+      "body_box_height_width_ratio": 1.5442176870748299,
+      "face_height_to_body_height": 0.2555066079295154,
+      "identity": "UNKNOWN",
+      "calibrated": false,
+      "region_semantics": "Approximate detector face and geometric clothing/hair regions; not anatomical validation."
+    }
+  ],
+  "historical_human_annotations": [
+    {
+      "record_id": "prior-cover",
+      "independence_group": "NARAN_SAME_BOOK_SUBJECT",
+      "split": "CALIBRATION",
+      "human_source_text": "Repaired cover shows one origami paper bird; master and outfit broadly consistent.",
+      "label": "BROAD_APPEARANCE_CONSISTENT",
+      "region_specific_label": "UNKNOWN"
+    },
+    {
+      "record_id": "prior-page01",
+      "independence_group": "NARAN_SAME_BOOK_SUBJECT",
+      "split": "CALIBRATION",
+      "human_source_text": "Child folding small object; master and outfit broadly consistent.",
+      "label": "BROAD_APPEARANCE_CONSISTENT",
+      "region_specific_label": "UNKNOWN"
+    },
+    {
+      "record_id": "prior-page02",
+      "independence_group": "NARAN_SAME_BOOK_SUBJECT",
+      "split": "CALIBRATION",
+      "human_source_text": "Paper blowing near window; master and outfit broadly consistent.",
+      "label": "BROAD_APPEARANCE_CONSISTENT",
+      "region_specific_label": "UNKNOWN"
+    },
+    {
+      "record_id": "prior-page03",
+      "independence_group": "NARAN_SAME_BOOK_SUBJECT",
+      "split": "CALIBRATION",
+      "human_source_text": "Child chasing/holding paper; master and outfit broadly consistent.",
+      "label": "BROAD_APPEARANCE_CONSISTENT",
+      "region_specific_label": "UNKNOWN"
+    },
+    {
+      "record_id": "prior-page04",
+      "independence_group": "NARAN_SAME_BOOK_SUBJECT",
+      "split": "CALIBRATION",
+      "human_source_text": "Torn paper visible near child; master and outfit broadly consistent.",
+      "label": "BROAD_APPEARANCE_CONSISTENT",
+      "region_specific_label": "UNKNOWN"
+    },
+    {
+      "record_id": "prior-page05",
+      "independence_group": "NARAN_SAME_BOOK_SUBJECT",
+      "split": "CALIBRATION",
+      "human_source_text": "Sad expression visible; master and outfit broadly consistent.",
+      "label": "BROAD_APPEARANCE_CONSISTENT",
+      "region_specific_label": "UNKNOWN"
+    },
+    {
+      "record_id": "prior-page06",
+      "independence_group": "NARAN_SAME_BOOK_SUBJECT",
+      "split": "CALIBRATION",
+      "human_source_text": "Child calling/gesturing; master and outfit broadly consistent.",
+      "label": "BROAD_APPEARANCE_CONSISTENT",
+      "region_specific_label": "UNKNOWN"
+    }
+  ],
+  "partition": {
+    "calibration_count": 7,
+    "holdout_count": 0,
+    "independent_accuracy": "UNKNOWN",
+    "identity": "UNKNOWN",
+    "threshold_fitted": false
+  },
+  "holdout": [],
+  "identity": "UNKNOWN",
+  "calibration_status": "INSUFFICIENT; no region-specific negatives or independent holdout. No threshold fitted."
+}

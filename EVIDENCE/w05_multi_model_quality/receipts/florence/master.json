@@ -1,0 +1,54 @@
+{
+  "caption": {
+    "task": "<MORE_DETAILED_CAPTION>",
+    "answer": "</s><s>The image is a cartoon illustration of a young boy with black hair and a big smile on his face. He is wearing a blue sweater, grey pants, and brown shoes. He has short black hair that is styled in a bob and is standing with his hands in his pockets. The background is plain white. The boy appears to be happy and relaxed.</s>",
+    "parsed": {
+      "<MORE_DETAILED_CAPTION>": "The image is a cartoon illustration of a young boy with black hair and a big smile on his face. He is wearing a blue sweater, grey pants, and brown shoes. He has short black hair that is styled in a bob and is standing with his hands in his pockets. The background is plain white. The boy appears to be happy and relaxed."
+    },
+    "seconds": 1.0450823999999557
+  },
+  "objects": {
+    "task": "<OD>",
+    "answer": "</s><s>boy<loc_313><loc_44><loc_700><loc_952>footwear<loc_356><loc_884><loc_488><loc_949><loc_540><loc_887><loc_651><loc_952>human face<loc_379><loc_142><loc_619><loc_370></s>",
+    "parsed": {
+      "<OD>": {
+        "bboxes": [
+          [
+            321.0240173339844,
+            45.56800079345703,
+            717.31201171875,
+            975.3600463867188
+          ],
+          [
+            365.0560302734375,
+            905.72802734375,
+            500.2240295410156,
+            972.2880249023438
+          ],
+          [
+            553.4720458984375,
+            908.800048828125,
+            667.1360473632812,
+            975.3600463867188
+          ],
+          [
+            388.6080322265625,
+            145.92001342773438,
+            634.3680419921875,
+            379.39202880859375
+          ]
+        ],
+        "labels": [
+          "boy",
+          "footwear",
+          "footwear",
+          "human face"
+        ]
+      }
+    },
+    "seconds": 0.24651479999738513
+  },
+  "seconds": 1.3163347000008798,
+  "image_sha256": "85772ecb3c38aff0cd6680509e5ad6935825b11007ac153e181ffc50c85cb8b0",
+  "blind": true
+}

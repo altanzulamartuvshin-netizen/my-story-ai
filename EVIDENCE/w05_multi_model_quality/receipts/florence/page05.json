@@ -1,0 +1,120 @@
+{
+  "caption": {
+    "task": "<MORE_DETAILED_CAPTION>",
+    "answer": "</s><s>The image is a digital illustration of a young boy with black hair. He is wearing a blue sweater, grey pants, and brown shoes. He has a sad expression on his face and his eyes are closed. His hands are clasped together in front of him and he appears to be standing with his feet shoulder-width apart. The background is plain white.</s>",
+    "parsed": {
+      "<MORE_DETAILED_CAPTION>": "The image is a digital illustration of a young boy with black hair. He is wearing a blue sweater, grey pants, and brown shoes. He has a sad expression on his face and his eyes are closed. His hands are clasped together in front of him and he appears to be standing with his feet shoulder-width apart. The background is plain white."
+    },
+    "seconds": 0.5858950000001641
+  },
+  "objects": {
+    "task": "<OD>",
+    "answer": "</s><s>boy<loc_307><loc_31><loc_704><loc_962>footwear<loc_352><loc_893><loc_487><loc_957><loc_541><loc_897><loc_657><loc_962>human face<loc_376><loc_163><loc_622><loc_390></s>",
+    "parsed": {
+      "<OD>": {
+        "bboxes": [
+          [
+            314.8800048828125,
+            32.25600051879883,
+            721.4080200195312,
+            985.6000366210938
+          ],
+          [
+            360.96002197265625,
+            914.9440307617188,
+            499.20001220703125,
+            980.4800415039062
+          ],
+          [
+            554.4960327148438,
+            919.0400390625,
+            673.280029296875,
+            985.6000366210938
+          ],
+          [
+            385.5360107421875,
+            167.42401123046875,
+            637.4400024414062,
+            399.87200927734375
+          ]
+        ],
+        "labels": [
+          "boy",
+          "footwear",
+          "footwear",
+          "human face"
+        ]
+      }
+    },
+    "seconds": 0.2745147999994515
+  },
+  "bird_crops": [
+    {
+      "box": [
+        0,
+        0,
+        665,
+        665
+      ],
+      "caption": {
+        "task": "<MORE_DETAILED_CAPTION>",
+        "answer": "</s><s>The image is a digital illustration of a young boy with black hair. He is wearing a blue sweater and has a sad expression on his face. His eyes are closed and his mouth is slightly open, as if he is crying or upset. The background is plain white.</s>",
+        "parsed": {
+          "<MORE_DETAILED_CAPTION>": "The image is a digital illustration of a young boy with black hair. He is wearing a blue sweater and has a sad expression on his face. His eyes are closed and his mouth is slightly open, as if he is crying or upset. The background is plain white."
+        },
+        "seconds": 0.5141708000010112
+      }
+    },
+    {
+      "box": [
+        358,
+        0,
+        1024,
+        665
+      ],
+      "caption": {
+        "task": "<MORE_DETAILED_CAPTION>",
+        "answer": "</s><s>The image is a digital illustration of a young boy with black hair. He is wearing a blue sweater and has a sad or upset expression on his face. His eyes are closed and his mouth is slightly open, as if he is crying or upset. The background is plain white.</s>",
+        "parsed": {
+          "<MORE_DETAILED_CAPTION>": "The image is a digital illustration of a young boy with black hair. He is wearing a blue sweater and has a sad or upset expression on his face. His eyes are closed and his mouth is slightly open, as if he is crying or upset. The background is plain white."
+        },
+        "seconds": 0.5099163000013505
+      }
+    },
+    {
+      "box": [
+        0,
+        358,
+        665,
+        1024
+      ],
+      "caption": {
+        "task": "<MORE_DETAILED_CAPTION>",
+        "answer": "</s><s>The image is a digital illustration of a young boy standing with his hands in his pockets. He is wearing a blue sweater, grey pants, and brown shoes. His hair is black and he has a sad expression on his face. The background is plain white.</s>",
+        "parsed": {
+          "<MORE_DETAILED_CAPTION>": "The image is a digital illustration of a young boy standing with his hands in his pockets. He is wearing a blue sweater, grey pants, and brown shoes. His hair is black and he has a sad expression on his face. The background is plain white."
+        },
+        "seconds": 0.4726150999995298
+      }
+    },
+    {
+      "box": [
+        358,
+        358,
+        1024,
+        1024
+      ],
+      "caption": {
+        "task": "<MORE_DETAILED_CAPTION>",
+        "answer": "</s><s>The image is a digital illustration of a young boy standing with his hands in his pockets. He is wearing a blue sweater, grey pants, and brown shoes. His hair is black and curly, and he has a sad expression on his face. The background is plain white.</s>",
+        "parsed": {
+          "<MORE_DETAILED_CAPTION>": "The image is a digital illustration of a young boy standing with his hands in his pockets. He is wearing a blue sweater, grey pants, and brown shoes. His hair is black and curly, and he has a sad expression on his face. The background is plain white."
+        },
+        "seconds": 0.44717020000098273
+      }
+    }
+  ],
+  "seconds": 2.8272471000018413,
+  "image_sha256": "b942dc48da2f62a7d85c75eeec92abcdba7318a576b35b7f23293eac323dc253",
+  "blind": true
+}

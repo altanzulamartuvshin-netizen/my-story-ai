@@ -1,0 +1,96 @@
+{
+  "status": "AWAITING_HUMAN_REVIEW",
+  "generation_authorized": false,
+  "items": [
+    {
+      "review_id": "d390ef512be3e15551123b81",
+      "page_id": "page05",
+      "feature": "torn_paper",
+      "source": "W04_UNSCORED_ALERT",
+      "image_manifest_sha256": "f82836638b95cb7d87d5afb84996de589dff5677d5ac080d24c822b0b1876515",
+      "human_label": "UNKNOWN",
+      "status": "PENDING",
+      "allowed_labels": [
+        "ISSUE",
+        "NONISSUE",
+        "UNKNOWN"
+      ],
+      "model_prediction_hidden_in_annotation_view": true
+    },
+    {
+      "review_id": "08a9931ab6c6575c2ac775e5",
+      "page_id": "page06",
+      "feature": "torn_paper",
+      "source": "W04_UNSCORED_ALERT",
+      "image_manifest_sha256": "f82836638b95cb7d87d5afb84996de589dff5677d5ac080d24c822b0b1876515",
+      "human_label": "UNKNOWN",
+      "status": "PENDING",
+      "allowed_labels": [
+        "ISSUE",
+        "NONISSUE",
+        "UNKNOWN"
+      ],
+      "model_prediction_hidden_in_annotation_view": true
+    },
+    {
+      "review_id": "99339e4352a1e71b718609b1",
+      "page_id": "page07",
+      "feature": "people_count",
+      "source": "W04_UNSCORED_ALERT",
+      "image_manifest_sha256": "f82836638b95cb7d87d5afb84996de589dff5677d5ac080d24c822b0b1876515",
+      "human_label": "UNKNOWN",
+      "status": "PENDING",
+      "allowed_labels": [
+        "ISSUE",
+        "NONISSUE",
+        "UNKNOWN"
+      ],
+      "model_prediction_hidden_in_annotation_view": true
+    },
+    {
+      "review_id": "e4682ca0db1bbf61408dd79b",
+      "page_id": "page07",
+      "feature": "torn_paper",
+      "source": "W04_UNSCORED_ALERT",
+      "image_manifest_sha256": "f82836638b95cb7d87d5afb84996de589dff5677d5ac080d24c822b0b1876515",
+      "human_label": "UNKNOWN",
+      "status": "PENDING",
+      "allowed_labels": [
+        "ISSUE",
+        "NONISSUE",
+        "UNKNOWN"
+      ],
+      "model_prediction_hidden_in_annotation_view": true
+    },
+    {
+      "review_id": "5d5abf7a0d0b39ce1d11539f",
+      "page_id": "page08",
+      "feature": "people_count",
+      "source": "W04_UNSCORED_ALERT",
+      "image_manifest_sha256": "f82836638b95cb7d87d5afb84996de589dff5677d5ac080d24c822b0b1876515",
+      "human_label": "UNKNOWN",
+      "status": "PENDING",
+      "allowed_labels": [
+        "ISSUE",
+        "NONISSUE",
+        "UNKNOWN"
+      ],
+      "model_prediction_hidden_in_annotation_view": true
+    },
+    {
+      "review_id": "c6c374720113087498bb5558",
+      "page_id": "page12",
+      "feature": "people_count",
+      "source": "W04_UNSCORED_ALERT",
+      "image_manifest_sha256": "f82836638b95cb7d87d5afb84996de589dff5677d5ac080d24c822b0b1876515",
+      "human_label": "UNKNOWN",
+      "status": "PENDING",
+      "allowed_labels": [
+        "ISSUE",
+        "NONISSUE",
+        "UNKNOWN"
+      ],
+      "model_prediction_hidden_in_annotation_view": true
+    }
+  ]
+}

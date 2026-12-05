@@ -1,0 +1,141 @@
+{
+  "entities": {
+    "object_paper_bird": {
+      "neutral_label": "bird",
+      "detections": [
+        {
+          "x_min": 0.6574301272630692,
+          "y_min": 0.2923886105418205,
+          "x_max": 0.9050698727369308,
+          "y_max": 0.4986270144581795
+        }
+      ],
+      "regions": [
+        {
+          "box": [
+            627,
+            261,
+            973,
+            549
+          ],
+          "source": "MODEL_DETECTION",
+          "calls": {
+            "description": {
+              "answer": " The main visible object is a paper bird. Its surface texture appears to be smooth and slightly textured, possibly due to folds or creases. It is constructed from folded paper, creating a layered, origami-like appearance.",
+              "seconds": 1.29909680000128
+            },
+            "material": {
+              "answer": " paper",
+              "seconds": 0.0784352000009676
+            },
+            "feathers": {
+              "answer": " YES",
+              "seconds": 0.06523469999956433
+            },
+            "folds": {
+              "answer": " YES",
+              "seconds": 0.0641883999996935
+            }
+          }
+        }
+      ]
+    },
+    "object_tape": {
+      "neutral_label": "adhesive tape",
+      "detections": [],
+      "regions": [
+        {
+          "box": [
+            0,
+            0,
+            665,
+            665
+          ],
+          "source": "FIXED_OVERLAPPING_TILE",
+          "calls": {
+            "description": {
+              "answer": " The image shows a young girl with short black hair. She is wearing a blue sweater. The background features a large window with a view of trees and a sky.",
+              "seconds": 0.9394159000003128
+            },
+            "tape": {
+              "answer": " NO",
+              "seconds": 0.07507549999718321
+            }
+          }
+        },
+        {
+          "box": [
+            358,
+            0,
+            1024,
+            665
+          ],
+          "source": "FIXED_OVERLAPPING_TILE",
+          "calls": {
+            "description": {
+              "answer": " Child: Short, dark hair\nBird: Origami paper\nSweater: Blue\nBlouse: Gray\nWindow: Partially visible",
+              "seconds": 0.9224455000003218
+            },
+            "tape": {
+              "answer": " NO",
+              "seconds": 0.06006859999979497
+            }
+          }
+        },
+        {
+          "box": [
+            0,
+            358,
+            665,
+            1024
+          ],
+          "source": "FIXED_OVERLAPPING_TILE",
+          "calls": {
+            "description": {
+              "answer": " The image shows a person wearing a blue sweater, dark gray pants, and brown shoes. There is a window with a view of trees and a pink flower. The floor appears to be light brown.",
+              "seconds": 1.2799626000014541
+            },
+            "tape": {
+              "answer": " NO",
+              "seconds": 0.06518380000125035
+            }
+          }
+        },
+        {
+          "box": [
+            358,
+            358,
+            1024,
+            1024
+          ],
+          "source": "FIXED_OVERLAPPING_TILE",
+          "calls": {
+            "description": {
+              "answer": " [\n  \"bird\",\n  \"person\",\n  \"pants\",\n  \"shoes\",\n  \"wall\",\n  \"floor\"\n]",
+              "seconds": 1.0447877000005974
+            },
+            "tape": {
+              "answer": " NO",
+              "seconds": 0.07416659999944386
+            }
+          }
+        }
+      ]
+    }
+  },
+  "face_boxes": [
+    {
+      "x_min": 0.36934418976306915,
+      "y_min": 0.14478480070829391,
+      "x_max": 0.6169839352369308,
+      "y_max": 0.3825589492917061
+    }
+  ],
+  "actions": {
+    "answer": " A child is holding a paper bird.",
+    "seconds": 0.2514934999999241
+  },
+  "seconds": 9.30519230000209,
+  "image_sha256": "3b6f5bc13e7d9e7e6cda3d8f3e410049053f65468cee44d3340d992ccaaad9a2",
+  "blind": true
+}

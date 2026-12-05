@@ -1,0 +1,468 @@
+{
+  "version": 1,
+  "status": "DRAFT",
+  "contract_sha256": "07772937d63677ef92fa1d453f114b50c62570f9fb754bc4e2023cc958c43e58",
+  "entities": {
+    "cast_child": {
+      "neutral_label": "child",
+      "source_label": "Зохиомол хүүхэд",
+      "category": "CAST",
+      "query": "Describe any visible child. If absent or unclear say UNKNOWN.",
+      "status": "READY"
+    },
+    "cast_mother": {
+      "neutral_label": "adult woman",
+      "source_label": "Зохиомол ээж",
+      "category": "CAST",
+      "query": "Describe any visible adult woman. If absent or unclear say UNKNOWN.",
+      "status": "READY"
+    },
+    "object_paper_bird": {
+      "neutral_label": "bird",
+      "source_label": "Гараар эвхсэн цаасан шувуу",
+      "category": "OBJECT",
+      "query": "Describe any visible bird. If absent or unclear say UNKNOWN.",
+      "status": "READY"
+    },
+    "object_tape": {
+      "neutral_label": "adhesive tape",
+      "source_label": "Наалддаг цаасны тууз",
+      "category": "OBJECT",
+      "query": "Describe any visible adhesive tape. If absent or unclear say UNKNOWN.",
+      "status": "READY"
+    },
+    "object_live_bird": {
+      "neutral_label": "bird",
+      "source_label": "Амьд шувуу",
+      "category": "OBJECT",
+      "query": "Describe any visible bird. If absent or unclear say UNKNOWN.",
+      "status": "READY"
+    }
+  },
+  "pages": [
+    {
+      "page_id": "page01",
+      "expected_people": 1,
+      "expectations": [
+        {
+          "entity_id": "cast_child",
+          "predicate": "PRESENT",
+          "expected": true
+        },
+        {
+          "entity_id": "object_paper_bird",
+          "predicate": "PRESENT",
+          "expected": true
+        },
+        {
+          "entity_id": "object_live_bird",
+          "predicate": "PRESENT",
+          "expected": false
+        },
+        {
+          "entity_id": "object_paper_bird",
+          "predicate": "DECLARED_STATE",
+          "expected": "folding",
+          "automatic_interpretation": "UNKNOWN"
+        }
+      ],
+      "action": {
+        "source_text": "Цаасаар шувуу эвхэж эхэлнэ.",
+        "observer_query": "Describe what the visible people are doing. If unclear say UNKNOWN.",
+        "automatic_free_text_entailment": "UNKNOWN"
+      }
+    },
+    {
+      "page_id": "page02",
+      "expected_people": 1,
+      "expectations": [
+        {
+          "entity_id": "cast_child",
+          "predicate": "PRESENT",
+          "expected": true
+        },
+        {
+          "entity_id": "object_paper_bird",
+          "predicate": "PRESENT",
+          "expected": true
+        },
+        {
+          "entity_id": "object_live_bird",
+          "predicate": "PRESENT",
+          "expected": false
+        },
+        {
+          "entity_id": "object_paper_bird",
+          "predicate": "DECLARED_STATE",
+          "expected": "folding",
+          "automatic_interpretation": "UNKNOWN"
+        }
+      ],
+      "action": {
+        "source_text": "Цаас салхинд хийсэнэ.",
+        "observer_query": "Describe what the visible people are doing. If unclear say UNKNOWN.",
+        "automatic_free_text_entailment": "UNKNOWN"
+      }
+    },
+    {
+      "page_id": "page03",
+      "expected_people": 1,
+      "expectations": [
+        {
+          "entity_id": "cast_child",
+          "predicate": "PRESENT",
+          "expected": true
+        },
+        {
+          "entity_id": "object_paper_bird",
+          "predicate": "PRESENT",
+          "expected": true
+        },
+        {
+          "entity_id": "object_live_bird",
+          "predicate": "PRESENT",
+          "expected": false
+        },
+        {
+          "entity_id": "object_paper_bird",
+          "predicate": "DECLARED_STATE",
+          "expected": "folding",
+          "automatic_interpretation": "UNKNOWN"
+        }
+      ],
+      "action": {
+        "source_text": "Хүүхэд цаасаа барьж авна.",
+        "observer_query": "Describe what the visible people are doing. If unclear say UNKNOWN.",
+        "automatic_free_text_entailment": "UNKNOWN"
+      }
+    },
+    {
+      "page_id": "page04",
+      "expected_people": 1,
+      "expectations": [
+        {
+          "entity_id": "cast_child",
+          "predicate": "PRESENT",
+          "expected": true
+        },
+        {
+          "entity_id": "object_paper_bird",
+          "predicate": "PRESENT",
+          "expected": true
+        },
+        {
+          "entity_id": "object_live_bird",
+          "predicate": "PRESENT",
+          "expected": false
+        },
+        {
+          "entity_id": "object_paper_bird",
+          "predicate": "DECLARED_STATE",
+          "expected": "torn",
+          "automatic_interpretation": "UNKNOWN"
+        }
+      ],
+      "action": {
+        "source_text": "Цаасны булан урагдсан байна.",
+        "observer_query": "Describe what the visible people are doing. If unclear say UNKNOWN.",
+        "automatic_free_text_entailment": "UNKNOWN"
+      }
+    },
+    {
+      "page_id": "page05",
+      "expected_people": 1,
+      "expectations": [
+        {
+          "entity_id": "cast_child",
+          "predicate": "PRESENT",
+          "expected": true
+        },
+        {
+          "entity_id": "object_paper_bird",
+          "predicate": "PRESENT",
+          "expected": true
+        },
+        {
+          "entity_id": "object_live_bird",
+          "predicate": "PRESENT",
+          "expected": false
+        },
+        {
+          "entity_id": "object_paper_bird",
+          "predicate": "DECLARED_STATE",
+          "expected": "torn",
+          "automatic_interpretation": "UNKNOWN"
+        }
+      ],
+      "action": {
+        "source_text": "Хүүхэд гуниглана.",
+        "observer_query": "Describe what the visible people are doing. If unclear say UNKNOWN.",
+        "automatic_free_text_entailment": "UNKNOWN"
+      }
+    },
+    {
+      "page_id": "page06",
+      "expected_people": 1,
+      "expectations": [
+        {
+          "entity_id": "cast_child",
+          "predicate": "PRESENT",
+          "expected": true
+        },
+        {
+          "entity_id": "object_paper_bird",
+          "predicate": "PRESENT",
+          "expected": true
+        },
+        {
+          "entity_id": "object_live_bird",
+          "predicate": "PRESENT",
+          "expected": false
+        },
+        {
+          "entity_id": "object_paper_bird",
+          "predicate": "DECLARED_STATE",
+          "expected": "torn",
+          "automatic_interpretation": "UNKNOWN"
+        }
+      ],
+      "action": {
+        "source_text": "Хүүхэд ээжээсээ тусламж хүснэ.",
+        "observer_query": "Describe what the visible people are doing. If unclear say UNKNOWN.",
+        "automatic_free_text_entailment": "UNKNOWN"
+      }
+    },
+    {
+      "page_id": "page07",
+      "expected_people": 2,
+      "expectations": [
+        {
+          "entity_id": "cast_child",
+          "predicate": "PRESENT",
+          "expected": true
+        },
+        {
+          "entity_id": "cast_mother",
+          "predicate": "PRESENT",
+          "expected": true
+        },
+        {
+          "entity_id": "object_paper_bird",
+          "predicate": "PRESENT",
+          "expected": true
+        },
+        {
+          "entity_id": "object_tape",
+          "predicate": "PRESENT",
+          "expected": true
+        },
+        {
+          "entity_id": "object_live_bird",
+          "predicate": "PRESENT",
+          "expected": false
+        },
+        {
+          "entity_id": "object_paper_bird",
+          "predicate": "DECLARED_STATE",
+          "expected": "torn",
+          "automatic_interpretation": "UNKNOWN"
+        },
+        {
+          "entity_id": "object_tape",
+          "predicate": "DECLARED_STATE",
+          "expected": "ready",
+          "automatic_interpretation": "UNKNOWN"
+        }
+      ],
+      "action": {
+        "source_text": "Ээж нь наалддаг цаасны тууз авчирна.",
+        "observer_query": "Describe what the visible people are doing. If unclear say UNKNOWN.",
+        "automatic_free_text_entailment": "UNKNOWN"
+      }
+    },
+    {
+      "page_id": "page08",
+      "expected_people": 2,
+      "expectations": [
+        {
+          "entity_id": "cast_child",
+          "predicate": "PRESENT",
+          "expected": true
+        },
+        {
+          "entity_id": "cast_mother",
+          "predicate": "PRESENT",
+          "expected": true
+        },
+        {
+          "entity_id": "object_paper_bird",
+          "predicate": "PRESENT",
+          "expected": true
+        },
+        {
+          "entity_id": "object_tape",
+          "predicate": "PRESENT",
+          "expected": true
+        },
+        {
+          "entity_id": "object_live_bird",
+          "predicate": "PRESENT",
+          "expected": false
+        },
+        {
+          "entity_id": "object_paper_bird",
+          "predicate": "DECLARED_STATE",
+          "expected": "repaired",
+          "automatic_interpretation": "UNKNOWN"
+        },
+        {
+          "entity_id": "object_tape",
+          "predicate": "DECLARED_STATE",
+          "expected": "ready",
+          "automatic_interpretation": "UNKNOWN"
+        }
+      ],
+      "action": {
+        "source_text": "Ээж, хүүхэд хамт урагдсан цаасны буланг туузаар нааж засна.",
+        "observer_query": "Describe what the visible people are doing. If unclear say UNKNOWN.",
+        "automatic_free_text_entailment": "UNKNOWN"
+      }
+    },
+    {
+      "page_id": "page09",
+      "expected_people": 1,
+      "expectations": [
+        {
+          "entity_id": "cast_child",
+          "predicate": "PRESENT",
+          "expected": true
+        },
+        {
+          "entity_id": "object_paper_bird",
+          "predicate": "PRESENT",
+          "expected": true
+        },
+        {
+          "entity_id": "object_live_bird",
+          "predicate": "PRESENT",
+          "expected": false
+        },
+        {
+          "entity_id": "object_paper_bird",
+          "predicate": "DECLARED_STATE",
+          "expected": "blue_wings",
+          "automatic_interpretation": "UNKNOWN"
+        }
+      ],
+      "action": {
+        "source_text": "Хүүхэд эвхсэн цаасан шувууны далавчинд цэнхэр тэмдэглэгээ зурна.",
+        "observer_query": "Describe what the visible people are doing. If unclear say UNKNOWN.",
+        "automatic_free_text_entailment": "UNKNOWN"
+      }
+    },
+    {
+      "page_id": "page10",
+      "expected_people": 1,
+      "expectations": [
+        {
+          "entity_id": "cast_child",
+          "predicate": "PRESENT",
+          "expected": true
+        },
+        {
+          "entity_id": "object_paper_bird",
+          "predicate": "PRESENT",
+          "expected": true
+        },
+        {
+          "entity_id": "object_live_bird",
+          "predicate": "PRESENT",
+          "expected": false
+        },
+        {
+          "entity_id": "object_paper_bird",
+          "predicate": "DECLARED_STATE",
+          "expected": "blue_wings",
+          "automatic_interpretation": "UNKNOWN"
+        }
+      ],
+      "action": {
+        "source_text": "Гараар эвхсэн цаасан шувууг цонхны дэргэд тавина. Амьд шувуу байхгүй.",
+        "observer_query": "Describe what the visible people are doing. If unclear say UNKNOWN.",
+        "automatic_free_text_entailment": "UNKNOWN"
+      }
+    },
+    {
+      "page_id": "page11",
+      "expected_people": 1,
+      "expectations": [
+        {
+          "entity_id": "cast_child",
+          "predicate": "PRESENT",
+          "expected": true
+        },
+        {
+          "entity_id": "object_paper_bird",
+          "predicate": "PRESENT",
+          "expected": true
+        },
+        {
+          "entity_id": "object_live_bird",
+          "predicate": "PRESENT",
+          "expected": false
+        },
+        {
+          "entity_id": "object_paper_bird",
+          "predicate": "DECLARED_STATE",
+          "expected": "blue_wings",
+          "automatic_interpretation": "UNKNOWN"
+        }
+      ],
+      "action": {
+        "source_text": "Гараар эвхсэн цаасан шувууны далавч салхинд хөдөлнө. Амьд шувуу байхгүй.",
+        "observer_query": "Describe what the visible people are doing. If unclear say UNKNOWN.",
+        "automatic_free_text_entailment": "UNKNOWN"
+      }
+    },
+    {
+      "page_id": "page12",
+      "expected_people": 2,
+      "expectations": [
+        {
+          "entity_id": "cast_child",
+          "predicate": "PRESENT",
+          "expected": true
+        },
+        {
+          "entity_id": "cast_mother",
+          "predicate": "PRESENT",
+          "expected": true
+        },
+        {
+          "entity_id": "object_paper_bird",
+          "predicate": "PRESENT",
+          "expected": true
+        },
+        {
+          "entity_id": "object_live_bird",
+          "predicate": "PRESENT",
+          "expected": false
+        },
+        {
+          "entity_id": "object_paper_bird",
+          "predicate": "DECLARED_STATE",
+          "expected": "blue_wings",
+          "automatic_interpretation": "UNKNOWN"
+        }
+      ],
+      "action": {
+        "source_text": "Хүүхэд инээж, дэргэд нь байгаа ээждээ талархана.",
+        "observer_query": "Describe what the visible people are doing. If unclear say UNKNOWN.",
+        "automatic_free_text_entailment": "UNKNOWN"
+      }
+    }
+  ],
+  "generation_authorized": false,
+  "identity": "UNKNOWN",
+  "scope": "STRUCTURED_GENERAL_PROTOCOL; UNSUPPORTED_SEMANTICS_UNKNOWN"
+}
