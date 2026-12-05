@@ -78,8 +78,10 @@ def update_reviewed_drafts(c,created):
     view=quality.view(c,{'role':'admin'});data=quality.source();updated=[];pending=[]
     for key in TARGETS:
         page=next(p for p in view['pages'] if p['page_id']==key)
-        if page['review_status']!='REVIEWED':pending.append(key);continue
-        row=c.execute('SELECT actor FROM quality_page_reviews WHERE dataset_id=? AND page_id=?',(quality.DATASET,key)).fetchone()
+        if page['review_status']!='REVIEWED' or 'story_review' in page and not page['story_review']['current'] and page['scene_verdict']==UNKNOWN:
+            pending.append(key);continue
+        table='quality_story_reviews' if page.get('story_review',{}).get('current') else 'quality_page_reviews'
+        row=c.execute('SELECT actor FROM '+table+' WHERE dataset_id=? AND page_id=?',(quality.DATASET,key)).fetchone()
         actor=c.execute("SELECT id FROM users WHERE id=? AND role='admin'",(row['actor'],)).fetchone() if row else None
         if not actor:pending.append(key);continue
         payload=quality.draft(c,{'id':actor['id'],'role':'admin'},{'page_id':key,'review_digest':page['review_digest']},created)

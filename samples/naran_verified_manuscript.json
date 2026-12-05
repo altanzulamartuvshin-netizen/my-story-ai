@@ -1,0 +1,81 @@
+{
+  "scope": "VERIFIED_PDF_WORDS; NOT_PRODUCTION_APPROVAL",
+  "source_pdf_sha256": "cccd0dc255e80005d35709fd9cbb83832abc2188245c7162bd0f96c8aa92d64c",
+  "source_archive_sha256": "fcc97753cb9688c8c8cb8ad0e43efb567a509ba302282f335c821d4cacbd5389",
+  "plan_sha256": "3b09f285b361787eaed48a5e514ae25ae06e52ad7a2f27f039f2b53a9c4d5436",
+  "title": "Наран ба цаасан шувуу",
+  "pages": [
+    {
+      "page_id": "page01",
+      "story_page": 1,
+      "pdf_page": 2,
+      "text": "Наран цаасаар бяцхан шувуу хийж эхлэв."
+    },
+    {
+      "page_id": "page02",
+      "story_page": 2,
+      "pdf_page": 3,
+      "text": "Гэнэт салхи үлээж, цаас нь хийслээ."
+    },
+    {
+      "page_id": "page03",
+      "story_page": 3,
+      "pdf_page": 4,
+      "text": "Наран цаасаа гүйж очоод барьж авав."
+    },
+    {
+      "page_id": "page04",
+      "story_page": 4,
+      "pdf_page": 5,
+      "text": "Гэтэл цаасны булан урагдсан байлаа."
+    },
+    {
+      "page_id": "page05",
+      "story_page": 5,
+      "pdf_page": 6,
+      "text": "Наран жаахан гуниглав."
+    },
+    {
+      "page_id": "page06",
+      "story_page": 6,
+      "pdf_page": 7,
+      "text": "«Ээж ээ, надад туслаач!» гэж дуудлаа."
+    },
+    {
+      "page_id": "page07",
+      "story_page": 7,
+      "pdf_page": 8,
+      "text": "Ээж нь наалддаг тууз авчрав."
+    },
+    {
+      "page_id": "page08",
+      "story_page": 8,
+      "pdf_page": 9,
+      "text": "Тэд хамтдаа урагдсан буланг наалаа."
+    },
+    {
+      "page_id": "page09",
+      "story_page": 9,
+      "pdf_page": 10,
+      "text": "Наран шувуундаа цэнхэр далавч зурав."
+    },
+    {
+      "page_id": "page10",
+      "story_page": 10,
+      "pdf_page": 11,
+      "text": "Бяцхан шувуугаа цонхны дэргэд тавилаа."
+    },
+    {
+      "page_id": "page11",
+      "story_page": 11,
+      "pdf_page": 12,
+      "text": "Салхи үлээхэд шувууны далавч хөдөллөө."
+    },
+    {
+      "page_id": "page12",
+      "story_page": 12,
+      "pdf_page": 13,
+      "text": "Наран баярлан инээж, ээждээ талархав."
+    }
+  ]
+}

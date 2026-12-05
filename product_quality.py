@@ -7,6 +7,7 @@ import re
 from autonomous_storybook_v21 import safe_read
 from semantic_qa import canonical_sha,UNKNOWN
 import scene_contract
+import story_review
 
 ROOT=Path(__file__).resolve().parent
 SOURCE=ROOT/'EVIDENCE/w05_multi_model_quality'
@@ -139,33 +140,61 @@ def view(c,user):
         except ValueError:review=None
         valid=bool(row and review and current and row['binding']==binding
             and row['digest']==canonical_sha([binding,row['version'],review])
-            and set(review)=={'labels','scene_verdict','note'}
+            and set(review) in ({'labels','scene_verdict','note'},{'labels','scene_verdict','note','reviewed_ids'})
             and isinstance(review['labels'],dict) and set(review['labels'])=={r['id'] for r in cases}
-            and all(review['labels'][r['id']] in r['allowed_labels'] for r in cases))
+            and all(review['labels'][r['id']] in r['allowed_labels'] for r in cases)
+            and ('reviewed_ids' not in review or isinstance(review['reviewed_ids'],list)
+                and len(set(review['reviewed_ids']))==len(review['reviewed_ids'])
+                and set(review['reviewed_ids'])<={r['id'] for r in cases}))
+        reviewed=set(review.get('reviewed_ids',[r['id'] for r in cases])) if valid else set()
         for case in cases:
-            case['human_label']=review['labels'][case['id']] if valid else UNKNOWN
-            case['status']='REVIEWED' if valid else 'STALE' if row else 'PENDING'
+            case['human_label']=review['labels'][case['id']] if case['id'] in reviewed else UNKNOWN
+            case['status']='REVIEWED' if case['id'] in reviewed else 'STALE' if row and not valid else 'PENDING'
         comparison=None
         if valid:
             auto=next((x for x in data['report']['comparisons']['multi_model'] if x['page_id']==page),None)
             char=next((x for x in data['appearance']['rows'] if x['image']==page),None)
-            comparison={'automatic':auto,'character':char,'identity':UNKNOWN,
+            comparison={'automatic':None,'character':char,'identity':UNKNOWN,
                 'human_confirmed_issues':[key for key,value in review['labels'].items() if value in ('ISSUE','INCONSISTENT')],
                 'human_scene_verdict':review['scene_verdict'],'receipt_sha256':data['context']['receipt_sha256'][page]}
         drafts=[]
         for draft in c.execute('SELECT * FROM quality_work_drafts WHERE dataset_id=? AND page_id=?',(DATASET,page)):
             drafts.append({'kind':draft['kind'],'current':bool(valid and draft['review_digest']==row['digest']),
                            'payload':json.loads(draft['payload']) if valid else None})
-        pages.append({'page_id':page,'current':current,'binding_sha256':binding,'version':row['version'] if row else 0,
+        item={'page_id':page,'current':current,'binding_sha256':binding,'version':row['version'] if row else 0,
             'expected_scene':next((x for x in data['contract']['pages'] if x['page_id']==page),None),
             'review_digest':row['digest'] if valid else None,'cases':cases,'comparison':comparison,
             'note':review['note'] if valid else '', 'scene_verdict':review['scene_verdict'] if valid else UNKNOWN,
-            'review_status':'REVIEWED' if valid else 'STALE' if row else 'PENDING','drafts':drafts})
+            'review_status':'REVIEWED' if valid else 'STALE' if row else 'PENDING','drafts':drafts,
+            'character_review_status':'REVIEWED' if all(r['status']=='REVIEWED' for r in cases if r['kind']=='CHARACTER') else 'STALE' if row and not valid else 'PENDING'}
+        try:story=story_review.view(c,data,item)
+        except (ValueError,OSError,KeyError):story={'status':'BLOCKED','current':False,'context':None,'error':'Баталгаажсан эх өгүүлбэрийн мэдээлэл өөрчлөгдсөн.'}
+        item['story_review']=story
+        if story['current']:
+            for case in cases:
+                if case['kind']=='SIGNAL':case['human_label']=story['signals'][case['id']];case['status']='REVIEWED'
+            auto=next((x for x in data['report']['comparisons']['multi_model'] if x['page_id']==page),None)
+            story['comparison']={'automatic':auto,'human_checks':story['checks'],'human_overall':story['overall'],'identity':UNKNOWN}
+            item['review_digest']=canonical_sha([row['digest'] if valid else None,story['review_digest']])
+            item['review_status']='REVIEWED';item['scene_verdict']=story['overall']
+            if comparison is None:comparison={'automatic':None,'character':None,'identity':UNKNOWN,'human_confirmed_issues':[],
+                'human_scene_verdict':story['overall'],'receipt_sha256':data['context']['receipt_sha256'][page]}
+            comparison.update(automatic=auto,human_scene_verdict=story['overall'],
+                human_confirmed_issues=[r['id'] for r in cases if r['status']=='REVIEWED' and r['human_label'] in ('ISSUE','INCONSISTENT')]
+                    +[k for k,v in story['checks'].items() if v=='MISMATCH'])
+            item['comparison']=comparison
+        for work in item['drafts']:
+            draft=c.execute('SELECT review_digest,payload FROM quality_work_drafts WHERE dataset_id=? AND page_id=? AND kind=?',(DATASET,page,work['kind'])).fetchone()
+            work['current']=bool(item['review_digest'] and current and draft['review_digest']==item['review_digest'])
+            if story['current']:work['payload']=json.loads(draft['payload'])
+        pages.append(item)
     return {'imported':True,'dataset_id':DATASET,'binding_sha256':stored['binding'],'scope':data['context']['scope'],
         'contract_revision':data['context']['contract_revision'],'production':'NOT_READY','identity':UNKNOWN,
         'entity_labels':{row[key]:row['label'] for group,key in (('cast','cast_id'),('objects','object_id'),('places','place_id')) for row in data['contract'][group]},
         'release_authorized':False,'generation_authorized':False,'case_count':len(db_cases),
         'pending':sum(case['status']!='REVIEWED' for page in pages for case in page['cases']),
+        'story_reviewed_pages':sum(p['story_review']['current'] for p in pages),
+        'story_pending_pages':sum(not p['story_review']['current'] for p in pages),
         'current':not errors and all(pixels.values()),'errors':errors,'pages':pages,
         'policy':{'fast_checker':'moondream2','optional_models':['florence2','dinov2'],'execution':'CACHED_RECEIPTS_ONLY',
                   'automatic_release_gate':False,'image_attempts':20,'image_attempt_limit':20}}
@@ -178,12 +207,22 @@ def save_review(c,user,body,created):
         raise ValueError('Stale image, contract or receipt; review cannot be saved')
     if type(body.get('version')) is not int or body['version']!=page['version']:raise ValueError('Concurrent review changed; reload')
     labels=body.get('labels')
-    if not isinstance(labels,dict) or set(labels)!={r['id'] for r in page['cases']}:raise ValueError('Save all page review records')
-    if any(labels[r['id']] not in r['allowed_labels'] for r in page['cases']):raise ValueError('Invalid human label')
+    character_only=body.get('scope')=='CHARACTER'
+    selected=[r for r in page['cases'] if not character_only or r['kind']=='CHARACTER']
+    if not isinstance(labels,dict) or set(labels)!={r['id'] for r in selected}:raise ValueError('Save all selected review records')
+    if any(labels[r['id']] not in r['allowed_labels'] for r in selected):raise ValueError('Invalid human label')
     note=body.get('note','');verdict=body.get('scene_verdict',UNKNOWN)
     if not isinstance(note,str) or len(note)>400 or any(ord(x)<32 and x not in '\n\t' for x in note):raise ValueError('Bounded admin note required')
     if verdict not in ('ISSUE','NONISSUE',UNKNOWN):raise ValueError('Invalid scene verdict')
     payload={'labels':labels,'scene_verdict':verdict,'note':note};version=body['version']+1
+    if character_only:
+        old=c.execute('SELECT payload FROM quality_page_reviews WHERE dataset_id=? AND page_id=?',(DATASET,page['page_id'])).fetchone()
+        previous=json.loads(old['payload']) if old and page['character_review_status']=='REVIEWED' else None
+        merged={r['id']:UNKNOWN for r in page['cases']};reviewed_ids=set()
+        if previous:
+            merged.update(previous['labels']);reviewed_ids.update(previous.get('reviewed_ids',previous['labels'].keys()))
+        merged.update(labels);reviewed_ids.update(labels)
+        payload.update(labels=merged,reviewed_ids=sorted(reviewed_ids),scene_verdict=previous['scene_verdict'] if previous else UNKNOWN)
     digest=canonical_sha([page['binding_sha256'],version,payload])
     result=c.execute('''INSERT INTO quality_page_reviews VALUES (?,?,?,?,?,?,?,?)
       ON CONFLICT(dataset_id,page_id) DO UPDATE SET version=excluded.version,binding=excluded.binding,
@@ -198,6 +237,8 @@ def draft(c,user,body,created,*,plan=False):
     admin(user);value=view(c,user);page=next((p for p in value.get('pages',[]) if p['page_id']==body.get('page_id')),None)
     if not page or page['review_status']!='REVIEWED' or body.get('review_digest')!=page['review_digest']:
         raise ValueError('Current saved human review required')
+    if not page['story_review']['current'] and page['scene_verdict']==UNKNOWN:
+        raise ValueError('Current story-alignment review required before a work draft')
     stored,data,errors,pixels=state(c)
     if errors or not all(pixels[k] for k in ('master','angle',page['page_id'])):raise ValueError('Quality context became stale')
     payload={'status':'DRAFT','page_id':page['page_id'],'review_digest':page['review_digest'],

@@ -39,6 +39,7 @@ def init():
         c.executescript((ROOT/'migrations/005_scene_contract_drafts.sql').read_text())
         c.executescript((ROOT/'migrations/006_offline_visual_qa.sql').read_text())
         c.executescript((ROOT/'migrations/007_product_quality.sql').read_text())
+        c.executescript((ROOT/'migrations/008_story_quality_review.sql').read_text())
         if c.execute("SELECT 1 FROM live_drafts WHERE state='RUNNING'").fetchone():
             engine.stop_cloud('text','interrupted_unknown_draft_outcome')
             c.execute("UPDATE live_drafts SET state='AMBIGUOUS' WHERE state='RUNNING'")
@@ -623,6 +624,7 @@ class Handler(BaseHTTPRequestHandler):
                 with WRITE,db() as c:
                     if p=='/api/admin/quality/import':result=product_quality.import_reviews(c,u,now())
                     elif p=='/api/admin/quality/review':result=product_quality.save_review(c,u,body,now())
+                    elif p=='/api/admin/quality/story-review':result=product_quality.story_review.save(c,u,body,now())
                     elif p=='/api/admin/quality/draft':result=product_quality.draft(c,u,body,now())
                     elif p=='/api/admin/quality/plan':result=product_quality.draft(c,u,body,now(),plan=True)
                     else:raise ValueError('Unknown quality action')

@@ -13,7 +13,7 @@ from http.cookies import SimpleCookie
 
 ROOT=Path(__file__).resolve().parent
 ALLOWED_POSTS=frozenset(('/api/login','/api/logout','/api/admin/quality/review',
-    '/api/admin/quality/draft','/api/admin/quality/plan'))
+    '/api/admin/quality/story-review','/api/admin/quality/draft','/api/admin/quality/plan'))
 
 
 def allowed_post(path):return urlsplit(path).path in ALLOWED_POSTS
@@ -78,6 +78,7 @@ def serve(workspace,port):
     def denied(*args,**kwargs):raise RuntimeError('W07 forbids inference, generation and reservation')
     engine.provider=engine.reserve=engine.capacity=studio.pipe.repair=denied
     with exclusive(workspace):
+        with studio.db() as c:c.executescript((ROOT/'migrations/008_story_quality_review.sql').read_text(encoding='utf-8'))
         access=bootstrap_operator(studio,workspace,port)
         guard=NetworkDenied()  # Socket accept/bind remain available; no outbound inference.
         with ThreadingHTTPServer(('127.0.0.1',port),handler_class(studio,quality)) as server:

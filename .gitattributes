@@ -3,3 +3,5 @@ assets/fonts/dejavu-2.37/*.ttf -text
 assets/fonts/dejavu-2.37/AUTHORS -text
 # The unmodified upstream notice includes trailing whitespace.
 assets/fonts/dejavu-2.37/LICENSE -text -whitespace
+# The verified manuscript hash must be stable on Windows checkouts.
+samples/naran_verified_manuscript.json text eol=lf
