@@ -1,0 +1,56 @@
+{
+  "isolated": {
+    "status": "PASS",
+    "storyboard_save_reload": true,
+    "independent_anatomy_FAIL": "SYNTHETIC_ONLY",
+    "review_restore": true,
+    "stale_CAS": true,
+    "repair_DRAFT_blocked": true,
+    "customer_and_sheet_privacy": true,
+    "legacy_reviews_unchanged": true
+  },
+  "live": {
+    "390": {
+      "status": "PASS",
+      "dimensions": {
+        "viewport": 390,
+        "content": 390
+      },
+      "artwork_and_511_sheet_loaded": true,
+      "four_controls_and_blind_review": true,
+      "writes": 0,
+      "screenshot": "w09-professional-390.png"
+    },
+    "768": {
+      "status": "PASS",
+      "dimensions": {
+        "viewport": 768,
+        "content": 768
+      },
+      "artwork_and_511_sheet_loaded": true,
+      "four_controls_and_blind_review": true,
+      "writes": 0,
+      "screenshot": "w09-professional-768.png"
+    },
+    "1440": {
+      "status": "PASS",
+      "dimensions": {
+        "viewport": 1440,
+        "content": 1440
+      },
+      "artwork_and_511_sheet_loaded": true,
+      "four_controls_and_blind_review": true,
+      "writes": 0,
+      "screenshot": "w09-professional-1440.png"
+    }
+  },
+  "production": "NOT_READY",
+  "chromium": "158.0.8127.108",
+  "status": "PASS",
+  "actual_prior_and_new_review_tables_unchanged": true,
+  "new_human_judgments": 0,
+  "new_model_calls": 0,
+  "new_ai_images": 0,
+  "new_reservations": 0,
+  "paid_api_calls": 0
+}

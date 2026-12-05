@@ -1,0 +1,97 @@
+{
+  "files": {
+    "engine.py": {
+      "sha256_before": "352fe1e21ad1fafb15fdd1861fa6bd89189cda05677d1676ac8191b7e4d48a0a",
+      "sha256_after": "352fe1e21ad1fafb15fdd1861fa6bd89189cda05677d1676ac8191b7e4d48a0a",
+      "unchanged": true
+    },
+    "config.py": {
+      "sha256_before": "54c9dcdf737c387ca7208f69ba4f9d56f9312afd055dfdf27f723c7430b70960",
+      "sha256_after": "54c9dcdf737c387ca7208f69ba4f9d56f9312afd055dfdf27f723c7430b70960",
+      "unchanged": true
+    },
+    "strict_character.py": {
+      "sha256_before": "9a09db5257ce64820534aca47c82d9df09b35cc17b1357d2ae747ae807668c95",
+      "sha256_after": "9a09db5257ce64820534aca47c82d9df09b35cc17b1357d2ae747ae807668c95",
+      "unchanged": true
+    },
+    "CHARACTER_MASTER_PROMPT.md": {
+      "sha256_before": "7d7b44f47040dd8731da5c5068968c10bebc0b0672d614576813def8be76635f",
+      "sha256_after": "7d7b44f47040dd8731da5c5068968c10bebc0b0672d614576813def8be76635f",
+      "unchanged": true
+    },
+    "character_qa.py": {
+      "sha256_before": "b4cb4cb4247761536cf2819a2a4e9ae3bc40de4edf93e542b1f5529317b190a4",
+      "sha256_after": "b4cb4cb4247761536cf2819a2a4e9ae3bc40de4edf93e542b1f5529317b190a4",
+      "unchanged": true
+    },
+    "payments.py": {
+      "sha256_before": "4b69325add128804c8f1e33e3342acbfeb1232cc6d5c52f0147a316d90e652ab",
+      "sha256_after": "4b69325add128804c8f1e33e3342acbfeb1232cc6d5c52f0147a316d90e652ab",
+      "unchanged": true
+    },
+    "provider_usage.py": {
+      "sha256_before": "97865492d20a0da3dd7c811df39236163646f5d0a06c18e497232ab1074b7f10",
+      "sha256_after": "97865492d20a0da3dd7c811df39236163646f5d0a06c18e497232ab1074b7f10",
+      "unchanged": true
+    },
+    "font_licenses.py": {
+      "sha256_before": "904b29bbb2fa6962f506b2b9d706b47056e6b6d21a5f0d85a5e25188144fce67",
+      "sha256_after": "904b29bbb2fa6962f506b2b9d706b47056e6b6d21a5f0d85a5e25188144fce67",
+      "unchanged": true
+    },
+    "visual_continuity.py": {
+      "sha256_before": "98037837e0353b99b47680a0a7fd3ab12be7108757630908e79c635c8d1e7b40",
+      "sha256_after": "98037837e0353b99b47680a0a7fd3ab12be7108757630908e79c635c8d1e7b40",
+      "unchanged": true
+    },
+    "scene_contract.py": {
+      "sha256_before": "60f28740981fad33d9a5d1308bf796b841da415180ea5f1e5e0f3f5674fbce3e",
+      "sha256_after": "60f28740981fad33d9a5d1308bf796b841da415180ea5f1e5e0f3f5674fbce3e",
+      "unchanged": true
+    },
+    "product_quality.py": {
+      "sha256_before": "dea0dbce42091172c44535648a460bcbeda1cbfbddabc7f1d6e03003ab0e74e0",
+      "sha256_after": "dea0dbce42091172c44535648a460bcbeda1cbfbddabc7f1d6e03003ab0e74e0",
+      "unchanged": true
+    },
+    "story_review.py": {
+      "sha256_before": "b02cee7d4f0f161cd2e128d2550b46adc4665a41f1e486bb8e523b3488ab4b7c",
+      "sha256_after": "b02cee7d4f0f161cd2e128d2550b46adc4665a41f1e486bb8e523b3488ab4b7c",
+      "unchanged": true
+    },
+    "samples/naran_verified_manuscript.json": {
+      "sha256_before": "7c5e5b3ceffb3ab62bd3ed9da92ff2686a467dd94f9ccf9df1966714130221c8",
+      "sha256_after": "7c5e5b3ceffb3ab62bd3ed9da92ff2686a467dd94f9ccf9df1966714130221c8",
+      "unchanged": true
+    },
+    "samples/scene_contract_paper_bird_v1.json": {
+      "sha256_before": "739ba688ef96067651965ad395da75f082e5ebb0ff6658490f2dade902f9a1df",
+      "sha256_after": "739ba688ef96067651965ad395da75f082e5ebb0ff6658490f2dade902f9a1df",
+      "unchanged": true
+    },
+    "EVIDENCE/master_final_20261204/naran_real_book_review_checkpoint.json": {
+      "sha256_before": "20e12f06e8319fce57e38b331a0b7d48f51a64b2764c36dd5d24bfc2ac8ae356",
+      "sha256_after": "20e12f06e8319fce57e38b331a0b7d48f51a64b2764c36dd5d24bfc2ac8ae356",
+      "unchanged": true
+    },
+    "EVIDENCE/w04_real_image_quality/checkpoint.json": {
+      "sha256_before": "79edb1e8c24a8c9636af56a420814811df59e3db4e1ec00a6435dd9e89baa70f",
+      "sha256_after": "79edb1e8c24a8c9636af56a420814811df59e3db4e1ec00a6435dd9e89baa70f",
+      "unchanged": true
+    },
+    "EVIDENCE/w05_multi_model_quality/evidence.json": {
+      "sha256_before": "6ca72c43f6987769eba487c5c1b3de7b1a26d1e0c741bd2013b728e579d246e7",
+      "sha256_after": "6ca72c43f6987769eba487c5c1b3de7b1a26d1e0c741bd2013b728e579d246e7",
+      "unchanged": true
+    },
+    "EVIDENCE/w08_visual_continuity_engine/evidence.json": {
+      "sha256_before": "43f48a6f0ce4b9ac892ced93f8b927c8237c48e5e049f7bd3485f2f844f516cf",
+      "sha256_after": "43f48a6f0ce4b9ac892ced93f8b927c8237c48e5e049f7bd3485f2f844f516cf",
+      "unchanged": true
+    }
+  },
+  "original_detailed_release_criteria": 143,
+  "new_gate": "ADDITIVE; confirmed quality FAIL and pending reviews/inputs block release",
+  "no_original_asset_or_ledger_reset": true
+}

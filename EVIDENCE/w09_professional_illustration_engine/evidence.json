@@ -1,0 +1,124 @@
+{
+  "base_commit_sha": "2416df65292621c7e21c91994d8b6adb38dfea1d",
+  "base_tree_sha": "25c7cfa17ffa4bde1feaf146274b288882356abe",
+  "implementation_commit_sha": "47695784ee12f10e095f10f8da6b6a99db03a47c",
+  "implementation_tree_sha": "d25ac59abadb500e95506a6615747ffa0775a0e2",
+  "candidate_branch": "codex/w09-professional-illustration-engine-20261205",
+  "source_sha256": {
+    "acceptance_runtime.py": "4d248bf28be0c46b88a587ce8501f46185d2e42d567d9796d498fd37020d3ec5",
+    "continuity_store.py": "ce2b82bce9cff9b3b2add2b2ae8c9a66e1459185adacf6700785e1545e9a070d",
+    "docs/benchmarks/W09_PROFESSIONAL_ILLUSTRATION_ENGINE.md": "4a5655dc8976a610f5a09f077f7260ded37c3dab6199b3a6126ee3b5affd9e9e",
+    "illustration_quality.py": "bf5eedf4261241c2465769c5b6bec1811ccf9b78e3e81ca0b52d40c62bee58e1",
+    "illustration_store.py": "dcaaecb401c48db8aba919f080c59548dd4c1930debe5c3a4939a5930b21a990",
+    "migrations/010_professional_illustration.sql": "305742ee68e8fae65d6e64f6086da20c9f7e795bac9cfca79ae04d8248d951b7",
+    "providers.py": "25cd5977d1ee73c038890dfe0305fa07ac5b110f2879b11798c11cdaa93cd025",
+    "reference_sheets.py": "6403bab47e1cdde0c7679305e9cb4e8e725bbffc3da5957b1cdf3de31fb79372",
+    "run_illustration_audit.py": "c6ca3abffb2ae93ad40b86055fe6a11755910f3fd7a0601f847a63775257f2ef",
+    "samples/w09_naran_observations.json": "01af2d159d83b617c4316a21d52924aca6783a87b3306986a932fe4a01d58a87",
+    "samples/w09_naran_storyboard.json": "c47ed6d366b39f7bcac95440138b22cb16d3a4e9adaabc8c2e8716111c5f1a8f",
+    "static/illustration.js": "93d87fa229eec5d81e9f74434a0f145024a9ab7b721eff17cdbbf98e41f22426",
+    "static/quality.js": "dee343e05906e8090550f06588118bddcf2479a0d5b8710f10cdeca24762b566",
+    "static/studio.css": "a50a64abefa242d934aebd8b7924c2d724a4d14367a88e0ad2309a121e976dd5",
+    "static/studio.html": "3818003c8040884d728401563899813f6fb540bf331c89cf03766a8b55bec7ac",
+    "static/studio.js": "be1713bdac8bd8f98adb56c45cf848f5e54a8cb149292cc5f2fce3c95eb00f4e",
+    "studio.py": "613a960a46a35a1848a1ee802e3795dd5db5e1766d16366292f5493258c271fa",
+    "studio_pipeline.py": "06d7667580b720dfbb0f65c3fee0ab29c2d725f45986c5b86c76c718a2c2bc73",
+    "tests/browser_professional_illustration.py": "021d5e6c5d76808d7578f656c19b3620568bbeeb41d02e5c7fa717a2c9ed6577",
+    "tests/test_live_book_factory.py": "8007abeeaa48a9bb9a10f1ef17f4f2a2e782fb13e54783afff848c101ca2d6d8",
+    "tests/test_own_story.py": "80561e1a758ca3d62f32bcf050a86eea90308493a49119f39b54311c7066a812",
+    "tests/test_professional_illustration.py": "fed208006c1033cedb61f6ecc468013b12da9c48a43cce224700ba1cbe360293"
+  },
+  "artifact_hashes_excluding_this_index_and_readme": {
+    ".gitattributes": {
+      "sha256": "34cb8ae6e6d21761e3ce3c96c1e527d88cf23129f9d097ccf1c768ea4c8865ee",
+      "bytes": 103
+    },
+    "anatomy-regression-report.json": {
+      "sha256": "07ca1e4036db54fb3e7275def502af151b48cb08ba5534bcedc830214874b53c",
+      "bytes": 1075
+    },
+    "audit-summary.json": {
+      "sha256": "6d484d868820aaf4e4f605664d905a7a5ffb8f0e6624d8dccca83a5172e24bd4",
+      "bytes": 803
+    },
+    "browser-results.json": {
+      "sha256": "35a6d764909bc7adf5cb56a978ffad3b98b01ca79e4e15224bb5a7dc6bffe254",
+      "bytes": 1410
+    },
+    "checkpoint.json": {
+      "sha256": "bb2d7fa3a73043cc577cdde63c86d60abd5d884aad5c0bbfdfc767b537d43b56",
+      "bytes": 5277
+    },
+    "e8f3f9d30e7bd82966d41acaa79658f4d928f8cf681333f90314235f8f5c4e9a-511.png": {
+      "sha256": "8293c28262d2c86893d8ef77c077bdcb8b369db13fd10ddbcec6fe7fa4ff5021",
+      "bytes": 122705
+    },
+    "e8f3f9d30e7bd82966d41acaa79658f4d928f8cf681333f90314235f8f5c4e9a.png": {
+      "sha256": "f605cd16bce841a949fc1394fddcd4735ccf5adcfe7d2f110b86f669a6d38546",
+      "bytes": 412416
+    },
+    "next-real-trial-conditions.json": {
+      "sha256": "bd57cf29ae9866d3d9261c7c7fc7c065dc4cbc93505c7a022e82c290993e5e3f",
+      "bytes": 1493
+    },
+    "observation-source-index.json": {
+      "sha256": "d857137638ccd9e8db88ca3b8846db1988a0a34d37802365a95ecd9a0de4c8a0",
+      "bytes": 11552
+    },
+    "offline-inputs.json": {
+      "sha256": "435711c15cdd1eccb6ffb8e69dbccac3e02f4374f79c358599238c7fb1a39b62",
+      "bytes": 207440
+    },
+    "preservation.json": {
+      "sha256": "09d4252b8fc6c0d5cea558ba1c846f3328dac9c1988c4ad7f1b1819eadc10781",
+      "bytes": 7438
+    },
+    "reference-sheet-manifests.json": {
+      "sha256": "1875f78ab81b2769cb5575bf6891ef091ce5dcc45fb654372ec12315e0377182",
+      "bytes": 3357
+    },
+    "runtime.json": {
+      "sha256": "1e0531506ccb7c075020cdfec80018e834f7d7185c31a7ef5b4339e30cd544f4",
+      "bytes": 598
+    },
+    "source-protection.json": {
+      "sha256": "1e58b8b5eef9a31a63d7607feb769582ddc5f110d09f10811a2772a9188ebbef",
+      "bytes": 4681
+    },
+    "storyboard-draft.json": {
+      "sha256": "c47ed6d366b39f7bcac95440138b22cb16d3a4e9adaabc8c2e8716111c5f1a8f",
+      "bytes": 20781
+    },
+    "unit-network.json": {
+      "sha256": "238f97a2811cc7dba46665ffb17536421cb357738feb222dada632bfd93a44c4",
+      "bytes": 142
+    },
+    "unit-results.xml": {
+      "sha256": "5f988510f01a98ae2ba9f39a94ba4032373658ff2f39773f72dcca6888d2aa73",
+      "bytes": 9482
+    },
+    "unit-summary.json": {
+      "sha256": "f999e984eb539e1566e2f2971849d4ea922bb7a12b6f545287ea21feb63895f9",
+      "bytes": 1001
+    },
+    "upstream-receipts.json": {
+      "sha256": "e1b969968c1298aa681ecff6e1dedf56a0b480bec9a09dfba7a7c4d3cb1d95f7",
+      "bytes": 490
+    },
+    "w09-professional-1440.png": {
+      "sha256": "87152247f673a4b22d9f7057419dc814a21385af7b490ed4fa2bca70888cc1d5",
+      "bytes": 1066427
+    },
+    "w09-professional-390.png": {
+      "sha256": "d435eb0a9123ee59c40f080557c7d338daf85c786161ce9b099114db32154995",
+      "bytes": 535459
+    },
+    "w09-professional-768.png": {
+      "sha256": "3ce0141e4af1bdff485e6a354db415fa61462a5613670f6f1c3de3d41d5dfba0",
+      "bytes": 992742
+    }
+  },
+  "publication": "Evidence-only commit follows tested implementation.",
+  "private_operator_notes_raw_database_credentials_original_archives_model_weights_excluded": true,
+  "production": "NOT_READY"
+}

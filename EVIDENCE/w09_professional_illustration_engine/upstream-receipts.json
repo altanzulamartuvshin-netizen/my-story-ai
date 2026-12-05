@@ -1,0 +1,15 @@
+{
+  "sources": {
+    "EVIDENCE/w08_visual_continuity_engine/provider-reference-receipt.json": {
+      "sha256": "f54282a0d77d8ee5316490f2a66c04375b7f5b98f2c74596acb2d503a82bb956",
+      "reused": true
+    },
+    "EVIDENCE/w08_visual_continuity_engine/upstream-receipt-binding.json": {
+      "sha256": "371d8f1f684140cb75084f94c2de9a93c176ac7cf8b6082f7cde6a94cb71ecaa",
+      "reused": true
+    }
+  },
+  "new_model_calls": 0,
+  "new_live_provider_probes": 0,
+  "new_weights_downloaded": 0
+}

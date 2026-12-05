@@ -1,0 +1,111 @@
+{
+  "sheets": [
+    {
+      "version": 1,
+      "size": [
+        1024,
+        1024
+      ],
+      "provider_size": [
+        511,
+        511
+      ],
+      "panels": [
+        {
+          "entity_ids": [
+            "cast_child"
+          ],
+          "asset_key": "master",
+          "source_sha256": "85772ecb3c38aff0cd6680509e5ad6935825b11007ac153e181ffc50c85cb8b0",
+          "source_size": [
+            1024,
+            1024
+          ],
+          "crop": [
+            0,
+            0,
+            1024,
+            1024
+          ],
+          "focus_box": null,
+          "approval_scope": "HISTORICAL_OWNER_APPROVED_MASTER_ANGLE",
+          "box": [
+            16,
+            280,
+            488,
+            752
+          ],
+          "wire_box": [
+            7,
+            139,
+            243,
+            375
+          ],
+          "technical_blockers": [],
+          "crop_png_sha256": "df3a7b9d4175a674324527d5ccd7b5d4f5c531fad58848f6ad2d40a7bd4c7ac1"
+        },
+        {
+          "entity_ids": [
+            "cast_child"
+          ],
+          "asset_key": "angle",
+          "source_sha256": "bf0f5a3b8fad87149846deb599dc6d83f15b9651eb040791edb0f81a8c13c05d",
+          "source_size": [
+            1024,
+            1024
+          ],
+          "crop": [
+            0,
+            0,
+            1024,
+            1024
+          ],
+          "focus_box": null,
+          "approval_scope": "HISTORICAL_OWNER_APPROVED_MASTER_ANGLE",
+          "box": [
+            504,
+            280,
+            976,
+            752
+          ],
+          "wire_box": [
+            251,
+            139,
+            487,
+            375
+          ],
+          "technical_blockers": [],
+          "crop_png_sha256": "2e8d015d0b1e866a362dd553f7c89c7ba84a99d51c261701f3d3c013e87476b0"
+        }
+      ],
+      "sheet_id": "e8f3f9d30e7bd82966d41acaa79658f4d928f8cf681333f90314235f8f5c4e9a",
+      "technical_blockers": [],
+      "sheet_sha256": "f605cd16bce841a949fc1394fddcd4735ccf5adcfe7d2f110b86f669a6d38546",
+      "provider_wire_sha256": "8293c28262d2c86893d8ef77c077bdcb8b369db13fd10ddbcec6fe7fa4ff5021",
+      "font_license": {
+        "sha256": "7da195a74c55bef988d0d48f9508bd5d849425c1770dba5d7bfc6ce9ed848954",
+        "postscript_name": "DejaVuSans",
+        "license": "Bitstream Vera / DejaVu license (permissive)",
+        "license_sha256": "7a083b136e64d064794c3419751e5c7dd10d2f64c108fe5ba161eae5e5958a93",
+        "source": "DejaVu 2.37 upstream release"
+      },
+      "kind": "OFFLINE_DERIVED_REFERENCE_SHEET_NOT_NEW_AI_ART",
+      "generation_quality": "UNKNOWN_NOT_TESTED",
+      "readback_status": "PENDING",
+      "file": "e8f3f9d30e7bd82966d41acaa79658f4d928f8cf681333f90314235f8f5c4e9a.png",
+      "wire_file": "e8f3f9d30e7bd82966d41acaa79658f4d928f8cf681333f90314235f8f5c4e9a-511.png"
+    }
+  ],
+  "readback_reviews": {
+    "e8f3f9d30e7bd82966d41acaa79658f4d928f8cf681333f90314235f8f5c4e9a": {
+      "version": 0,
+      "binding_sha256": "4bb045d0c5af43a896dbcde5b7873573aed411c82cb86bf050a3efc03be430e5",
+      "decision": "UNKNOWN",
+      "status": "PENDING"
+    }
+  },
+  "rule": "Never drop a required panel; block tiny details or excess slots. Numerical thresholds are conservative, not independent calibration.",
+  "derived_sheet_files": 2,
+  "new_ai_images": 0,
+  "sheet_generation_quality": "UNKNOWN_NOT_TESTED"
+}

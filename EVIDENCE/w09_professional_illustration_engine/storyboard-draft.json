@@ -1,0 +1,626 @@
+{
+  "version": 1,
+  "plan_sha256": "4e335c2f445f67c2fd0a5f5b4229ee03f6cbdd475c52796a7ea85c94e0226bee",
+  "registry_sha256": "20e8ac3d1bee8b1cb03fc17241a3717643b9c16c70ece4ad90e9825516c1d54c",
+  "pages": [
+    {
+      "page_id": "cover",
+      "anatomy": [
+        {
+          "entity_id": "cast_child",
+          "body_plan": "human",
+          "counts": {
+            "arms": 2,
+            "legs": 2,
+            "digits_per_hand": 5
+          },
+          "occlusion": "ALLOW_OCCLUSION"
+        }
+      ],
+      "emotion": {
+        "feeling": "happy",
+        "expression": "gentle welcoming smile",
+        "gaze": "toward the folded craft",
+        "gesture": "hold the completed paper craft naturally near the window"
+      },
+      "interactions": [
+        {
+          "actor": "cast_child",
+          "target": "object_paper_bird",
+          "object": "object_paper_bird",
+          "action": "Establish the cozy craft room and its fixed window/table; one finished folded paper bird with blue wings is the focal object.",
+          "contact": "Make the current hand/object contact clear; do not substitute a generic standing pose."
+        }
+      ],
+      "composition": {
+        "shot": "WIDE",
+        "camera": "eye level three-quarter",
+        "positions": {
+          "cast_child": "left of the work surface"
+        },
+        "environment": "REQUIRED",
+        "focal_action": "Establish the cozy craft room and its fixed window/table; one finished folded paper bird with blue wings is the focal object.",
+        "visual_focus": [
+          "cast_child",
+          "object_paper_bird"
+        ]
+      }
+    },
+    {
+      "page_id": "page01",
+      "anatomy": [
+        {
+          "entity_id": "cast_child",
+          "body_plan": "human",
+          "counts": {
+            "arms": 2,
+            "legs": 2,
+            "digits_per_hand": 5
+          },
+          "occlusion": "ALLOW_OCCLUSION"
+        }
+      ],
+      "emotion": {
+        "feeling": "focused",
+        "expression": "calm concentrated face",
+        "gaze": "down at the paper folds",
+        "gesture": "both hands carefully fold the same sheet on the table"
+      },
+      "interactions": [
+        {
+          "actor": "cast_child",
+          "target": "object_paper_bird",
+          "object": "object_paper_bird",
+          "action": "The child begins folding the small paper craft at the same wooden table; establish the window and furniture in context.",
+          "contact": "Make the current hand/object contact clear; do not substitute a generic standing pose."
+        }
+      ],
+      "composition": {
+        "shot": "MEDIUM",
+        "camera": "eye level three-quarter",
+        "positions": {
+          "cast_child": "left of the work surface"
+        },
+        "environment": "REQUIRED",
+        "focal_action": "The child begins folding the small paper craft at the same wooden table; establish the window and furniture in context.",
+        "visual_focus": [
+          "cast_child",
+          "object_paper_bird"
+        ]
+      }
+    },
+    {
+      "page_id": "page02",
+      "anatomy": [
+        {
+          "entity_id": "cast_child",
+          "body_plan": "human",
+          "counts": {
+            "arms": 2,
+            "legs": 2,
+            "digits_per_hand": 5
+          },
+          "occlusion": "ALLOW_OCCLUSION"
+        }
+      ],
+      "emotion": {
+        "feeling": "surprised",
+        "expression": "raised brows, mild surprise",
+        "gaze": "toward the drifting partly folded craft",
+        "gesture": "reach toward the drifting paper with balanced posture"
+      },
+      "interactions": [
+        {
+          "actor": "cast_child",
+          "target": "object_paper_bird",
+          "object": "object_paper_bird",
+          "action": "A breeze lifts the partly folded craft near the same window; retain folds, room architecture and a clear wind-driven event.",
+          "contact": "Make the current hand/object contact clear; do not substitute a generic standing pose."
+        }
+      ],
+      "composition": {
+        "shot": "WIDE",
+        "camera": "eye level side view",
+        "positions": {
+          "cast_child": "left of the work surface"
+        },
+        "environment": "REQUIRED",
+        "focal_action": "A breeze lifts the partly folded craft near the same window; retain folds, room architecture and a clear wind-driven event.",
+        "visual_focus": [
+          "cast_child",
+          "object_paper_bird"
+        ]
+      }
+    },
+    {
+      "page_id": "page03",
+      "anatomy": [
+        {
+          "entity_id": "cast_child",
+          "body_plan": "human",
+          "counts": {
+            "arms": 2,
+            "legs": 2,
+            "digits_per_hand": 5
+          },
+          "occlusion": "ALLOW_OCCLUSION"
+        }
+      ],
+      "emotion": {
+        "feeling": "focused",
+        "expression": "determined but calm face",
+        "gaze": "toward the partly folded paper",
+        "gesture": "move safely and catch the craft with one natural reach"
+      },
+      "interactions": [
+        {
+          "actor": "cast_child",
+          "target": "object_paper_bird",
+          "object": "object_paper_bird",
+          "action": "Show the child catching the same partly folded craft, not a new flat sheet; keep the room legible.",
+          "contact": "Make the current hand/object contact clear; do not substitute a generic standing pose."
+        }
+      ],
+      "composition": {
+        "shot": "MEDIUM",
+        "camera": "eye level three-quarter",
+        "positions": {
+          "cast_child": "left of the work surface"
+        },
+        "environment": "REQUIRED",
+        "focal_action": "Show the child catching the same partly folded craft, not a new flat sheet; keep the room legible.",
+        "visual_focus": [
+          "cast_child",
+          "object_paper_bird"
+        ]
+      }
+    },
+    {
+      "page_id": "page04",
+      "anatomy": [
+        {
+          "entity_id": "cast_child",
+          "body_plan": "human",
+          "counts": {
+            "arms": 2,
+            "legs": 2,
+            "digits_per_hand": 5
+          },
+          "occlusion": "ALLOW_OCCLUSION"
+        }
+      ],
+      "emotion": {
+        "feeling": "surprised",
+        "expression": "slight concern",
+        "gaze": "at the torn corner",
+        "gesture": "gently hold up the damaged corner"
+      },
+      "interactions": [
+        {
+          "actor": "cast_child",
+          "target": "object_paper_bird",
+          "object": "object_paper_bird",
+          "action": "Focus on a clearly torn corner of the same craft; include part of the table/window so the close-up belongs to the room.",
+          "contact": "Make the current hand/object contact clear; do not substitute a generic standing pose."
+        }
+      ],
+      "composition": {
+        "shot": "CLOSE",
+        "camera": "over shoulder",
+        "positions": {
+          "cast_child": "left of the work surface"
+        },
+        "environment": "DETAIL_WITH_CONTEXT",
+        "focal_action": "Focus on a clearly torn corner of the same craft; include part of the table/window so the close-up belongs to the room.",
+        "visual_focus": [
+          "cast_child",
+          "object_paper_bird"
+        ]
+      }
+    },
+    {
+      "page_id": "page05",
+      "anatomy": [
+        {
+          "entity_id": "cast_child",
+          "body_plan": "human",
+          "counts": {
+            "arms": 2,
+            "legs": 2,
+            "digits_per_hand": 5
+          },
+          "occlusion": "ALLOW_OCCLUSION"
+        }
+      ],
+      "emotion": {
+        "feeling": "sad",
+        "expression": "soft lowered brows, gently downturned mouth",
+        "gaze": "down at the torn paper",
+        "gesture": "lowered shoulders while holding the damaged craft"
+      },
+      "interactions": [
+        {
+          "actor": "cast_child",
+          "target": "object_paper_bird",
+          "object": "object_paper_bird",
+          "action": "Show understandable sadness and the torn craft together at the established table, not an isolated portrait.",
+          "contact": "Make the current hand/object contact clear; do not substitute a generic standing pose."
+        }
+      ],
+      "composition": {
+        "shot": "MEDIUM",
+        "camera": "eye level",
+        "positions": {
+          "cast_child": "left of the work surface"
+        },
+        "environment": "REQUIRED",
+        "focal_action": "Show understandable sadness and the torn craft together at the established table, not an isolated portrait.",
+        "visual_focus": [
+          "cast_child",
+          "object_paper_bird"
+        ]
+      }
+    },
+    {
+      "page_id": "page06",
+      "anatomy": [
+        {
+          "entity_id": "cast_child",
+          "body_plan": "human",
+          "counts": {
+            "arms": 2,
+            "legs": 2,
+            "digits_per_hand": 5
+          },
+          "occlusion": "ALLOW_OCCLUSION"
+        }
+      ],
+      "emotion": {
+        "feeling": "asking_help",
+        "expression": "open mouth calling gently, seeking expression",
+        "gaze": "toward the doorway outside the frame",
+        "gesture": "turn toward the doorway while keeping the torn craft visible"
+      },
+      "interactions": [
+        {
+          "actor": "cast_child",
+          "target": "object_paper_bird",
+          "object": "object_paper_bird",
+          "action": "A clear help-seeking action in the same room; no extra person is required to be visible in this scene.",
+          "contact": "Make the current hand/object contact clear; do not substitute a generic standing pose."
+        }
+      ],
+      "composition": {
+        "shot": "WIDE",
+        "camera": "eye level three-quarter",
+        "positions": {
+          "cast_child": "left of the work surface"
+        },
+        "environment": "REQUIRED",
+        "focal_action": "A clear help-seeking action in the same room; no extra person is required to be visible in this scene.",
+        "visual_focus": [
+          "cast_child",
+          "object_paper_bird"
+        ]
+      }
+    },
+    {
+      "page_id": "page07",
+      "anatomy": [
+        {
+          "entity_id": "cast_child",
+          "body_plan": "human",
+          "counts": {
+            "arms": 2,
+            "legs": 2,
+            "digits_per_hand": 5
+          },
+          "occlusion": "ALLOW_OCCLUSION"
+        },
+        {
+          "entity_id": "cast_mother",
+          "body_plan": "human",
+          "counts": {
+            "arms": 2,
+            "legs": 2,
+            "digits_per_hand": 5
+          },
+          "occlusion": "ALLOW_OCCLUSION"
+        }
+      ],
+      "emotion": {
+        "feeling": "relieved",
+        "expression": "softening face, tentative smile",
+        "gaze": "between the adult and the tape",
+        "gesture": "child leans toward the adult offering tape"
+      },
+      "interactions": [
+        {
+          "actor": "cast_child",
+          "target": "object_paper_bird",
+          "object": "object_paper_bird",
+          "action": "The mother approaches the child at the same table with adhesive tape; the torn craft remains visible.",
+          "contact": "Make the current hand/object contact clear; do not substitute a generic standing pose."
+        },
+        {
+          "actor": "cast_child",
+          "target": "cast_mother",
+          "object": "object_paper_bird",
+          "action": "The mother approaches the child at the same table with adhesive tape; the torn craft remains visible.",
+          "contact": "Show reciprocal gaze and shared action; presence alone is insufficient."
+        }
+      ],
+      "composition": {
+        "shot": "WIDE",
+        "camera": "eye level",
+        "positions": {
+          "cast_child": "left of the work surface",
+          "cast_mother": "right of the work surface, facing the child"
+        },
+        "environment": "REQUIRED",
+        "focal_action": "The mother approaches the child at the same table with adhesive tape; the torn craft remains visible.",
+        "visual_focus": [
+          "cast_child",
+          "cast_mother",
+          "object_paper_bird",
+          "object_tape"
+        ]
+      }
+    },
+    {
+      "page_id": "page08",
+      "anatomy": [
+        {
+          "entity_id": "cast_child",
+          "body_plan": "human",
+          "counts": {
+            "arms": 2,
+            "legs": 2,
+            "digits_per_hand": 5
+          },
+          "occlusion": "ALLOW_OCCLUSION"
+        },
+        {
+          "entity_id": "cast_mother",
+          "body_plan": "human",
+          "counts": {
+            "arms": 2,
+            "legs": 2,
+            "digits_per_hand": 5
+          },
+          "occlusion": "ALLOW_OCCLUSION"
+        }
+      ],
+      "emotion": {
+        "feeling": "relieved",
+        "expression": "cooperative calm expressions",
+        "gaze": "both look at the torn corner",
+        "gesture": "adult and child hands cooperate on the repair"
+      },
+      "interactions": [
+        {
+          "actor": "cast_child",
+          "target": "object_paper_bird",
+          "object": "object_paper_bird",
+          "action": "Clearly show both people jointly taping the torn corner, one shared craft and plausible separate hands.",
+          "contact": "Make the current hand/object contact clear; do not substitute a generic standing pose."
+        },
+        {
+          "actor": "cast_child",
+          "target": "cast_mother",
+          "object": "object_paper_bird",
+          "action": "Clearly show both people jointly taping the torn corner, one shared craft and plausible separate hands.",
+          "contact": "Show reciprocal gaze and shared action; presence alone is insufficient."
+        }
+      ],
+      "composition": {
+        "shot": "MEDIUM",
+        "camera": "slightly elevated three-quarter",
+        "positions": {
+          "cast_child": "left of the work surface",
+          "cast_mother": "right of the work surface, facing the child"
+        },
+        "environment": "REQUIRED",
+        "focal_action": "Clearly show both people jointly taping the torn corner, one shared craft and plausible separate hands.",
+        "visual_focus": [
+          "cast_child",
+          "cast_mother",
+          "object_paper_bird",
+          "object_tape"
+        ]
+      }
+    },
+    {
+      "page_id": "page09",
+      "anatomy": [
+        {
+          "entity_id": "cast_child",
+          "body_plan": "human",
+          "counts": {
+            "arms": 2,
+            "legs": 2,
+            "digits_per_hand": 5
+          },
+          "occlusion": "ALLOW_OCCLUSION"
+        }
+      ],
+      "emotion": {
+        "feeling": "focused",
+        "expression": "small attentive smile",
+        "gaze": "at the folded wings",
+        "gesture": "guide the blue drawing marks along the folded wings"
+      },
+      "interactions": [
+        {
+          "actor": "cast_child",
+          "target": "object_paper_bird",
+          "object": "object_paper_bird",
+          "action": "Blue marks belong to the wings of the repaired folded paper bird, not a drawing on an unrelated flat rectangle.",
+          "contact": "Make the current hand/object contact clear; do not substitute a generic standing pose."
+        }
+      ],
+      "composition": {
+        "shot": "CLOSE",
+        "camera": "over shoulder three-quarter",
+        "positions": {
+          "cast_child": "left of the work surface"
+        },
+        "environment": "DETAIL_WITH_CONTEXT",
+        "focal_action": "Blue marks belong to the wings of the repaired folded paper bird, not a drawing on an unrelated flat rectangle.",
+        "visual_focus": [
+          "cast_child",
+          "object_paper_bird"
+        ]
+      }
+    },
+    {
+      "page_id": "page10",
+      "anatomy": [
+        {
+          "entity_id": "cast_child",
+          "body_plan": "human",
+          "counts": {
+            "arms": 2,
+            "legs": 2,
+            "digits_per_hand": 5
+          },
+          "occlusion": "ALLOW_OCCLUSION"
+        }
+      ],
+      "emotion": {
+        "feeling": "happy",
+        "expression": "quiet pleased smile",
+        "gaze": "at the craft on the sill",
+        "gesture": "carefully place the folded craft near the window with natural arms and legs"
+      },
+      "interactions": [
+        {
+          "actor": "cast_child",
+          "target": "object_paper_bird",
+          "object": "object_paper_bird",
+          "action": "Show one child placing the repaired blue-winged paper craft beside the same window; retain the correct body plan and natural occlusion.",
+          "contact": "Make the current hand/object contact clear; do not substitute a generic standing pose."
+        }
+      ],
+      "composition": {
+        "shot": "MEDIUM",
+        "camera": "eye level side three-quarter",
+        "positions": {
+          "cast_child": "left of the work surface"
+        },
+        "environment": "REQUIRED",
+        "focal_action": "Show one child placing the repaired blue-winged paper craft beside the same window; retain the correct body plan and natural occlusion.",
+        "visual_focus": [
+          "cast_child",
+          "object_paper_bird"
+        ]
+      }
+    },
+    {
+      "page_id": "page11",
+      "anatomy": [
+        {
+          "entity_id": "cast_child",
+          "body_plan": "human",
+          "counts": {
+            "arms": 2,
+            "legs": 2,
+            "digits_per_hand": 5
+          },
+          "occlusion": "ALLOW_OCCLUSION"
+        }
+      ],
+      "emotion": {
+        "feeling": "surprised",
+        "expression": "gentle delighted surprise",
+        "gaze": "at the moving paper wings",
+        "gesture": "watch the paper wings move in the breeze"
+      },
+      "interactions": [
+        {
+          "actor": "cast_child",
+          "target": "object_paper_bird",
+          "object": "object_paper_bird",
+          "action": "Focus on folded PAPER wings moving in the wind; retain paper edges, blue marks and the same window frame, never feathers or a live animal.",
+          "contact": "Make the current hand/object contact clear; do not substitute a generic standing pose."
+        }
+      ],
+      "composition": {
+        "shot": "CLOSE",
+        "camera": "eye level toward the sill",
+        "positions": {
+          "cast_child": "left of the work surface"
+        },
+        "environment": "DETAIL_WITH_CONTEXT",
+        "focal_action": "Focus on folded PAPER wings moving in the wind; retain paper edges, blue marks and the same window frame, never feathers or a live animal.",
+        "visual_focus": [
+          "cast_child",
+          "object_paper_bird"
+        ]
+      }
+    },
+    {
+      "page_id": "page12",
+      "anatomy": [
+        {
+          "entity_id": "cast_child",
+          "body_plan": "human",
+          "counts": {
+            "arms": 2,
+            "legs": 2,
+            "digits_per_hand": 5
+          },
+          "occlusion": "ALLOW_OCCLUSION"
+        },
+        {
+          "entity_id": "cast_mother",
+          "body_plan": "human",
+          "counts": {
+            "arms": 2,
+            "legs": 2,
+            "digits_per_hand": 5
+          },
+          "occlusion": "ALLOW_OCCLUSION"
+        }
+      ],
+      "emotion": {
+        "feeling": "grateful",
+        "expression": "warm smile",
+        "gaze": "child and mother look toward each other",
+        "gesture": "turn toward the mother with an open grateful gesture"
+      },
+      "interactions": [
+        {
+          "actor": "cast_child",
+          "target": "object_paper_bird",
+          "object": "object_paper_bird",
+          "action": "Show reciprocal gratitude between child and mother in the established room, with the repaired folded craft still visible.",
+          "contact": "Make the current hand/object contact clear; do not substitute a generic standing pose."
+        },
+        {
+          "actor": "cast_child",
+          "target": "cast_mother",
+          "object": "object_paper_bird",
+          "action": "Show reciprocal gratitude between child and mother in the established room, with the repaired folded craft still visible.",
+          "contact": "Show reciprocal gaze and shared action; presence alone is insufficient."
+        }
+      ],
+      "composition": {
+        "shot": "WIDE",
+        "camera": "eye level three-quarter",
+        "positions": {
+          "cast_child": "left of the work surface",
+          "cast_mother": "right of the work surface, facing the child"
+        },
+        "environment": "REQUIRED",
+        "focal_action": "Show reciprocal gratitude between child and mother in the established room, with the repaired folded craft still visible.",
+        "visual_focus": [
+          "cast_child",
+          "cast_mother",
+          "object_paper_bird"
+        ]
+      }
+    }
+  ],
+  "reference_crops": []
+}

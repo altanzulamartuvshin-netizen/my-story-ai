@@ -1,0 +1,34 @@
+{
+  "status": "NOT_AUTHORIZED",
+  "owner_new_image_inference_reservation_permission": "NOT_PROVIDED",
+  "required_before_trial": [
+    "approved mother reference",
+    "approved craft material/shape/color/state references",
+    "approved room/window/furniture references",
+    "W08 four locks current",
+    "W09 storyboard declaration approved",
+    "every exact 511px sheet reviewed and readable",
+    "no tiny source/panel/focus detail or slot overflow",
+    "explicit provider reference-sheet trial capability/limitations acknowledgement",
+    "original live order, approvals, cover provenance and ledger reconciled",
+    "available original-ledger quota without reset or new-order bypass",
+    "explicit zero-paid-cost budget and owner authorization tied to exact per-page input SHA"
+  ],
+  "current_provider_receipt": "REUSED EVIDENCE/w08_visual_continuity_engine/provider-reference-receipt.json",
+  "provider_sheet_generation_quality": "UNKNOWN; no live probe",
+  "reference_slots": 4,
+  "strict_character_packed_sheet_protocol": "BLOCKED_UNVALIDATED; original strict policy unchanged",
+  "mask_repair_adapter": "NOT_IMPLEMENTED; repair remains DRAFT",
+  "historical_usage": {
+    "image_attempts": 20,
+    "limit": 20,
+    "remaining": 0,
+    "reset_allowed": false,
+    "new_order_bypass_allowed": false
+  },
+  "additional_budget_usd": 0,
+  "new_trial_attempts_authorized": 0,
+  "independent_calibration_holdout": "NOT_RUN",
+  "cover_provenance": "HOLD",
+  "production": "NOT_READY"
+}

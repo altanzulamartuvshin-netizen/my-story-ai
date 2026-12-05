@@ -1,0 +1,28 @@
+{
+  "page10": {
+    "observation_id": "7aef44882772846133c913fd",
+    "page_id": "page10",
+    "image_sha256": "f4950d5390fc9e91047863f9fa16ccd47d9e26c891729f16922a81e9cc438ab8",
+    "category": "anatomy",
+    "feature": "extra_limbs",
+    "claim": "Owner reports an apparent extra leg; exact anatomy awaits operator confirmation.",
+    "severity": "CRITICAL",
+    "source": "USER_OBSERVATION",
+    "source_ref": "OWNER_W09_REQUEST_20261205",
+    "confirmation": "NOT_OPERATOR_CONFIRMED",
+    "automatic_verdict": "UNKNOWN",
+    "binding_status": "CURRENT"
+  },
+  "actual_automatic_verdict": "UNKNOWN",
+  "actual_operator_confirmation": "PENDING",
+  "confirmed_critical_issue_rule": "FAIL; independently tested only with discarded synthetic labels",
+  "occlusion_rule": "Occluded/partially seen limbs are not counted as missing; UNKNOWN remains",
+  "other_story_tests": [
+    "clockwork fox/quadruped",
+    "multiple characters",
+    "partial occlusion",
+    "different camera angles"
+  ],
+  "fresh_pixel_inference": "NOT_RUN",
+  "real_anatomy_correction": "NOT_PERFORMED"
+}

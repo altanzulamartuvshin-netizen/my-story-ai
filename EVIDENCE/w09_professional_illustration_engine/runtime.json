@@ -1,0 +1,20 @@
+{
+  "url": "http://127.0.0.1:8776/studio",
+  "runtime": "W07_REVIEW_ONLY",
+  "operator_access": "EXISTING_ADMIN_PRESERVED",
+  "worker_started": false,
+  "initial_inventory": {
+    "cases": 58,
+    "groups": 13,
+    "human_review_rows": 4,
+    "admin_count": 1,
+    "orders": 0
+  },
+  "human_labels_written_by_startup": 0,
+  "production": "NOT_READY",
+  "code_commit": "47695784ee12f10e095f10f8da6b6a99db03a47c",
+  "w09_extension": "OFFLINE_STORYBOARD_SHEETS_AND_QUALITY_REVIEW",
+  "owned_runtime_restart_only": true,
+  "unrelated_processes_stopped": 0,
+  "new_human_labels_written_by_browser": 0
+}

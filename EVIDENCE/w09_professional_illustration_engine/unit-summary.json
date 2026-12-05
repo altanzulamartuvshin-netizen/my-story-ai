@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "tests_passed": 62,
+  "subtests_passed": 25,
+  "seconds": 58.58,
+  "command": ".venv/test-env/Scripts/python.exe -X utf8 tests/run_w02_offline.py .venv/w09-verified-network.json -q tests/test_professional_illustration.py tests/test_visual_continuity.py tests/test_free_providers.py tests/test_product_quality.py tests/test_w07_acceptance.py tests/test_live_book_factory.py::BookFactory::test_live_mock_full_contract_and_selective_repair tests/test_extended_cloud.py::ExtendedCloud::test_complete_13p_contract_and_approved_preview_reuse tests/test_own_story.py::OwnStory::test_local_direct_illustration_receives_current_text_no_text_model --junitxml=.venv/w09-verified-tests.xml",
+  "js_syntax": "PASS: illustration.js, studio.js, quality.js",
+  "python_compile": "PASS",
+  "model_transport": "Mocked only; no real inference",
+  "operator_labels_in_tests": "SYNTHETIC; discarded",
+  "actual_running_browser": "Read-only except login/logout; no review/storyboard/sheet writes"
+}
