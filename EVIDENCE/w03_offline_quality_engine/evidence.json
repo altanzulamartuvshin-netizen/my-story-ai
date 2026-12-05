@@ -1,0 +1,321 @@
+{
+  "work": "W03_OFFLINE_QUALITY_ENGINE",
+  "release": "NOT_READY",
+  "additional_inference_cost_usd": 0,
+  "parent_commit_sha": "691d3e57b3248dd05e04805a56135ca082912536",
+  "parent_tree_sha": "58067ef797f74167c5d3f2fac0755dff36e6233d",
+  "tested_implementation_commit_sha": "8fcf00b9f29a69ea393f7cfaffdab7f814fa894f",
+  "tested_implementation_tree_sha": "8604b3faafbec7db204c9c91d338298b048bc423",
+  "branch": "codex/w03-offline-quality-engine-20261205",
+  "publication": "This evidence-only commit follows the tested implementation commit. Source files are unchanged by the evidence commit.",
+  "changed_implementation_paths": [
+    ".gitattributes",
+    "assets/fonts/dejavu-2.37/AUTHORS",
+    "assets/fonts/dejavu-2.37/DejaVuSans-Bold.ttf",
+    "assets/fonts/dejavu-2.37/DejaVuSans.ttf",
+    "assets/fonts/dejavu-2.37/LICENSE",
+    "assets/fonts/dejavu-2.37/manifest.json",
+    "docs/benchmarks/W03_OFFLINE_QUALITY_ENGINE.md",
+    "flipbook/build_flipbook.py",
+    "font_licenses.py",
+    "migrations/006_offline_visual_qa.sql",
+    "offline_visual_qa.py",
+    "print_pdf.py",
+    "provider_usage.py",
+    "renderer.py",
+    "scene_contract.py",
+    "static/studio.css",
+    "static/studio.js",
+    "studio.py",
+    "tests/browser_manuscript_13.py",
+    "tests/browser_scene_contract.py",
+    "tests/browser_w03_quality.py",
+    "tests/http_e2e.py",
+    "tests/test_exec07.py",
+    "tests/test_extended_cloud.py",
+    "tests/test_live_book_factory.py",
+    "tests/test_personalization05.py",
+    "tests/test_receipt_recovery_exec11.py",
+    "tests/test_scene_contract.py",
+    "tests/test_studio.py",
+    "tests/test_w03_pdf_resources.py",
+    "tests/test_w03_quality.py"
+  ],
+  "source_blob_ids": {
+    ".gitattributes": "8db2adf064e7c1bde18bf7597ee47fc802edff6e",
+    "assets/fonts/dejavu-2.37/AUTHORS": "55c2bc9906fbebe6ba9cca137dce1df485e16b34",
+    "assets/fonts/dejavu-2.37/DejaVuSans-Bold.ttf": "6d65fa7dc41ae8ffae77a4a843a73ba31ffd78c7",
+    "assets/fonts/dejavu-2.37/DejaVuSans.ttf": "e5f7eecce43be41ff0703ed99e1553029b849f14",
+    "assets/fonts/dejavu-2.37/LICENSE": "df52c1709bea171104d41bf084313ea434858423",
+    "assets/fonts/dejavu-2.37/manifest.json": "7c5b83836a1ab5d2053f1d2a657725a69ec9e5a0",
+    "docs/benchmarks/W03_OFFLINE_QUALITY_ENGINE.md": "7d026b815e79bf5b3664bd401cd83b465d14d128",
+    "flipbook/build_flipbook.py": "81372e8643d2459f6fd9232c2c252f4ee1edd783",
+    "font_licenses.py": "6847e64dd6641a88496f6bd0b02b372ff32de41a",
+    "migrations/006_offline_visual_qa.sql": "5d177285cd059ca3c75c1cbf96f18c532bc47c6c",
+    "offline_visual_qa.py": "8a4d10f8b53a9d32e577eb87593ad76cc44f9e0f",
+    "print_pdf.py": "0ef7e31183ed2d5b124cf4fbc83b3a6f9fcb30a3",
+    "provider_usage.py": "7eee2a66fdebc30fdd75686e003e2b3e99f9c6aa",
+    "renderer.py": "bc27ea2f5115484f6bb4c979695dd0905b261677",
+    "scene_contract.py": "e3748d8baadcf1300374629dc58e24e6073c2a65",
+    "static/studio.css": "189c6e74dac9014fde15926a53fd2f75edc3dc3a",
+    "static/studio.js": "abcaa17dc958df47698032e63a4a0a26b5640c9c",
+    "studio.py": "09a3d2575cd93c20ad1eb03b27c9cdfffc5eba0b",
+    "tests/browser_manuscript_13.py": "c681be23bc63c2351a2bc0cf24f56f4be8e7358c",
+    "tests/browser_scene_contract.py": "c856e7568c93cafdc09e5731ae9ad28c2f39707c",
+    "tests/browser_w03_quality.py": "c6321759ccd1dea35df04bf949b3c11ddfca26ae",
+    "tests/http_e2e.py": "d5b58046388b8b0b1a6e3bbd5ef48d64f6981eaf",
+    "tests/test_exec07.py": "e4141cdf68175c954310c65c61ba1c5ea6dbf1c4",
+    "tests/test_extended_cloud.py": "00483075d99b2edf9f68639312ea8b223afd26bf",
+    "tests/test_live_book_factory.py": "5e61bf443738e0dfd7fba8f4c25179ecc4ab4d78",
+    "tests/test_personalization05.py": "079258433621c796a76bf84037ec1c609e1e62d9",
+    "tests/test_receipt_recovery_exec11.py": "02db75831bf5697be1418b916a8950c5f2e71c2e",
+    "tests/test_scene_contract.py": "38e5ffef013555fe4680ae81b1fea424aaf8451a",
+    "tests/test_studio.py": "f55dc3b046f357d3c40c065ba03632a490846f51",
+    "tests/test_w03_pdf_resources.py": "547aab331aa944da4e796de083073ac94407b6c2",
+    "tests/test_w03_quality.py": "a70a4cfcac91029806e719228954eff46d512498"
+  },
+  "environment": {
+    "python": "3.11.15",
+    "python_utf8": true,
+    "browser": "158.0.8127.108",
+    "runtime": "Workspace .venv; existing Chrome; no model install"
+  },
+  "commands": [
+    {
+      "command": "$env:PYTHONUTF8='1'; & .venv/test-env/Scripts/python.exe tests/run_w02_offline.py .venv/w03-evidence/baseline-network.json -q tests/test_studio.py tests/test_print_native_dpi.py tests/test_retention_policy.py",
+      "exit": 1,
+      "output": "4 failed, 7 passed, 1 error in 37.52s",
+      "scope": "W02 parent baseline before edits"
+    },
+    {
+      "command": "$env:PYTHONUTF8='1'; & .venv/test-env/Scripts/python.exe tests/run_w02_offline.py .venv/w03-evidence/pdf-fix-network.json -q tests/test_studio.py tests/test_print_native_dpi.py tests/test_retention_policy.py",
+      "exit": 0,
+      "output": "11 passed in 37.59s",
+      "scope": "Original Windows PDF/font/printproof failures fixed"
+    },
+    {
+      "command": "$env:PYTHONUTF8='1'; & .venv/test-env/Scripts/python.exe tests/run_w02_offline.py .venv/w03-evidence/final-regression-network.json -q tests",
+      "exit": 0,
+      "output": "212 passed, 82 subtests passed in 273.93s (0:04:33)"
+    },
+    {
+      "command": "$env:PYTHONUTF8='1'; & .venv/test-env/Scripts/python.exe tests/browser_scene_contract.py .venv/w03-evidence/browser --w03",
+      "exit": 0,
+      "output": "PASS at 390/768/1440: create/edit/save, stale edits, bound offline observations, customer API note isolation, keyboard controls; document widths equal viewport widths; checkpoint unchanged."
+    },
+    {
+      "command": "$env:PYTHONUTF8='1'; & .venv/test-env/Scripts/python.exe tests/browser_manuscript_13.py .venv/w03-evidence/manuscript --chrome 'C:/Program Files/Google/Chrome/Application/chrome.exe'",
+      "exit": 0,
+      "output": "Chromium desktop and mobile manuscript flows passed.",
+      "execution": "Outside sandbox: Windows process-tree termination required for owned fixture-server restart/cleanup. Child env forwards only runtime paths and disables providers; no credentials copied."
+    },
+    {
+      "command": "node --test tests/test_customer_live_contract.mjs",
+      "exit": 0,
+      "output": "18 tests; 18 pass; 0 fail; 0 skipped"
+    },
+    {
+      "command": "node --check static/studio.js",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "command": "git diff --cached --check (implementation commit)",
+      "exit": 0,
+      "output": "Unmodified upstream LICENSE byte formatting preserved with path-specific .gitattributes; source whitespace checks retained."
+    },
+    {
+      "command": ".venv/test-env/Scripts/python.exe .venv/render_w03_pdf_review.py",
+      "exit": 0,
+      "output": "Two PDFs, 13/13 pages each rendered with PDFium; all 26 pages visually inspected in contact sheets; Cyrillic extraction PASS."
+    }
+  ],
+  "additional_regression_findings_fixed": [
+    "Full regression initially had 203 pass / 3 fail: inconsistent legacy font_path, read-only SQLite handle leak, obsolete uniformly blank mock images.",
+    "Font metadata consistency is now checked against pinned bytes; provider_usage.collect closes both read-only SQLite connections.",
+    "The existing mocked illustrator now emits nonblank synthetic geometry; blank-image/143-field gates were not weakened.",
+    "Windows browser teardown stops only its owned process subtree. Early sandbox cleanup failures were corrected and the complete flow rerun successfully."
+  ],
+  "zero_inference": {
+    "new_paid_api_calls": 0,
+    "new_real_image_generations": 0,
+    "new_model_network_transmissions": 0,
+    "pytest_network_guard": {
+      "pytest_exit": 0,
+      "external_network_allowed": 0,
+      "external_network_attempts_blocked": [],
+      "live_inference_transmissions": 0
+    },
+    "new_admin_action_spies": "engine.provider/reserve/capacity and active repair never called at synthetic 20/20 checkpoint",
+    "book_fixture_flow": "Pillow DEMO_FIXTURE only; no real model or provider credentials",
+    "public_dependency_download": "Unmodified DejaVu 2.37 fonts/license only; no model or paid service"
+  },
+  "preservation": {
+    "existing_approved_samples_and_evidence_unchanged": true,
+    "protected_engine_provider_payment_and_143_gate_files_unchanged": [
+      "engine.py",
+      "providers.py",
+      "payments.py",
+      "strict_character.py",
+      "cast_policy.py",
+      "character_qa.py",
+      "studio_pipeline.py"
+    ],
+    "scene_actions_engine_json_files_and_usage_unchanged": true,
+    "cap": {
+      "before": 20,
+      "after": 20,
+      "new_reservations": 0
+    },
+    "original_manuscript_and_approvals_unchanged": true
+  },
+  "font_provenance": {
+    "version": 1,
+    "release": "DejaVu 2.37",
+    "source": "https://github.com/dejavu-fonts/dejavu-fonts/releases/tag/version_2_37",
+    "archive_sha256": "7576310b219e04159d35ff61dd4a4ec4cdba4f35c00e002a136f00e96a908b0a",
+    "license": "Bitstream Vera / DejaVu license (permissive)",
+    "license_file": "LICENSE",
+    "license_sha256": "7a083b136e64d064794c3419751e5c7dd10d2f64c108fe5ba161eae5e5958a93",
+    "files": {
+      "DejaVuSans.ttf": "7da195a74c55bef988d0d48f9508bd5d849425c1770dba5d7bfc6ce9ed848954",
+      "DejaVuSans-Bold.ttf": "e6476c1b80502924294eed40894c5b18e06c181444ca953e5334262df9c27724"
+    }
+  },
+  "pdf_review": {
+    "scope": "Synthetic layout/font rendering only; no scene/identity approval",
+    "pages_inspected": 26,
+    "native_effective_dpi": 300.03,
+    "text_preserved_in_both_13_page_exports": true,
+    "printer_certified": false,
+    "source_pdfs": {
+      "desktop-fixture-book.pdf": "8e9a0ae4ab6b22ff6b1634b107a5864bdf8b5e988ab49f609be3828dc7c58c0c",
+      "desktop-fixture-print.pdf": "734fc25f31b90cdf414949c6011d90ca3611be2f8af742923639c8592864314a",
+      "mobile-fixture-book.pdf": "0ac83c77d964efeb66b2455d67ddcfde6785a760b9c3f4b1a90a9a4456ca0eb4",
+      "mobile-fixture-print.pdf": "8c10a9f3e40b4fb89889595e609e6dd972116b6ab0e65cfe0a7c99d05569f8bf"
+    }
+  },
+  "six_naran_cases": [
+    {
+      "page": "page07",
+      "case": "Mother/tape absent",
+      "test": "test_naran_07_missing_mother_and_tape",
+      "bound_operator_fixture_result": "OPERATOR_OBSERVED_ISSUE"
+    },
+    {
+      "page": "page08",
+      "case": "Mother absent in joint repair",
+      "test": "test_naran_08_mother_absent_from_joint_repair",
+      "bound_operator_fixture_result": "OPERATOR_OBSERVED_ISSUE"
+    },
+    {
+      "page": "page09",
+      "case": "Blue wings unclear",
+      "test": "test_naran_09_unclear_blue_wings_remain_unknown",
+      "bound_operator_fixture_result": "UNKNOWN"
+    },
+    {
+      "page": "page10",
+      "case": "Live bird instead of paper craft",
+      "test": "test_naran_10_live_bird_instead_of_paper",
+      "bound_operator_fixture_result": "OPERATOR_OBSERVED_ISSUE"
+    },
+    {
+      "page": "page11",
+      "case": "Live bird instead of paper craft",
+      "test": "test_naran_11_live_bird_instead_of_paper",
+      "bound_operator_fixture_result": "OPERATOR_OBSERVED_ISSUE"
+    },
+    {
+      "page": "page12",
+      "case": "Mother absent in gratitude",
+      "test": "test_naran_12_missing_mother_in_gratitude",
+      "bound_operator_fixture_result": "OPERATOR_OBSERVED_ISSUE"
+    }
+  ],
+  "limits": [
+    "No calibrated semantic/face model: all automatic scene and identity checks remain UNKNOWN.",
+    "Six cases use synthetic pixel files and bound operator test observations. The preserved historical checkpoint is not new recognition evidence.",
+    "Original Naran pixel files are not in this checkout; fresh actual-image semantics NOT_RUN/UNKNOWN; 20/20 production hold remains.",
+    "Whole-image dHash/blue-pixel diagnostics cannot establish identity, mother presence, paper craft or wing markings.",
+    "PDF preflight licensing verifies pinned source fonts, notice and embedded names; it is not a general license classifier for arbitrary PDFs.",
+    "Contract approval, generation, calibrated visual recognition, production payment, merge and deployment remain outside W03."
+  ],
+  "artifacts": [
+    {
+      "path": "baseline-network.json",
+      "sha256": "e5c85e84311d059f0d21d86ad6666e31a6549d4235e9aca199529d135ccff471",
+      "bytes": 142
+    },
+    {
+      "path": "pdf-fix-network.json",
+      "sha256": "238f97a2811cc7dba46665ffb17536421cb357738feb222dada632bfd93a44c4",
+      "bytes": 142
+    },
+    {
+      "path": "quality-network.json",
+      "sha256": "238f97a2811cc7dba46665ffb17536421cb357738feb222dada632bfd93a44c4",
+      "bytes": 142
+    },
+    {
+      "path": "regression-fixes-network.json",
+      "sha256": "238f97a2811cc7dba46665ffb17536421cb357738feb222dada632bfd93a44c4",
+      "bytes": 142
+    },
+    {
+      "path": "final-regression-network.json",
+      "sha256": "238f97a2811cc7dba46665ffb17536421cb357738feb222dada632bfd93a44c4",
+      "bytes": 142
+    },
+    {
+      "path": "studio-browser-results.json",
+      "sha256": "4c7a99812bd6149c6902a3cafd3282ba442ed66b8347148e81f57f0a1cbbc105",
+      "bytes": 1636
+    },
+    {
+      "path": "w03-quality-390.png",
+      "sha256": "a0af3bde538c85eb74165db5663d8b6f790b4e09c1f3543aa1a29231f83739c0",
+      "bytes": 38360
+    },
+    {
+      "path": "w03-quality-768.png",
+      "sha256": "f596206dd9f5e7f28cf660525b3efa851901c295aeb3c16bc6b24a054d665668",
+      "bytes": 75248
+    },
+    {
+      "path": "w03-quality-1440.png",
+      "sha256": "1cc47dd984f7b37e651eed5e9dd53b411c2233c2e404944abbaa8be39598d3b4",
+      "bytes": 89232
+    },
+    {
+      "path": "manuscript-browser-results.json",
+      "sha256": "fc549142cebbff4a9c77f7eb0d4192940b60bb956a05d8c37c90af937708fd81",
+      "bytes": 7551
+    },
+    {
+      "path": "desktop-fixture-reader.png",
+      "sha256": "4d8fbe88784043764ea99f56dd01357c999d3b0d50a99b60a0e7bfe78044d870",
+      "bytes": 498582
+    },
+    {
+      "path": "mobile-fixture-reader.png",
+      "sha256": "1bc536d582558c98d7b444a3c53b1d13cc2cc44eac63288860762f9f92946f95",
+      "bytes": 188898
+    },
+    {
+      "path": "desktop-fixture-book-contact.png",
+      "sha256": "06c92b5948d96eff972eaab33439c582115782f5b61b510771bbcfa6e9efc2fb",
+      "bytes": 301396
+    },
+    {
+      "path": "desktop-fixture-print-contact.png",
+      "sha256": "a6e20939bf08bd207014fba727780a6681637edc9d405c7275159e79cfa46d12",
+      "bytes": 147280
+    },
+    {
+      "path": "render-results.json",
+      "sha256": "bfc0e06491620a9b860187974959afd9a839c4992853dc5086f678773b4eea3d",
+      "bytes": 501
+    }
+  ]
+}

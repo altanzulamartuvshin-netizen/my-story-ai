@@ -1,0 +1,17 @@
+{
+  "method": "Existing PDFium (Poppler not installed); every PDF/page/bitmap explicitly closed",
+  "files": {
+    "desktop-fixture-book.pdf": {
+      "pages": 13,
+      "rendered_pages": 13,
+      "contact_sheet": "desktop-fixture-book-contact.png",
+      "cyrillic_extraction": "PASS"
+    },
+    "desktop-fixture-print.pdf": {
+      "pages": 13,
+      "rendered_pages": 13,
+      "contact_sheet": "desktop-fixture-print-contact.png",
+      "cyrillic_extraction": "PASS"
+    }
+  }
+}

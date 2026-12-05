@@ -1,0 +1,56 @@
+{
+  "scope": "SYNTHETIC_LOCAL_STUDIO_REVIEW_ONLY",
+  "flows": {
+    "390": {
+      "status": "PASS",
+      "contract_create_edit_save": "PASS",
+      "stale_edit_rejected": "PASS",
+      "offline_pixels_and_bound_operator_review": "PASS",
+      "automatic_semantics": "UNKNOWN",
+      "customer_note_isolation": "PASS",
+      "keyboard_save": "PASS",
+      "dimensions": {
+        "viewport": 390,
+        "document": 390
+      },
+      "screenshot": "w03-quality-390.png",
+      "provider_calls": 0
+    },
+    "768": {
+      "status": "PASS",
+      "contract_create_edit_save": "PASS",
+      "stale_edit_rejected": "PASS",
+      "offline_pixels_and_bound_operator_review": "PASS",
+      "automatic_semantics": "UNKNOWN",
+      "customer_note_isolation": "PASS",
+      "keyboard_save": "PASS",
+      "dimensions": {
+        "viewport": 768,
+        "document": 768
+      },
+      "screenshot": "w03-quality-768.png",
+      "provider_calls": 0
+    },
+    "1440": {
+      "status": "PASS",
+      "contract_create_edit_save": "PASS",
+      "stale_edit_rejected": "PASS",
+      "offline_pixels_and_bound_operator_review": "PASS",
+      "automatic_semantics": "UNKNOWN",
+      "customer_note_isolation": "PASS",
+      "keyboard_save": "PASS",
+      "dimensions": {
+        "viewport": 1440,
+        "document": 1440
+      },
+      "screenshot": "w03-quality-1440.png",
+      "provider_calls": 0
+    }
+  },
+  "browser": "158.0.8127.108",
+  "status": "PASS",
+  "active_checkpoint_unchanged": true,
+  "provider_calls": 0,
+  "asset_pixel_validation": "UNKNOWN",
+  "release": "NOT_READY"
+}
