@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "neutral_descriptors": {
+    "cast_child": "child",
+    "cast_mother": "adult woman",
+    "object_paper_bird": "bird",
+    "object_tape": "adhesive tape",
+    "object_live_bird": "bird"
+  },
+  "observation_objects": {
+    "object_paper_bird": {
+      "questions": {
+        "description": "Describe the main visible object, its surface texture and how it is constructed. If unclear say UNKNOWN.",
+        "material": "What material is the main visible object made of? Answer briefly, or UNKNOWN if uncertain.",
+        "feathers": "Are distinct feathers visibly present on the main object? Answer only YES, NO, or UNKNOWN.",
+        "folds": "Are distinct folded paper edges visibly present on the main object? Answer only YES, NO, or UNKNOWN."
+      }
+    },
+    "object_tape": {
+      "questions": {
+        "description": "List the small objects visible in this crop, describing their shapes and materials. If unclear say UNKNOWN.",
+        "tape": "Is a roll or strip of adhesive tape visibly present? Answer only YES, NO, or UNKNOWN."
+      }
+    }
+  },
+  "scope": "REVIEW_REQUIRED_NARAN_BENCHMARK_ADAPTER; no independent holdout",
+  "generation_authorized": false
+}

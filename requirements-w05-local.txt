@@ -1,0 +1,2 @@
+# Add to the already pinned W04 runtime; no torch/transformers upgrade required.
+timm==1.0.15
