@@ -74,6 +74,9 @@ class OwnStory(Base):
                 out=io.BytesIO();im.save(out,format='PNG');return out.getvalue()
         with patch.multiple(config,IMAGE_LIMIT=20),patch.object(config,'ready',return_value=True),patch.object(providers,'LocalProvider',LocalMock):
             o=studio.order_add(self.a,{**self.bod,'mode':'LOCAL_QWEN','confirm_api_calls':True});i=o['id']
+            # Legacy local transport regression. New local orders remain blocked
+            # until reference support is verified; W08 tests assert that boundary.
+            row=studio.get_order(self.a,i);raw=engine.load(i,row['engine_token']);raw.pop('continuity_policy',None);engine.save(raw)
             def step(o,a):
                 studio.queue(self.a,i,a,{'confirm_api_calls':True});self.assertTrue(studio.work_one())
                 r=studio.order_view(self.a,i);self.assertEqual(r['job']['state'],'DONE',r['job']);return r

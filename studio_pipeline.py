@@ -5,6 +5,7 @@ import engine, config, providers, renderer, character_qa, knowledge, strict_char
 from flipbook.build_flipbook import build as flipbook
 import character_revision
 import cast_policy
+import continuity_store
 # One identity, three finishes. The canon string is what Style Lock stores and reapplies.
 IDENTITY='STYLE LOCK IDENTITY: identical face structure, hair, apparent age, clothing, toy, pose and story event. Change only the rendering medium. Do not redesign the character on later pages.'
 STYLES={
@@ -87,6 +88,10 @@ def validated_asset(o,key):
             or r.get('requested_model')!=o['models'][0]
             or meta.get('models')!=o['models']
             or r.get('reference_sha256')!=meta.get('reference_sha256')):return False
+        if key=='cover' or key.startswith('page'):
+            lock_sha=meta.get('continuity_registry_sha256')
+            if lock_sha and r.get('continuity',{}).get('registry_sha256')!=lock_sha:return False
+            if o.get('continuity_policy')=='W08_LOCKS_V1' and not lock_sha:return False
         if meta.get('receipt_id') or meta.get('generation_revision') is not None:
             if (not meta.get('receipt_id') or r.get('receipt_id')!=meta['receipt_id']
                 or type(meta.get('generation_revision')) is not int
@@ -104,10 +109,22 @@ def produce(o,key,p,refs,prompt):
     # Never replace an already registered image implicitly. Explicit repair removes
     # the selected asset from the manifest first.
     if key in o['assets']:raise ValueError('Image already registered')
+    packet=None
+    if key in ('cover','cover_candidate') or key.startswith('page'):
+        locked=continuity_store.pipeline_inputs(o,[key])
+        if locked:
+            packet=locked[key]
+            desc,_=locked_style(o)
+            refs=[validated_asset(o,r['asset_key']) for r in packet['references']]
+            prompt=(strict_character.build(o,'page',style_clause(desc,IDENTITY),packet['prompt'],refs)
+                    if o.get('strict_character') else desc+' '+packet['prompt'])
     if o['mode']=='DEMO_FIXTURE':return engine.put(o,key,p.edit(refs,prompt),refs)
     if any(x.get('asset')==key and x.get('status')=='RESERVED_UNKNOWN' for x in o.get('image_receipts',[])):
         raise ValueError('Image attempt outcome unknown; reconcile before retry')
     receipt={'receipt_id':uuid.uuid4().hex,'revision':o['revision'],'asset':key,'requested_model':o['models'][0],'status':'RESERVED_UNKNOWN','at':time.time(),'prompt_sha256':engine.digest(prompt.encode()),'reference_sha256':[engine.digest(x.read_bytes()) for x in refs],'usage':None,'actual_model_version':None}
+    if packet:
+        receipt['continuity']={'policy':'W08_LOCKS_V1','registry_sha256':packet['registry_sha256'],
+                               'plan_sha256':packet['plan_sha256'],'offline_input_sha256':continuity_store.vc.digest(packet)}
     o.setdefault('image_receipts',[]).append(receipt);engine.save(o)
     response_received=False;candidate=None
     try:
@@ -122,6 +139,7 @@ def produce(o,key,p,refs,prompt):
         candidate=copy.deepcopy(o);r=candidate['image_receipts'][-1]
         path=engine.put(candidate,key,raw,refs,persist=False)
         meta=candidate['assets'][key];meta.update(receipt_id=r['receipt_id'],generation_revision=r['revision'])
+        if packet:meta['continuity_registry_sha256']=packet['registry_sha256']
         if o.get('strict_character'):
             meta.update(policy_sha256=strict_character.POLICY_SHA,prompt_sha256=r['prompt_sha256']);r['policy_sha256']=strict_character.POLICY_SHA
         r.update(status='ASSET_VALIDATED',asset_sha256=engine.digest(path.read_bytes()))
@@ -334,6 +352,7 @@ def build_book(i,t,*,preview=False):
         # Reuse pages with completed, matching receipts.
         for key in keys:
             if key in o['assets']:validated_asset(o,key)
+        continuity_store.pipeline_inputs(o,keys)
         if missing:engine.capacity(o,missing)
         p=provider(o) if missing else None
         o['state']='BUILDING';engine.save(o)
@@ -389,6 +408,7 @@ def repair_book_preview_cover(i,t):
     """One explicit pre-approval repair; retain both original cover and PDF."""
     with engine.LOCK:
         o=engine.load(i,t)
+        if continuity_store.enrolled(o):raise ValueError('W08 allows localized repair DRAFT only; no whole-image regeneration')
         engine.generation_guard(o)
         if (o.get('state')!='BOOK_PREVIEW_READY' or o.get('preview_approval_sha256')
             or o.get('preview_cover_repair') or o.get('mode')!='FREE_CF_BOOK'
@@ -439,6 +459,9 @@ def guide(i,t,topic_id):
 
 
 def repair(i,t,b):
+    o=engine.load(i,t)
+    if continuity_store.enrolled(o):
+        raise ValueError('W08 repairs are localized review-required DRAFT only; current adapter has no masked edit path')
     engine.repair(i,t,b)
     o=engine.load(i,t)
     for k in ('flipbook','guide','print'):o['assets'].pop(k,None)

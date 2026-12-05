@@ -16,6 +16,7 @@ class ExtendedCloud(unittest.TestCase):
     draft=factory.BookFactory.draft
     order=factory.BookFactory.order
     job=factory.BookFactory.job
+    legacy_checkpoint=factory.BookFactory.legacy_checkpoint
 
     def extended_child(self):
         self.child=studio.child_add(self.user,{'nickname':'ЗохиомолНууц','age':4,'consent':True,'fictional':True,
@@ -63,7 +64,7 @@ class ExtendedCloud(unittest.TestCase):
     def test_complete_13p_contract_and_approved_preview_reuse(self):
         self.extended_child()
         with patch.object(config,'EXTENDED_CLOUD_PILOT',True):
-            o,_=self.order();i=o['id'];self.assertEqual(len(o['plan']['pages']),12)
+            o,_=self.order();self.legacy_checkpoint(o);i=o['id'];self.assertEqual(len(o['plan']['pages']),12)
             self.assertEqual(o['draft_receipt']['interior_pages'],12);self.assertEqual(o['budget']['nominal_image_tasks'],18)
             o=self.job(o,'styles');self.assertEqual(len(self.calls),4)
             o=self.job(o,'style:B');self.assertEqual(len(self.calls),6)
@@ -106,6 +107,7 @@ class ExtendedCloud(unittest.TestCase):
             with self.assertRaises(ValueError):
                 studio.order_add(self.user,body | {'own_story':body['own_story'] | {'scenes':TEXTS}})
             order=studio.order_add(self.user,body)
+            self.legacy_checkpoint(order)  # Preserve the pre-W08 manuscript transport regression.
             self.assertIsNone(order['draft_receipt'])
             self.assertEqual(self.calls,[])
             order=self.job(self.job(order,'styles'),'style:B')
