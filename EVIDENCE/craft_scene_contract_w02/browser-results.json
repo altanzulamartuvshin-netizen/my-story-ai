@@ -1,0 +1,44 @@
+{
+  "scope": "SYNTHETIC_LOCAL_STUDIO_REVIEW_ONLY",
+  "flows": {
+    "390": {
+      "status": "PASS",
+      "dimensions": {
+        "viewport": 390,
+        "document": 390
+      },
+      "keyboard_save_and_zoom": "PASS",
+      "operator_data_as_text": "PASS",
+      "screenshot": "scene-contract-390.png",
+      "external_requests": 0
+    },
+    "768": {
+      "status": "PASS",
+      "dimensions": {
+        "viewport": 768,
+        "document": 768
+      },
+      "keyboard_save_and_zoom": "PASS",
+      "operator_data_as_text": "PASS",
+      "screenshot": "scene-contract-768.png",
+      "external_requests": 0
+    },
+    "1440": {
+      "status": "PASS",
+      "dimensions": {
+        "viewport": 1440,
+        "document": 1440
+      },
+      "keyboard_save_and_zoom": "PASS",
+      "operator_data_as_text": "PASS",
+      "screenshot": "scene-contract-1440.png",
+      "external_requests": 0
+    }
+  },
+  "browser": "158.0.8127.108",
+  "status": "PASS",
+  "active_checkpoint_unchanged": true,
+  "provider_calls": 0,
+  "asset_pixel_validation": "UNKNOWN",
+  "release": "NOT_READY"
+}

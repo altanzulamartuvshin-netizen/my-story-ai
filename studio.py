@@ -10,6 +10,7 @@ import reader_access
 import character_revision
 import cast_policy
 import retention_policy
+import scene_contract
 ROOT=Path(__file__).resolve().parent
 PORT=8770
 WRITE=threading.RLock()
@@ -33,6 +34,7 @@ def init():
         c.executescript((ROOT/'migrations/002_live_drafts.sql').read_text())
         c.executescript((ROOT/'migrations/003_personalization.sql').read_text())
         c.executescript((ROOT/'migrations/004_payments.sql').read_text())
+        c.executescript((ROOT/'migrations/005_scene_contract_drafts.sql').read_text())
         if c.execute("SELECT 1 FROM live_drafts WHERE state='RUNNING'").fetchone():
             engine.stop_cloud('text','interrupted_unknown_draft_outcome')
             c.execute("UPDATE live_drafts SET state='AMBIGUOUS' WHERE state='RUNNING'")
@@ -295,7 +297,8 @@ def order_view(u,i):
     with db() as c:
         j=c.execute('SELECT id,action,state,error FROM jobs WHERE order_id=? ORDER BY rowid DESC LIMIT 1',(i,)).fetchone()
         retention=retention_policy.view(c,i,o['state'],r['payment_state'],now=now())
-    return {'id':i,'title':o['plan']['title'],'state':o['state'],'style':o.get('style_lock',{}).get('id'),'mode':o['mode'],'payment_state':r['payment_state'],'price_mnt':r['price_mnt'],'review_state':r['review_state'],'assets':p['assets'],'progress':p['progress'],'revision':p['revision'],'quality':o.get('quality'),'review_digest':o.get('review_digest'),'job':dict(j) if j else None,'guide':pipe.guide(i,r['engine_token'],r['topic_id']),'release_class':p['release_class'],'plan':o['plan'],'story_sha256':engine.story_digest(o),'story_ready':engine.story_ready(o),'book_preview_ready':engine.book_preview_ready(o),'preview_sha256':o['assets'].get('preview',{}).get('sha256'),'story_origin':o.get('story_origin','TEMPLATE_NON_AI'),'image_receipts':o.get('image_receipts',[]),'draft_receipt':o.get('draft_receipt'),'preview_phase':o.get('preview_phase'),'strict_character':bool(o.get('strict_character')),'detailed_character_review_required':character_qa.requires_detailed_review(o),'character_lock':o.get('character_lock'),'character_bible_ready':bool(o.get('character_bible')),'personalization_mode':o.get('personalization',{}).get('mode'),'print_preflight':o.get('assets',{}).get('print',{}).get('preflight'),'character_revision':character_revision.view(o,r),'preview_cover_repair_available':o.get('state')=='BOOK_PREVIEW_READY' and not o.get('preview_cover_repair') and o.get('mode')=='FREE_CF_BOOK' and o.get('synthetic_only') is True and o['plan']['cover_scene']=='A fictional young child holding a handmade paper bird with blue wings beside a sunny window, warm picture book art.','angle_repair':{'available':pipe.angle_repair_available(o),'status':o.get('angle_repair',{}).get('status'),'master_sha256':o.get('assets',{}).get('master',{}).get('sha256'),'angle_sha256':o.get('assets',{}).get('angle',{}).get('sha256')},'companion':o.get('companion'),'budget':cast_policy.budget(o,revision_available=character_revision.available(o,r)),'retention':retention}
+        scene_draft=scene_contract.view(c,o,engine.story_digest(o),character_qa.review_digest(o) if o.get('review_digest') else None)
+    return {'id':i,'title':o['plan']['title'],'state':o['state'],'style':o.get('style_lock',{}).get('id'),'mode':o['mode'],'payment_state':r['payment_state'],'price_mnt':r['price_mnt'],'review_state':r['review_state'],'assets':p['assets'],'progress':p['progress'],'revision':p['revision'],'quality':o.get('quality'),'review_digest':o.get('review_digest'),'job':dict(j) if j else None,'guide':pipe.guide(i,r['engine_token'],r['topic_id']),'release_class':p['release_class'],'plan':o['plan'],'story_sha256':engine.story_digest(o),'story_ready':engine.story_ready(o),'book_preview_ready':engine.book_preview_ready(o),'preview_sha256':o['assets'].get('preview',{}).get('sha256'),'story_origin':o.get('story_origin','TEMPLATE_NON_AI'),'image_receipts':o.get('image_receipts',[]),'draft_receipt':o.get('draft_receipt'),'preview_phase':o.get('preview_phase'),'strict_character':bool(o.get('strict_character')),'detailed_character_review_required':character_qa.requires_detailed_review(o),'character_lock':o.get('character_lock'),'character_bible_ready':bool(o.get('character_bible')),'personalization_mode':o.get('personalization',{}).get('mode'),'print_preflight':o.get('assets',{}).get('print',{}).get('preflight'),'character_revision':character_revision.view(o,r),'preview_cover_repair_available':o.get('state')=='BOOK_PREVIEW_READY' and not o.get('preview_cover_repair') and o.get('mode')=='FREE_CF_BOOK' and o.get('synthetic_only') is True and o['plan']['cover_scene']=='A fictional young child holding a handmade paper bird with blue wings beside a sunny window, warm picture book art.','angle_repair':{'available':pipe.angle_repair_available(o),'status':o.get('angle_repair',{}).get('status'),'master_sha256':o.get('assets',{}).get('master',{}).get('sha256'),'angle_sha256':o.get('assets',{}).get('angle',{}).get('sha256')},'companion':o.get('companion'),'budget':cast_policy.budget(o,revision_available=character_revision.available(o,r)),'retention':retention,'scene_contract':scene_draft}
 
 def orders(u):
     with db() as c:
@@ -450,6 +453,17 @@ def _action(u,i,b):
             if not o.get('quality',{}).get('technical_pass'):raise ValueError('Technical QA failed')
             engine.finish(i,t,{'approve_book':True})
             with db() as c:c.execute("UPDATE orders SET review_state='FIXTURE_TECHNICAL_ONLY' WHERE id=?",(i,))
+        elif a in ('save_scene_contract', 'draft_scene_repair'):
+            if u['role']!='admin':raise PermissionError('Admin only')
+            with engine.LOCK,db() as c:
+                # Review metadata only: never use the active regeneration path.
+                o=engine.load(i,t)
+                if o['state']!='BOOK_REVIEW':raise ValueError('Номын одоогийн үнэлгээ шаардлагатай.')
+                c.execute('BEGIN IMMEDIATE')
+                if a=='save_scene_contract':
+                    scene_contract.save_draft(c,o,b,engine.story_digest(o),u['id'],now())
+                else:
+                    scene_contract.save_repair(c,o,b,engine.story_digest(o),character_qa.review_digest(o),u['id'],now())
         elif a=='repair':
             if u['role']!='admin':raise PermissionError('Admin only')
             pipe.repair(i,t,b)

@@ -1,0 +1,126 @@
+{
+  "scope": "W02_ONLY",
+  "release": "NOT_READY",
+  "date": "2026-12-05 Asia/Ulaanbaatar",
+  "source_parent_sha": "9628a793b8948e8a026453c6c8b374db78c97742",
+  "source_parent_tree": "bc23fc038bdb0fb0edb427b4f69c74cab5f0cc7b",
+  "publish_target": "codex/craft-scene-contract-20261205",
+  "final_git_identity_record": ".venv/w02-evidence/final-evidence.json (written after commit/push to avoid self-reference)",
+  "changed_source_paths": [
+    "scene_contract.py",
+    "migrations/005_scene_contract_drafts.sql",
+    "studio.py",
+    "static/studio.js",
+    "static/studio.css",
+    "samples/scene_contract_paper_bird_v1.json",
+    "tests/test_scene_contract.py",
+    "tests/run_w02_offline.py",
+    "tests/browser_scene_contract.py",
+    "docs/benchmarks/W02_SCENE_CONTRACT.md"
+  ],
+  "source_sha256": {
+    "scene_contract.py": "3be3a0954f19db97ebfa50985dfdf905cc5829c6cdf3fd143bf65309eecc869a",
+    "migrations/005_scene_contract_drafts.sql": "373b3139a574df34bc274d6afbb0860c672a8d0482cb29fe18b60a07c0ecc2d6",
+    "studio.py": "34e421577c0b700a61c9dcacea3b77419ddba9ab5ed5dd4ac3a444724f9c0726",
+    "static/studio.js": "5c1569ceb67b89083917fd237299bbfe5a4956e16fa8d48851c2e006c4c818e9",
+    "static/studio.css": "d5035fe0240d458cad48e0f935fbbd40028dc2250dc8974de2335f4aa0593954",
+    "samples/scene_contract_paper_bird_v1.json": "702092edbf7aea2c271861356ee405a8239a1f1d162b1e1ba2e49ec07585e9a3",
+    "tests/test_scene_contract.py": "e30a3ca395cf233afb94cc7840fdeae9973f48b8a1077435eb64f6b964a90f6e",
+    "tests/run_w02_offline.py": "a0106ae5f839e15f1c22922b442ca7c58d58c9969b95cecb129ebe92a337c23f",
+    "tests/browser_scene_contract.py": "146d862e5d1b722f86d7c6c754cd82829dd9a44f6f28ca78339fe31cb0724f79",
+    "docs/benchmarks/W02_SCENE_CONTRACT.md": "f0794f1748af1c209d1f8b54a85e18f75e38b74d95d49db0443f84a0103ad197"
+  },
+  "environment": {
+    "python": "3.11.15",
+    "test_dependencies": "Workspace-only ignored .venv/test-env",
+    "PYTHONUTF8": "1 for final core and parent regression",
+    "browser": "Existing Chrome 158.0.8127.108; no browser install"
+  },
+  "commands": [
+    {
+      "command": ".venv/test-env/Scripts/python.exe tests/run_w02_offline.py .venv/w02-evidence/contract-network.json -q tests/test_scene_contract.py",
+      "exit": 0,
+      "output": "10 passed, 54 subtests passed in 5.44s",
+      "status": "PASS"
+    },
+    {
+      "command": "$env:PYTHONUTF8='1'; & .venv/test-env/Scripts/python.exe tests/run_w02_offline.py .venv/w02-evidence/final-core-network.json -q tests/test_scene_contract.py tests/test_own_story.py tests/test_character_review.py tests/test_cast_policy.py tests/test_character_revision.py tests/test_live_book_factory.py tests/test_reader_access.py tests/test_studio.py",
+      "exit": 1,
+      "output": "1 failed, 47 passed, 1 error, 61 subtests passed in 77.18s",
+      "status": "FAIL_EXISTING_WINDOWS_PDF_HANDLE",
+      "detail": "Studio.test_full_fixture: WinError 32 at deleting book.pdf; same failure and teardown error on exact parent source."
+    },
+    {
+      "command": "$env:PYTHONUTF8='1'; & .venv/test-env/Scripts/python.exe .venv/parent-source/tests/run_w02_offline.py .venv/w02-evidence/parent-regression-network.json -q .venv/parent-source/tests/test_studio.py .venv/parent-source/tests/test_retention_policy.py .venv/parent-source/tests/test_print_native_dpi.py",
+      "exit": 1,
+      "output": "4 failed, 7 passed, 1 error in 39.25s",
+      "status": "BASELINE_FAIL_REPRODUCED",
+      "detail": "Source from git archive of exact parent; unchanged network-denial runner added only to execute tests. Existing failures: open PDF handle, printproof 403 and two font-license preflight assertions."
+    },
+    {
+      "command": ".venv/test-env/Scripts/python.exe tests/run_w02_offline.py .venv/w02-evidence/unit-network.json -q tests/test_scene_contract.py tests/test_own_story.py tests/test_character_review.py tests/test_cast_policy.py tests/test_character_revision.py tests/test_live_book_factory.py tests/test_print_native_dpi.py tests/test_reader_access.py",
+      "exit": 1,
+      "output": "2 failed, 42 passed, 57 subtests passed in 60.82s",
+      "status": "FAIL_EXISTING_FONT_LICENSE",
+      "detail": "Earlier regression checkpoint before two additional W02 storage tests. Both failures were test_print_native_dpi, unchanged from parent. Font license UNVERIFIED; DPI measurements themselves passed."
+    },
+    {
+      "command": ".venv/test-env/Scripts/python.exe tests/browser_scene_contract.py .venv/w02-evidence/browser",
+      "exit": 0,
+      "output": "PASS: 390/768/1440, document widths exactly 390/768/1440; keyboard save, zoom/Escape, persisted operator data as literal text; original checkpoint unchanged.",
+      "status": "PASS"
+    },
+    {
+      "command": "node --test tests/test_customer_live_contract.mjs",
+      "exit": 0,
+      "output": "18 tests; 18 pass; 0 fail; 0 skipped",
+      "status": "PASS"
+    },
+    {
+      "command": "node --check static/studio.js",
+      "exit": 0,
+      "output": "",
+      "status": "PASS"
+    },
+    {
+      "command": "git diff --check",
+      "exit": 0,
+      "output": "",
+      "status": "PASS"
+    },
+    {
+      "command": "git diff --quiet HEAD -- samples EVIDENCE (before staging new fixture/evidence)",
+      "exit": 0,
+      "output": "",
+      "status": "PASS_EXISTING_APPROVED_ASSETS_UNCHANGED"
+    }
+  ],
+  "zero_inference_evidence": {
+    "paid_api_calls": 0,
+    "live_provider_calls": 0,
+    "new_inference_cost_usd": 0,
+    "test_runner_external_network_allowed": 0,
+    "blocked_external_attempts": [],
+    "browser_external_requests": 0,
+    "new_action_spies": "provider, reserve, capacity and active repair not called, at synthetic cloud-mode 20/20 checkpoint",
+    "synthetic_provider_mocks_in_legacy_tests": "In-memory test doubles; not network model calls"
+  },
+  "preservation": {
+    "all_existing_tracked_samples_and_evidence_unchanged": true,
+    "test_engine_json_asset_hashes_and_usage_rows_unchanged": true,
+    "engine_plan_validation_digest_and_143_gate_code_unchanged": true,
+    "production_runtime_or_customer_assets_opened": false
+  },
+  "pixel_recognition": "UNKNOWN; declared scene validation and operator statements only",
+  "screenshots": [
+    "scene-contract-390.png",
+    "scene-contract-768.png",
+    "scene-contract-1440.png"
+  ],
+  "unresolved": [
+    "Existing Windows font-license preflight and PDF file-handle regressions reproduced on parent.",
+    "No automatic contract attachment or approval; W02 accepts draft contracts only.",
+    "No actual scene recognition, regeneration, expanded cast references or cover provenance correction.",
+    "Production 20/20 hold and independent release review remain; no merge or deployment."
+  ]
+}

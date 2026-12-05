@@ -5,3 +5,8 @@ select{display:block;width:100%;min-height:42px;padding:8px 10px;margin-top:5px;
 .book-zoom::backdrop { background: rgb(0 0 0 / 55%); }
 .book-zoom-image { overflow: auto; max-height: 72vh; margin-top: 12px; }
 .book-zoom-image img { max-width: none; height: auto; border-radius: 0; }
+.scene-expectations { min-width: 0; overflow-wrap: anywhere; }
+.scene-expectations form { width: 100%; min-width: 0; }
+.scene-expectations textarea { width: 100%; min-width: 0; max-width: 100%; font: inherit; padding: 10px; border: 1px solid #b7c8be; border-radius: 9px; }
+.scene-expectations select, .scene-expectations button { min-width: 0; max-width: 100%; white-space: normal; }
+.scene-expectations :focus-visible { outline: 3px solid #b16a37; outline-offset: 2px; }

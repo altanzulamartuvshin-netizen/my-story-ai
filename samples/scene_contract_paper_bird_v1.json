@@ -1,0 +1,531 @@
+{
+  "fixture_only": true,
+  "plan": {
+    "title": "Наран ба цаасан шувуу",
+    "cover_scene": "Direct manuscript cover illustration",
+    "pages": [
+      {
+        "text": "Наран цаасан шувуу хийж эхлэв.",
+        "scene": "Direct manuscript illustration for page 1",
+        "emotion": "User review required",
+        "location": "As described in scene",
+        "props": []
+      },
+      {
+        "text": "Цаас нь салхинд хийслээ.",
+        "scene": "Direct manuscript illustration for page 2",
+        "emotion": "User review required",
+        "location": "As described in scene",
+        "props": []
+      },
+      {
+        "text": "Наран цаасаа барьж авав.",
+        "scene": "Direct manuscript illustration for page 3",
+        "emotion": "User review required",
+        "location": "As described in scene",
+        "props": []
+      },
+      {
+        "text": "Булан нь урагдсан байлаа.",
+        "scene": "Direct manuscript illustration for page 4",
+        "emotion": "User review required",
+        "location": "As described in scene",
+        "props": []
+      },
+      {
+        "text": "Наран жаахан гуниглав.",
+        "scene": "Direct manuscript illustration for page 5",
+        "emotion": "User review required",
+        "location": "As described in scene",
+        "props": []
+      },
+      {
+        "text": "Ээж ээ, надад туслаач!",
+        "scene": "Direct manuscript illustration for page 6",
+        "emotion": "User review required",
+        "location": "As described in scene",
+        "props": []
+      },
+      {
+        "text": "Ээж нь цаас наах тууз авчрав.",
+        "scene": "Direct manuscript illustration for page 7",
+        "emotion": "User review required",
+        "location": "As described in scene",
+        "props": []
+      },
+      {
+        "text": "Тэд урагдсан буланг наав.",
+        "scene": "Direct manuscript illustration for page 8",
+        "emotion": "User review required",
+        "location": "As described in scene",
+        "props": []
+      },
+      {
+        "text": "Наран шувуунд цэнхэр далавч зурав.",
+        "scene": "Direct manuscript illustration for page 9",
+        "emotion": "User review required",
+        "location": "As described in scene",
+        "props": []
+      },
+      {
+        "text": "Шувууг цонхны дэргэд тавилаа.",
+        "scene": "Direct manuscript illustration for page 10",
+        "emotion": "User review required",
+        "location": "As described in scene",
+        "props": []
+      },
+      {
+        "text": "Салхинд далавч нь хөдөллөө.",
+        "scene": "Direct manuscript illustration for page 11",
+        "emotion": "User review required",
+        "location": "As described in scene",
+        "props": []
+      },
+      {
+        "text": "Наран инээгээд ээждээ талархав.",
+        "scene": "Direct manuscript illustration for page 12",
+        "emotion": "User review required",
+        "location": "As described in scene",
+        "props": []
+      }
+    ]
+  },
+  "contract": {
+    "version": 1,
+    "status": "DRAFT",
+    "plan_sha256": "54122f7e51bfb928b0402b0bed09fb3aca4d16335ebb958eccca8f16f977c015",
+    "revision": 0,
+    "cast": [
+      {
+        "cast_id": "cast_child",
+        "label": "Зохиомол хүүхэд",
+        "fictional": true
+      },
+      {
+        "cast_id": "cast_mother",
+        "label": "Зохиомол ээж",
+        "fictional": true
+      }
+    ],
+    "places": [
+      {
+        "place_id": "place_workroom",
+        "label": "Цонхтой урлалын өрөө"
+      }
+    ],
+    "objects": [
+      {
+        "object_id": "object_paper_bird",
+        "label": "Гараар эвхсэн цаасан шувуу",
+        "kind": "handmade_folded_paper_bird",
+        "states": [
+          "folding",
+          "torn",
+          "repaired",
+          "blue_wings"
+        ],
+        "initial_state": "folding",
+        "allowed_changes": [
+          {
+            "from": "folding",
+            "to": "torn"
+          },
+          {
+            "from": "torn",
+            "to": "repaired"
+          },
+          {
+            "from": "repaired",
+            "to": "blue_wings"
+          }
+        ]
+      },
+      {
+        "object_id": "object_tape",
+        "label": "Наалддаг цаасны тууз",
+        "kind": "prop",
+        "states": [
+          "ready"
+        ],
+        "initial_state": "ready",
+        "allowed_changes": []
+      },
+      {
+        "object_id": "object_live_bird",
+        "label": "Амьд шувуу",
+        "kind": "live_bird",
+        "states": [
+          "alive"
+        ],
+        "initial_state": "alive",
+        "allowed_changes": []
+      }
+    ],
+    "pages": [
+      {
+        "page_id": "page01",
+        "current_page": 1,
+        "required_ids": [
+          "cast_child",
+          "place_workroom",
+          "object_paper_bird"
+        ],
+        "forbidden_ids": [
+          "object_live_bird"
+        ],
+        "scene": {
+          "cast_ids": [
+            "cast_child"
+          ],
+          "place_id": "place_workroom",
+          "object_ids": [
+            "object_paper_bird"
+          ],
+          "action": "Цаасаар шувуу эвхэж эхэлнэ.",
+          "state": {
+            "object_paper_bird": "folding",
+            "object_tape": "ready",
+            "object_live_bird": "alive"
+          }
+        },
+        "allowed_changes": []
+      },
+      {
+        "page_id": "page02",
+        "current_page": 2,
+        "required_ids": [
+          "cast_child",
+          "place_workroom",
+          "object_paper_bird"
+        ],
+        "forbidden_ids": [
+          "object_live_bird"
+        ],
+        "scene": {
+          "cast_ids": [
+            "cast_child"
+          ],
+          "place_id": "place_workroom",
+          "object_ids": [
+            "object_paper_bird"
+          ],
+          "action": "Цаас салхинд хийсэнэ.",
+          "state": {
+            "object_paper_bird": "folding",
+            "object_tape": "ready",
+            "object_live_bird": "alive"
+          }
+        },
+        "allowed_changes": []
+      },
+      {
+        "page_id": "page03",
+        "current_page": 3,
+        "required_ids": [
+          "cast_child",
+          "place_workroom",
+          "object_paper_bird"
+        ],
+        "forbidden_ids": [
+          "object_live_bird"
+        ],
+        "scene": {
+          "cast_ids": [
+            "cast_child"
+          ],
+          "place_id": "place_workroom",
+          "object_ids": [
+            "object_paper_bird"
+          ],
+          "action": "Хүүхэд цаасаа барьж авна.",
+          "state": {
+            "object_paper_bird": "folding",
+            "object_tape": "ready",
+            "object_live_bird": "alive"
+          }
+        },
+        "allowed_changes": []
+      },
+      {
+        "page_id": "page04",
+        "current_page": 4,
+        "required_ids": [
+          "cast_child",
+          "place_workroom",
+          "object_paper_bird"
+        ],
+        "forbidden_ids": [
+          "object_live_bird"
+        ],
+        "scene": {
+          "cast_ids": [
+            "cast_child"
+          ],
+          "place_id": "place_workroom",
+          "object_ids": [
+            "object_paper_bird"
+          ],
+          "action": "Цаасны булан урагдсан байна.",
+          "state": {
+            "object_paper_bird": "torn",
+            "object_tape": "ready",
+            "object_live_bird": "alive"
+          }
+        },
+        "allowed_changes": [
+          {
+            "object_id": "object_paper_bird",
+            "from": "folding",
+            "to": "torn"
+          }
+        ]
+      },
+      {
+        "page_id": "page05",
+        "current_page": 5,
+        "required_ids": [
+          "cast_child",
+          "place_workroom",
+          "object_paper_bird"
+        ],
+        "forbidden_ids": [
+          "object_live_bird"
+        ],
+        "scene": {
+          "cast_ids": [
+            "cast_child"
+          ],
+          "place_id": "place_workroom",
+          "object_ids": [
+            "object_paper_bird"
+          ],
+          "action": "Хүүхэд гуниглана.",
+          "state": {
+            "object_paper_bird": "torn",
+            "object_tape": "ready",
+            "object_live_bird": "alive"
+          }
+        },
+        "allowed_changes": []
+      },
+      {
+        "page_id": "page06",
+        "current_page": 6,
+        "required_ids": [
+          "cast_child",
+          "place_workroom",
+          "object_paper_bird"
+        ],
+        "forbidden_ids": [
+          "object_live_bird"
+        ],
+        "scene": {
+          "cast_ids": [
+            "cast_child"
+          ],
+          "place_id": "place_workroom",
+          "object_ids": [
+            "object_paper_bird"
+          ],
+          "action": "Хүүхэд ээжээсээ тусламж хүснэ.",
+          "state": {
+            "object_paper_bird": "torn",
+            "object_tape": "ready",
+            "object_live_bird": "alive"
+          }
+        },
+        "allowed_changes": []
+      },
+      {
+        "page_id": "page07",
+        "current_page": 7,
+        "required_ids": [
+          "cast_child",
+          "cast_mother",
+          "place_workroom",
+          "object_paper_bird",
+          "object_tape"
+        ],
+        "forbidden_ids": [
+          "object_live_bird"
+        ],
+        "scene": {
+          "cast_ids": [
+            "cast_child",
+            "cast_mother"
+          ],
+          "place_id": "place_workroom",
+          "object_ids": [
+            "object_paper_bird",
+            "object_tape"
+          ],
+          "action": "Ээж нь наалддаг цаасны тууз авчирна.",
+          "state": {
+            "object_paper_bird": "torn",
+            "object_tape": "ready",
+            "object_live_bird": "alive"
+          }
+        },
+        "allowed_changes": []
+      },
+      {
+        "page_id": "page08",
+        "current_page": 8,
+        "required_ids": [
+          "cast_child",
+          "cast_mother",
+          "place_workroom",
+          "object_paper_bird",
+          "object_tape"
+        ],
+        "forbidden_ids": [
+          "object_live_bird"
+        ],
+        "scene": {
+          "cast_ids": [
+            "cast_child",
+            "cast_mother"
+          ],
+          "place_id": "place_workroom",
+          "object_ids": [
+            "object_paper_bird",
+            "object_tape"
+          ],
+          "action": "Ээж, хүүхэд хамт урагдсан цаасны буланг туузаар нааж засна.",
+          "state": {
+            "object_paper_bird": "repaired",
+            "object_tape": "ready",
+            "object_live_bird": "alive"
+          }
+        },
+        "allowed_changes": [
+          {
+            "object_id": "object_paper_bird",
+            "from": "torn",
+            "to": "repaired"
+          }
+        ]
+      },
+      {
+        "page_id": "page09",
+        "current_page": 9,
+        "required_ids": [
+          "cast_child",
+          "place_workroom",
+          "object_paper_bird"
+        ],
+        "forbidden_ids": [
+          "object_live_bird"
+        ],
+        "scene": {
+          "cast_ids": [
+            "cast_child"
+          ],
+          "place_id": "place_workroom",
+          "object_ids": [
+            "object_paper_bird"
+          ],
+          "action": "Хүүхэд эвхсэн цаасан шувууны далавчинд цэнхэр тэмдэглэгээ зурна.",
+          "state": {
+            "object_paper_bird": "blue_wings",
+            "object_tape": "ready",
+            "object_live_bird": "alive"
+          }
+        },
+        "allowed_changes": [
+          {
+            "object_id": "object_paper_bird",
+            "from": "repaired",
+            "to": "blue_wings"
+          }
+        ]
+      },
+      {
+        "page_id": "page10",
+        "current_page": 10,
+        "required_ids": [
+          "cast_child",
+          "place_workroom",
+          "object_paper_bird"
+        ],
+        "forbidden_ids": [
+          "object_live_bird"
+        ],
+        "scene": {
+          "cast_ids": [
+            "cast_child"
+          ],
+          "place_id": "place_workroom",
+          "object_ids": [
+            "object_paper_bird"
+          ],
+          "action": "Гараар эвхсэн цаасан шувууг цонхны дэргэд тавина. Амьд шувуу байхгүй.",
+          "state": {
+            "object_paper_bird": "blue_wings",
+            "object_tape": "ready",
+            "object_live_bird": "alive"
+          }
+        },
+        "allowed_changes": []
+      },
+      {
+        "page_id": "page11",
+        "current_page": 11,
+        "required_ids": [
+          "cast_child",
+          "place_workroom",
+          "object_paper_bird"
+        ],
+        "forbidden_ids": [
+          "object_live_bird"
+        ],
+        "scene": {
+          "cast_ids": [
+            "cast_child"
+          ],
+          "place_id": "place_workroom",
+          "object_ids": [
+            "object_paper_bird"
+          ],
+          "action": "Гараар эвхсэн цаасан шувууны далавч салхинд хөдөлнө. Амьд шувуу байхгүй.",
+          "state": {
+            "object_paper_bird": "blue_wings",
+            "object_tape": "ready",
+            "object_live_bird": "alive"
+          }
+        },
+        "allowed_changes": []
+      },
+      {
+        "page_id": "page12",
+        "current_page": 12,
+        "required_ids": [
+          "cast_child",
+          "cast_mother",
+          "place_workroom",
+          "object_paper_bird"
+        ],
+        "forbidden_ids": [
+          "object_live_bird"
+        ],
+        "scene": {
+          "cast_ids": [
+            "cast_child",
+            "cast_mother"
+          ],
+          "place_id": "place_workroom",
+          "object_ids": [
+            "object_paper_bird"
+          ],
+          "action": "Хүүхэд инээж, дэргэд нь байгаа ээждээ талархана.",
+          "state": {
+            "object_paper_bird": "blue_wings",
+            "object_tape": "ready",
+            "object_live_bird": "alive"
+          }
+        },
+        "allowed_changes": []
+      }
+    ]
+  }
+}
