@@ -1,0 +1,414 @@
+{
+  "registry": {
+    "version": 1,
+    "plan_sha256": "4e335c2f445f67c2fd0a5f5b4229ee03f6cbdd475c52796a7ea85c94e0226bee",
+    "entities": [
+      {
+        "entity_id": "cast_child",
+        "kind": "CHARACTER",
+        "label": "Зохиомол хүүхэд",
+        "prompt_label": "fictional main child",
+        "primary": true,
+        "attributes": {
+          "face": "UNKNOWN",
+          "hair": "UNKNOWN",
+          "outfit": "UNKNOWN",
+          "proportions": "UNKNOWN"
+        },
+        "states": {},
+        "initial_state": null,
+        "transitions": [],
+        "references": [
+          {
+            "asset_key": "master",
+            "sha256": "85772ecb3c38aff0cd6680509e5ad6935825b11007ac153e181ffc50c85cb8b0"
+          },
+          {
+            "asset_key": "angle",
+            "sha256": "bf0f5a3b8fad87149846deb599dc6d83f15b9651eb040791edb0f81a8c13c05d"
+          }
+        ]
+      },
+      {
+        "entity_id": "cast_mother",
+        "kind": "CHARACTER",
+        "label": "Зохиомол ээж",
+        "prompt_label": "UNKNOWN",
+        "primary": false,
+        "attributes": {
+          "face": "UNKNOWN",
+          "hair": "UNKNOWN",
+          "outfit": "UNKNOWN",
+          "proportions": "UNKNOWN"
+        },
+        "states": {},
+        "initial_state": null,
+        "transitions": [],
+        "references": []
+      },
+      {
+        "entity_id": "object_paper_bird",
+        "kind": "OBJECT",
+        "label": "Гараар эвхсэн цаасан шувуу",
+        "prompt_label": "UNKNOWN",
+        "primary": false,
+        "attributes": {
+          "color": "white paper",
+          "material": "paper",
+          "shape": "folded paper bird",
+          "fold_pattern": "UNKNOWN"
+        },
+        "states": {
+          "folding": {
+            "shape": "paper being folded"
+          },
+          "torn": {
+            "shape": "folded paper bird"
+          },
+          "repaired": {
+            "shape": "folded paper bird"
+          },
+          "blue_wings": {
+            "shape": "folded paper bird",
+            "color": "white paper with blue wings"
+          }
+        },
+        "initial_state": "folding",
+        "transitions": [
+          {
+            "from": "folding",
+            "to": "torn"
+          },
+          {
+            "from": "torn",
+            "to": "repaired"
+          },
+          {
+            "from": "repaired",
+            "to": "blue_wings"
+          }
+        ],
+        "references": []
+      },
+      {
+        "entity_id": "object_tape",
+        "kind": "OBJECT",
+        "label": "Наалддаг цаасны тууз",
+        "prompt_label": "UNKNOWN",
+        "primary": false,
+        "attributes": {
+          "color": "UNKNOWN",
+          "material": "UNKNOWN",
+          "shape": "UNKNOWN"
+        },
+        "states": {
+          "ready": {}
+        },
+        "initial_state": "ready",
+        "transitions": [],
+        "references": []
+      },
+      {
+        "entity_id": "object_live_bird",
+        "kind": "OBJECT",
+        "label": "Амьд шувуу",
+        "prompt_label": "UNKNOWN",
+        "primary": false,
+        "attributes": {
+          "color": "UNKNOWN",
+          "material": "UNKNOWN",
+          "shape": "UNKNOWN"
+        },
+        "states": {
+          "alive": {}
+        },
+        "initial_state": "alive",
+        "transitions": [],
+        "references": []
+      },
+      {
+        "entity_id": "place_workroom",
+        "kind": "ENVIRONMENT",
+        "label": "Цонхтой урлалын өрөө",
+        "prompt_label": "UNKNOWN",
+        "primary": false,
+        "attributes": {
+          "furniture": "UNKNOWN",
+          "room": "UNKNOWN",
+          "window_structure": "UNKNOWN"
+        },
+        "states": {},
+        "initial_state": null,
+        "transitions": [],
+        "references": []
+      }
+    ],
+    "pages": [
+      {
+        "page_id": "page01",
+        "present_ids": [
+          "cast_child",
+          "place_workroom",
+          "object_paper_bird"
+        ],
+        "forbidden_ids": [
+          "object_live_bird"
+        ],
+        "object_states": {
+          "object_paper_bird": "folding"
+        },
+        "placements": {},
+        "allowed_moves": [],
+        "action": "Цаасаар шувуу эвхэж эхэлнэ.",
+        "source_page_id": "page01",
+        "prompt_action": "UNKNOWN"
+      },
+      {
+        "page_id": "page02",
+        "present_ids": [
+          "cast_child",
+          "place_workroom",
+          "object_paper_bird"
+        ],
+        "forbidden_ids": [
+          "object_live_bird"
+        ],
+        "object_states": {
+          "object_paper_bird": "folding"
+        },
+        "placements": {},
+        "allowed_moves": [],
+        "action": "Цаас салхинд хийсэнэ.",
+        "source_page_id": "page02",
+        "prompt_action": "UNKNOWN"
+      },
+      {
+        "page_id": "page03",
+        "present_ids": [
+          "cast_child",
+          "place_workroom",
+          "object_paper_bird"
+        ],
+        "forbidden_ids": [
+          "object_live_bird"
+        ],
+        "object_states": {
+          "object_paper_bird": "folding"
+        },
+        "placements": {},
+        "allowed_moves": [],
+        "action": "Хүүхэд цаасаа барьж авна.",
+        "source_page_id": "page03",
+        "prompt_action": "UNKNOWN"
+      },
+      {
+        "page_id": "page04",
+        "present_ids": [
+          "cast_child",
+          "place_workroom",
+          "object_paper_bird"
+        ],
+        "forbidden_ids": [
+          "object_live_bird"
+        ],
+        "object_states": {
+          "object_paper_bird": "torn"
+        },
+        "placements": {},
+        "allowed_moves": [],
+        "action": "Цаасны булан урагдсан байна.",
+        "source_page_id": "page04",
+        "prompt_action": "UNKNOWN"
+      },
+      {
+        "page_id": "page05",
+        "present_ids": [
+          "cast_child",
+          "place_workroom",
+          "object_paper_bird"
+        ],
+        "forbidden_ids": [
+          "object_live_bird"
+        ],
+        "object_states": {
+          "object_paper_bird": "torn"
+        },
+        "placements": {},
+        "allowed_moves": [],
+        "action": "Хүүхэд гуниглана.",
+        "source_page_id": "page05",
+        "prompt_action": "UNKNOWN"
+      },
+      {
+        "page_id": "page06",
+        "present_ids": [
+          "cast_child",
+          "place_workroom",
+          "object_paper_bird"
+        ],
+        "forbidden_ids": [
+          "object_live_bird"
+        ],
+        "object_states": {
+          "object_paper_bird": "torn"
+        },
+        "placements": {},
+        "allowed_moves": [],
+        "action": "Хүүхэд ээжээсээ тусламж хүснэ.",
+        "source_page_id": "page06",
+        "prompt_action": "UNKNOWN"
+      },
+      {
+        "page_id": "page07",
+        "present_ids": [
+          "cast_child",
+          "cast_mother",
+          "place_workroom",
+          "object_paper_bird",
+          "object_tape"
+        ],
+        "forbidden_ids": [
+          "object_live_bird"
+        ],
+        "object_states": {
+          "object_paper_bird": "torn",
+          "object_tape": "ready"
+        },
+        "placements": {},
+        "allowed_moves": [],
+        "action": "Ээж нь наалддаг цаасны тууз авчирна.",
+        "source_page_id": "page07",
+        "prompt_action": "UNKNOWN"
+      },
+      {
+        "page_id": "page08",
+        "present_ids": [
+          "cast_child",
+          "cast_mother",
+          "place_workroom",
+          "object_paper_bird",
+          "object_tape"
+        ],
+        "forbidden_ids": [
+          "object_live_bird"
+        ],
+        "object_states": {
+          "object_paper_bird": "repaired",
+          "object_tape": "ready"
+        },
+        "placements": {},
+        "allowed_moves": [],
+        "action": "Ээж, хүүхэд хамт урагдсан цаасны буланг туузаар нааж засна.",
+        "source_page_id": "page08",
+        "prompt_action": "UNKNOWN"
+      },
+      {
+        "page_id": "page09",
+        "present_ids": [
+          "cast_child",
+          "place_workroom",
+          "object_paper_bird"
+        ],
+        "forbidden_ids": [
+          "object_live_bird"
+        ],
+        "object_states": {
+          "object_paper_bird": "blue_wings"
+        },
+        "placements": {},
+        "allowed_moves": [],
+        "action": "Хүүхэд эвхсэн цаасан шувууны далавчинд цэнхэр тэмдэглэгээ зурна.",
+        "source_page_id": "page09",
+        "prompt_action": "UNKNOWN"
+      },
+      {
+        "page_id": "page10",
+        "present_ids": [
+          "cast_child",
+          "place_workroom",
+          "object_paper_bird"
+        ],
+        "forbidden_ids": [
+          "object_live_bird"
+        ],
+        "object_states": {
+          "object_paper_bird": "blue_wings"
+        },
+        "placements": {},
+        "allowed_moves": [],
+        "action": "Гараар эвхсэн цаасан шувууг цонхны дэргэд тавина. Амьд шувуу байхгүй.",
+        "source_page_id": "page10",
+        "prompt_action": "UNKNOWN"
+      },
+      {
+        "page_id": "page11",
+        "present_ids": [
+          "cast_child",
+          "place_workroom",
+          "object_paper_bird"
+        ],
+        "forbidden_ids": [
+          "object_live_bird"
+        ],
+        "object_states": {
+          "object_paper_bird": "blue_wings"
+        },
+        "placements": {},
+        "allowed_moves": [],
+        "action": "Гараар эвхсэн цаасан шувууны далавч салхинд хөдөлнө. Амьд шувуу байхгүй.",
+        "source_page_id": "page11",
+        "prompt_action": "UNKNOWN"
+      },
+      {
+        "page_id": "page12",
+        "present_ids": [
+          "cast_child",
+          "cast_mother",
+          "place_workroom",
+          "object_paper_bird"
+        ],
+        "forbidden_ids": [
+          "object_live_bird"
+        ],
+        "object_states": {
+          "object_paper_bird": "blue_wings"
+        },
+        "placements": {},
+        "allowed_moves": [],
+        "action": "Хүүхэд инээж, дэргэд нь байгаа ээждээ талархана.",
+        "source_page_id": "page12",
+        "prompt_action": "UNKNOWN"
+      }
+    ],
+    "cover": {
+      "page_id": "cover",
+      "present_ids": [
+        "cast_child",
+        "place_workroom",
+        "object_paper_bird"
+      ],
+      "forbidden_ids": [
+        "object_live_bird"
+      ],
+      "object_states": {
+        "object_paper_bird": "folding"
+      },
+      "placements": {},
+      "allowed_moves": [],
+      "action": "Батлагдсан эхтэй нийцсэн хавтас; дүрслэх мөчийг тусад нь сонгоно.",
+      "source_page_id": null,
+      "prompt_action": "UNKNOWN"
+    }
+  },
+  "lock_status": {
+    "cast_child": "PENDING",
+    "cast_mother": "PENDING",
+    "object_paper_bird": "PENDING",
+    "object_tape": "PENDING",
+    "object_live_bird": "PENDING",
+    "place_workroom": "PENDING"
+  },
+  "story_lock_status": "PENDING",
+  "source_scope": "EXPERIMENT_ONLY_NOT_PRODUCTION_APPROVAL",
+  "human_approval_created_by_audit": false
+}

@@ -1,0 +1,90 @@
+{
+  "status": "PASS",
+  "scope": "HASH_BOUND_EXISTING_OBSERVATIONS_NOT_NEW_IMAGE_RECOGNITION",
+  "cases": [
+    {
+      "page_id": "page01",
+      "entity_id": "place_workroom",
+      "feature": "window_structure",
+      "expected": "UNKNOWN",
+      "status": "UNKNOWN",
+      "source": "HUMAN_OBSERVATION",
+      "identity": "UNKNOWN",
+      "image_sha256": "9bf2ea6bec7aaa409fee1151b1f8ac80e2f32fc1994c1a0e25e9f7b66ebf33d8",
+      "expected_status": "UNKNOWN",
+      "fresh_pixel_recognition": "NOT_RUN",
+      "model_identity_verdict": "UNKNOWN"
+    },
+    {
+      "page_id": "page02",
+      "entity_id": "object_paper_bird",
+      "feature": "shape",
+      "expected": "paper being folded",
+      "status": "MISMATCH",
+      "source": "AI_ADVISORY_ONLY",
+      "identity": "UNKNOWN",
+      "image_sha256": "ab331c6f562ae0c41e42fa1d3de3391d8049adc3b87ce9fe45aa6121682709f5",
+      "expected_status": "MISMATCH",
+      "fresh_pixel_recognition": "NOT_RUN",
+      "model_identity_verdict": "UNKNOWN"
+    },
+    {
+      "page_id": "page09",
+      "entity_id": "object_paper_bird",
+      "feature": "shape",
+      "expected": "folded paper bird",
+      "status": "MISMATCH",
+      "source": "AI_ADVISORY_ONLY",
+      "identity": "UNKNOWN",
+      "image_sha256": "34067269762281f47c3fc13b28145dd02ba43e529878c080811a97f1c54c674b",
+      "expected_status": "MISMATCH",
+      "fresh_pixel_recognition": "NOT_RUN",
+      "model_identity_verdict": "UNKNOWN"
+    },
+    {
+      "page_id": "page10",
+      "entity_id": "object_paper_bird",
+      "feature": "material",
+      "expected": "paper",
+      "status": "MISMATCH",
+      "source": "AI_ADVISORY_ONLY",
+      "identity": "UNKNOWN",
+      "image_sha256": "f4950d5390fc9e91047863f9fa16ccd47d9e26c891729f16922a81e9cc438ab8",
+      "expected_status": "MISMATCH",
+      "fresh_pixel_recognition": "NOT_RUN",
+      "model_identity_verdict": "UNKNOWN"
+    },
+    {
+      "page_id": "page11",
+      "entity_id": "object_paper_bird",
+      "feature": "material",
+      "expected": "paper",
+      "status": "MISMATCH",
+      "source": "AI_ADVISORY_ONLY",
+      "identity": "UNKNOWN",
+      "image_sha256": "b4639728eef5ffd9e1bf96346818a8157bc8e5e1c21858d6fa5cfaa011d53b39",
+      "expected_status": "MISMATCH",
+      "fresh_pixel_recognition": "NOT_RUN",
+      "model_identity_verdict": "UNKNOWN"
+    },
+    {
+      "page_id": "cover",
+      "entity_id": "place_workroom",
+      "feature": "window_structure",
+      "expected": "UNKNOWN",
+      "status": "UNKNOWN",
+      "source": "AI_ADVISORY_ONLY",
+      "identity": "UNKNOWN",
+      "image_sha256": "3b6f5bc13e7d9e7e6cda3d8f3e410049053f65468cee44d3340d992ccaaad9a2",
+      "expected_status": "UNKNOWN",
+      "fresh_pixel_recognition": "NOT_RUN",
+      "model_identity_verdict": "UNKNOWN"
+    }
+  ],
+  "comparison_mismatches": 4,
+  "unknown": 2,
+  "new_visual_accuracy_claim": false,
+  "w05_model_detection_improvement": "NOT_MEASURED_NO_MODEL_CALLS",
+  "identity": "UNKNOWN",
+  "page10_11_semantic_model_disagreement": "UNKNOWN_AS_W05_NOT_OVERRIDDEN_BY_ADVISORY"
+}

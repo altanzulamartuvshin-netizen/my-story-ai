@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "tests_passed": 78,
+  "subtests_passed": 60,
+  "seconds": 70.33,
+  "command": ".venv/test-env/Scripts/python.exe -X utf8 tests/run_w02_offline.py .venv/w08-final-network.json -q tests/test_visual_continuity.py tests/test_naran_continuity.py tests/test_live_book_factory.py tests/test_extended_cloud.py tests/test_free_providers.py tests/test_style_standard.py tests/test_own_story.py tests/test_story_review.py tests/test_product_quality.py tests/test_w07_acceptance.py --junitxml=.venv/w08-final-tests.xml",
+  "javascript_syntax": "PASS: continuity.js, quality.js, studio.js",
+  "python_compile": "PASS",
+  "synthetic_provider_calls": "Mocks only; no real inference",
+  "legacy_generation_cohort": "Original end-to-end tests explicitly represent pre-W08 orders. New-order policy is separately mandatory and tested."
+}

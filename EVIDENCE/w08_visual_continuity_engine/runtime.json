@@ -1,0 +1,20 @@
+{
+  "url": "http://127.0.0.1:8776/studio",
+  "runtime": "W07_REVIEW_ONLY",
+  "operator_access": "EXISTING_ADMIN_PRESERVED",
+  "worker_started": false,
+  "initial_inventory": {
+    "cases": 58,
+    "groups": 13,
+    "human_review_rows": 4,
+    "admin_count": 1,
+    "orders": 0
+  },
+  "human_labels_written_by_startup": 0,
+  "production": "NOT_READY",
+  "code_commit": "228dfb98e20574f29e4923881b355be745a17f58",
+  "w08_extension": "ADDITIVE_LOCK_EDITOR_OFFLINE_INPUTS_ONLY",
+  "live_browser_review_or_registry_writes": 0,
+  "owned_runtime_restart_only": true,
+  "unrelated_processes_stopped": 0
+}

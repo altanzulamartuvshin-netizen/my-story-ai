@@ -1,0 +1,53 @@
+{
+  "isolated": {
+    "status": "PASS",
+    "draft_save_reload": true,
+    "stale_CAS_rejected": true,
+    "prior_review_tables_unchanged": true,
+    "customer_admin_data_denied": true,
+    "actual_human_judgments_created": 0
+  },
+  "live": {
+    "390": {
+      "status": "PASS",
+      "dimensions": {
+        "viewport": 390,
+        "content": 390
+      },
+      "preserved_page12_four_values": true,
+      "registry_and_inputs_rendered": true,
+      "review_or_registry_writes": 0,
+      "screenshot": "w08-continuity-390.png"
+    },
+    "768": {
+      "status": "PASS",
+      "dimensions": {
+        "viewport": 768,
+        "content": 768
+      },
+      "preserved_page12_four_values": true,
+      "registry_and_inputs_rendered": true,
+      "review_or_registry_writes": 0,
+      "screenshot": "w08-continuity-768.png"
+    },
+    "1440": {
+      "status": "PASS",
+      "dimensions": {
+        "viewport": 1440,
+        "content": 1440
+      },
+      "preserved_page12_four_values": true,
+      "registry_and_inputs_rendered": true,
+      "review_or_registry_writes": 0,
+      "screenshot": "w08-continuity-1440.png"
+    }
+  },
+  "production": "NOT_READY",
+  "chromium": "158.0.8127.108",
+  "status": "PASS",
+  "all_actual_saved_reviews_unchanged": true,
+  "new_model_calls": 0,
+  "new_ai_images": 0,
+  "paid_api_calls": 0,
+  "new_reservations": 0
+}

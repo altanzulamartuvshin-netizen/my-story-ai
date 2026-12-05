@@ -1,0 +1,28 @@
+{
+  "status": "OFFLINE_IMPLEMENTATION_PASS",
+  "real_images_sha_verified": 15,
+  "offline_page_inputs": 13,
+  "real_inputs_ready": 0,
+  "real_reference_locks": {
+    "cast_child": "PENDING",
+    "cast_mother": "PENDING",
+    "object_paper_bird": "PENDING",
+    "object_tape": "PENDING",
+    "object_live_bird": "PENDING",
+    "place_workroom": "PENDING"
+  },
+  "story_lock": "PENDING",
+  "generation_authorized": false,
+  "release_authorized": false,
+  "new_ai_images": 0,
+  "new_model_calls": 0,
+  "paid_api_calls": 0,
+  "new_reservations": 0,
+  "network_attempts": [],
+  "historical_image_attempts": 20,
+  "historical_image_attempt_limit": 20,
+  "existing_character_values_preserved": 16,
+  "actual_character_review_rows_preserved": 4,
+  "actual_story_review_rows_preserved": 3,
+  "production": "NOT_READY"
+}

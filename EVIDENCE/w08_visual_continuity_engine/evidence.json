@@ -1,0 +1,107 @@
+{
+  "base_commit_sha": "296940bea64687dabe979189ab6d6d8173fccb54",
+  "base_tree_sha": "7ac6ca3af99b34b34a295aa9e8a3a47a880f6e34",
+  "implementation_commit_sha": "228dfb98e20574f29e4923881b355be745a17f58",
+  "implementation_tree_sha": "caeab938b6ca3404eac967741371daccd15af556",
+  "candidate_branch": "codex/w08-visual-continuity-engine-20261205",
+  "source_sha256": {
+    "acceptance_runtime.py": "269927240f1f9cdbb1201557cfb4169ea67f879091c7b17828905a67edc96564",
+    "continuity_store.py": "f55725bf253c309ac4a1c29c83ecb10b2a143c685055e7b9052e6d310ad40f99",
+    "docs/benchmarks/W08_VISUAL_CONTINUITY_ENGINE.md": "da6091dfa18ae7e465a9dbeee96ff06dd9cfc6e619bc34d318b6ef741f0e536d",
+    "migrations/009_visual_continuity.sql": "2fa046592c8241ef689b20d664acb048c91f1e6613c07e80bd966ad1434d7134",
+    "providers.py": "f1992ede9f4b71f189d25d9a72243ebad528f7fa90c52ccab2a2b7b61e2878ff",
+    "run_continuity_audit.py": "5e01dc6df707c0206f32d19fc949220f5648687d191254c73243f06496789805",
+    "samples/w08_naran_regression.json": "f8c699612bdfc944e38be05df0a8df3f765bd3a9df7c85bd0dc0d73209db1bd0",
+    "static/continuity.js": "c0ac4a9bda5712ddb63910fec4c793cfc54d5d4e0719b816bc297af791b75eee",
+    "static/quality.js": "0d4b7141c76bf42435b511694ff0477a9f17f6f7072c85afb4700aef0af03327",
+    "static/studio.css": "aff7e74740d182df56d8342b0061e5911e0b333eb3539a34fdc228a53dd33c41",
+    "static/studio.html": "d11a4499ee804c7fd4c2a834dae56513f1df12d212493cc7d2cd6fc04b301edb",
+    "static/studio.js": "ee525968f74bb30d7a51b223dc882a36133f029b6bec06f11ca9480e9e9547ce",
+    "studio.py": "7ceee66715e56d994f63dd407a6b3b96a917bebce6d7f06aac679027eefd2c5c",
+    "studio_pipeline.py": "493858434694c9704681178c15fce691f5a88f99bf13829595e2dfe21eda0855",
+    "tests/browser_visual_continuity.py": "aa56f4ab4270fb62e642417b9edb177de4fde7d44f365290e034d72b58838dc2",
+    "tests/test_extended_cloud.py": "af8e9107a1a6f0b71d17c70c8d9776c6edd42a7e99b36ee2e924ee7a3e1aad75",
+    "tests/test_live_book_factory.py": "878ba3c3e7aa80a5a0fc5525915b8479ecc040e5cd179139f8d08b637a44db0d",
+    "tests/test_naran_continuity.py": "aae71559cd63b2c3055489d1c8fb6e28175090ed1abb2da431c5d5ca2dc03b24",
+    "tests/test_own_story.py": "43802ec8de3be009ca0b4d592ef0cb6b87b051f2949e8797a8c220c80143839a",
+    "tests/test_visual_continuity.py": "5ab328bf49c0ef8591aaaa5f59d3667d2560802954eb32612ba01f934ecfe62f",
+    "visual_continuity.py": "98037837e0353b99b47680a0a7fd3ab12be7108757630908e79c635c8d1e7b40"
+  },
+  "artifact_hashes_excluding_this_index_and_readme": {
+    ".gitattributes": {
+      "sha256": "e38a531ea84fdb13d8fa0cc4f0704912bf1244bb3aec79e6c758e9eafcee6ff8",
+      "bytes": 75
+    },
+    "audit-summary.json": {
+      "sha256": "c6d9f13332cfd35f5d64dfd9d72cd7f1040fdd7b0cbfb3a65efce64fc3af1843",
+      "bytes": 811
+    },
+    "browser-results.json": {
+      "sha256": "aec0f7d963bf54a8ed5a527217ae579d071d188ebfe0ccaa8e6e5650faddd473",
+      "bytes": 1355
+    },
+    "checkpoint.json": {
+      "sha256": "9cec0af79718ab3686834e83b4c4ac3d69138b4ddb3f841e2a7b0d6b0ef363e5",
+      "bytes": 4865
+    },
+    "continuity-registry-draft.json": {
+      "sha256": "af06a8a2257c0d0fb465db9ab90a2e789ffcb3958419d9d0b0f8ca161b815409",
+      "bytes": 11400
+    },
+    "naran-regression-report.json": {
+      "sha256": "72d635acff17e2e248e8c5177aa191a8632095b8468b2f3e80ded9e2f8ba7952",
+      "bytes": 3059
+    },
+    "offline-inputs.json": {
+      "sha256": "5fc8b4b9fc94b120eae552ae9b859c9cec01a84d7a53fb72cfa7efe954dd63bc",
+      "bytes": 97465
+    },
+    "preservation.json": {
+      "sha256": "e2033d50bf2287dd01b2a33ee5f722ce0efa91db87b500c0e4c93dad2087cbd3",
+      "bytes": 7165
+    },
+    "provider-reference-receipt.json": {
+      "sha256": "f54282a0d77d8ee5316490f2a66c04375b7f5b98f2c74596acb2d503a82bb956",
+      "bytes": 697
+    },
+    "runtime.json": {
+      "sha256": "9798989f8ea4ad6711a4684096dfbded86270a2bcd88deb0faf417f38eac4eda",
+      "bytes": 597
+    },
+    "source-protection.json": {
+      "sha256": "656ec167c482e507ec6df22550ec2b5a1a9db9053f688aaa848898f6826a68f0",
+      "bytes": 3624
+    },
+    "unit-network.json": {
+      "sha256": "238f97a2811cc7dba46665ffb17536421cb357738feb222dada632bfd93a44c4",
+      "bytes": 142
+    },
+    "unit-results.xml": {
+      "sha256": "abcf8b3188bcb5b95149cd8f88c7b7ff9974726aadf9e4267582015b48fcf3e3",
+      "bytes": 11027
+    },
+    "unit-summary.json": {
+      "sha256": "c037d0d52c48a599d1fd279f683c7e22c04f0872f48e69a8e480294a0abb2f39",
+      "bytes": 843
+    },
+    "upstream-receipt-binding.json": {
+      "sha256": "371d8f1f684140cb75084f94c2de9a93c176ac7cf8b6082f7cde6a94cb71ecaa",
+      "bytes": 4732
+    },
+    "w08-continuity-1440.png": {
+      "sha256": "6eaff9e590cd2767ffdb22940dc733cac0e4552467154358c3dbf27d2ba6ba4e",
+      "bytes": 570458
+    },
+    "w08-continuity-390.png": {
+      "sha256": "4a7a226d9cafb34c3bc45bc0e754e6026d9ce3dbf3ab7731f3b6d95125a157b8",
+      "bytes": 458832
+    },
+    "w08-continuity-768.png": {
+      "sha256": "6a42a920aac51d35643c6b1c0be13cf3575ca7b8aa21bb89fcc3a270c5a36fab",
+      "bytes": 508848
+    }
+  },
+  "publication": "Following evidence-only commit; source hashes identify the tested implementation.",
+  "actual_operator_notes_databases_credentials_weights_not_published": true,
+  "production": "NOT_READY"
+}

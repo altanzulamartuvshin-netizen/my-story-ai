@@ -1,0 +1,17 @@
+{
+  "model": "@cf/black-forest-labs/flux-2-klein-4b",
+  "reference_support": "DOCUMENTED_AND_ADAPTER_CHECKED",
+  "max_references": 4,
+  "transport": "multipart input_image_0..3",
+  "reference_max_edge": 511,
+  "masked_edit_support": "NOT_IMPLEMENTED_IN_ADAPTER",
+  "live_probe": "NOT_RUN_ZERO_CALL_POLICY",
+  "documentation": "https://developers.cloudflare.com/changelog/post/2026-01-15-flux-2-klein-4b-workers-ai/",
+  "verification": "Official documentation + existing adapter code + mocked multipart transport regression. No live probe.",
+  "adapters_with_unverified_reference_support": [
+    "LOCAL_QWEN",
+    "LOCAL_FLUX"
+  ],
+  "new_model_or_tokenizer_downloads": 0,
+  "new_model_calls": 0
+}

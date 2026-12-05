@@ -1,0 +1,89 @@
+{
+  "scope": "EXPERIMENT_ONLY_NOT_PRODUCTION_APPROVAL",
+  "source_index_sha256": "6ca72c43f6987769eba487c5c1b3de7b1a26d1e0c741bd2013b728e579d246e7",
+  "contract_revision": 0,
+  "contract_sha256": "07772937d63677ef92fa1d453f114b50c62570f9fb754bc4e2023cc958c43e58",
+  "plan_sha256": "3b09f285b361787eaed48a5e514ae25ae06e52ad7a2f27f039f2b53a9c4d5436",
+  "input_manifest_sha256": "f82836638b95cb7d87d5afb84996de589dff5677d5ac080d24c822b0b1876515",
+  "receipt_sha256": {
+    "master": {
+      "moon": "6704112e2541353492a59c5c2549feae1d285e066ddbfb84150d997016c7d97d",
+      "florence": "1f220a6c99e3d1d716b29b6ad308955ffd27044ccc2a2ff39c7b0231a1e51194",
+      "dino": "de3e855186580730156886073d7fc958eb15e0cc4c365574ce29987b133712fd"
+    },
+    "angle": {
+      "moon": "c587f86d7578d66e348e4b9b6adf7285e6d7a15581191b67dc8b8e508fe87f3c",
+      "florence": "fd5b9db597b672ba513f33b9ca2b6a07a377a62d7a9ff5ca3126be70f9a621f9",
+      "dino": "bb3b29aa3dbfaacffba3c5dd57fe5c78dbfbd813ca75c21734e50320dda349c6"
+    },
+    "cover": {
+      "moon": "221ee79d899231e6db0fd62f459140f33c476cca321a0dc8d918cb0de552a673",
+      "florence": "7b2369b4f87c49a20a4d718d738a185ba15d05fb12d4a745463b42cf8474a833",
+      "dino": "c7393b54a315acedd787c4b52bd5e0903318e2ab85c34801d223468a33e8ac55"
+    },
+    "page01": {
+      "moon": "15793fd4539d3f2f3bbd8ed02280ff400918c5bc1d6fa8c3d0e5c4f260266b09",
+      "florence": "371d16b3b6de97f3c4e30e2dcf5d0804fdd5eff953fb7e63bc232cf9c1ab6955",
+      "dino": "c05b5847a12f015285ede90c5319569ec30aa928464161449659f565eb9acf66"
+    },
+    "page02": {
+      "moon": "045e21cdcce978dbe9c867c090e8dfa4431e0c56659608aea7b62b2660637559",
+      "florence": "6e3f9ecc8eb3a28bc2350c131e94bdce235c395d2dff2734e83908a858238aa4",
+      "dino": "bcf8a5d967e83872717bfdcae0f78c4d3a1b6511a09f4eafa5cd072dcc9453a0"
+    },
+    "page03": {
+      "moon": "2adea6c8be0646d37db1006af475742627893b738867d3cf75e52120b4bd5f80",
+      "florence": "a376625528b8f4bc98b7878647e8c5accb39cd58b6d2b29585fba4ff2946d840",
+      "dino": "89c884655545da550e0a2edd6d6ea95646a9b8effe1b3ee276606ecd93598749"
+    },
+    "page04": {
+      "moon": "2a8dc163498f9eb9421ccddc289bc7b14454b2aacb44a2bacfa1ea75f300c5a3",
+      "florence": "5dd4d67e9f0700d137f55d13a5bd90451151ec26c7567773796d82b610b66764",
+      "dino": "8a044dc88ff48fd3289045622e040ba5f3bca8625e270abeb55ed050071fc699"
+    },
+    "page05": {
+      "moon": "b21d443a4836d843255d257b828f760a73bef7544936ec424893965d21937161",
+      "florence": "4abc08e945a69c906cee5b7879d6d6f08be962d85e1aeaa50dc474d1536c0f70",
+      "dino": "b2bb5dfc906cbc9198de7a5918e8762b021346617fa5eaa6533ab0a63fdffa79"
+    },
+    "page06": {
+      "moon": "c16b958e85aa14a9bcb6191313eb66041f4d5208b7933c4195b19d5c1de72c33",
+      "florence": "6178356f9a8cb3e508e67d5553c0d108279b64d1f33fd7430ab6383ee9ffea57",
+      "dino": "51ac72d8bb134d79c170c2c02966dd17d19c357ce2d83a5480953c7a8037ef8b"
+    },
+    "page07": {
+      "moon": "458d3034deb646a59fd80775a403a63bfe157880f4ab1ae2e0e42dbdebb2e7cb",
+      "florence": "27356eae5f7b6a60afe7dd1544319656dedb6cfcad5df90a9620b8adc22a4d56",
+      "dino": "bdbcec4cbf78f856f33793953966f6c8dcb7f75b0fe06320daf41b9e3bab5167"
+    },
+    "page08": {
+      "moon": "96c0cec33c373f4de26823af31c9255ec028ed95fc9e95bf02fe19056e7d63f8",
+      "florence": "823bd94c757c8d88131af73faca712c107df941a0899dc9b51c69ad088e491d2",
+      "dino": "67598adfa4a8e3a7fbe0b80caab4492a462e901f44130b6657ab70caad06dec0"
+    },
+    "page09": {
+      "moon": "77393c0d01f99659b395733df83376f7ff8a48befc514ef3b66172e8b791f2a7",
+      "florence": "9d4af21a148074c6b997a9cd5fb68bf4f362b26a6d9b064096d73b7910cda4aa",
+      "dino": "f015de9724f78cd86cb1447dd38cf052e3cb725e8cbe35c9de4ee265dcb64900"
+    },
+    "page10": {
+      "moon": "9017e6a007383a0bf0a71eaeedeaa0042bffe379e3e0b63347c7f050b8963a1b",
+      "florence": "f05a40e8ea4c773a5dae29b38c4f9450609f2af447da17f0975a712c9f5bdd19",
+      "dino": "b74016723afecba12d5b4b27e0ead42c73035e73cb55fdc89ea968355a49e16a"
+    },
+    "page11": {
+      "moon": "0873ad36c3fc01edff1878ebd107384bd70ad5eb5f8f45cd7a88532715dbc7e1",
+      "florence": "799da3c705a40882ea68e2e432657c0f353c83191cdd21e61ed2f00ec7760caa",
+      "dino": "f0288a1a42d3db83891ff48dc66c133207423aa9e21780c3c790da3bdccc2615"
+    },
+    "page12": {
+      "moon": "ef3b891c7e0d5ed748791b471e88e5dc19484c2164fbf5c593746c8e5a591654",
+      "florence": "333ee84455ed72ffdafa97687a008d10418b8c319e9985cedca13120c819e0a6",
+      "dino": "bb6dee0b435b4a21295c9ca6c81040303d13f3f45c9f82c3d4fae2903b548734"
+    }
+  },
+  "review_context_digest": "fbe5507100d6fb6c57cb810d8a8e9f9ea6dd3c9baf7ee67fe54821a5e7c8bc23",
+  "new_model_calls": 0,
+  "new_model_downloads": 0,
+  "existing_receipts_reused": true
+}
