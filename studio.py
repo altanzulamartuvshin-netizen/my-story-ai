@@ -12,6 +12,7 @@ import cast_policy
 import retention_policy
 import scene_contract
 import offline_visual_qa
+import product_quality
 ROOT=Path(__file__).resolve().parent
 PORT=8770
 WRITE=threading.RLock()
@@ -37,6 +38,7 @@ def init():
         c.executescript((ROOT/'migrations/004_payments.sql').read_text())
         c.executescript((ROOT/'migrations/005_scene_contract_drafts.sql').read_text())
         c.executescript((ROOT/'migrations/006_offline_visual_qa.sql').read_text())
+        c.executescript((ROOT/'migrations/007_product_quality.sql').read_text())
         if c.execute("SELECT 1 FROM live_drafts WHERE state='RUNNING'").fetchone():
             engine.stop_cloud('text','interrupted_unknown_draft_outcome')
             c.execute("UPDATE live_drafts SET state='AMBIGUOUS' WHERE state='RUNNING'")
@@ -523,7 +525,7 @@ def delete_child(u,i):
         c.execute('DELETE FROM children WHERE id=?',(i,))
     return {'state':'DELETED'}
 
-STATIC={'/':('site.html','text/html; charset=utf-8'),'/site.js':('site.js','application/javascript; charset=utf-8'),'/site.css':('site.css','text/css; charset=utf-8'),'/studio':('studio.html','text/html; charset=utf-8'),'/studio.js':('studio.js','application/javascript; charset=utf-8'),'/studio.css':('studio.css','text/css; charset=utf-8'),'/mark.svg':('mark.svg','image/svg+xml')}
+STATIC={'/quality.js':('quality.js','application/javascript; charset=utf-8'),'/':('site.html','text/html; charset=utf-8'),'/site.js':('site.js','application/javascript; charset=utf-8'),'/site.css':('site.css','text/css; charset=utf-8'),'/studio':('studio.html','text/html; charset=utf-8'),'/studio.js':('studio.js','application/javascript; charset=utf-8'),'/studio.css':('studio.css','text/css; charset=utf-8'),'/mark.svg':('mark.svg','image/svg+xml')}
 MEDIA={'/media/style-a.png':'samples/integrated_fixture/STYLE_A_NON_AI.png','/media/style-b.png':'samples/integrated_fixture/STYLE_B_NON_AI.png','/media/style-c.png':'samples/integrated_fixture/STYLE_C_NON_AI.png'}
 FLIP_CSP="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
 
@@ -609,6 +611,23 @@ class Handler(BaseHTTPRequestHandler):
             with db() as c:c.execute('DELETE FROM sessions WHERE token_hash=?',(sha(self.token()),))
             return self.j(200,{'status':'logged_out'},cookie='story_session=; Path=/; HttpOnly; SameSite=Strict; Max-Age=0')
         if method=='GET' and p=='/api/me':return self.j(200,u)
+        if p=='/api/admin/quality' or p.startswith('/api/admin/quality/'):
+            require_admin(u)
+            if method=='GET' and p=='/api/admin/quality':
+                with db() as c:return self.j(200,product_quality.view(c,u))
+            if method=='GET' and p.startswith('/api/admin/quality/image/'):
+                key=p.removeprefix('/api/admin/quality/image/')
+                return self.respond(200,product_quality.image_bytes(key),'image/png')
+            if method=='POST':
+                body=self.body()
+                with WRITE,db() as c:
+                    if p=='/api/admin/quality/import':result=product_quality.import_reviews(c,u,now())
+                    elif p=='/api/admin/quality/review':result=product_quality.save_review(c,u,body,now())
+                    elif p=='/api/admin/quality/draft':result=product_quality.draft(c,u,body,now())
+                    elif p=='/api/admin/quality/plan':result=product_quality.draft(c,u,body,now(),plan=True)
+                    else:raise ValueError('Unknown quality action')
+                return self.j(200,result)
+            raise ValueError('Unknown quality action')
         if method=='GET' and p=='/api/topics':return self.j(200,{'topics':knowledge.topics(int(parse_qs(urlsplit(self.path).query).get('age',['3'])[0])),'sources':list(knowledge.SOURCES.values())})
         if method=='GET' and p=='/api/research/quarantine':return self.j(200,research_quarantine.public())
         if method=='GET' and p=='/api/children':
