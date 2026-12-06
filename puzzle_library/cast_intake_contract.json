@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "status": "REQUIREMENTS_ONLY_NOT_RUNTIME",
+  "language": "mn-Cyrl",
+  "reuse": {
+    "intake": "personalization.py",
+    "existing_cast": "cast_policy.py",
+    "story_bible": "puzzle_library/vendor/bibliogon/story-bible-entities.yaml",
+    "character_workflow": "puzzle_library/character_parts.json",
+    "continuity": "visual_continuity.py",
+    "approval": "strict_character.py"
+  },
+  "customer_intake": {
+    "main_count": {
+      "label": "Хэдэн гол дүртэй байх вэ?",
+      "minimum": 1
+    },
+    "support_count": {
+      "label": "Хэдэн туслах дүртэй байх вэ?",
+      "minimum": 0
+    },
+    "per_character_fields": [
+      {
+        "key": "character_id",
+        "type": "server_generated_stable_id"
+      },
+      {
+        "key": "narrative_role",
+        "label": "Үлгэрт гүйцэтгэх үүрэг",
+        "options": [
+          {
+            "value": "main",
+            "label": "Гол дүр"
+          },
+          {
+            "value": "support",
+            "label": "Туслах дүр"
+          }
+        ]
+      },
+      {
+        "key": "relationship",
+        "label": "Хэн бэ?",
+        "options_source": "cast_policy.ROLES plus self and other, multiple people with same relationship allowed"
+      },
+      {
+        "key": "reference_mode",
+        "label": "Дүр бүтээх арга",
+        "options": [
+          "authorized_individual_photo",
+          "fictional_description"
+        ]
+      },
+      {
+        "key": "appearance",
+        "label": "Дүрийн төрх, хувцас"
+      },
+      {
+        "key": "approval",
+        "label": "Энэ дүрийг батлах",
+        "bind_to": "character_id + reference revision + approved artwork hash + style version"
+      }
+    ]
+  },
+  "rules": [
+    "At least one main character; zero or more supporting characters. Counts must equal selected roster; capacity and price must be verified before accepting production orders.",
+    "Relationship is independent from narrative role. Siblings may both be main characters. Never use a relationship label as the unique ID.",
+    "Each photo and each approval belongs to a single character ID; never treat different people as alternate views of one character.",
+    "Story draft must reference stable roster IDs; allow supporting characters only where planned, main characters drive the story. Cover and twelve story pages.",
+    "Do not generate production illustrations until story and all participating character approvals are valid. Changes invalidate dependent approvals, not unrelated approved assets.",
+    "Do not weaken current cast_policy gates. Real photos remain local and consent-gated; no real family pilot until protected storage and authorized multi-person processing are verified.",
+    "Online flipbook preview precedes optional separately priced print and delivery choice. No prices or charges inferred."
+  ],
+  "synthetic_examples": [
+    {
+      "name": "two_main_four_support",
+      "main_count": 2,
+      "support_count": 4,
+      "characters": [
+        {
+          "id": "child_01",
+          "relationship": "daughter",
+          "narrative_role": "main"
+        },
+        {
+          "id": "child_02",
+          "relationship": "brother",
+          "narrative_role": "main"
+        },
+        {
+          "id": "child_03",
+          "relationship": "brother",
+          "narrative_role": "support"
+        },
+        {
+          "id": "child_04",
+          "relationship": "sister",
+          "narrative_role": "support"
+        },
+        {
+          "id": "adult_01",
+          "relationship": "mother",
+          "narrative_role": "support"
+        },
+        {
+          "id": "adult_02",
+          "relationship": "father",
+          "narrative_role": "support"
+        }
+      ]
+    }
+  ],
+  "acceptance_cases": [
+    "one main, no support",
+    "two main, four support (synthetic roster)",
+    "duplicate relationship allowed but duplicate ID rejected",
+    "mismatched counts rejected",
+    "approval cannot be transferred between IDs",
+    "stale story or character approval blocks generation",
+    "online preview and separate print quote"
+  ],
+  "production_enabled": false
+}
