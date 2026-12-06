@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="mn">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MY STORY AI | Дүрүүдээ сонгох</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.5 system-ui,sans-serif;background:#f5f3ee;color:#26352e;margin:0}main{max-width:780px;margin:auto;padding:24px}header,section{background:white;border:1px solid #deded5;border-radius:16px;padding:20px;margin-bottom:16px}h1,h2,h3,p{margin:0 0 12px}h1{font-size:28px}h2{font-size:20px}h3{font-size:17px}.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}label{display:grid;gap:6px;font-weight:600}select,button{font:inherit;padding:10px;border:1px solid #aab6ad;border-radius:9px;background:white;color:inherit}button{background:#205e47;color:white;font-weight:600;cursor:pointer}button:disabled{opacity:.5;cursor:default}.small{font-size:14px;color:#56645b}.tile{border:1px solid #d7dfd9;border-radius:12px;padding:12px;margin:10px 0}#message{min-height:24px;color:#8a3c24}#summary{font-weight:700}
+</style>
+<main>
+<header><p class="small">MY STORY AI · Локал туршилт</p><h1>Үлгэрийн дүрүүдээ сонгоё</h1><p>Гол дүрүүд адал явдлыг удирдана. Туслах дүрүүд шаардлагатай үед гарна.</p><p class="small">Зөвхөн зохиомол мэдээлэл ашиглана. Бодит зураг оруулахгүй. Туршилтын дээд хэмжээ 6 дүр; бүтээгдэхүүний лимит хараахан тогтоогоогүй.</p></header>
+<section><h2>01 · Хэдэн дүртэй байх вэ?</h2><div class="split"><label>Гол дүрийн тоо<select id="mainCount"></select></label><label>Туслах дүрийн тоо<select id="supportCount"></select></label></div><p id="summary" aria-live="polite"></p><p id="message" role="alert"></p></section>
+<section><h2>02 · Дүр тус бүрийн мэдээлэл</h2><div id="roster"></div><button id="export" type="button">Туршилтын бүртгэл татах</button><p class="small">Бүртгэл нь дүрийг баталсан гэсэн үг биш. Зураг үүсгэх, захиалах, төлбөр төлөх үйлдэл хийхгүй.</p></section>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+// Existing Studio DOM helper and relationship values from static/studio.js and cast_policy.py.
+function node(tag,txt,cls){let e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;if(cls)e.className=cls;return e;}
+const roles={self:'Өөрөө',daughter:'Охин',son:'Хүү',mother:'Ээж',father:'Аав',sister:'Эгч',brother:'Ах',grandmother:'Эмээ',grandfather:'Өвөө',friend:'Найз',cat:'Муур',dog:'Нохой',rabbit:'Туулай',other:'Бусад'};
+const max=6,groups={main:[],support:[]};let serial=0;
+function select(options,value,onchange){const s=node('select');for(const [v,t] of Object.entries(options)){const o=node('option',t);o.value=v;s.append(o);}s.value=value;if(onchange)s.onchange=()=>onchange(s.value);return s;}
+function labeled(text,control){const l=node('label',text);l.append(control);return l;}
+for(let i=0;i<=max;i++){if(i>0){const o=node('option',String(i));o.value=i;$('mainCount').append(o);}if(i<max){const o=node('option',String(i));o.value=i;$('supportCount').append(o);}}
+$('mainCount').value='1';$('supportCount').value='0';
+function counts(){return [Number($('mainCount').value),Number($('supportCount').value)];}
+function draft(){const [m,s]=counts();return {schema_version:1,mode:'synthetic_only',production_enabled:false,main_count:m,support_count:s,characters:[...groups.main.slice(0,m),...groups.support.slice(0,s)].map(c=>({...c}))};}
+function render(){const [m,s]=counts(),valid=m>=1&&s>=0&&m+s<=max;$('summary').textContent=`Гол дүр ${m} · Туслах дүр ${s} · Нийт ${m+s}`;$('message').textContent=valid?'':'Туршилтын нийт дүр 6-аас хэтрэхгүй.';$('export').disabled=!valid;if(!valid){$('roster').hidden=true;return;}$('roster').hidden=false;for(const [kind,count] of [['main',m],['support',s]]){while(groups[kind].length<count)groups[kind].push({draft_id:'draft_'+String(++serial).padStart(2,'0'),narrative_role:kind,relationship:'self',reference_mode:'fictional_description',approval:'pending'});}const root=$('roster');root.replaceChildren();for(const [kind,count] of [['main',m],['support',s]]){groups[kind].slice(0,count).forEach((c,i)=>{const row=node('div',undefined,'tile');row.dataset.id=c.draft_id;row.append(node('h3',`${kind==='main'?'Гол дүр':'Туслах дүр'} ${i+1}`));const grid=node('div',undefined,'split');grid.append(labeled('Хэн бэ?',select(roles,c.relationship,v=>c.relationship=v)),labeled('Дүр бүтээх арга',select({fictional_description:'Зохиомол дүр',authorized_individual_photo:'Зурагтай дүр (дараагийн шат)'},c.reference_mode,v=>c.reference_mode=v)));row.append(grid,node('p','Дүр батлах төлөв: хүлээгдэж байна.','small'));root.append(row);});}}
+$('mainCount').onchange=$('supportCount').onchange=render;
+$('export').onclick=()=>{const d=draft();if($('export').disabled||d.characters.length!==d.main_count+d.support_count)return;const url=URL.createObjectURL(new Blob([JSON.stringify(d,null,2)+'\n'],{type:'application/json'}));const a=node('a');a.href=url;a.download='synthetic_cast_draft.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};render();
+</script>
+</html>
