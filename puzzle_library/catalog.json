@@ -1,0 +1,180 @@
+{
+  "schema": 1,
+  "policy": {
+    "production": false,
+    "paid_api": false,
+    "private_photos": false,
+    "auto_install": false,
+    "require_pinned_source_and_license_review": true
+  },
+  "base": "af53f0c608a842ab83e59aea9a3c0258015d2762",
+  "entries": [
+    {
+      "id": "existing-python",
+      "role": "GLB, continuity, 13-page render, PDF, flipbook",
+      "path": "puzzle3d.py",
+      "state": "existing_candidate"
+    },
+    {
+      "id": "node-red",
+      "role": "visual orchestration",
+      "source": "https://github.com/node-red/node-red",
+      "version_candidate": "4.1.18",
+      "license": "Apache-2.0",
+      "license_blob": "feaf1c9f38c97552ffd55dbf00177445808b8d25",
+      "path": "puzzle_library/node-red/flows.json",
+      "state": "adapter_written_runtime_unverified"
+    },
+    {
+      "id": "bibliogon",
+      "role": "story bible entity schema",
+      "source": "https://github.com/astrapi69/bibliogon",
+      "commit": "89182ce588d78751f1430c89fff51ed097b3c947",
+      "license": "MIT",
+      "license_blob": "3b3ef2cdd3b3f454ca129b4c13fe1b5238c4a12c",
+      "source_blob": "7f74fc65a401b13e64934ae8c188d31c209cb135",
+      "path": "puzzle_library/vendor/bibliogon/story-bible-entities.yaml",
+      "state": "source_imported_mapping_pending"
+    },
+    {
+      "id": "doc-storygen-v2",
+      "role": "Mongolian story planning",
+      "source": "https://github.com/facebookresearch/doc-storygen-v2",
+      "license": "Apache-2.0",
+      "state": "candidate_review_and_integration_pending"
+    },
+    {
+      "id": "blender",
+      "role": "3D library linking, overrides, camera and lighting",
+      "source": "https://github.com/blender/blender",
+      "license": null,
+      "state": "candidate_review_and_integration_pending"
+    },
+    {
+      "id": "rigify",
+      "role": "Pose and face rig",
+      "source": "https://github.com/blender/blender-addons",
+      "license": null,
+      "state": "candidate_review_and_integration_pending"
+    },
+    {
+      "id": "mpfb",
+      "role": "Human mesh",
+      "source": "https://github.com/makehumancommunity/mpfb2",
+      "license": null,
+      "state": "candidate_review_and_integration_pending"
+    },
+    {
+      "id": "triposr",
+      "role": "Image to mesh",
+      "source": "https://github.com/VAST-AI-Research/TripoSR",
+      "license": null,
+      "state": "candidate_review_and_integration_pending"
+    },
+    {
+      "id": "instantmesh",
+      "role": "Alternative image to mesh",
+      "source": "https://github.com/TencentARC/InstantMesh",
+      "license": null,
+      "state": "candidate_review_and_integration_pending"
+    },
+    {
+      "id": "polyhaven",
+      "role": "Reusable environment assets",
+      "source": "https://polyhaven.com/",
+      "license": null,
+      "state": "candidate_review_and_integration_pending"
+    },
+    {
+      "id": "quaternius",
+      "role": "Reusable objects and poses",
+      "source": "https://quaternius.com/",
+      "license": null,
+      "state": "candidate_review_and_integration_pending"
+    },
+    {
+      "id": "photomaker",
+      "role": "Identity reference candidate; check weights separately",
+      "source": "https://github.com/TencentARC/PhotoMaker",
+      "license": null,
+      "state": "candidate_review_and_integration_pending"
+    },
+    {
+      "id": "comfyui",
+      "role": "Image workflow",
+      "source": "https://github.com/Comfy-Org/ComfyUI",
+      "license": null,
+      "state": "candidate_review_and_integration_pending"
+    },
+    {
+      "id": "qwen",
+      "role": "Reference image edit",
+      "source": "https://huggingface.co/Qwen/Qwen-Image-Edit",
+      "license": null,
+      "state": "candidate_review_and_integration_pending"
+    },
+    {
+      "id": "flux-klein",
+      "role": "Image refinement without redrawing approved identity",
+      "source": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B",
+      "license": null,
+      "state": "candidate_review_and_integration_pending"
+    },
+    {
+      "id": "picture-book",
+      "role": "Book editor",
+      "source": "https://github.com/agammann/picture-book",
+      "license": "MIT",
+      "state": "candidate_review_and_integration_pending"
+    },
+    {
+      "id": "start-bootstrap",
+      "role": "Landing page",
+      "source": "https://github.com/StartBootstrap/startbootstrap-landing-page",
+      "license": null,
+      "state": "candidate_review_and_integration_pending"
+    },
+    {
+      "id": "tabler",
+      "role": "Admin UI",
+      "source": "https://github.com/tabler/tabler",
+      "license": null,
+      "state": "candidate_review_and_integration_pending"
+    },
+    {
+      "id": "threejs",
+      "role": "3D preview",
+      "source": "https://github.com/mrdoob/three.js",
+      "license": null,
+      "state": "candidate_review_and_integration_pending"
+    },
+    {
+      "id": "stpageflip",
+      "role": "Page flip",
+      "source": "https://github.com/Nodlik/StPageFlip",
+      "license": "MIT",
+      "state": "candidate_review_and_integration_pending"
+    },
+    {
+      "id": "activepieces",
+      "role": "Order notifications (optional)",
+      "source": "https://github.com/activepieces/activepieces",
+      "license": null,
+      "state": "candidate_review_and_integration_pending"
+    },
+    {
+      "id": "reportlab",
+      "role": "Existing PDF engine",
+      "source": "https://www.reportlab.com/",
+      "license": null,
+      "state": "candidate_review_and_integration_pending"
+    },
+    {
+      "id": "noto",
+      "role": "Mongolian Cyrillic glyphs",
+      "source": "https://fonts.google.com/noto",
+      "license": null,
+      "state": "candidate_review_and_integration_pending"
+    }
+  ]
+}
