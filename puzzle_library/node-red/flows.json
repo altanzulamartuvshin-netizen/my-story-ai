@@ -1,0 +1,125 @@
+[
+  {
+    "id": "puzzle3d-local",
+    "type": "tab",
+    "label": "MY STORY AI — 3D туршилт",
+    "disabled": false,
+    "info": "Synthetic only. Start Node-RED from repository root in WSL. No public HTTP input."
+  },
+  {
+    "id": "puzzle-start",
+    "type": "inject",
+    "z": "puzzle3d-local",
+    "name": "Номын туршилт эхлүүлэх",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "payload": "",
+    "payloadType": "date",
+    "x": 180,
+    "y": 100,
+    "wires": [
+      [
+        "puzzle-plan"
+      ]
+    ]
+  },
+  {
+    "id": "puzzle-plan",
+    "type": "exec",
+    "z": "puzzle3d-local",
+    "command": "test -n \"$MYSTORY_MANIFEST\" && test -n \"$MYSTORY_ASSETS\" && test -n \"$MYSTORY_OUTPUT\" && python3 puzzle3d.py plan \"$MYSTORY_MANIFEST\" \"$MYSTORY_ASSETS\"",
+    "addpay": false,
+    "append": "",
+    "useSpawn": "false",
+    "timer": "",
+    "winHide": true,
+    "oldrc": false,
+    "name": "Одоо байгаа Python: төлөвлөгөө",
+    "x": 490,
+    "y": 100,
+    "wires": [
+      [],
+      [],
+      [
+        "puzzle-gate"
+      ]
+    ]
+  },
+  {
+    "id": "puzzle-gate",
+    "type": "switch",
+    "z": "puzzle3d-local",
+    "name": "Төлөвлөгөө PASS?",
+    "property": "payload.code",
+    "propertyType": "msg",
+    "rules": [
+      {
+        "t": "eq",
+        "v": "0",
+        "vt": "num"
+      },
+      {
+        "t": "else"
+      }
+    ],
+    "checkall": "false",
+    "repair": false,
+    "outputs": 2,
+    "x": 750,
+    "y": 100,
+    "wires": [
+      [
+        "puzzle-render"
+      ],
+      [
+        "puzzle-result"
+      ]
+    ]
+  },
+  {
+    "id": "puzzle-render",
+    "type": "exec",
+    "z": "puzzle3d-local",
+    "command": "python3 puzzle3d.py render \"$MYSTORY_MANIFEST\" \"$MYSTORY_ASSETS\" --output \"$MYSTORY_OUTPUT\"",
+    "addpay": false,
+    "append": "",
+    "useSpawn": "false",
+    "timer": "",
+    "winHide": true,
+    "oldrc": false,
+    "name": "Blender → PDF → цахим ном",
+    "x": 1000,
+    "y": 80,
+    "wires": [
+      [],
+      [],
+      [
+        "puzzle-result"
+      ]
+    ]
+  },
+  {
+    "id": "puzzle-result",
+    "type": "debug",
+    "z": "puzzle3d-local",
+    "name": "Exit code — candidate only",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload.code",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 1250,
+    "y": 140,
+    "wires": []
+  }
+]
