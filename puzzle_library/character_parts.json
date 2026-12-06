@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "base_commit": "6ae14adb7cd2c6fe1cd51f2f48f67d56b20dc693",
+  "source": {
+    "repository": "Comfy-Org/workflow_templates",
+    "commit": "be42bbea934d80421cbb5b3c3959850af54f46bd",
+    "path": "templates/image_qwen_image_edit_2511.json",
+    "blob": "0df10dac1bdb9a5f63f24134c70f6daee47af275",
+    "license": "MIT",
+    "license_blob": "ec6ae8a4821329f417a3e74e6dd108f499d08290"
+  },
+  "workflow": "puzzle_library/workflows/character_reference_qwen_2511.json",
+  "status": "ADAPTED_GRAPH_STATIC_CHECK_ONLY",
+  "mode": "SYNTHETIC_ONLY",
+  "release": false,
+  "paid_api": false,
+  "private_photos": false,
+  "weight_license_review": "PENDING; never auto-download or install",
+  "pipeline": [
+    {
+      "stage": "intake",
+      "existing": "personalization.py:check_image",
+      "output": "one normalized synthetic PNG per role; authorization and identity check separate"
+    },
+    {
+      "stage": "style",
+      "existing": "studio_pipeline.py:prepare_styles and select_style",
+      "output": "one approved style for all six roles"
+    },
+    {
+      "stage": "portrait",
+      "borrowed_nodes": [
+        41,
+        161,
+        162,
+        146,
+        151,
+        149,
+        169,
+        158,
+        9
+      ],
+      "output": "candidate 3D-style PNG, not mesh"
+    },
+    {
+      "stage": "view",
+      "existing": "strict_character.py:build stage angle",
+      "output": "candidate alternate view, same person"
+    },
+    {
+      "stage": "approval",
+      "existing": "strict_character.py:lock and assert_lock (single child only)",
+      "output": "per-role approvals need extension; no family release"
+    },
+    {
+      "stage": "story continuity",
+      "existing": "visual_continuity.py",
+      "output": "stable scene IDs and per-entity states"
+    },
+    {
+      "stage": "true 3D mesh",
+      "source": "puzzle_library/catalog.json",
+      "output": "reviewed GLB asset; conversion and rig pending"
+    },
+    {
+      "stage": "render",
+      "existing": "puzzle3d.py:compile_jobs and render",
+      "output": "candidate pages, PDF, flipbook"
+    }
+  ],
+  "family_roles": [
+    "daughter",
+    "older_brother_1",
+    "older_brother_2",
+    "older_sister",
+    "mother",
+    "father"
+  ],
+  "role_rule": "Run one reference at a time. Never use sibling photos as alternate views. Independent approvals and source hashes required. Do not remove existing single-child gates.",
+  "pending": [
+    "model snapshots and weight licenses",
+    "offline ComfyUI runtime and memory tests",
+    "multi-person UI, per-role approvals and deletion",
+    "3D mesh/rig and scene composition",
+    "production integration and 13-page review"
+  ]
+}
