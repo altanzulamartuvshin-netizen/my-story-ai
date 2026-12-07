@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "source": "Owner-supplied external AI report, 2026-12-07",
+  "source_file_sha256": {
+    "blueprint_html": "25f5369824fc6dc7d392d4c8e80cb44b1e3c6a80a05e8dc25b40ee05a1b845f2",
+    "qa_continuity_receipt_json": "ab7459b26f96482482400bae2c4b5eb9b1be8ae377c1fa44df7b4cf94e63b878"
+  },
+  "source_scope": "REPORTED_EXTERNAL_SYNTHETIC_ONLY",
+  "reported": {
+    "page_count": 13,
+    "trim_plus_bleed_mm": [
+      216,
+      216
+    ],
+    "pixel_dimensions": [
+      2552,
+      2552
+    ],
+    "effective_dpi": 300.1,
+    "cyrillic_font": "NotoSans-Regular / NotoSans-Bold",
+    "other_12_pages_unchanged": true,
+    "page_10_changed": true,
+    "wall_time_sec": 4.74,
+    "offline_flipbook": "PASS_REPORTED"
+  },
+  "independent_verification": {
+    "receipt_read": true,
+    "pdf_artifact_available": false,
+    "flipbook_artifact_available": false,
+    "per_page_hashes_available": false,
+    "replayed": false
+  },
+  "ai_inference": "NOT_RUN",
+  "blender_render": "NOT_RUN",
+  "production": false
+}

@@ -117,8 +117,43 @@
       "id": "flux-klein",
       "role": "Image refinement without redrawing approved identity",
       "source": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B",
-      "license": null,
-      "state": "candidate_review_and_integration_pending"
+      "license": "Apache-2.0 (BFL 4B FP8 model card; all supporting files separately reviewed before installation)",
+      "state": "official_workflow_imported_static_checked_runtime_pending",
+      "workflow": {
+        "path": "puzzle_library/workflows/image_flux2_klein_image_edit_4b_distilled.json",
+        "source": "https://github.com/Comfy-Org/workflow_templates/blob/be42bbea934d80421cbb5b3c3959850af54f46bd/templates/image_flux2_klein_image_edit_4b_distilled.json",
+        "commit": "be42bbea934d80421cbb5b3c3959850af54f46bd",
+        "blob": "cc441da343a78c45f2fc7708228ba6e61032766a",
+        "license": "MIT",
+        "license_path": "puzzle_library/vendor/comfyui/LICENSE",
+        "original_unmodified": true,
+        "format": "ComfyUI UI workflow; not API prompt graph",
+        "models": [
+          {
+            "name": "flux-2-klein-4b-fp8.safetensors",
+            "url": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4b-fp8/resolve/main/flux-2-klein-4b-fp8.safetensors",
+            "directory": "diffusion_models"
+          },
+          {
+            "name": "qwen_3_4b.safetensors",
+            "url": "https://huggingface.co/Comfy-Org/z_image_turbo/resolve/main/split_files/text_encoders/qwen_3_4b.safetensors",
+            "directory": "text_encoders"
+          },
+          {
+            "name": "flux2-vae.safetensors",
+            "url": "https://huggingface.co/Comfy-Org/flux2-dev/resolve/main/split_files/vae/flux2-vae.safetensors",
+            "directory": "vae"
+          }
+        ]
+      },
+      "runtime": {
+        "gpu": "RTX 3060 12 GB",
+        "verified": false,
+        "production": false,
+        "automatic_download": false,
+        "private_photos": false
+      },
+      "pilot_notes": "puzzle_library/FLUX_LOCAL_PILOT_MN.md"
     },
     {
       "id": "picture-book",
