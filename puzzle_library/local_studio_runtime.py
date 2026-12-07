@@ -168,8 +168,10 @@ class LocalComfyProvider:
         graph[seed]['inputs']['noise_seed'] = int(digest(prompt.encode())[:12], 16)
         graph[save]['inputs']['filename_prefix'] = run
         self.last_request_meta = {'manifest_sha256': sha, 'wire_reference_sha256': [digest(x) for x in refs], 'usage': None, 'local_only': True}
-        self.reserve('image')
+        from .local_runtime_preflight import check_image
         with session() as s:
+            check_image(s, entry, len(references))
+            self.reserve('image')
             for i, (slot, raw) in enumerate(zip(slots, refs)):
                 name = f'{run}_{i}.png'
                 result = response_json(request(s, 'POST', COMFY, '/upload/image', files={'image': (name, raw, 'image/png')}, data={'type': 'input', 'overwrite': 'false'}))
