@@ -12,6 +12,16 @@ def reference_png(path):
 
 def reference_capability(mode):
     """Adapter capability receipt, never a live inference/quality claim."""
+    if mode=='LOCAL_FLUX' and config.comfy_requested():
+        ready=config.local_ready(mode)
+        return {'model': config.model_identity(mode)[0] if ready else 'UNKNOWN',
+                'reference_support': 'DOCUMENTED_AND_ADAPTER_CHECKED' if ready else 'UNKNOWN',
+                'max_references': 2 if ready else 0,
+                'transport': 'Local ComfyUI API, existing 511px PNG wire transform',
+                'reference_max_edge': 511 if ready else None,
+                'masked_edit_support': 'NOT_IMPLEMENTED_IN_ADAPTER',
+                'live_probe': 'NOT_RUN_LOCAL_GPU',
+                'documentation': 'https://github.com/Comfy-Org/ComfyUI/tree/master/script_examples'}
     cloud = mode in config.CLOUD_MODES and config.CF_MODEL == '@cf/black-forest-labs/flux-2-klein-4b'
     return {'model': config.model_identity(mode)[0] if mode in config.MODES else 'UNKNOWN',
             'reference_support': 'DOCUMENTED_AND_ADAPTER_CHECKED' if cloud else 'UNKNOWN',

@@ -213,6 +213,9 @@ def provider(o):
         if not o.get('external_consent') or not o.get('synthetic_only'):raise ValueError('Cloud consent/privacy gate')
         return providers.FreeCloudProvider(lambda k:reserve(o,k),stop_cloud,mode=mode)
     if not o.get('synthetic_only') and (mode!='LOCAL_QWEN' or not config.real_local_ready()):raise ValueError('Real photo local-only gate')
+    if mode=='LOCAL_FLUX' and config.comfy_requested():
+        from puzzle_library import studio_local_bridge
+        return studio_local_bridge.provider(o,config.COMFY_MANIFEST,lambda k:reserve(o,k),providers.reference_png)
     return providers.LocalProvider(mode,lambda k:reserve(o,k))
 
 def asset(o,key):

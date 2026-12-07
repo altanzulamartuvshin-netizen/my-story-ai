@@ -15,6 +15,8 @@ import offline_visual_qa
 import product_quality
 import continuity_store
 import illustration_store
+import sys
+from puzzle_library import studio_local_bridge
 ROOT=Path(__file__).resolve().parent
 PORT=8770
 WRITE=threading.RLock()
@@ -230,6 +232,11 @@ def order_add(u,b):
     ch=child(u,b.get('child_id'));topic=knowledge.topic_for(ch['age'],b.get('topic_id'))
     idea=b.get('idea');mode=b.get('mode','DEMO_FIXTURE')
     own='own_story' in b
+    local_comfy=mode=='LOCAL_FLUX' and config.comfy_requested()
+    local_key=None
+    if local_comfy:
+        local_key=studio_local_bridge.current_key(sys.modules[__name__])
+        if b.get('external_consent') not in (None,False):raise ValueError('Зөвхөн локал боловсруулалт зөвшөөрнө.')
     if config.PRIVATE_FLUX_PILOT and not own and mode in config.CLOUD_MODES:
         raise ValueError('Энэ туршилтад зөвхөн бэлэн зохиолын зураг үүсгэнэ.')
     with db() as c:profile=personalization.get(c,ch['id'])
@@ -244,9 +251,11 @@ def order_add(u,b):
     if own:
         if idea!=0 or b.get('draft_id') is not None:raise ValueError('Өөрийн зохиол AI draft-тай давхардахгүй.')
         plan=own_story_plan(b,profile,mode)
-    elif mode=='FREE_CF_BOOK':
-        with db() as c:draft=c.execute("SELECT * FROM live_drafts WHERE id=? AND child_id=? AND topic_id=? AND kb_version=? AND state='READY'",(b.get('draft_id'),ch['id'],topic['topic_id'],knowledge.KB['version'])).fetchone()
+    elif mode=='FREE_CF_BOOK' or local_comfy:
+        draft_key=local_key if local_comfy else knowledge.KB['version']
+        with db() as c:draft=c.execute("SELECT * FROM live_drafts WHERE id=? AND child_id=? AND topic_id=? AND kb_version=? AND state='READY'",(b.get('draft_id'),ch['id'],topic['topic_id'],draft_key)).fetchone()
         if not draft:raise ValueError('Current owned AI draft required')
+        if local_comfy:studio_local_bridge.verify_draft(draft,local_key)
         plans=live_drafts.validate({'ideas':json.loads(draft['plans'])},interior_pages=count-1)
         plan=live_drafts.localize(plans[idea],ch['nickname'])
     else:
@@ -265,6 +274,14 @@ def order_add(u,b):
             child(u,ch['id']);profile=personalization.get(c,ch['id']);refs=personalization.photos(c,ch['id'],True) if profile else []
         if (profile['answers'].get('pages',10) if profile else 10)!=count:raise ValueError('Profile page count changed')
         if count==13 and mode in config.CLOUD_MODES:extended_profile_gate(profile)
+        if local_comfy:
+            studio_local_bridge.require_profile(profile,refs,sys.modules[__name__])
+            if studio_local_bridge.current_key(sys.modules[__name__])!=local_key:raise ValueError('Локал AI тохиргоо өөрчлөгдсөн.')
+            if not own:
+                with db() as c:current=c.execute("SELECT * FROM live_drafts WHERE id=? AND child_id=? AND topic_id=? AND kb_version=? AND state='READY'",(draft['id'],ch['id'],topic['topic_id'],local_key)).fetchone()
+                if not current:raise ValueError('Үлгэрийн ноорог өөрчлөгдсөн.')
+                studio_local_bridge.verify_draft(current,local_key)
+                if current['plans']!=draft['plans'] or current['receipt']!=draft['receipt']:raise ValueError('Үлгэрийн ноорог өөрчлөгдсөн.')
         if own:plan=own_story_plan(b,profile,mode)
         personalization.gate(profile,mode,refs)
         companion=cast_policy.from_profile(profile)
@@ -614,7 +631,7 @@ class Handler(BaseHTTPRequestHandler):
             f,ct=STATIC[p];return self.respond(200,(ROOT/'static'/f).read_bytes(),ct)
         if method=='GET' and p in MEDIA:
             rel=MEDIA[p];return self.respond(200,(ROOT/rel).read_bytes(),'image/png')
-        if method=='GET' and p=='/api/health':return self.j(200,{'status':'ok','release':'EXEC05_PERSONALIZATION_PILOT','site_release':'EXEC07','live_ready':config.ready('FREE_CF_BOOK'),'live_mode':'FREE_CF_BOOK','extended_cloud_ready':config.extended_cloud_ready(),'cloud_image_only_pilot':config.PRIVATE_FLUX_PILOT,'kb_version':knowledge.KB['version'],'sources':len(knowledge.SOURCES),'topics':len(knowledge.TOPICS),'external_paid_calls':False,'description_only':config.DESCRIPTION_ONLY,'real_photo_storage_ready':not config.DESCRIPTION_ONLY and config.PRIVATE_PHOTO_STORAGE_CONFIRMED,'real_local_ready':config.real_local_ready(),'local_qwen_ready':config.local_ready('LOCAL_QWEN'),'local_flux_ready':config.local_ready('LOCAL_FLUX'),'print_commercial_ready':False,'payment_sandbox':config.PAYMENT_SANDBOX,'bank_configured':bool(config.BANK_INSTRUCTIONS),'demo_admin':({'username':'studio_admin','password':os.getenv('STORY_PREVIEW_ADMIN_PASSWORD',''),'scope':'LOCAL_PREVIEW_ONLY_NOT_PRODUCTION'} if os.getenv('STORY_PREVIEW')=='1' and os.getenv('STORY_PREVIEW_ADMIN_PASSWORD') else None)})
+        if method=='GET' and p=='/api/health':return self.j(200,{'status':'ok','release':'EXEC05_PERSONALIZATION_PILOT','site_release':'EXEC07','live_ready':config.ready('FREE_CF_BOOK'),'live_mode':'FREE_CF_BOOK','extended_cloud_ready':config.extended_cloud_ready(),'cloud_image_only_pilot':config.PRIVATE_FLUX_PILOT,'kb_version':knowledge.KB['version'],'sources':len(knowledge.SOURCES),'topics':len(knowledge.TOPICS),'external_paid_calls':False,'description_only':config.DESCRIPTION_ONLY,'real_photo_storage_ready':not config.DESCRIPTION_ONLY and config.PRIVATE_PHOTO_STORAGE_CONFIRMED,'real_local_ready':config.real_local_ready(),'local_qwen_ready':config.local_ready('LOCAL_QWEN'),'local_flux_ready':config.local_ready('LOCAL_FLUX'),'local_comfy_requested':config.comfy_requested(),'local_comfy_configured':config.comfy_requested() and config.local_ready('LOCAL_FLUX'),'local_comfy_live_probe':'NOT_RUN','print_commercial_ready':False,'payment_sandbox':config.PAYMENT_SANDBOX,'bank_configured':bool(config.BANK_INSTRUCTIONS),'demo_admin':({'username':'studio_admin','password':os.getenv('STORY_PREVIEW_ADMIN_PASSWORD',''),'scope':'LOCAL_PREVIEW_ONLY_NOT_PRODUCTION'} if os.getenv('STORY_PREVIEW')=='1' and os.getenv('STORY_PREVIEW_ADMIN_PASSWORD') else None)})
         if method=='POST' and p=='/api/signup':
             b=self.body();SIGNUP_LIMIT.check('signup');create_user(b.get('username'),b.get('password'));SIGNUP_LIMIT.fail('signup');return self.j(201,{'status':'created'})
         if method=='POST' and p=='/api/login':
@@ -716,7 +733,7 @@ class Handler(BaseHTTPRequestHandler):
                 if a=='confirm-bank':return self.j(200,payments.confirm_bank(c,u,k,b.get('bank_txn'),b.get('amount_mnt')))
                 if a=='confirm-sandbox':return self.j(200,payments.confirm_sandbox(c,u,k))
                 return self.j(200,payments.decide_refund(c,u,k,b.get('approve'),b.get('note','')))
-        m=re.fullmatch(r'/api/children/([a-f0-9]{32})/(ideas|live-ideas|delete|photos|withdraw-consent)',p)
+        m=re.fullmatch(r'/api/children/([a-f0-9]{32})/(ideas|live-ideas|local-ideas|delete|photos|withdraw-consent)',p)
         if m and method=='POST':
             i,a=m.groups();ch=child(u,i)
             if a=='photos':
@@ -727,6 +744,7 @@ class Handler(BaseHTTPRequestHandler):
             if a=='delete':return self.j(200,delete_child(u,i))
             if a=='withdraw-consent':return self.j(200,withdraw_consent(u,i))
             if a=='live-ideas':return self.j(200,make_draft(u,ch,b))
+            if a=='local-ideas':return self.j(200,studio_local_bridge.make_local_draft(u,ch,b,sys.modules[__name__]))
             with db() as c:profile=personalization.get(c,i)
             interest=b.get('interest',profile['answers']['interest'] if profile else None)
             if interest is not None and interest not in personalization.INTERESTS:raise ValueError('Invalid interest')

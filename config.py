@@ -35,7 +35,17 @@ def extended_cloud_ready():
 def cloud_ready(mode='FREE_CLOUD'):
     if PRIVATE_FLUX_PILOT and mode!='FREE_CF_BOOK':return False
     return bool(LIVE and FREE_CONFIRMED and re.fullmatch(r'[a-fA-F0-9]{32}',CF_ACCOUNT) and CF_TOKEN and (mode in ('FREE_CLOUD_TEMPLATE','FREE_CF_BOOK') or GEMINI_KEY) and 0<IMAGE_LIMIT<=40 and 0<TEXT_LIMIT<=5 and (mode!='FREE_CF_BOOK' or IMAGE_LIMIT>=15))
+# Explicit operator configuration; no implicit switch or network fallback.
+COMFY_MANIFEST=os.getenv('STORY_LOCAL_COMFY_MANIFEST','')
+COMFY_CONFIRMED=os.getenv('STORY_LOCAL_COMFY_CONFIRMED','')=='1'
+def comfy_requested():
+    return bool(COMFY_MANIFEST or COMFY_CONFIRMED)
+def comfy_identity():
+    from puzzle_library.studio_local_bridge import configured_identity
+    return configured_identity(COMFY_MANIFEST,live=LIVE,confirmed=COMFY_CONFIRMED,description_only=DESCRIPTION_ONLY,image_limit=IMAGE_LIMIT)
 def local_ready(mode):
+    if mode=='LOCAL_FLUX' and comfy_requested():
+        return bool(not PRIVATE_FLUX_PILOT and 18<=IMAGE_LIMIT<=40 and 0<TEXT_LIMIT<=5 and comfy_identity())
     p=LOCAL_PATHS.get(mode,'')
     if not LIVE or not p or not (Path(p)/'model_index.json').is_file() or not 0<IMAGE_LIMIT<=40: return False
     try:
@@ -46,6 +56,10 @@ def ready(mode):
     return mode=='DEMO_FIXTURE' or (cloud_ready(mode) if mode in CLOUD_MODES else local_ready(mode) if mode in LOCAL_PATHS else False)
 def live_ready(): return any(cloud_ready(m) for m in CLOUD_MODES) or any(local_ready(m) for m in LOCAL_PATHS)
 def model_identity(mode):
+    if mode=='LOCAL_FLUX' and comfy_requested():
+        identity=comfy_identity()
+        if not identity:raise ValueError('Local ComfyUI manifest not approved; no fallback')
+        return identity
     return {'DEMO_FIXTURE':('fixture','template'), 'FREE_CLOUD':(CF_MODEL,GEMINI_MODEL),'FREE_CLOUD_TEMPLATE':(CF_MODEL,'template-v4'), 'FREE_CF_BOOK':(CF_MODEL,CF_TEXT_MODEL), 'LOCAL_QWEN':('Qwen/Qwen-Image-Edit-2511','template'), 'LOCAL_FLUX':('black-forest-labs/FLUX.2-klein-4B','template')}[mode]
 
 # Real-photo mode is local-only; operator verifies storage, model license and privacy first.
