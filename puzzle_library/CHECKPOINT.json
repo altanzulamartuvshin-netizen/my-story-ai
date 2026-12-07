@@ -1,0 +1,11 @@
+{
+  "status": "INTEGRATION_FIXED",
+  "branch": "puzzle-integration-fixed-20261207",
+  "base": "codex/hybrid-3d-puzzle-20261206@799877b",
+  "cpu_tests": "4/4 PASS (API format, injection, Ollama blocked, hash invariance)",
+  "gpu_stages": "BLOCKED (no GPU in sandbox; ComfyUI inference not run)",
+  "comfy_client": "official API pattern from Comfy-Org/ComfyUI script_examples",
+  "ollama": "structured JSON for cover+12; returns BLOCKED/FAILED when unavailable",
+  "pdf_flipbook": "reuses existing print_pdf.render_print / preflight and flipbook.build_flipbook",
+  "notes": "UI workflow not treated as API payload. Operator must File->Export(API). Synthetic only. No secrets. No new engine."
+}
