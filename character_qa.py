@@ -35,6 +35,71 @@ def review_digest(o):
     if o.get('strict_character'):record['character_lock']=o.get('character_lock')
     if o.get('scene_reference_policy') is not None:record['scene_reference_policy']=o['scene_reference_policy']
     return hashlib.sha256(json.dumps(record,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
+
+
+def repaired_cover_reference_ok(o, asset, master, angle):
+    """Validate the dedicated, explicitly approved one-master cover repair.
+
+    Do not infer reference use from image appearance or rewrite provenance.
+    Every other page and every other workflow retains its existing policy.
+    Both the replaced artifacts and the approved repaired preview must exist.
+    This check does not perform or replace final human visual approval.
+    """
+    try:
+        repair = o.get('preview_cover_repair')
+        profile = o.get('personalization', {})
+        if not (o.get('mode') == 'FREE_CF_BOOK' and o.get('synthetic_only') is True
+                and o.get('reference_kind') == 'description'
+                and profile.get('fictional') is True and profile.get('mode') == 'description'
+                and profile.get('source_asset_ids') == [] and not o.get('strict_character')
+                and o.get('scene_reference_policy') is None and len(o['plan']['pages']) == 12
+                and o['plan']['cover_scene'] == 'A fictional young child holding a handmade paper bird with blue wings beside a sunny window, warm picture book art.'
+                and isinstance(repair, dict) and repair.get('status') == 'READY_FOR_REVIEW'):
+            return False
+        assets = o['assets']; cover = assets['cover']; preview = assets['preview']
+        original = repair['original_cover']; old_preview = repair['original_preview']
+        rev = o['revision']; approval = o['approval']
+        story = hashlib.sha256(json.dumps(o['plan'], sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+        if not (cover['file'] == f'r{rev}-cover_candidate.png'
+                and original['file'] == f'r{rev}-cover.png'
+                and old_preview['file'] == 'preview.pdf'
+                and preview['file'] == 'preview-cover-repair1.pdf'
+                and cover['sha256'] != original['sha256']
+                and preview['sha256'] != old_preview['sha256']
+                and approval['revision'] == rev and approval['master_sha256'] == master
+                and approval['angle_sha256'] == angle
+                and approval['plan_sha256'] == story == o.get('story_approval_sha256')
+                and preview['sha256'] == o.get('preview_approval_sha256') == o.get('preview_visual_review_sha256')):
+            return False
+        def receipt(meta, references):
+            if not (meta['generation_revision'] == rev and meta['models'] == o['models']
+                    and meta['reference_sha256'] == references):
+                return None
+            matches = [r for r in o['image_receipts'] if r.get('receipt_id') == meta['receipt_id']]
+            if len(matches) != 1:
+                return None
+            r = matches[0]
+            if (r.get('asset') == 'cover' and r.get('status') == 'ASSET_VALIDATED'
+                    and r.get('revision') == rev and r.get('requested_model') == o['models'][0]
+                    and r.get('asset_sha256') == meta['sha256'] and r.get('reference_sha256') == references
+                    and isinstance(r.get('prompt_sha256'), str) and len(r['prompt_sha256']) == 64
+                    and all(c in '0123456789abcdef' for c in r['prompt_sha256'])):
+                return r
+            return None
+        before = receipt(original, [master, angle]); after = receipt(cover, [master])
+        if not (before and after and before['receipt_id'] != after['receipt_id']
+                and before['at'] <= repair['at'] <= after['at']):
+            return False
+        asset(o, 'preview')
+        # Check the original bytes using the same hash-checking asset reader,
+        # without changing the stored order or any historical receipt.
+        history = dict(o, assets=dict(assets, cover=original, preview=old_preview))
+        asset(history, 'cover'); asset(history, 'preview')
+        return True
+    except (KeyError, TypeError, ValueError, OSError, AttributeError, IndexError):
+        return False
+
+
 def inspect(o,asset):
     master=o['assets']['master']['sha256'];angle=o['assets']['angle']['sha256']
     asset(o,'master');asset(o,'angle');asset(o,'book')
@@ -50,7 +115,10 @@ def inspect(o,asset):
     for k in page_keys(len(o['plan']['pages'])):
         p=asset(o,k);meta=o['assets'][k];hashes.append(meta['sha256'])
         with Image.open(p) as im:w,h=im.size;im.verify()
-        rows[k]={'width':w,'height':h,'reference_match':meta['reference_sha256']==references,'resolution_ok':min(w,h)>=768,'sha256':meta['sha256']}
+        reference_match = meta['reference_sha256'] == references
+        if k == 'cover' and not reference_match and references == [master, angle]:
+            reference_match = repaired_cover_reference_ok(o, asset, master, angle)
+        rows[k]={'width':w,'height':h,'reference_match':reference_match,'resolution_ok':min(w,h)>=768,'sha256':meta['sha256']}
         if detailed:
             blank,bits=image_signals(p);rows[k]['blank_image']=blank;perceptual.append((k,bits))
     dup=len(set(hashes))!=len(hashes)
