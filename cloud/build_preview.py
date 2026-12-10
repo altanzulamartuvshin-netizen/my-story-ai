@@ -2,6 +2,7 @@
 import argparse
 import json
 import shutil
+import subprocess
 import sys
 from pathlib import Path
 
@@ -23,6 +24,7 @@ def build(output):
     (output / 'preview-data.mjs').write_text('export default ' + json.dumps(data, ensure_ascii=True, separators=(',', ':')) + ';\n', encoding='utf-8')
     shutil.copyfile(ROOT / 'cloud/worker.mjs', output / 'worker.mjs')
     shutil.copyfile(ROOT / 'cloud/entry.mjs', output / 'entry.mjs')
+    subprocess.run(['node', str(ROOT / 'cloud/build_epub.mjs'), str(output.resolve())], check=True, timeout=30)
 
 
 if __name__ == '__main__':
