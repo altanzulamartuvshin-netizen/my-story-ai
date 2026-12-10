@@ -7,6 +7,7 @@ from pathlib import Path
 import character_qa, config, engine, knowledge, live_drafts, personalization, payments, provider_usage, ratelimit, research_quarantine, studio_pipeline as pipe
 import codespace_security
 import reader_access
+import pricing_catalog
 import character_revision
 import cast_policy
 import retention_policy
@@ -229,6 +230,7 @@ def own_story_plan(b, profile, mode):
 
 def order_add(u,b):
     if u['role']!='customer':raise PermissionError('Customer only')
+    pricing_catalog.guard_legacy_order(b)
     ch=child(u,b.get('child_id'));topic=knowledge.topic_for(ch['age'],b.get('topic_id'))
     idea=b.get('idea');mode=b.get('mode','DEMO_FIXTURE')
     own='own_story' in b
@@ -632,6 +634,7 @@ class Handler(BaseHTTPRequestHandler):
         if method=='GET' and p in MEDIA:
             rel=MEDIA[p];return self.respond(200,(ROOT/rel).read_bytes(),'image/png')
         if method=='GET' and p=='/api/health':return self.j(200,{'status':'ok','release':'EXEC05_PERSONALIZATION_PILOT','site_release':'EXEC07','live_ready':config.ready('FREE_CF_BOOK'),'live_mode':'FREE_CF_BOOK','extended_cloud_ready':config.extended_cloud_ready(),'cloud_image_only_pilot':config.PRIVATE_FLUX_PILOT,'kb_version':knowledge.KB['version'],'sources':len(knowledge.SOURCES),'topics':len(knowledge.TOPICS),'external_paid_calls':False,'description_only':config.DESCRIPTION_ONLY,'real_photo_storage_ready':not config.DESCRIPTION_ONLY and config.PRIVATE_PHOTO_STORAGE_CONFIRMED,'real_local_ready':config.real_local_ready(),'local_qwen_ready':config.local_ready('LOCAL_QWEN'),'local_flux_ready':config.local_ready('LOCAL_FLUX'),'local_comfy_requested':config.comfy_requested(),'local_comfy_configured':config.comfy_requested() and config.local_ready('LOCAL_FLUX'),'local_comfy_live_probe':'NOT_RUN','print_commercial_ready':False,'payment_sandbox':config.PAYMENT_SANDBOX,'bank_configured':bool(config.BANK_INSTRUCTIONS),'demo_admin':({'username':'studio_admin','password':os.getenv('STORY_PREVIEW_ADMIN_PASSWORD',''),'scope':'LOCAL_PREVIEW_ONLY_NOT_PRODUCTION'} if os.getenv('STORY_PREVIEW')=='1' and os.getenv('STORY_PREVIEW_ADMIN_PASSWORD') else None)})
+        if method=='GET' and p=='/api/packages':return self.j(200,pricing_catalog.public_catalog())
         if method=='POST' and p=='/api/signup':
             b=self.body();SIGNUP_LIMIT.check('signup');create_user(b.get('username'),b.get('password'));SIGNUP_LIMIT.fail('signup');return self.j(201,{'status':'created'})
         if method=='POST' and p=='/api/login':
