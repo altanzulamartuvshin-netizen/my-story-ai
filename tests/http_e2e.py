@@ -1,5 +1,5 @@
 """End-to-end through real local HTTP and worker, not direct functions or mocks."""
-import os, sys, tempfile, subprocess, pathlib, time, json, socket, shutil, requests
+import os, sys, tempfile, subprocess, pathlib, time, json, socket, shutil, requests, zipfile, io
 from pypdfium2 import PdfDocument
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 
@@ -43,12 +43,17 @@ def run():
             for s in ['A','B','C']:(sample/f'STYLE_{s}_NON_AI.png').write_bytes(get(customer,url+'/asset/style'+s).content)
             post(customer,url+'/job',{'action':'style:B'},202);o=wait('PREVIEW_READY');assert o['style']=='B';post(customer,url+'/action',{'action':'approve','approve':True,'revision':o['revision']});checks.append('Style lock and explicit master approval PASS')
             post(customer,url+'/job',{'action':'build'},400);post(customer,url+'/action',{'action':'authorize_pilot','confirm_test_only':True},403);post(admin,url+'/action',{'action':'authorize_pilot','confirm_test_only':True});checks.append('Admin-only no-payment test authorization gate PASS')
-            post(customer,url+'/job',{'action':'build'},202);o=wait('BOOK_REVIEW');assert o['quality']['technical_pass'] and o['quality']['visual_status']=='NOT_REVIEWED';get(customer,url+'/asset/book',403);checks.append('Ten-page render and technical QA, private review gate PASS')
+            post(customer,url+'/job',{'action':'build'},202);o=wait('BOOK_REVIEW');assert o['quality']['technical_pass'] and o['quality']['visual_status']=='NOT_REVIEWED';get(customer,url+'/asset/book',403);get(customer,url+'/asset/epub',403);checks.append('Ten-page render and technical QA, private review gate PASS')
             post(admin,url+'/action',{'action':'finish_fixture','confirm_fixture_only':True});o=wait('READY');assert o['release_class']=='FIXTURE_ONLY';(sample/'FIXTURE_BOOK_10P.pdf').write_bytes(get(customer,url+'/asset/book').content)
             with PdfDocument(sample/'FIXTURE_BOOK_10P.pdf') as pdf:assert len(pdf)==10
             (sample/'PARENT_GUIDE_NOT_REVIEWED.pdf').write_bytes(get(customer,url+'/asset/guide').content)
             with PdfDocument(sample/'PARENT_GUIDE_NOT_REVIEWED.pdf') as pdf:assert len(pdf)>=1
             (sample/'FIXTURE_FLIPBOOK.html').write_bytes(get(customer,url+'/asset/flipbook').content);assert 'data:image/jpeg;base64,' in (sample/'FIXTURE_FLIPBOOK.html').read_text(encoding='utf-8');(sample/'PARENT_GUIDE_NOT_REVIEWED.json').write_text(json.dumps(o['guide'],ensure_ascii=False,indent=2),encoding='utf8');(sample/'QA.json').write_text(json.dumps(o['quality'],ensure_ascii=False,indent=2),encoding='utf8');checks.append('Private library PDF and flipbook downloads PASS')
+            epub=get(customer,url+'/asset/epub')
+            assert epub.headers['Content-Type']=='application/epub+zip' and 'attachment' in epub.headers['Content-Disposition']
+            with zipfile.ZipFile(io.BytesIO(epub.content)) as z:assert z.testzip() is None and len([x for x in z.namelist() if x.startswith('EPUB/page-')])==10
+            assert '/asset/epub' in get(customer,url+'/asset/flipbook?inline=1').text
+            get(requests.Session(),url+'/asset/epub',403);get(other,url+'/asset/epub',403);checks.append('Authenticated EPUB download and isolation PASS')
             get(other,url,403);get(other,url+'/asset/book',403);assert get(other,'/api/orders').json()==[];checks.append('Cross-account order and file isolation PASS')
             post(customer,url+'/action',{'action':'delete'});get(customer,url,403);post(customer,f'/api/children/{c["id"]}/delete',{});assert get(customer,'/api/orders').json()==[];checks.append('Order and fictional child deletion PASS')
             post(customer,'/api/logout',{});get(customer,'/api/orders',403);checks.append('Logout revokes session PASS')

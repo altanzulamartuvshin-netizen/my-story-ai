@@ -7,6 +7,7 @@ from pathlib import Path
 import character_qa, config, engine, knowledge, live_drafts, personalization, payments, provider_usage, ratelimit, research_quarantine, studio_pipeline as pipe
 import codespace_security
 import reader_access
+import studio_epub
 import pricing_catalog
 import character_revision
 import cast_policy
@@ -765,6 +766,10 @@ class Handler(BaseHTTPRequestHandler):
                 b=self.body();return self.j(202,queue(u,i,b.get('action',''),b))
             if method=='POST' and a=='action':return self.j(200,action(u,i,self.body()))
             if method=='GET' and a=='asset':
+                if key=='epub':
+                    if not studio_epub.available(o,r):raise PermissionError('EPUB release or payment pending')
+                    source=engine.asset(o,'flipbook').read_bytes()
+                    return self.respond(200,studio_epub.export(source,o,r),'application/epub+zip',attachment='story.epub')
                 archived=re.fullmatch(r'(original|revised)(master|angle)',key)
                 if archived:
                     if r['payment_state']=='REFUNDED' and u['role']!='admin':raise PermissionError('Refunded order')

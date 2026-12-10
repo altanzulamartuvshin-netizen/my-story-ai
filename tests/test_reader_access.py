@@ -27,6 +27,12 @@ class ReaderAccess(unittest.TestCase):
         result=online_controls(self.raw,self.id,{**self.order,'assets':{}},self.row).decode()
         self.assertIn('id="printPdf" disabled',result)
         self.assertNotIn('/asset/printproof',result)
+    def test_epub_link_requires_ready_entitled_render(self):
+        self.order['plan']={'title':'Наран','pages':[{}]*12}
+        self.order['assets']['flipbook']={'file':'flipbook.html','sha256':'f'*64}
+        self.assertIn('/asset/epub',online_controls(self.raw,self.id,self.order,self.row).decode())
+        self.assertNotIn('/asset/epub',online_controls(self.raw,self.id,self.order,{'payment_state':'REFUNDED'}).decode())
+        self.assertNotIn('/asset/epub',online_controls(self.raw,self.id,{**self.order,'state':'BOOK_REVIEW'},self.row).decode())
     def test_malformed_order_id_rejected_and_legacy_html_preserved(self):
         with self.assertRaises(ValueError):online_controls(self.raw,'<invalid>',self.order,self.row)
         self.assertEqual(online_controls(b'<html></html>',self.id,self.order,self.row),b'<html></html>')
