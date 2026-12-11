@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "checkpoint": "CLOUD_EXEC34",
+  "date": "2026-12-11",
+  "base_commit": "6923c81baf2a1400d86d61f53fc6a67dbaa796e4",
+  "scope": "Recover the exact previously approved offline W12 packet into the current private candidate branch. No application code, approval policy, global cap, provider, original order, database or production deployment changed.",
+  "decision": "Use prior explicit conditional one-page authorization and exact A/E1/P1 approval artifact, not another generic approval request or generated substitute. Prior EXEC33 statements that additional attempt approval was entirely absent are superseded for this exact W12 scope only.",
+  "sources": {
+    "approved_library_filename": "W12_PAGE10_APPROVED_OFFLINE.json",
+    "file_bytes": 12041,
+    "file_sha256": "4eec9491486272a8e1869319dcacbfa0021196279c526c6bb41236dd97a45285",
+    "file_git_blob": "1d11ff1002cd7b8a2e63adb97905e407df5995ca",
+    "canonical_request_sha256": "ae6cf875e792c8edb69d68362294137e50f92aecf0083d97bcd5aaa6e6d71907",
+    "prior_owner_authorization_file": "EVIDENCE/w12_page10_single_trial/owner-authorization-and-preflight.json",
+    "prior_authorization_blob": "7219a39288c5aa3c137fd3cfddd3a91ec5ab2a0a",
+    "original_draft_blob": "cf2db30fe9d2fc00708a1407131d7be62bdfc9dc",
+    "owner_exact_reference_record": "Materialized prior private approval artifact, with explicit owner message reference and three matching wire SHA256 values. No new approval inferred."
+  },
+  "scope_limits": {
+    "original_order_ref_sha256": "7b319e70575c64afa6d3b430e7246ede153fbb058d9c6757619d27350e6f4939",
+    "revision": 2,
+    "original_plan_sha256": "5d869bf9d0196ce2f96385e3e290d40e007adea0a80efa5084f47cd53bcc6ab2",
+    "original_review_digest": "3d88f244edcf122590ab833ca021b5a049c5dcbf8d5262d86fece9bb359b73e3",
+    "page_id": "page10",
+    "base_image_sha256": "f4950d5390fc9e91047863f9fa16ccd47d9e26c891729f16922a81e9cc438ab8",
+    "provider": "@cf/black-forest-labs/flux-2-klein-4b",
+    "full_scene_candidate_allowed": true,
+    "previous_attempts": 20,
+    "original_order_ceiling_authorized": 21,
+    "max_new_image_attempts": 1,
+    "retries": 0,
+    "paid_budget_usd": 0,
+    "other_orders_or_global_cap_increase_authorized": false,
+    "release_authorized": false
+  },
+  "reference_verification": {
+    "method": "GitHub binary read and independent SHA-256 calculation (known-vector self-test); 6/6 exact source/wire file digests matched. All three native wire images visually inspected. This is exact prior reference recovery, not new image QA or provider receipt.",
+    "assets": [
+      {
+        "entity": "cast_child",
+        "source_sha256": "92c39c6770b6a4951889d70e7ab0da613b87983295ebd9407d0b1247f677d517",
+        "wire_sha256": "cd49e4f8cc103867667c06f1c834c21901b4b432cf2df76882e25f341d18c192",
+        "wire_size": [
+          511,
+          511
+        ]
+      },
+      {
+        "entity": "place_workroom",
+        "source_sha256": "d57f99cdf4a3f991b71e5c8c5f6da143bee77a0b880b826a33635298ca262ffa",
+        "wire_sha256": "79163a81ca27967cf6581e3941504df119e5a6785b678dc4ea485b192b31c30d",
+        "wire_size": [
+          184,
+          511
+        ]
+      },
+      {
+        "entity": "object_paper_bird",
+        "source_sha256": "45d3840730120bb3b6e6859e39da085de3032dbfddeba6e1777071317de604b1",
+        "wire_sha256": "45d3840730120bb3b6e6859e39da085de3032dbfddeba6e1777071317de604b1",
+        "wire_size": [
+          263,
+          246
+        ]
+      }
+    ]
+  },
+  "new_observation": {
+    "scope": "Isolated container Python/Pillow 12.3.0, not original Codespace",
+    "original_source_png_hashes_match": true,
+    "reencoded_reference_hashes_match": 0,
+    "reencoded_reference_hashes_checked": 3,
+    "exact_original_remote_png_hashes_match": 6,
+    "example_room_wire_reencoded_sha256": "351c92fbec577e99c9add258e78ea1bb222add831a0458e0abed6f308526de36",
+    "example_craft_wire_reencoded_sha256": "381709419aaaa49abcf24de4d8bd98bb7e8ace35464f769f1e35dd7112edfd29",
+    "cause": "Byte encoding difference observed; pixel equivalence to prior derived files and exact encoder cause not independently established. Do not regenerate/replace approved references or weaken source/wire validation. The authoritative runtime must reproduce existing wire bytes; if not, investigate codec/font/runtime differences before any provider call."
+  },
+  "closed": [
+    "Locate original approval packet; verify its canonical semantic request SHA with Python hashlib",
+    "Reconcile the stale pending draft on candidate branch using the exact previously approved private artifact",
+    "Verify existing A/E1/P1 source and wire bytes"
+  ],
+  "blockers": [
+    "Original authoritative runtime, original database usage and single-use status not currently verified",
+    "Fresh same-app credential and free quota preflight not run; prior Cloudflare account billing usage restricted",
+    "Current isolated encoder does not reproduce prior PNG byte hashes; actual authoritative runtime encoder not tested",
+    "No approved private GPU for 13-scene animation; full-book scene repair and final visual acceptance still HOLD",
+    "Real personalized orders, payment, privacy and production end-to-end not verified"
+  ],
+  "next_action": "In the existing authorized original cloud runtime, use exact restored final-input.json and run python run_page10_trial_preflight.py --probe-app against the original app configuration and data. No new Codespace or credentials. Only if existing validation, actual 20-row ledger, single-use check, same-app free quota and global headroom pass, use the existing authenticated admin W12 single trial. One attempt, $0 additional spend, zero retry. Save append-only candidate and verify original preservation. No other inference, cap change or public release.",
+  "actual_inference_calls": 0,
+  "paid_api_calls": 0,
+  "quota_mutations": 0,
+  "cloud_storage_writes": 0,
+  "deployments": 0,
+  "application_code_changed": false,
+  "full_repository_tests": "NOT_RUN",
+  "release_allowed": false
+}

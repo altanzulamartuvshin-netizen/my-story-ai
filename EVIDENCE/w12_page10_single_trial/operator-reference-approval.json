@@ -1,16 +1,16 @@
 {
-  "status": "PENDING",
-  "owner_message_ref": null,
+  "status": "APPROVED_FOR_W12_TRIAL",
+  "owner_message_ref": "https://chatgpt.com/c/6b13b946-8fa8-83e8-a14e-bfe4f1f21112?messageId=46fc5882-b700-4e67-a4e0-127afb564cec",
   "original_plan_sha256": "5d869bf9d0196ce2f96385e3e290d40e007adea0a80efa5084f47cd53bcc6ab2",
   "exact_reference_wire_sha256": [
     "cd49e4f8cc103867667c06f1c834c21901b4b432cf2df76882e25f341d18c192",
     "79163a81ca27967cf6581e3941504df119e5a6785b678dc4ea485b192b31c30d",
     "45d3840730120bb3b6e6859e39da085de3032dbfddeba6e1777071317de604b1"
   ],
-  "child_exact_511_readback": false,
-  "packed_sheet_transport_trial_approved": false,
-  "cover_master_only_hold_acknowledged": false,
-  "partial_room_and_repair_detail_unknown_acknowledged": false,
+  "child_exact_511_readback": true,
+  "packed_sheet_transport_trial_approved": true,
+  "cover_master_only_hold_acknowledged": true,
+  "partial_room_and_repair_detail_unknown_acknowledged": true,
   "new_human_quality_ratings": 0,
-  "reason": "Three exact-reference questions pending in ChatGPT; this is not a forged operator approval."
+  "reason": "Owner approved A + E1 + P1 for the W12 page10 trial and accepted the documented limits."
 }
