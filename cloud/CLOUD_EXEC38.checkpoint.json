@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "checkpoint": "CLOUD_EXEC38",
+  "date": "2026-12-11",
+  "base_commit": "71351b0ece80e337b965e6e6de9dd61097916f46",
+  "source_build_commit": "e57858e3d389c5795d7497b8fc36953482b21a4c",
+  "supersedes": "CLOUD_EXEC37.checkpoint.json",
+  "scope": "Activate exact pre-uploaded V7 on existing private synthetic sandbox only. No public release, media flag activation, checkout, new AI inference, customer data or infrastructure.",
+  "decision": "Reversible private sandbox activation based on explicit continuation request, prior exact build evidence and unchanged resource bindings. No new version upload. Existing endpoint unreachable from current test environment both before and after deployment; no demonstrated new HTTP regression, so V7 remains active, V6 rollback retained. Do not count metadata verification as HTTP or customer E2E.",
+  "deployment": {
+    "worker": "my-story-ai-sandbox",
+    "deployment_id": "eefa17e7-fc45-4722-8295-3aa9c85b162c",
+    "version": 7,
+    "version_id": "13bb8b68-e9c3-488c-ba74-662afde1991f",
+    "percentage": 100,
+    "control_plane_readback": "PASS",
+    "rollback": {
+      "version": 6,
+      "id": "12d14ed2-3fd4-4e82-86c0-13ec077d929a",
+      "performed": false
+    },
+    "script_etag": "f982a701e25cf6b496448ef1295e828959d69c2159275994509c9bfeef643711",
+    "server_module_readback": {
+      "modules": 10,
+      "sha256_matches": 10,
+      "mismatches": 0,
+      "bytes": 88968,
+      "method": "Read deployed Worker multipart content and hash exact UTF-8 module bytes against EXEC33 tested manifest."
+    },
+    "bindings": "5/5 existing bindings preserved",
+    "media_preview_enabled": "0",
+    "order_sandbox_enabled": "1",
+    "audio_flags": "ABSENT_DEFAULT_OFF",
+    "preview_urls": false,
+    "checkout_enabled": false
+  },
+  "d1": {
+    "before": [
+      {
+        "package_id": "book",
+        "state": "ASSEMBLED_TEST",
+        "count": 1
+      }
+    ],
+    "after": [
+      {
+        "package_id": "book",
+        "state": "ASSEMBLED_TEST",
+        "count": 1
+      }
+    ],
+    "read_only": true,
+    "writes": 0
+  },
+  "r2": {
+    "unchanged_objects": 3,
+    "objects": [
+      {
+        "key": "MY_STORY_OYUNA_AUDIO_ONLY.zip",
+        "size": 2916964,
+        "etag": "ad8e260e21157ebf277b281e4707531d"
+      },
+      {
+        "key": "mystory-staging/narration.wav",
+        "size": 5760044,
+        "etag": "5d9a30396919ad9ead6e78b38be6088a"
+      },
+      {
+        "key": "mystory-staging/readalong.epub",
+        "size": 1669069,
+        "etag": "d3ecdeef89438e3029f82ec4a11b022d"
+      }
+    ],
+    "managed_public_domain": false,
+    "custom_domains": 0,
+    "private_promotion": "NOT_RUN"
+  },
+  "runtime": {
+    "predeployment_anonymous_probe": "Container DNS resolution failed; separate fetch tool target_unreachable",
+    "postdeployment_anonymous_probe": "target_unreachable",
+    "http_status": "NOT_OBSERVED",
+    "authenticated_e2e": "NOT_RUN",
+    "new_local_tests": "NOT_RUN; exact prior validated build reused"
+  },
+  "budget": {
+    "observed_at": "2026-12-11T15:10:58.495Z",
+    "r2_class_a_30day_requests": 38,
+    "r2_class_b_30day_requests": 22,
+    "r2_peak_payload_bytes": 10346077,
+    "workers_today_requests": 19,
+    "workers_today_errors": 0,
+    "analytics_not_billing_receipt": true,
+    "subscriptions": "R2 Paid, listed base price 0; no Workers Paid subscription listed",
+    "new_paid_ai_calls": 0,
+    "new_resources": 0,
+    "new_r2_writes": 0,
+    "deployments": 1,
+    "actual_total_charges": "NOT_VERIFIED"
+  },
+  "closed": [
+    "V7 already uploaded; no duplicate upload",
+    "V7 private sandbox deployment activation",
+    "Exact deployed 10-module byte hash readback",
+    "Preservation of existing D1 synthetic ledger and R2 objects"
+  ],
+  "blockers": [
+    "Current execution environment cannot reach the existing HTTPS sandbox endpoint; actual authentication, GET/HEAD/range and browser E2E not observed",
+    "Need existing authorized cloud shell or authenticated private operator session; do not expose or rotate preview key solely for verification",
+    "Checksum-bound R2 promotion using existing EXEC31 helper still NOT_RUN; audio flags remain closed",
+    "W12 original authoritative runtime and single-use ledger unverified; full-scene visual QA, private GPU, real generation, customer payment and privacy deletion acceptance still open"
+  ],
+  "next_action": "Do not redeploy or rerun closed local checks. In existing authorized cloud environment, first verify V7 authenticated health and old synthetic book flow. If failing, investigate and revert V6 as needed. Verify free quota, execute existing EXEC31 exact-byte conditional promotion for EPUB/WAV, verify SHA-256 metadata and enable only audio scope after successful checks. Then real authenticated audio order/full/HEAD/range/denial tests. Keep all customer and payment release gates closed until actual production acceptance. Reuse recovered W12 approval and original runtime without new budget or unauthorized inference.",
+  "release_allowed": false
+}
