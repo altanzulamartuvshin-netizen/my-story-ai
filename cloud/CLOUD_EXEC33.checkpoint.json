@@ -1,0 +1,161 @@
+{
+  "schema_version": 1,
+  "checkpoint": "CLOUD_EXEC33",
+  "date": "2026-12-11",
+  "base_commit": "18a2cc49ba6d98e86ef87283cf8f93707fdbdc35",
+  "supersedes": "CLOUD_EXEC32.checkpoint.json",
+  "decision": "Close missing original artwork bytes and full generated-entry integration evidence rather than add another isolated production module. No application behavior, permissions, prices or release gates changed.",
+  "verified_source_blobs": {
+    "cloud/operator_audio_import.mjs": "d9294056c72c1996b2190223b8850848c7b4f2df",
+    "cloud/order_queue.mjs": "6d2811dd89aafe64f7e3fd1b3c498a10b2ded9f5",
+    "cloud/private_media.mjs": "549ad1f7b0916ef494244d86d85f19e9a3eb4c3f",
+    "cloud/private_media_import.mjs": "e244c61613473107ab1924524df60dee9ccf47d8",
+    "cloud/sandbox_audio.mjs": "5b190495ef9277d19066eebede9043755547c62a",
+    "cloud/sandbox_entry.mjs": "09c5e411eed3bbcdc72e2606425525277902fc8d",
+    "cloud/test_operator_audio_import.mjs": "fb4500c3dc3a310c182ca8c00538badc5b88ab96",
+    "cloud/test_private_audio_preview.mjs": "58601dcc225feb5a89680c52c872da8c85f3876e",
+    "cloud/test_private_media.mjs": "fe76e47efbddc8b351eed0d9da549217b3384b75",
+    "cloud/test_private_media_import.mjs": "24065d6dba517a8659e023c03088a4f374bac75b",
+    "cloud/test_sandbox_audio.mjs": "1347f8479510281eff896a8089342974300485e7",
+    "cloud/worker.mjs": "413a7ac5b2c6c0798445abd3d4e1e0b3c6332ebc",
+    "cloud/build_preview.py": "4494292c9efe7afad4dbce83036f20f092e731b0",
+    "cloud/order_queue.sql": "d21eedd2ba9772aa92d523d18ac8154e364d016b",
+    "cloud/operator_audio_import.wrangler.json": "26c4501ac7ed0e89b8da6d488b0d67f436f568b3",
+    "cloud/vendor/jszip.cjs": "ff4cfd5e8fdc49176c2d1d409afa897f40be01f4",
+    "pricing_catalog.py": "631b2893febbb296dd72cfb756e03a1ab187fddb",
+    "cloud/fixture.json": "4cee76950389006a84ac51eb455903ca0798d83e",
+    "cloud/entry.mjs": "9355644afb12a9c6e88d9c42cb2b92f91f32beb9",
+    "cloud/epub_guard.mjs": "294b4429368e82da0cd5da8fbe3e7c1dd77f99ef",
+    "cloud/build_epub.mjs": "8781e26ecf3096e449de9353cbd64875cd79ab03",
+    "cloud/epub.mjs": "bbe4af564eba60ce6f0671633749af72cfb7af62",
+    "cloud/sandbox_book.mjs": "d17724db562728ebd0faa9c84d51a7d352e8ae15",
+    "cloud/sandbox_intake.mjs": "ba863fbdd64a9bb93abf9aafffbbd04875de7814",
+    "flipbook/template.html": "42ca406e30514d4d4071cbf9bb854fee5dfa349f",
+    "cloud/test_full_build.mjs": "e96fcc8a097f26001279bfafe4b86e891b220a04"
+  },
+  "recovery": {
+    "status": "ORIGINAL_ARTWORK_BYTES_RECOVERED",
+    "archive_crc_pass": 3,
+    "asset_hash_matches": 24,
+    "book_archive_sha256": "fcc97753cb9688c8c8cb8ad0e43efb567a509ba302282f335c821d4cacbd5389",
+    "approved_master": {
+      "bytes": 843708,
+      "sha256": "85772ecb3c38aff0cd6680509e5ad6935825b11007ac153e181ffc50c85cb8b0",
+      "dimensions": [
+        1024,
+        1024
+      ]
+    },
+    "approved_angle": {
+      "bytes": 611884,
+      "sha256": "bf0f5a3b8fad87149846deb599dc6d83f15b9651eb040791edb0f81a8c13c05d",
+      "dimensions": [
+        1024,
+        1024
+      ]
+    },
+    "original_scene_candidates": 13,
+    "latest_repair_draft_counts": {
+      "REPAIR": 11,
+      "REVIEW": 1,
+      "REFERENCE_CANDIDATE": 1
+    },
+    "independent_prior_QA": {
+      "VISUALLY_CONSISTENT": 126,
+      "UNCERTAIN_OR_PARTIAL": 11,
+      "VISIBLE_MISMATCH": 6
+    },
+    "quality": "HOLD; not accepted animation inputs",
+    "owner_reference_approval_source": "EVIDENCE/master_final_20261204/naran_real_book_review_checkpoint.json",
+    "original_generation_attempts": 20,
+    "original_generation_limit": 20,
+    "artifact": {
+      "filename": "MY_STORY_EXEC33_PRIVATE_SOURCE_RECOVERY.zip",
+      "bytes": 13623281,
+      "sha256": "4d74e25ebe6d44ecab605c53577e13ae71a6190b6df6e397f086f3680b9c8bb2",
+      "receipt_sha256": "ca56ea0a625df7ca6d569854c56794d4466fb0fdc98d70b8396c581bf6f1f7da",
+      "entries": 18,
+      "location": "Private conversation artifact; not committed or uploaded to any external server"
+    }
+  },
+  "tests": {
+    "runtime": "Node v22.16.0; Python 3.13.5",
+    "old_full_build": {
+      "command": "node --test cloud/test_full_build.mjs",
+      "pass": 1,
+      "fail": 0,
+      "skip": 0,
+      "wall_ms": 2734.191999,
+      "epub_bytes": 18743,
+      "epub_sha256": "1fffc74e9458ede75a889666e9f130dba3d51ac1de79ff03b9616bff7f906261",
+      "pages": 13,
+      "requests": 20,
+      "unique_orders": 10,
+      "local_elapsed_ms": 142.91
+    },
+    "combined": {
+      "command": "STORY_OPERATOR_FIXTURES=<private verified fixture dir> node --test cloud/test_full_audio_build.mjs",
+      "test_blob": "f98335162dec293de5901003239a67ff5df5636a",
+      "pass": 1,
+      "fail": 0,
+      "skip": 0,
+      "wall_ms": 2576.797089,
+      "requests": 40,
+      "unique_orders": 20,
+      "book_orders": 10,
+      "audio_orders": 10,
+      "local_elapsed_ms": 306.24,
+      "fixture_bytes": 7429113,
+      "actual_auth": true,
+      "sqlite_restart": true,
+      "namespace_denial": true,
+      "anonymous_denial": true,
+      "artifact_mismatch_denial": true,
+      "range_delivery": true,
+      "storage": "local R2-shaped fake",
+      "scope": "Generated default and sandbox build; actual request handlers and Basic auth; on-disk SQLite; exact existing media. No actual D1/R2/Worker/browser/network proof.",
+      "no_fixtures": "Explicit skip if private assets absent; not a pass."
+    },
+    "full_repository": "NOT_RUN",
+    "production_changes": 0
+  },
+  "candidate_build": {
+    "filename": "MY_STORY_EXEC33_PRIVATE_BUILD_CANDIDATE.zip",
+    "bytes": 59215,
+    "sha256": "8696993c1fefb83e410bbdcabe7c63be5e3bbd7c67fa53da2c156ab02229f3f4",
+    "receipt_sha256": "f4a29ee47c1be8337b6cc9c7290f957a846507992bb19b8b87a77a95bfb5e6f6",
+    "entries": 12,
+    "scope": "Private candidate build only; no credentials or original artwork; no deployment"
+  },
+  "cloud": {
+    "current_HF_space": "Anuflix/my-story-ai-repair-studio",
+    "visibility": "private",
+    "sdk": "static",
+    "stage": "RUNNING",
+    "hardware_current": null,
+    "running_or_scheduling_HF_jobs": 0,
+    "source": "live HF connector",
+    "R2_quota": "Still unverified; EXEC30 billing usage 403; R2 metrics are storage not operation quota",
+    "actual_GPU": "NOT_VERIFIED",
+    "deployment": "NOT_RUN"
+  },
+  "closed": [
+    "Missing master/angle and original scene bytes",
+    "Generated default and sandbox build",
+    "Combined synthetic book/audio order and delivery with real preview authentication and persisted SQLite"
+  ],
+  "blockers": [
+    "Cloudflare free-operation quota/authorization for actual private promotion and deployment",
+    "No verified private GPU capacity",
+    "Original 20/20 image attempt cap; no additional inference approval",
+    "Canonical mother/room/paper bird/tape approvals, cover provenance HOLD and exact repaired scene approvals",
+    "Real customer identity, personalized generation, payment, privacy deletion, production acceptance not verified"
+  ],
+  "next_action": "Use the recovered exact reference bytes, not review JPEGs; preserve the original order cap and quality holds. Obtain current private GPU/free quota and explicit approval for any new image attempt. Verify Cloudflare free quota in owner dashboard or authorized billing source, then use tested EXEC31 operator path and EXEC33 build to promote and verify only private media before live sandbox activation. No paid or public production action. Do not repeat closed local checks unless code/inputs change.",
+  "release_allowed": false,
+  "new_paid_ai_calls": 0,
+  "new_paid_resources": 0,
+  "cloud_storage_writes": 0,
+  "deployments": 0,
+  "account_total_charges": "NOT_VERIFIED"
+}
