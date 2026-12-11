@@ -113,20 +113,42 @@ def execute_order(*,query,order_id,worker_id,book,source,manifest,job,render,clo
     finally:os.close(fd)
 
 
+
+def renderer_command(a, book, source, snapshot, job):
+    wan = [a.wan_repo, a.wan_revision, a.python, a.weights, a.weights_receipt]
+    ltx = [a.ltx_snapshot, a.ltx_receipt]
+    if all(ltx) and not any(wan):
+        script = 'studio_ltx.py'
+        flags = ['--snapshot', str(a.ltx_snapshot.resolve()), '--receipt', str(a.ltx_receipt.resolve())]
+    elif all(wan) and not any(ltx):
+        script = 'studio_animation.py'
+        flags = ['--wan-repo', str(a.wan_repo.resolve()), '--wan-revision', a.wan_revision,
+                 '--python', str(a.python.resolve()), '--weights', str(a.weights.resolve()),
+                 '--weights-receipt', str(a.weights_receipt.resolve())]
+    else:
+        raise ValueError('Select exactly one complete private renderer')
+    return [sys.executable, str(Path(__file__).with_name(script).resolve()), str(book.resolve()),
+            str(source.resolve()), str(snapshot.resolve()), str(job.resolve()), '--execute', *flags]
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('order_id');p.add_argument('worker_id');p.add_argument('book',type=Path);p.add_argument('source',type=Path);p.add_argument('manifest',type=Path);p.add_argument('job',type=Path)
     p.add_argument('--execute',action='store_true');p.add_argument('--wan-repo',type=Path);p.add_argument('--wan-revision');p.add_argument('--python',type=Path);p.add_argument('--weights',type=Path);p.add_argument('--weights-receipt',type=Path);p.add_argument('--timeout',type=int,default=3600)
+    p.add_argument('--ltx-snapshot',type=Path);p.add_argument('--ltx-receipt',type=Path)
     a=p.parse_args();m=json.loads(raw(a.manifest,65536));rows=plan(a.book,a.source,m)
     if not a.execute:
         print(json.dumps({'state':'PLAN_ONLY','scenes':len(rows),'release_allowed':False}));return
-    if m['mode']!='OPERATOR_PREVIEW_ONLY' or os.environ.get('STORY_ANIMATION_FREE_COMPUTE_CONFIRMED')!='1' or os.environ.get('STORY_D1_SANDBOX_CONFIRMED')!='1' or not all([a.wan_repo,a.wan_revision,a.python,a.weights,a.weights_receipt]) or not 60<=a.timeout<=3600:
+    if m['mode']!='OPERATOR_PREVIEW_ONLY' or os.environ.get('STORY_ANIMATION_FREE_COMPUTE_CONFIRMED')!='1' or os.environ.get('STORY_D1_SANDBOX_CONFIRMED')!='1' or not 60<=a.timeout<=3600:
         raise SystemExit('Private test database, approved compute and pinned renderer required')
+    renderer_command(a,a.book,a.source,a.manifest,a.job)
+    if a.ltx_snapshot:
+        from studio_ltx import validate_snapshot, check_runtime
+        validate_snapshot(a.ltx_snapshot,a.ltx_receipt);check_runtime()
     query=D1Query(os.environ.get('STORY_CF_ACCOUNT'),os.environ.get('STORY_D1_DATABASE'),os.environ.get('STORY_D1_TOKEN'))
     def render(book,source,manifest,job):
         # Only the pinned local script and operator-supplied paths; no queue-supplied command.
         snapshot=job/'cloud-input.json';save(snapshot,manifest)
-        command=[sys.executable,str(Path(__file__).with_name('studio_animation.py').resolve()),str(book.resolve()),str(source.resolve()),str(snapshot.resolve()),str(job.resolve()),'--execute','--wan-repo',str(a.wan_repo.resolve()),'--wan-revision',a.wan_revision,'--python',str(a.python.resolve()),'--weights',str(a.weights.resolve()),'--weights-receipt',str(a.weights_receipt.resolve())]
+        command=renderer_command(a,book,source,snapshot,job)
         allowed={'PATH','HOME','LANG','LC_ALL','CUDA_VISIBLE_DEVICES','LD_LIBRARY_PATH','HF_HOME','XDG_CACHE_HOME','TMPDIR','STORY_ANIMATION_FREE_COMPUTE_CONFIRMED'}
         env={k:v for k,v in os.environ.items() if k in allowed}
         with subprocess.Popen(command,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,start_new_session=True,env=env) as proc:

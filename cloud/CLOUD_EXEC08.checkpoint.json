@@ -1,0 +1,171 @@
+{
+  "schema_version": 1,
+  "version": 1,
+  "created_at": "UNKNOWN",
+  "supersedes": "a57bf41d67bed9fbfdb3e1007524305b3dc75d14",
+  "project": "MY STORY AI",
+  "goal": "Fully online automatic 13-scene personalized AI animation with approved illustrations, Oyuna narration and private delivery",
+  "role": "executor",
+  "workstream_owner": "Assistant on authorized candidate branch",
+  "invariants": [
+    "Zero additional paid resources/calls until separately authorized",
+    "Do not alter approved references or upload original child photos",
+    "No public release; preserve Wan and existing products"
+  ],
+  "unknowns": [
+    "Private GPU capacity and quota",
+    "Full dependency/weight verification",
+    "Approved complete 13-scene asset manifest",
+    "Cloudflare billing and storage scopes",
+    "Actual online production E2E"
+  ],
+  "canonical_source": {
+    "sources": [
+      {
+        "id": "S1",
+        "locator": "https://github.com/altanzulamartuvshin-netizen/my-story-ai/commit/a57bf41d67bed9fbfdb3e1007524305b3dc75d14",
+        "revision": "a57bf41d67bed9fbfdb3e1007524305b3dc75d14",
+        "read_status": "verified predecessor"
+      },
+      {
+        "id": "S2",
+        "locator": "cloud/CLOUD_EXEC08.md",
+        "revision": "same commit as this checkpoint",
+        "scope": "source blobs, test commands, evidence and limits",
+        "read_status": "authored from current tool evidence"
+      },
+      {
+        "id": "S3",
+        "locator": "https://huggingface.co/Lightricks/LTX-Video-0.9.8-13B-distilled/tree/7c64400e1861cc0d7b98d570a1926d5408ec60cd",
+        "revision": "7c64400e1861cc0d7b98d570a1926d5408ec60cd",
+        "read_status": "model card and config inspected"
+      }
+    ],
+    "conflicts": [],
+    "stopping_point": {
+      "last_completed": "LTX adapter and queue renderer selection, affected-suite regression PASS",
+      "interrupted_or_pending": "Real private GPU inference, D1/R2/Worker and online E2E",
+      "observed_outcome": "35 unique local tests pass; no real AI output verified",
+      "next_action": "Verify private GPU/access and approved input hashes before actual scene inference"
+    },
+    "execution_state": {
+      "workspace_host": "isolated CPU container",
+      "branch_base_head": "a57bf41d67bed9fbfdb3e1007524305b3dc75d14",
+      "pending_changes": "this candidate commit",
+      "active_jobs": [],
+      "active_jobs_status": "UNKNOWN outside inspected local environment",
+      "resume_locator": "candidate/full-cloud-20261211; cloud/CLOUD_EXEC08.md"
+    }
+  },
+  "closed_do_not_repeat": [
+    {
+      "item": "LTX frame schedule, selector, synthetic assembly",
+      "scope": "affected source blobs in S2",
+      "evidence": "S2",
+      "status": "VERIFIED PASS"
+    },
+    {
+      "item": "Existing Wan and media behavior",
+      "scope": "affected tests only",
+      "evidence": "S2",
+      "status": "VERIFIED PASS"
+    },
+    {
+      "item": "Repeated failed public demo downloads and private free Space creation",
+      "scope": "same unchanged access and URL",
+      "evidence": "S2",
+      "status": "BLOCKED; reopen only on changed access or known valid artifact"
+    }
+  ],
+  "verified_evidence": [
+    {
+      "claim": "35 unique affected-suite tests",
+      "status": "VERIFIED PASS",
+      "evidence": "S2",
+      "limits": "local CPU, fixture model, not full repository"
+    },
+    {
+      "claim": "Actual LTX generation and 13-scene accepted movie",
+      "status": "NOT RUN",
+      "evidence": "S2"
+    },
+    {
+      "claim": "Public LTX demo resource link",
+      "status": "HISTORICAL provider response",
+      "evidence": "S2",
+      "limits": "bytes unavailable"
+    }
+  ],
+  "blocker": [
+    {
+      "reason": "Cloudflare missing Billing/D1/R2 scopes",
+      "affected_action": "private online deployment",
+      "resolution": "owner reconnects or provisions scoped access and verifies quota",
+      "evidence": "S2"
+    },
+    {
+      "reason": "CPU-only runtime and free private HF create HTTP 402",
+      "affected_action": "real GPU inference",
+      "resolution": "authorized private CUDA server with verified cost and model weights",
+      "evidence": "S2"
+    },
+    {
+      "reason": "Approved input identity unconfirmed",
+      "affected_action": "13-scene private product",
+      "resolution": "locate approved illustrations and Oyuna manifest, verify hashes",
+      "evidence": "S2"
+    }
+  ],
+  "owner_approval": {
+    "status": "RECORDED",
+    "entries": [
+      {
+        "action": "Continue MY STORY AI online integration and testing",
+        "scope": "private candidate; current request",
+        "cap": "USD 0 additional",
+        "constraints": "no paid, public, original-photo or unapproved resource use",
+        "applicability": "current"
+      }
+    ]
+  },
+  "safety_boundary": {
+    "constraints": [
+      "Private-only test, no public demo customer input, no real payment",
+      "No false acceptance; no automatic retry of ambiguous costly job",
+      "Do not share tokens in chat or commits"
+    ],
+    "access": "GitHub branch writes; Cloudflare limited read/Workers; HF CPU/GPU creation blocked",
+    "resource_limits": "0 additional paid spend; actual free quota unknown"
+  },
+  "next_bounded_objective": {
+    "objective": "One real private LTX scene with verified bytes and quality, then 13-scene job",
+    "inputs": [
+      "S1/S2 current branch",
+      "S3 pinned model",
+      "operator-approved image/audio manifest",
+      "authorized private GPU and D1/R2"
+    ],
+    "first_action": "Check changed credentials and private GPU allocation; confirm exact asset hashes",
+    "allowed_actions": [
+      "read-only preflight",
+      "one authorized bounded render",
+      "verified private deployment within cap"
+    ],
+    "acceptance": [
+      "actual MP4 decodes, measured duration and SHA-256",
+      "visual continuity accepted",
+      "13 scenes, Oyuna AV sync, private access and E2E pass"
+    ],
+    "stop_conditions": [
+      "missing access, unverified costs/rights or inputs",
+      "GPU/runtime failure, ambiguous outcome",
+      "quality or hash gate failure"
+    ],
+    "deliverables": [
+      "verified real scene and final MP4 when accepted",
+      "runtime and spend receipt",
+      "private E2E evidence"
+    ],
+    "then": "Update checkpoint before next bounded action."
+  }
+}
