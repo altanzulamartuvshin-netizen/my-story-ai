@@ -57,11 +57,9 @@ def stream(info, kind):
     return selected[0]
 
 
-def assemble(book, source, manifest, output):
-    """Build MP3 and optional MP4 preview; publish only after successful verification."""
-    start = time.monotonic()
-    book, source, output = Path(book), Path(source), Path(output)
-    if output.exists() or output.is_symlink(): raise FileExistsError(output)
+def validate_inputs(book, source, manifest):
+    """Read and verify the existing media contract before claiming or assembling work."""
+    book, source = Path(book), Path(source)
     if source.is_symlink() or not source.is_dir(): raise ValueError('Local source directory required')
     if not isinstance(manifest, dict) or set(manifest) != {'schema','mode','package_id','book_sha256','pages'} or manifest['schema'] != 1 or manifest['mode'] not in ('SYNTHETIC_TEST','OPERATOR_PREVIEW_ONLY'):
         raise ValueError('Preview manifest required')
@@ -98,6 +96,18 @@ def assemble(book, source, manifest, output):
             if sha256(clip)!=p['video_sha256']: raise ValueError('Clip hash mismatch')
             clips.append(clip)
     if samples>RATE*900: raise ValueError('Total duration limit')
+    return book_hash, timeline, chunks, clips, samples, frames
+
+
+def assemble(book, source, manifest, output):
+    """Build MP3 and optional MP4 preview; publish only after successful verification."""
+    start = time.monotonic()
+    book, source, output = Path(book), Path(source), Path(output)
+    if output.exists() or output.is_symlink(): raise FileExistsError(output)
+    book_hash, timeline, chunks, clips, samples, frames = validate_inputs(book, source, manifest)
+    package = manifest['package_id']
+    animation = package == 'animation'
+    pages = manifest['pages']
     validation_ms=round((time.monotonic()-start)*1000,2)
     output.parent.mkdir(parents=True,exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='story-media-',dir=output.parent) as d:

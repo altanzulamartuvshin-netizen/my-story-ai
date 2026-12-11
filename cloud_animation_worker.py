@@ -16,7 +16,8 @@ import uuid
 from pathlib import Path
 
 from studio_animation import plan, raw, digest, save
-from studio_media import sha256, local_file, MAX_CLIP, MAX_BOOK
+from studio_media import sha256, local_file, validate_inputs, MAX_CLIP, MAX_BOOK, RATE, PAGES
+from pricing_catalog import package
 
 
 class QueueUncertain(RuntimeError):
@@ -70,10 +71,40 @@ def checked_result(job, manifest, result):
     return result
 
 
-def execute_order(*,query,order_id,worker_id,book,source,manifest,job,render,clock=lambda:int(time.time()*1000),lease_ms=3720000):
+def checked_audio_result(job, manifest, result, timeline, samples):
+    delivery = job/'delivery'
+    if delivery.is_symlink() or not delivery.is_dir():
+        raise ValueError('Private audio delivery required')
+    if (not isinstance(result, dict) or result.get('release_allowed') is not False
+            or result.get('package_id') != 'audio' or result.get('mode') != manifest['mode']
+            or result.get('book_sha256') != manifest['book_sha256'] or result.get('pages') != PAGES
+            or result.get('audio_samples') != samples or result.get('sample_rate') != RATE
+            or result.get('audio_duration_s') != samples/RATE or result.get('timeline') != timeline):
+        raise ValueError('Audio receipt mismatch')
+    artifacts = result.get('artifacts')
+    if not isinstance(artifacts, dict) or set(artifacts) != {'narration.mp3'}:
+        raise ValueError('Incomplete audio delivery')
+    if sha256(local_file(delivery/'book.epub', MAX_BOOK)) != manifest['book_sha256']:
+        raise ValueError('Delivered book changed')
+    if sha256(local_file(delivery/'narration.mp3', MAX_BOOK)) != artifacts['narration.mp3']:
+        raise ValueError('Delivered narration changed')
+    if json.loads(raw(delivery/'receipt.json', 65536)) != result:
+        raise ValueError('Stored audio receipt mismatch')
+    return result
+
+
+def execute_order(*,query,order_id,worker_id,book,source,manifest,job,render,clock=lambda:int(time.time()*1000),lease_ms=3720000,package_id='animation'):
     if any(not re.fullmatch('[a-f0-9]{32}',v or '') for v in (order_id,worker_id)) or type(lease_ms) is not int or not 60000<=lease_ms<=3720000:
         raise ValueError('Invalid worker or lease')
-    plan(book,source,manifest)  # validate before touching the remote queue
+    if package_id == 'animation':
+        plan(book,source,manifest)
+        verify = lambda job, result: checked_result(job, manifest, result)
+    elif package_id == 'audio' and isinstance(manifest, dict) and manifest.get('package_id') == 'audio':
+        _, timeline, _, _, samples, _ = validate_inputs(book,source,manifest)
+        verify = lambda job, result: checked_audio_result(job, manifest, result, timeline, samples)
+    else:
+        raise ValueError('Unsupported order package')
+    price = package(package_id).price_mnt
     job=Path(job);job.mkdir(mode=0o700,exist_ok=True)
     if job.is_symlink() or job.stat().st_uid!=os.getuid() or job.stat().st_mode & 0o077:raise ValueError('Private operator job required')
     fd=os.open(job/'queue.lock',os.O_CREAT|os.O_RDWR|os.O_NOFOLLOW,0o600)
@@ -81,23 +112,23 @@ def execute_order(*,query,order_id,worker_id,book,source,manifest,job,render,clo
         fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
         path=job/'cloud-receipt.json';manifest_hash=digest(canonical(manifest))
         rows=query('SELECT id,package_id,state,manifest_sha256 FROM cloud_test_orders WHERE id=?',[order_id])
-        if rows and rows[0]['package_id']=='animation' and rows[0]['state']=='ASSEMBLED_TEST':
+        if rows and rows[0]['package_id']==package_id and rows[0]['state']=='ASSEMBLED_TEST':
             receipt=json.loads(raw(path,65536))
             if receipt.get('order_id')!=order_id or receipt.get('input_manifest_sha256')!=manifest_hash or sha256(path)!=rows[0]['manifest_sha256']:raise ValueError('Stored order receipt mismatch')
-            checked_result(job,manifest,receipt['result'])
+            verify(job,receipt['result'])
             return {'state':'ASSEMBLED_TEST','release_allowed':False,'reused':True}
-        if not rows or rows[0]['package_id']!='animation' or rows[0]['state']!='QUEUED':
+        if not rows or rows[0]['package_id']!=package_id or rows[0]['state']!='QUEUED':
             return {'state':'NOT_CLAIMED','release_allowed':False}
         if path.exists() or (job/'state.json').exists() or (job/'delivery').exists():raise QueueUncertain('Existing render state must be reconciled')
         token=uuid.uuid4().hex;now=clock();expiry=now+lease_ms
         claim=query("""UPDATE cloud_test_orders SET state='RUNNING',worker_id=?,claim_token=?,lease_until=?,updated=?
-            WHERE id=? AND package_id='animation' AND price_mnt=39900 AND state='QUEUED' AND authorized_by IS NOT NULL
-            RETURNING id,worker_id,claim_token,lease_until""",[worker_id,token,expiry,now,order_id])
+            WHERE id=? AND package_id=? AND price_mnt=? AND state='QUEUED' AND authorized_by IS NOT NULL
+            RETURNING id,worker_id,claim_token,lease_until""",[worker_id,token,expiry,now,order_id,package_id,price])
         if not claim:return {'state':'NOT_CLAIMED','release_allowed':False}
         if claim[0]!={'id':order_id,'worker_id':worker_id,'claim_token':token,'lease_until':expiry}:raise QueueUncertain('Claim confirmation mismatch')
         try:
             if clock()>=expiry:raise QueueUncertain('Lease expired before render')
-            result=checked_result(job,manifest,render(book,source,manifest,job))
+            result=verify(job,render(book,source,manifest,job))
             receipt={'schema':1,'order_id':order_id,'input_manifest_sha256':manifest_hash,'result':result,'release_allowed':False}
             save(path,receipt);h=sha256(path)
         except Exception:
@@ -107,7 +138,7 @@ def execute_order(*,query,order_id,worker_id,book,source,manifest,job,render,clo
             raise
         now=clock()
         completed=query("""UPDATE cloud_test_orders SET state='ASSEMBLED_TEST',manifest_sha256=?,worker_id=NULL,claim_token=NULL,lease_until=NULL,updated=?
-            WHERE id=? AND package_id='animation' AND state='RUNNING' AND worker_id=? AND claim_token=? AND lease_until>? RETURNING id,manifest_sha256""",[h,now,order_id,worker_id,token,now])
+            WHERE id=? AND package_id=? AND price_mnt=? AND state='RUNNING' AND worker_id=? AND claim_token=? AND lease_until>? RETURNING id,manifest_sha256""",[h,now,order_id,package_id,price,worker_id,token,now])
         if completed!=[{'id':order_id,'manifest_sha256':h}]:raise QueueUncertain('Completion unconfirmed; reconcile receipt and queue')
         return {'state':'ASSEMBLED_TEST','release_allowed':False,'reused':False}
     finally:os.close(fd)
