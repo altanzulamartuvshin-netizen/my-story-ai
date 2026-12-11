@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "checkpoint": "CLOUD_EXEC31",
+  "date": "2026-12-11",
+  "base_commit": "8211246b70d78825caa09bc6b72caec681390c47",
+  "supersedes": "CLOUD_EXEC29 + EXEC30 read-only observations",
+  "scope": "isolated local-only operator R2 promotion path; NOT a deployed Worker or customer route",
+  "decision": "Use the existing R2 checksum promotion helper via supported remote R2 bindings from an authorized isolated cloud shell. Default config simulates storage; explicit private environment only after verified account quota. Never deploy or expose this operator entry, forward its port, or commit local credentials. Existing deployed book flow and prices remain unchanged.",
+  "tests": {
+    "runtime": "Node v22.16.0",
+    "command": "STORY_OPERATOR_FIXTURES=<private verified extracted staging dir> node --test cloud/test_operator_audio_import.mjs cloud/test_private_media_import.mjs",
+    "red": "ERR_MODULE_NOT_FOUND before implementation",
+    "pass": 16,
+    "fail": 0,
+    "skip": 0,
+    "wall_ms": 336.836539,
+    "new": 9,
+    "regression": 7,
+    "fixture_bytes": 7429113,
+    "scope": "actual archived EPUB and WAV bytes, real SHA-256 and request handlers, local R2-shaped fake; config assertions only, Wrangler and live R2 execution NOT_RUN",
+    "fixture_gate": "Without private fixtures the real-byte test is explicitly skipped, not claimed as a pass.",
+    "unchanged_helper": "e244c61613473107ab1924524df60dee9ccf47d8",
+    "unchanged_regression": "24065d6dba517a8659e023c03088a4f374bac75b"
+  },
+  "blobs": {
+    "source": "d9294056c72c1996b2190223b8850848c7b4f2df",
+    "tests": "fb4500c3dc3a310c182ca8c00538badc5b88ab96",
+    "config": "26c4501ac7ed0e89b8da6d488b0d67f436f568b3"
+  },
+  "references": [
+    "https://developers.cloudflare.com/workers/local-development/",
+    "https://developers.cloudflare.com/r2/local-development/",
+    "https://developers.cloudflare.com/r2/api/workers/workers-api-reference/",
+    "https://developers.cloudflare.com/workers/wrangler/configuration/"
+  ],
+  "launch_gate": {
+    "status": "BLOCKED",
+    "reason": "EXEC30 account billing usage 403, quota not verified; no authenticated Cloudflare CLI in isolated container, GitHub network unavailable from shell; no actual remote binding session tested.",
+    "operator_steps": [
+      "Verify remaining account R2 operation quota and existing Worker request quota for USD 0 additional spend in owner dashboard. Verify authorized existing cloud shell and reviewed Wrangler version supporting remote bindings (>=4.37). Do not start new paid resources.",
+      "Copy only operator_audio_import.mjs, private_media_import.mjs and operator_audio_import.wrangler.json to a fresh private temporary directory; use existing authorized Cloudflare login. Verify account and bucket. Keep port unforwarded. Use a unique temporary 32-byte random local operator key and set OPERATOR_IMPORT_ENABLED and ZERO_COST_CONFIRMED to 1 in protected .dev.vars.private only after actual quota verification; never commit or reveal key. These are operator attestations, not billing API checks.",
+      "Run approved Wrangler dev (not deploy, not --remote) with --config operator_audio_import.wrangler.json --env private --ip 127.0.0.1 --port 8791. Verify remote binding points to the existing dedicated sandbox. Use authorized loopback POST without body on /promote/readalong and /promote/narration, one each; verify IMPORTED/REUSED receipts and checksum readback. Stop the isolated dev process; never forward the port. If refusal or uncertain write, inspect target and do not blindly retry.",
+      "After promotion, separately verify budget and authorize existing private sandbox deployment with EXEC29 audio-only flags, pinned manifest and existing preview auth. Test authenticated EPUB/WAV full/HEAD/range and anonymous denial; preserve existing D1 synthetic order flow."
+    ]
+  },
+  "production": "NOT_READY",
+  "new_paid_ai_calls": 0,
+  "cloud_writes": 0,
+  "new_resources": 0,
+  "account_total_charges": "NOT_VERIFIED",
+  "remaining": [
+    "actual cloud promotion and delivery",
+    "approved clean scene source recovery and authorized private GPU",
+    "real personalized generation",
+    "real payment and customer authorization"
+  ]
+}
