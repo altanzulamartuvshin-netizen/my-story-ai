@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "version": 2,
-  "created_at": "2026-12-11",
+  "created_at": "UNKNOWN",
   "supersedes": "de5a8cfa1f6da63baa5c0b1828c9441159b377c9",
   "project": "MY STORY AI",
   "goal": "Fully online automatic 13-scene personalized AI animation with approved illustrations, Oyuna narration and private delivery",
@@ -80,8 +80,8 @@
       {
         "id": "S10",
         "locator": "Current chat private attachment MY_STORY_EXEC09_PRIVATE_RECOVERY.zip",
-        "revision": "sha256:c101c8212f571f5350f42427ec34eefd992e4aabea43bc67d1257c8965590ec1",
-        "read_status": "created and reopened; 26 entries, CRC and exact bytes passed; manifest sha256 78211d4fcc4fa45d88a113cb592cebffda0ac6094ba41603940dc66fa0623a08"
+        "revision": "sha256:a07dc0f5280722bfa4f073dfb1afd22f183756cfd1a3a0182bd42393f33fc13b",
+        "read_status": "Reopened replacement archive; 26 entries, CRC and exact bytes passed; manifest sha256 b2f610c7ba81982ae98d2f6a642d3555249f56d0e9f6137e2d22315eae0c3bf2"
       },
       {
         "id": "S11",
@@ -188,7 +188,7 @@
       "evidence": "S8,S13"
     },
     {
-      "claim": "Recovery archive 26 entries, 3914400 bytes",
+      "claim": "Recovery archive 26 entries, 3913221 bytes",
       "status": "VERIFIED PASS",
       "evidence": "S10",
       "limits": "not a render-ready or sale-ready package; render_allowed=false"
