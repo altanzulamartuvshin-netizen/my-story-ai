@@ -27,7 +27,7 @@ def build(output, *, order_sandbox=False):
     entry = 'sandbox_entry.mjs' if order_sandbox else 'entry.mjs'
     shutil.copyfile(ROOT / 'cloud' / entry, output / 'entry.mjs')
     if order_sandbox:
-        for name in ('sandbox_book.mjs', 'order_queue.mjs', 'private_media.mjs'):
+        for name in ('sandbox_book.mjs', 'order_queue.mjs', 'private_media.mjs', 'sandbox_intake.mjs'):
             shutil.copyfile(ROOT / 'cloud' / name, output / name)
     subprocess.run(['node', str(ROOT / 'cloud/build_epub.mjs'), str(output.resolve())], check=True, timeout=30)
 
