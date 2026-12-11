@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "scope": "PRIVATE_IMPORTED_MEDIA_LOCAL_ORDER_TEST",
+  "source_commit": "64b5b847c6504b522ed31f3611823bb74302b09d",
+  "archive": {
+    "filename": "MY_STORY_EXEC14_PRIVATE_AUDIO_REVIEW.zip",
+    "sha256": "31be629510603b0b313ac15b9a973a748a16159fae39f8996b3bf3d08325e5f7",
+    "bytes": 3304859,
+    "entries": 19,
+    "crc": "PASS",
+    "verification_json_sha256": "eaf57344f2b4b70c930fa8365e1806dadc98f5686daed6c0d0f2ea41cdf31e47"
+  },
+  "source_epub_sha256": "03c575ede0c3597b04aee8a8d465d7ae30943d51cc62fc8916beab18b8b55f76",
+  "source_wav_sha256": "3c083aac722481845e5b89b5be1cacc45d0b92b92eb1870e190ad04419a8bd09",
+  "local_receipt_sha256": "587acf0090750dc57b2fed5775d0d53ddbfeb8637ee65e2a6ef9644cb98c380f",
+  "mp3_sha256": "056cbfa273ae750e6e29d4dbea2acf7b9bdb231f6fcc6935dce48ee07dda42b5",
+  "historical_exec14_receipt": {
+    "epub_pages": 13,
+    "matched_page_texts": 12,
+    "original_clip_byte_matches": 12,
+    "decoded_samples": 2880000,
+    "duration_seconds": 120,
+    "cover_seconds_candidate": 0.5,
+    "page_01_seconds_candidate": 9.5,
+    "local_orders": 1,
+    "local_order_state": "ASSEMBLED_TEST",
+    "first_order_elapsed_s": 0.548903,
+    "replay_elapsed_s": 0.009237,
+    "replay_reused": true
+  },
+  "current_verification": "Local ZIP reopened; 19 entries, CRC passed; exact archive, verification JSON, local cloud receipt, and MP3 hashes matched. No assembly rerun.",
+  "visual_reference_recovery": {
+    "approved_master": {
+      "filename": "r1-master.png",
+      "sha256": "85772ecb3c38aff0cd6680509e5ad6935825b11007ac153e181ffc50c85cb8b0"
+    },
+    "approved_angle": {
+      "filename": "r2-angle.png",
+      "sha256": "bf0f5a3b8fad87149846deb599dc6d83f15b9651eb040791edb0f81a8c13c05d"
+    },
+    "historical_archives": [
+      {
+        "filename": "NARAN_AI_IMAGES_BACKUP.zip",
+        "sha256": "85036d8bc6dd12b3302bfdf8402e998d46f3132c20446ca3238c6ffac093bcaa"
+      },
+      {
+        "filename": "NARAN_ANGLE_REPAIR.zip",
+        "sha256": "ba1454f425c3842c005f701a1119eb25798b86f371d019049ec8822800db5908"
+      },
+      {
+        "filename": "NARAN_REAL_BOOK_QA.zip",
+        "sha256": "fcc97753cb9688c8c8cb8ad0e43efb567a509ba302282f335c821d4cacbd5389"
+      }
+    ],
+    "source": "EVIDENCE/master_final_20261204/naran_real_book_review_checkpoint.json; naran_angle_recovery_checkpoint.json; historical conversation archive names; private W11 original reconciliation receipt",
+    "search_result": "No exact named archives or PNGs located in current local mounts; exact file-library title search empty; 500 library metadata entries scanned, more exist; private HF static repository complete tree contains no image binaries. Historical Codespace inaccessible from current session. Absence outside inspected scope unknown.",
+    "original_order_attempts": 20,
+    "original_order_limit": 20,
+    "original_order_remaining": 0,
+    "source_bytes_in_original_recovered_db": false,
+    "final_visual_approval": "NOT_REVIEWED"
+  },
+  "cloud": {
+    "cloudflare_previous_exec13": "D1 401, R2 403, Billing 403; no re-probe this turn",
+    "hf_private_static": "Complete pinned tree inspected; no GPU deployment or image binaries confirmed",
+    "railway_previous_exec14": "Two inspected projects contained zero services; no alternate eligible private compute verified"
+  },
+  "release_allowed": false,
+  "render_allowed": false,
+  "live_cloud_e2e": "NOT_RUN",
+  "new_inference_calls": 0,
+  "new_paid_resources": 0,
+  "production_source_changes": 0
+}
