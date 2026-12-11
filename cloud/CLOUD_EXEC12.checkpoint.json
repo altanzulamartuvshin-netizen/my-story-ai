@@ -1,0 +1,404 @@
+{
+  "schema_version": 1,
+  "version": 4,
+  "created_at": "2026-12-11T05:45:31Z",
+  "supersedes": "181ed4b7acf39cebd9085893c86c745d83f23ae2",
+  "project": "MY STORY AI",
+  "goal": "Fully online automatic 13-scene personalized AI animation with approved illustrations, Oyuna narration and private delivery",
+  "role": "executor",
+  "workstream_owner": "Assistant on authorized candidate branch",
+  "invariants": [
+    "Zero additional paid resources/calls until separately authorized",
+    "Do not alter approved references or upload original child photos",
+    "No public release; preserve Wan and existing products"
+  ],
+  "unknowns": [
+    "Private cloud GPU allocation and verified zero-cost quota",
+    "Complete clean approved 13-scene source images; S5/S6 are rejected/review candidates",
+    "Cover audio/duration policy; existing 12 narration WAV clips recovered",
+    "Full narration semantic and commercial rights validation",
+    "LTX weights/runtime lock and commercial license eligibility",
+    "Actual online E2E and payment sandbox",
+    "Actual public canonical domain, Search Console and browser metrics",
+    "Full new preview build and EPUBCheck",
+    "Actual audio order-to-R2 authorized delivery and live D1 test; real 13-page narration"
+  ],
+  "canonical_source": {
+    "sources": [
+      {
+        "id": "S1",
+        "locator": "https://github.com/altanzulamartuvshin-netizen/my-story-ai/commit/a57bf41d67bed9fbfdb3e1007524305b3dc75d14",
+        "revision": "a57bf41d67bed9fbfdb3e1007524305b3dc75d14",
+        "read_status": "verified predecessor"
+      },
+      {
+        "id": "S2",
+        "locator": "cloud/CLOUD_EXEC08.md",
+        "revision": "same commit as this checkpoint",
+        "scope": "source blobs, test commands, evidence and limits",
+        "read_status": "authored from current tool evidence"
+      },
+      {
+        "id": "S3",
+        "locator": "https://huggingface.co/Lightricks/LTX-Video-0.9.8-13B-distilled/tree/7c64400e1861cc0d7b98d570a1926d5408ec60cd",
+        "revision": "7c64400e1861cc0d7b98d570a1926d5408ec60cd",
+        "read_status": "model card and config inspected"
+      },
+      {
+        "id": "S4",
+        "locator": "cloud/CLOUD_EXEC08.checkpoint.json at de5a8cfa1f6da63baa5c0b1828c9441159b377c9",
+        "revision": "e4377ccbf9a77cc4088961ad8c2a963a30cf58dc",
+        "read_status": "READ; previous test results reported, not rerun"
+      },
+      {
+        "id": "S5",
+        "locator": "Private Library /NARAN_AI_PRIVATE_REVIEW.html",
+        "revision": "sha256:e8407d450fee12ec025acb0155bd7754e23995a18f8635620d45927a5479c708",
+        "read_status": "materialized and verified"
+      },
+      {
+        "id": "S6",
+        "locator": "Private Library /NARAN_BOOK_REVIEW.html",
+        "revision": "sha256:a51c8d8a37172d42aa5080704fb3cc806e83fc7335a90802fecd415e9d4f79c0",
+        "read_status": "materialized; 13 embedded JPEGs byte-identical to S5"
+      },
+      {
+        "id": "S7",
+        "locator": "Private Library /NARAN_OYUNA_12.msturbo",
+        "revision": "sha256:27be2e240a437299da026bb5a4e770ba78f513fc93acd6fcf2a9f69a07127f3e",
+        "read_status": "materialized; parsed 12 ordered WAV clips"
+      },
+      {
+        "id": "S8",
+        "locator": "Private Library /NARAN_OYUNA_PREVIEW_PACKAGE.zip",
+        "revision": "sha256:3266bcca30e1bcee4a664840ff3bb5ad485746e14303c68ec01ff3c8a0170cb2",
+        "read_status": "CRC and clip hash cross-check passed; provider provenance not independent"
+      },
+      {
+        "id": "S9",
+        "locator": "Private Library /MY_STORY_NARAN_VISUAL_REPAIR_DRAFT(1).json",
+        "revision": 2,
+        "read_status": "READ; 11 REPAIR, 1 REVIEW, 1 REFERENCE_CANDIDATE; not approved for rendering"
+      },
+      {
+        "id": "S10",
+        "locator": "Current chat private attachment MY_STORY_EXEC09_PRIVATE_RECOVERY.zip",
+        "revision": "sha256:a07dc0f5280722bfa4f073dfb1afd22f183756cfd1a3a0182bd42393f33fc13b",
+        "read_status": "Reopened replacement archive; 26 entries, CRC and exact bytes passed; manifest sha256 b2f610c7ba81982ae98d2f6a642d3555249f56d0e9f6137e2d22315eae0c3bf2"
+      },
+      {
+        "id": "S11",
+        "locator": "https://huggingface.co/spaces/Anuflix/my-story-ai-repair-studio",
+        "revision": "3ecabf4d3519116ccd6d5216a061b8fb37f03fb7",
+        "read_status": "live list: private static RUNNING, no GPU hardware; running/scheduling Jobs list empty"
+      },
+      {
+        "id": "S12",
+        "locator": "Cloudflare authenticated connector account, GET accounts, workers/scripts, d1/database, r2/buckets, subscriptions",
+        "revision": "live observation 2026-12-11",
+        "read_status": "accounts and Workers list success (0 scripts); D1 401, R2 403, Billing 403"
+      },
+      {
+        "id": "S13",
+        "locator": "Private Library /NARAN_OYUNA_NARRATION_120S.wav",
+        "revision": "sha256:3c083aac722481845e5b89b5be1cacc45d0b92b92eb1870e190ad04419a8bd09",
+        "read_status": "materialized; WAV 120s, 24kHz mono PCM; byte-identical to S8 archive"
+      },
+      {
+        "id": "S14",
+        "locator": "cloud/CLOUD_EXEC10.md",
+        "revision": "6b7ca26977fd028e362a6bdec70b1e56c2c2f584",
+        "read_status": "READ; previous 18 tests reported; no new browser/SEO live evidence"
+      },
+      {
+        "id": "S15",
+        "locator": "cloud/CLOUD_EXEC11.md",
+        "revision": "c6d19e05e61e0e89d392bca1ba5c5a8a465d4bcd",
+        "read_status": "current local test and GitHub blob read-back evidence; RED 7 FAIL; final 10 PASS"
+      },
+      {
+        "id": "S16",
+        "locator": "cloud/CLOUD_EXEC12.md",
+        "revision": "ebbc5819810de3e923c14a90d236288f1236a64f",
+        "read_status": "current observed local test evidence and four exact source/test blob matches; GitHub branch read-back matched"
+      }
+    ],
+    "conflicts": [
+      "Previous general visual approval is not exact hash-bound approval of S5/S6; S9 explicitly requires repair. No substitution with vector EPUB."
+    ],
+    "stopping_point": {
+      "last_completed": "EXEC12 audio adapter reuses existing fenced animation worker, catalog and studio_media assembler; 37 affected local tests pass; exact source hashes and branch read-back match.",
+      "interrupted_or_pending": "Actual cloud order/storage binding, complete 13-page approved inputs and cover narration policy, image repair and real AI video; full preview build/browser/payment E2E.",
+      "observed_outcome": "Local synthetic book + MP3 verified with exact SHA and replay; 0 new paid calls. Previous cloud access blockers not re-probed without a change.",
+      "next_action": "Confirm changed private cloud access/quota or authorized zero-cost alternate existing resource; otherwise resolve exact approved input manifest/cover policy and inspect only missing integration without rebuilding closed modules."
+    },
+    "execution_state": {
+      "workspace_host": "isolated container Python 3.13.5, FFmpeg 7.1.5, SQLite",
+      "branch_base_head": "ebbc5819810de3e923c14a90d236288f1236a64f",
+      "pending_changes": "checkpoint only",
+      "active_jobs": [],
+      "active_jobs_status": "UNKNOWN external; local test execution completed",
+      "resume_locator": "candidate/full-cloud-20261211; cloud/CLOUD_EXEC12.checkpoint.json"
+    }
+  },
+  "closed_do_not_repeat": [
+    {
+      "item": "LTX frame schedule, selector, synthetic assembly",
+      "scope": "affected source blobs in S2",
+      "evidence": "S2",
+      "status": "VERIFIED PASS"
+    },
+    {
+      "item": "Existing Wan and media behavior",
+      "scope": "affected tests only",
+      "evidence": "S2",
+      "status": "VERIFIED PASS"
+    },
+    {
+      "item": "Repeated failed public demo downloads and private free Space creation",
+      "scope": "same unchanged access and URL",
+      "evidence": "S2",
+      "status": "BLOCKED; reopen only on changed access or known valid artifact"
+    },
+    {
+      "item": "Recover exact prior narration bytes and duplicate review images",
+      "scope": "S5-S8 and S13 hashes",
+      "evidence": "S10",
+      "status": "VERIFIED PASS; do not regenerate or re-extract absent changed input"
+    },
+    {
+      "item": "Previous visual acceptance",
+      "scope": "S9 repair draft and known master/angle refs; do not regenerate approved master references",
+      "evidence": "S9",
+      "status": "REPAIR REQUIRED for scene images; master refs remain protected"
+    },
+    {
+      "item": "Separate static SEO landing and price catalog",
+      "scope": "EXEC10 source; no deployment",
+      "evidence": "S14",
+      "status": "REPORTED previous local PASS; unchanged"
+    },
+    {
+      "item": "Build-time EPUB digest and entrypoint integrity gate",
+      "scope": "EXEC11 six tested blobs, 10 tests",
+      "evidence": "S15",
+      "status": "VERIFIED PASS; reopen only on changed source or integration evidence"
+    },
+    {
+      "item": "Audio order adapter and shared media validation/queue",
+      "scope": "EXEC12 local synthetic inputs, exact four source/test blobs",
+      "evidence": "S16",
+      "status": "VERIFIED PASS; reuse existing assembler, catalog and queue; rerun only affected tests when dependencies change"
+    }
+  ],
+  "verified_evidence": [
+    {
+      "claim": "35 unique affected-suite tests",
+      "status": "REPORTED PREVIOUS VERIFIED PASS",
+      "evidence": "S2",
+      "limits": "Prior local CPU tests; not rerun in EXEC09"
+    },
+    {
+      "claim": "Actual LTX generation and 13-scene accepted movie",
+      "status": "NOT RUN",
+      "evidence": "S2"
+    },
+    {
+      "claim": "Public LTX demo resource link",
+      "status": "HISTORICAL provider response",
+      "evidence": "S2",
+      "limits": "bytes unavailable"
+    },
+    {
+      "claim": "13/13 unique 1489x1489 review JPEGs",
+      "status": "VERIFIED PASS (bytes only)",
+      "evidence": "S5,S6,S10",
+      "limits": "not clean approved motion references; quality gate closed"
+    },
+    {
+      "claim": "12/12 original WAV payloads 24kHz mono PCM, 31.0335416667 seconds speech",
+      "status": "VERIFIED PASS (hash and format)",
+      "evidence": "S7,S8,S10",
+      "limits": "origin/model metadata reported; semantic and rights approval not complete"
+    },
+    {
+      "claim": "120-second narration WAV",
+      "status": "VERIFIED PASS (byte identity and duration)",
+      "evidence": "S8,S13"
+    },
+    {
+      "claim": "Recovery archive 26 entries, 3913221 bytes",
+      "status": "VERIFIED PASS",
+      "evidence": "S10",
+      "limits": "not a render-ready or sale-ready package; render_allowed=false"
+    },
+    {
+      "claim": "Cloudflare D1/R2/Billing",
+      "status": "VERIFIED FAIL",
+      "evidence": "S12",
+      "result": "401/403/403; list Workers 0"
+    },
+    {
+      "claim": "Private HF GPU capacity",
+      "status": "BLOCKED",
+      "evidence": "S11",
+      "result": "only static private Space listed; no active jobs; prior create 402 not repeated"
+    },
+    {
+      "claim": "Illustration acceptance",
+      "status": "REPORTED REPAIR REQUIRED",
+      "evidence": "S9",
+      "result": "11 repair, 1 review, 1 reference candidate; current visual inspection confirms missing mother in relevant scenes"
+    },
+    {
+      "claim": "EXEC09 new generation calls and additional paid spend",
+      "status": "VERIFIED",
+      "result": "0 inference calls, 0 paid resource creations; no external billing statement independently available"
+    },
+    {
+      "claim": "SEO landing and price suite",
+      "status": "REPORTED PREVIOUS PASS",
+      "evidence": "S14",
+      "limits": "8+10 previous local tests; live metrics unavailable"
+    },
+    {
+      "claim": "EPUB trusted build integrity",
+      "status": "VERIFIED PASS",
+      "evidence": "S15",
+      "result": "10/10 final local tests; real SQLite sandbox test denies truncated bytes before write and preserves exact download, noindex, single order replay; other boundaries doubled",
+      "limits": "not full EPUB builder, EPUBCheck, real D1, live auth, payment or production E2E"
+    },
+    {
+      "claim": "GitHub candidate commit",
+      "status": "VERIFIED PASS",
+      "evidence": "S15",
+      "result": "six source/test blobs match locally tested bytes; branch read-back matched c6d19e05e61e0e89d392bca1ba5c5a8a465d4bcd"
+    },
+    {
+      "claim": "EXEC11 additional paid resources/inference calls",
+      "status": "VERIFIED",
+      "result": "0 resource purchases and 0 provider inference calls performed"
+    },
+    {
+      "claim": "Private audio order assembly and replay",
+      "status": "VERIFIED PASS",
+      "evidence": "S16",
+      "result": "14 new tests, real SQLite/FFmpeg, 13-page synthetic EPUB and WAV fixture, exact output hash and decoded sample length, unchanged file on restart; zero release permission",
+      "limits": "not actual Oyuna quality, customer auth, live D1, R2, TTS, EPUBCheck or payment"
+    },
+    {
+      "claim": "Final affected regression",
+      "status": "VERIFIED PASS",
+      "evidence": "S16",
+      "result": "24 worker tests + 13 media tests = 37 unique PASS, 0 FAIL, 0 SKIP; 28.302s + 16.868s",
+      "limits": "not full repository CI, production speed or real AI"
+    },
+    {
+      "claim": "Candidate commit",
+      "status": "VERIFIED PASS",
+      "evidence": "S16",
+      "result": "all four GitHub blob hashes equal tested local files; branch read-back matched ebbc5819810de3e923c14a90d236288f1236a64f"
+    },
+    {
+      "claim": "EXEC12 extra spend",
+      "status": "VERIFIED",
+      "evidence": "S16",
+      "result": "0 paid API requests, 0 new paid resources, 0 inference calls"
+    }
+  ],
+  "blocker": [
+    {
+      "reason": "D1 401, R2 403, Billing 403, Workers 0",
+      "affected_action": "online storage/order and deployment",
+      "resolution": "reconnect scoped Cloudflare access, verify quota and existing account before writes",
+      "evidence": "S12"
+    },
+    {
+      "reason": "Only private static HF site; prior private creation 402",
+      "affected_action": "real private GPU inference",
+      "resolution": "owner-approved private CUDA capacity with verified zero-cost allocation or explicit capped budget",
+      "evidence": "S11,S2"
+    },
+    {
+      "reason": "Recovered rendered book JPEGs not clean or approved; 11 repairs, 1 review, 1 reference candidate; actual approved 13 scene images absent",
+      "affected_action": "real 13-scene film",
+      "resolution": "use existing approved master/angle reference hashes in S9, repair only necessary scenes with authorized private model, get hash-bound acceptance",
+      "evidence": "S5,S6,S9"
+    },
+    {
+      "reason": "12 narration clips recovered but 13-scene renderer requires cover input",
+      "affected_action": "complete manifest and AV schedule",
+      "resolution": "verify cover timing policy and matching clean scene book; do not invent or purchase audio",
+      "evidence": "S7,S10"
+    },
+    {
+      "reason": "Public canonical domain, browser verification and live SEO baseline missing",
+      "affected_action": "public marketing launch",
+      "resolution": "choose verified domain after approval, run browser and deployment checks; never index private content",
+      "evidence": "S14"
+    },
+    {
+      "reason": "Audio adapter local assembly verified; live private storage and order delivery not tested",
+      "affected_action": "three-package online E2E",
+      "resolution": "verify authorized D1/R2/billing/free resources and approved complete inputs before real private delivery; no payment activation",
+      "evidence": "S16"
+    }
+  ],
+  "owner_approval": {
+    "status": "RECORDED",
+    "entries": [
+      {
+        "action": "Continue MY STORY AI online integration and testing",
+        "scope": "private candidate; current request",
+        "cap": "USD 0 additional",
+        "constraints": "no paid, public, original-photo or unapproved resource use",
+        "applicability": "current"
+      }
+    ]
+  },
+  "safety_boundary": {
+    "constraints": [
+      "Private-only test, no public demo customer input, no real payment",
+      "No false acceptance; no automatic retry of ambiguous costly job",
+      "Do not share tokens in chat or commits",
+      "Recovered book pages explicitly render_allowed=false; no original child photos or raw private media committed to GitHub."
+    ],
+    "access": "GitHub read/write confirmed; Cloudflare accounts/Workers list only, storage/billing access denied; HF private static site available; no private GPU verified",
+    "resource_limits": "0 additional paid spend; actual free quota unknown"
+  },
+  "next_bounded_objective": {
+    "objective": "Move verified three-package candidate toward actual private online E2E without redundant implementation",
+    "inputs": [
+      "S9 approved references",
+      "S10 recovered private assets",
+      "S11/S12 historical cloud access observations",
+      "S14 SEO report",
+      "S15 EPUB integrity",
+      "S16 audio adapter and regression evidence"
+    ],
+    "first_action": "Check whether scoped Cloudflare access or private GPU allocation changed. If unchanged, reconcile approved image/audio source hashes and resolve cover timing with existing approved evidence; no repeated provisioning or paid calls.",
+    "allowed_actions": [
+      "reuse tested modules",
+      "inspect current changed access read-only",
+      "local artifact contract checks and narrowly scoped candidate branch tests",
+      "private cloud test only after verified free capacity, scoped authorization and approved complete inputs"
+    ],
+    "acceptance": [
+      "actual private authorized order/storage path for all three packages",
+      "13 exact image/audio input bindings and semantic approval",
+      "one real GPU scene then 13-scene MP4 with audio sync",
+      "no duplicate jobs and verified receipt",
+      "browser/payment sandbox evidence before any public release"
+    ],
+    "stop_conditions": [
+      "missing verified free compute, permissions, rights, accepted input or budget",
+      "private data would leave authorized storage",
+      "unconfirmed external job or mismatch"
+    ],
+    "deliverables": [
+      "hash-bound accepted input manifest",
+      "verified private cloud E2E and quality receipts as dependencies allow"
+    ],
+    "then": "Update checkpoint; avoid speculative parallel architectures or repeated closed audits."
+  }
+}
