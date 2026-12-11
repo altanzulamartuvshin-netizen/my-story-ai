@@ -41,7 +41,7 @@ class BatchTest(unittest.TestCase):
         return self.mp3
 
     def run_batch(self, **kwargs):
-        options = dict(voice_id=VOICE, approved_chars=414, api_key=KEY, through_scene=12, provider=self.provider)
+        options = dict(voice_id=VOICE, approved_chars=414, api_key=KEY, through_scene=1, provider=self.provider)
         options.update(kwargs)
         return asyncio.run(b.run_batch(self.root, **options))
 
@@ -65,7 +65,8 @@ class BatchTest(unittest.TestCase):
         self.assertEqual(r['completed_scenes'],1)
         self.assertEqual(r['reserved_input_characters'],38)
         self.assertFalse((self.root/'eleven_turbo_preview.zip').exists())
-        r=self.run_batch()
+        b.approve_audition(self.root,b.digest(self.wav))
+        r=self.run_batch(through_scene=12)
         self.assertEqual(len(self.calls),12)
         self.assertEqual(r['completed_scenes'],12)
         self.assertEqual(r['reserved_input_characters'],414)
@@ -95,10 +96,62 @@ class BatchTest(unittest.TestCase):
         self.assertEqual(len(meta['clips']),12)
         self.assertEqual(raw[12+size:],self.wav*12)
         portable.unlink()
-        self.run_batch()
+        self.run_batch(through_scene=12)
         self.assertEqual(len(self.calls),12)
         self.assertEqual(p.read_bytes(),before)
         self.assertEqual(portable.read_bytes(),raw)
+
+    def test_full_batch_cannot_bypass_audition(self):
+        with self.assertRaisesRegex(PermissionError,'audition'):
+            self.run_batch(through_scene=12)
+        self.assertEqual(len(self.calls),0)
+        self.run_batch(through_scene=1)
+        with self.assertRaisesRegex(PermissionError,'audition'):
+            self.run_batch(through_scene=12)
+        self.assertEqual(len(self.calls),1)
+
+    def test_approval_is_bound_to_first_audio_and_job_identity(self):
+        self.run_batch(through_scene=1)
+        with self.assertRaises(ValueError):
+            b.approve_audition(self.root,'0'*64)
+        approved=b.approve_audition(self.root,b.digest(self.wav))
+        self.assertTrue(approved['audition_approved'])
+        self.assertTrue(b.status(self.root)['audition_approved'])
+        self.assertEqual(len(self.calls),1)
+        # A valid but different WAV/hash must not inherit approval.
+        import sqlite3
+        changed=b.wav_bytes(bytes(bytearray(self.wav[44:])[2:])+b'\x00\x00')
+        b.validate_wav(changed)
+        with closing(sqlite3.connect(self.root/'state.sqlite3')) as c:
+            with c: c.execute('UPDATE attempts SET wav=?,sha=? WHERE scene=1',(changed,b.digest(changed)))
+        self.assertFalse(b.status(self.root)['audition_approved'])
+        with self.assertRaisesRegex(PermissionError,'audition'):
+            self.run_batch(through_scene=12)
+        self.assertEqual(len(self.calls),1)
+
+    def test_changed_voice_identity_cannot_inherit_audition(self):
+        self.run_batch(through_scene=1)
+        b.approve_audition(self.root,b.digest(self.wav))
+        import sqlite3
+        with closing(sqlite3.connect(self.root/'state.sqlite3')) as c:
+            identity=json.loads(c.execute('SELECT identity FROM job WHERE id=1').fetchone()[0])
+            identity[2]='B'*20
+            with c: c.execute('UPDATE job SET identity=? WHERE id=1',(json.dumps(identity,separators=(',',':')),))
+        self.assertFalse(b.status(self.root)['audition_approved'])
+        with self.assertRaisesRegex(PermissionError,'audition'):
+            self.run_batch(voice_id='B'*20,through_scene=12)
+        self.assertEqual(len(self.calls),1)
+        with self.assertRaisesRegex(ValueError,'Existing audition approval differs'):
+            b.approve_audition(self.root,b.digest(self.wav))
+
+    def test_approval_allows_resume_without_repeating_audition(self):
+        self.run_batch(through_scene=1)
+        b.approve_audition(self.root,b.digest(self.wav))
+        r=self.run_batch(through_scene=12)
+        self.assertEqual(r['completed_scenes'],12)
+        self.assertEqual(len(self.calls),12)
+        self.run_batch(through_scene=12)
+        self.assertEqual(len(self.calls),12)
 
     def test_audition_export_no_new_provider_call(self):
         self.run_batch(through_scene=1)

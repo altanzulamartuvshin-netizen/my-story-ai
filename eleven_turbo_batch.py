@@ -229,9 +229,51 @@ def report(c):
             'commercial_rights_verified':False,'semantic_verified':False,'release_allowed':False}
 
 
+def audition_approved(c, rows):
+    if not rows or rows[0]['status'] != 'COMPLETE':
+        return False
+    if not c.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='audition_approval'").fetchone():
+        return False
+    row = c.execute('SELECT identity, sha FROM audition_approval WHERE id=1').fetchone()
+    identity = c.execute('SELECT identity FROM job WHERE id=1').fetchone()[0]
+    return row is not None and tuple(row) == (identity, rows[0]['sha'])
+
+
+def audition_status(c):
+    rows = checked_rows(c)
+    return {'audition_approved': audition_approved(c, rows),
+            'audition_sha256': rows[0]['sha'] if rows and rows[0]['status']=='COMPLETE' else None}
+
+
+def approve_audition(root, expected_sha):
+    """Explicit operator attestation for the exact first recording, never an automatic QA pass."""
+    if not isinstance(expected_sha, str) or not re.fullmatch(r'[a-f0-9]{64}', expected_sha):
+        raise ValueError('Exact audition SHA-256 required')
+    with closing(open_db(private_root(root))) as c:
+        with transaction(c):
+            rows = checked_rows(c)
+            if not rows or rows[0]['status'] != 'COMPLETE' or rows[0]['sha'] != expected_sha:
+                raise ValueError('Audition audio does not match')
+            if any(row['status']=='RESERVED' for row in rows):
+                raise RuntimeError('Uncertain provider attempt requires reconciliation; no approval')
+            identity = c.execute('SELECT identity FROM job WHERE id=1').fetchone()[0]
+            model, story, voice, limit = json.loads(identity)
+            valid_voice(voice)
+            if model != MODEL or story != STORY_SHA or type(limit) is not int or not 414<=limit<=10000:
+                raise ValueError('Job identity mismatch')
+            c.execute('CREATE TABLE IF NOT EXISTS audition_approval (id INTEGER PRIMARY KEY CHECK(id=1), identity TEXT NOT NULL, sha TEXT NOT NULL)')
+            prior = c.execute('SELECT identity, sha FROM audition_approval WHERE id=1').fetchone()
+            if prior is None:
+                c.execute('INSERT INTO audition_approval VALUES (1,?,?)',(identity,expected_sha))
+            elif tuple(prior) != (identity,expected_sha):
+                raise ValueError('Existing audition approval differs; preserved')
+        return {**audition_status(c), 'provider_called':False, 'semantic_verified':False, 'release_allowed':False}
+
+
 def status(root):
     with closing(open_db(private_root(root))) as c:
-        return report(c)
+        with transaction(c):
+            return {**report(c), **audition_status(c)}
 
 
 def package_bytes(c):
@@ -313,7 +355,7 @@ def publish(root,c):
         publish_bytes(root,name,raw)
 
 
-async def run_batch(root,*,voice_id,approved_chars,api_key,through_scene=12,provider=request_audio):
+async def run_batch(root,*,voice_id,approved_chars,api_key,through_scene=1,provider=request_audio):
     valid_voice(voice_id);lines=captions()
     if type(approved_chars) is not int or not 414<=approved_chars<=10000:
         raise PermissionError('Approve the full fixed 414-character ceiling explicitly')
@@ -334,6 +376,8 @@ async def run_batch(root,*,voice_id,approved_chars,api_key,through_scene=12,prov
                 scene=len(rows)+1
                 if scene>through_scene:
                     break
+                if through_scene>1 and not audition_approved(c,rows):
+                    raise PermissionError('First-scene audition approval required; no provider request')
                 text=lines[scene-1];count=len(text)
                 if sum(r['chars'] for r in rows)+count>approved_chars:
                     raise PermissionError('Input character ceiling reached')
@@ -350,15 +394,16 @@ async def run_batch(root,*,voice_id,approved_chars,api_key,through_scene=12,prov
         r=report(c)
         if r['completed_scenes']==12:
             publish(root,c)
-        return r
+        return {**r, **audition_status(c)}
 
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('mode',choices=('plan','status','execute','export-scene'))
+    p.add_argument('mode',choices=('plan','status','execute','export-scene','approve-audition'))
     p.add_argument('--job-dir',type=Path);p.add_argument('--voice-id')
     p.add_argument('--approve-input-characters',type=int,default=0)
-    p.add_argument('--through-scene',type=int,default=12);p.add_argument('--scene',type=int,default=1)
+    p.add_argument('--through-scene',type=int,default=1);p.add_argument('--scene',type=int,default=1)
+    p.add_argument('--audition-sha')
     a=p.parse_args()
     if a.mode=='plan':
         r=plan()
@@ -366,6 +411,7 @@ def main():
         if a.job_dir is None:p.error('--job-dir required')
         if a.mode=='status':r=status(a.job_dir)
         elif a.mode=='export-scene':r={'wav':str(export_scene(a.job_dir,a.scene)),'provider_called':False,'semantic_verified':False}
+        elif a.mode=='approve-audition':r=approve_audition(a.job_dir,a.audition_sha)
         else:r=asyncio.run(run_batch(a.job_dir,voice_id=a.voice_id,approved_chars=a.approve_input_characters,
                     api_key=os.environ.get('ELEVENLABS_API_KEY',''),through_scene=a.through_scene))
     print(json.dumps(r,indent=2,ensure_ascii=False))

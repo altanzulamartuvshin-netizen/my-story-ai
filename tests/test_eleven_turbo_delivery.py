@@ -44,8 +44,11 @@ class DeliveryTest(unittest.TestCase):
     def tearDown(self): self.temp.cleanup()
     def generate(self, through=12):
         async def fixture(*args): self.calls+=1;return self.mp3
-        asyncio.run(batch.run_batch(self.job,voice_id='A'*20,approved_chars=414,
-                                    api_key='local-test-only',through_scene=through,provider=fixture))
+        options=dict(voice_id='A'*20,approved_chars=414,api_key='local-test-only',provider=fixture)
+        asyncio.run(batch.run_batch(self.job,through_scene=1,**options))
+        if through>1:
+            batch.approve_audition(self.job,batch.status(self.job)['audition_sha256'])
+            asyncio.run(batch.run_batch(self.job,through_scene=through,**options))
     def build(self):
         with patch.multiple(delivery,VIDEO_SHA=self.source_hash,BOOK_SHA=self.book_hash):
             return delivery.build(self.job,self.source,self.book)

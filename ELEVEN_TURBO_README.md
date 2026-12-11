@@ -18,7 +18,13 @@ python eleven_turbo_batch.py status --job-dir ./naran-turbo-private
 python eleven_turbo_batch.py export-scene --job-dir ./naran-turbo-private --scene 1
 ```
 
-Listen to the exported private scene-01.wav and approve the actual voice and pronunciation before requesting the remaining scenes. The export reads only the verified cached WAV; it cannot trigger another paid request. The remaining scenes can be requested with the same command and --through-scene 12. Same private job directory and immutable voice/cap. The paid attempt is durably reserved before connecting; an uncertain or failed request blocks further calls for operator reconciliation. Never delete the database merely to retry a charged or uncertain request. Separate jobs are separate authorizations; this is a per-job character guard, not a workspace-wide billing limit.
+Listen to the exported private scene-01.wav. Only if the actual voice and Mongolian pronunciation are acceptable, explicitly attest to that exact recording using its `audition_sha256` from `status`:
+
+```
+python eleven_turbo_batch.py approve-audition --job-dir ./naran-turbo-private --audition-sha "$LISTENED_SCENE_01_SHA256"
+```
+
+The export and approval cannot trigger another paid request. Approval is bound to the first WAV hash and the immutable job identity (model, story, voice and authorized character ceiling). Without that approval, a request through scenes 2–12 is rejected before any provider call. The default execution limit is now scene 1. The remaining scenes can be requested with the same execute command and --through-scene 12, after the one-time approval. Same private job directory and immutable voice/cap. The attestation records operator approval; it does not independently verify speech semantics, rights or release eligibility. The paid attempt is durably reserved before connecting; an uncertain or failed request blocks further calls for operator reconciliation. Never delete the database merely to retry a charged or uncertain request. Separate jobs are separate authorizations; this is a per-job character guard, not a workspace-wide billing limit.
 
 When all 12 scenes succeed, eleven_turbo_preview.zip contains 12 mono PCM16 24 kHz WAVs, merged 120s narration WAV and receipt. eleven_turbo_preview.msturbo is the one-file import for the existing private Video First narration page. File hashes check integrity, not provider authenticity. The browser has no direct provider API call or secret. The old public TTS path is removed from the active narration page, retained in previous commits for rollback. No release or commercial flags are set. The rendered 2D demonstration is not the final AI illustration style.
 
