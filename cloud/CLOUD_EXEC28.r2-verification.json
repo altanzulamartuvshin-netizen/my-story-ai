@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "checkpoint": "CLOUD_EXEC28",
+  "observed_date": "2026-12-11",
+  "base_commit": "31e54415653a2a9c669122868824c5598f5d93f1",
+  "supersedes": "cloud/CLOUD_EXEC27.checkpoint.json",
+  "scope": "Read-only private staging verification and exact missing asset recovery; no application changes",
+  "deployment": {
+    "status": "ACTIVE",
+    "version": "12d14ed2-3fd4-4e82-86c0-13ec077d929a",
+    "percentage": 100
+  },
+  "staging": {
+    "bucket": "my-story-ai-sandbox",
+    "verified": [
+      {
+        "key": "mystory-staging/narration.wav",
+        "bytes": 5760044,
+        "sha256": "3c083aac722481845e5b89b5be1cacc45d0b92b92eb1870e190ad04419a8bd09",
+        "result": "LIVE_BYTE_SHA256_MATCH"
+      },
+      {
+        "key": "mystory-staging/readalong.epub",
+        "bytes": 1669069,
+        "sha256": "03c575ede0c3597b04aee8a8d465d7ae30943d51cc62fc8916beab18b8b55f76",
+        "result": "LIVE_BYTE_SHA256_MATCH"
+      }
+    ],
+    "missing": [
+      {
+        "key": "mystory-staging/video.mp4",
+        "bytes": 33700804,
+        "sha256": "5aaf9e98604146d7021b84bcef2f576dc2d82eb5dcaf5d8bdfa0403023b60f2c",
+        "result": "ABSENT_ON_R2; EXACT_BYTES_RECOVERED_LOCALLY",
+        "source_archive_sha256": "0d88828e751fe55dfd212985556f7fd14eacbc0b5daf5aa3cdf57d0ed4defd51",
+        "visual_mode": "PREVIOUS_VECTOR_PREVIEW_NOT_AI_FILM"
+      }
+    ],
+    "other_objects": "One unrelated ZIP; not read or changed"
+  },
+  "cost": {
+    "paid_ai_calls": 0,
+    "new_resources": 0,
+    "cloud_writes": 0,
+    "account_total_charges": "NOT_VERIFIED"
+  },
+  "release_allowed": false,
+  "media_promotion": "BLOCKED_INCOMPLETE_STAGING_AND_UNVERIFIED_FREE_QUOTA",
+  "online_media_e2e": "NOT_RUN",
+  "next_action": "Operator uploads exact missing video only if staging budget remains approved; verify its bytes and quota, then reuse existing checksum promotion helper and authenticated delivery tests. Do not recreate audio/EPUB or upload original photos. Recover approved clean artwork and private zero-cost GPU separately.",
+  "decisions": "No deployment, no new inference, no public endpoint, no weakening manifest; preserve existing book order E2E and staged files."
+}
