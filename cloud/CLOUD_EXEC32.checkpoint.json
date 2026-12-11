@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "checkpoint": "CLOUD_EXEC32",
+  "date": "2026-12-11",
+  "base_commit": "3ccefe659e57ffc9dde94391da890450d1274412",
+  "supersedes": "CLOUD_EXEC31.checkpoint.json",
+  "scope": "operator-only synthetic audio order exercise; not customer checkout, personalized generation or live delivery",
+  "decision": "Reuse existing SQLite/D1-shaped ledger and verified private media delivery. Explicit audio sandbox flag required and full-video preview remains off. Preserve price catalog, default entry, media bytes and release gates. Use fixed separate fictional order namespace and pinned receipt.",
+  "tests": {
+    "runtime": "Node 22.16.0",
+    "red": "ERR_MODULE_NOT_FOUND before new module",
+    "command": "STORY_OPERATOR_FIXTURES=<verified private staging directory> node --test cloud/test_sandbox_audio.mjs cloud/test_operator_audio_import.mjs cloud/test_private_media_import.mjs",
+    "pass": 21,
+    "fail": 0,
+    "skip": 0,
+    "wall_ms": 663.74643,
+    "new": 5,
+    "regression": 16,
+    "real_fixture_bytes": 7429113,
+    "concurrent_requests": 30,
+    "unique_slots": 10,
+    "sqlite_restart": true,
+    "scope": "real SQLite on disk and archived EPUB/WAV; R2-shaped in-memory test double, authorization gate stub; no actual D1/R2/Worker deployment",
+    "no_fixtures": "5 new tests explicitly skipped if private fixtures absent",
+    "entry_node_check": "PASS",
+    "build_python_compile": "PASS",
+    "full_build": "NOT_RUN",
+    "full_repository": "NOT_RUN"
+  },
+  "verified_blobs": {
+    "source": "5b190495ef9277d19066eebede9043755547c62a",
+    "tests": "1347f8479510281eff896a8089342974300485e7",
+    "entry": "09c5e411eed3bbcdc72e2606425525277902fc8d",
+    "build": "4494292c9efe7afad4dbce83036f20f092e731b0"
+  },
+  "closed": [
+    "fixture bytes unchanged",
+    "operator audio import local regression",
+    "synthetic audio order local ledger and delivery"
+  ],
+  "blockers": [
+    "Cloudflare billing usage permission and verified zero additional cost still unresolved from EXEC30",
+    "actual private operator promotion and deployed Worker/D1/R2 authentication and integration NOT_RUN",
+    "approved clean character references and private GPU availability not recovered",
+    "actual personal generation, payment, public release not authorized/verified"
+  ],
+  "next_action": "Obtain owner verification of remaining free quota and authorized existing cloud shell; promote pinned assets using EXEC31 and verify full candidate build before private deployment. Enable AUDIO_ORDER_SANDBOX_ENABLED only after authenticated HEAD/GET/range, absence of unauthenticated access and old book flow are checked; no public exposure or customer/payment flags.",
+  "release_allowed": false,
+  "new_paid_ai_calls": 0,
+  "cloud_storage_writes": 0,
+  "deployments": 0,
+  "account_total_charges": "NOT_VERIFIED"
+}

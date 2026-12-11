@@ -1,0 +1,35 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {DatabaseSync} from 'node:sqlite';
+import {readFileSync,mkdtempSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {createHash} from 'node:crypto';
+import {sandboxAudioFetch} from './sandbox_audio.mjs';
+const root='/api/sandbox/audio-orders', origin='https://private.test';
+const catalog={checkout_enabled:false,currency:'MNT',catalog_version:'test-v1',packages:[{id:'book',price_mnt:19900},{id:'audio',price_mnt:25900},{id:'animation',price_mnt:39900}]};
+const dir=process.env.STORY_OPERATOR_FIXTURES;
+const assets=dir?{readalong:readFileSync(join(dir,'readalong.epub')),narration:readFileSync(join(dir,'narration.wav'))}:{};
+const specs=Object.fromEntries(Object.entries(assets).map(([k,b])=>[k,{bytes:b.length,sha256:createHash('sha256').update(b).digest('hex')}]));
+if(dir)assert.equal(specs.readalong.sha256,'03c575ede0c3597b04aee8a8d465d7ae30943d51cc62fc8916beab18b8b55f76');
+if(dir)assert.equal(specs.narration.sha256,'3c083aac722481845e5b89b5be1cacc45d0b92b92eb1870e190ad04419a8bd09');
+const manifest={schema:1,mode:'PRIVATE_IMPORTED_PREVIEW',release_allowed:false,assets:{...specs,video:{bytes:33700804,sha256:'5aaf9e98604146d7021b84bcef2f576dc2d82eb5dcaf5d8bdfa0403023b60f2c'}}};
+function fixture(t){
+ const temp=mkdtempSync(join(tmpdir(),'story-audio-'));let db=new DatabaseSync(join(temp,'orders.db'));
+ db.exec(readFileSync(new URL('./order_queue.sql',import.meta.url),'utf8'));
+ const objects=new Map(Object.entries(assets).map(([id,b])=>['private-preview/'+specs[id].sha256+'/'+id,b]));
+ let reads=0;
+ const head=async key=>{reads++;const b=objects.get(key);return b?{key,size:b.length,checksums:{sha256:Uint8Array.from(createHash('sha256').update(b).digest()).buffer}}:null;};
+ const env={ORDER_SANDBOX_ENABLED:'1',AUDIO_ORDER_SANDBOX_ENABLED:'1',MEDIA_AUDIO_PREVIEW_ENABLED:'1',MEDIA_PREVIEW_ENABLED:'0',MEDIA_PREVIEW_MANIFEST:JSON.stringify(manifest),MEDIA_BUCKET:{head,async get(key,{range}={}){const h=await head(key);if(!h)return null;const b=objects.get(key);return {...h,range,body:new Blob([range?b.subarray(range.offset,range.offset+range.length):b]).stream()};}}};
+ env.ORDER_DB={prepare(sql){return {bind(...args){return {async first(){return db.prepare(sql).get(...args)??null;}};}};}};
+ const gate=async req=>new Response(null,{status:req.headers.get('Authorization')==='Bearer test-only'?200:401});
+ const call=(path=root,{method='GET',auth=true,body,requestOrigin=origin,headers={},urlOrigin=origin}={})=>sandboxAudioFetch(new Request(urlOrigin+path,{method,headers:{...(auth?{Authorization:'Bearer test-only'}:{}),...(method==='POST'?{Origin:requestOrigin,'Content-Type':'application/json'}:{}),...headers},...(body===undefined?{}:{body:typeof body==='string'?body:JSON.stringify(body)})}),env,{catalog},gate);
+ const create=slot=>call(root,{method:'POST',body:{slot}});
+ t.after(()=>{db.close();rmSync(temp,{recursive:true,force:true});});
+ return {env,objects,call,create,count:()=>db.prepare('SELECT count(*) n FROM cloud_test_orders').get().n,db:()=>db,reads:()=>reads,restart(){db.close();db=new DatabaseSync(join(temp,'orders.db'));}};
+}
+test('real EPUB and WAV through persisted order, replay and byte range',{skip:!dir},async t=>{const f=fixture(t);const r=await f.create(1);assert.equal(r.status,201);const order=await r.json();assert.equal(order.state,'ASSEMBLED_TEST');assert.equal(order.release_allowed,false);assert.equal(order.personalized,false);assert.equal(order.price_mnt,25900);f.restart();assert.equal((await (await f.create(1)).json()).id,order.id);assert.equal(f.count(),1);for(const id of Object.keys(assets)){const resp=await f.call(root+'/'+order.id+'/'+id);assert.equal(resp.status,200);assert.deepEqual(Buffer.from(await resp.arrayBuffer()),assets[id]);const h=await f.call(root+'/'+order.id+'/'+id,{method:'HEAD'});assert.equal(+h.headers.get('Content-Length'),assets[id].length);}const part=await f.call(root+'/'+order.id+'/narration',{headers:{Range:'bytes=24-63'}});assert.equal(part.status,206);assert.deepEqual(Buffer.from(await part.arrayBuffer()),assets.narration.subarray(24,64));});
+test('concurrent duplicate requests preserve one order per slot',{skip:!dir},async t=>{const f=fixture(t);await Promise.all(Array.from({length:30},(_,i)=>f.create(i%10+1)));assert.equal(f.count(),10);for(let i=1;i<=10;i++)assert.equal((await (await f.create(i)).json()).state,'ASSEMBLED_TEST');});
+test('auth, HTTPS, explicit flags, origin and bounded payload fail before media or writes',{skip:!dir},async t=>{const f=fixture(t);assert.equal((await f.call(root,{method:'POST',auth:false,body:{slot:1}})).status,401);assert.equal((await f.call(root,{method:'POST',body:{slot:1},urlOrigin:'http://private.test'})).status,403);assert.equal((await f.call(root,{method:'POST',body:{slot:1},requestOrigin:'https://other.test'})).status,403);for(const body of [{slot:1,price_mnt:1},{slot:11},{slot:'1'},' '.repeat(300)])assert.ok([400,413].includes((await f.call(root,{method:'POST',body})).status));f.env.AUDIO_ORDER_SANDBOX_ENABLED='0';assert.equal((await f.create(1)).status,503);assert.equal(f.count(),0);assert.equal(f.reads(),0);});
+test('missing or substituted asset prevents completion or delivery',{skip:!dir},async t=>{const f=fixture(t),key='private-preview/'+specs.narration.sha256+'/narration';f.objects.delete(key);assert.equal((await f.create(1)).status,503);assert.equal(f.count(),0);f.objects.set(key,assets.narration);const order=await (await f.create(1)).json();f.objects.set(key,Buffer.alloc(assets.narration.length));assert.equal((await f.call(root+'/'+order.id+'/narration')).status,503);f.objects.set(key,assets.narration);const m=structuredClone(manifest);m.assets.narration.sha256='0'.repeat(64);f.env.MEDIA_PREVIEW_MANIFEST=JSON.stringify(m);assert.equal((await f.call(root+'/'+order.id+'/readalong')).status,503);});
+test('unknown order, other namespace, video and receipt mismatch refused',{skip:!dir},async t=>{const f=fixture(t);const order=await (await f.create(1)).json();assert.equal((await f.call(root+'/'+order.id+'/video')).status,404);assert.equal((await f.call(root+'/'+order.id+'/readalong',{auth:false})).status,401);assert.equal((await f.call(root+'/'+'f'.repeat(32))).status,404);f.db().prepare('UPDATE cloud_test_orders SET manifest_sha256=? WHERE id=?').run('0'.repeat(64),order.id);assert.equal((await f.call(root+'/'+order.id+'/readalong')).status,409);f.db().prepare('UPDATE cloud_test_orders SET owner_id=? WHERE id=?').run('0'.repeat(32),order.id);assert.equal((await f.call(root+'/'+order.id)).status,404);});
