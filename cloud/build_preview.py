@@ -23,6 +23,7 @@ def build(output, *, order_sandbox=False):
         raise ValueError('Only synthetic preview is allowed')
     (output / 'preview-data.mjs').write_text('export default ' + json.dumps(data, ensure_ascii=True, separators=(',', ':')) + ';\n', encoding='utf-8')
     shutil.copyfile(ROOT / 'cloud/worker.mjs', output / 'worker.mjs')
+    shutil.copyfile(ROOT / 'cloud/epub_guard.mjs', output / 'epub_guard.mjs')
     entry = 'sandbox_entry.mjs' if order_sandbox else 'entry.mjs'
     shutil.copyfile(ROOT / 'cloud' / entry, output / 'entry.mjs')
     if order_sandbox:
