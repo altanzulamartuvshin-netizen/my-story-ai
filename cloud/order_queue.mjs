@@ -44,21 +44,26 @@ export function orderStore(db,{catalog,sandboxEnabled=false,clock=Date.now}) {
       requireRole(actor,'customer');requireId(orderId);
       return view(await first('SELECT * FROM cloud_test_orders WHERE owner_id=? AND id=?',actor.id,orderId));
     },
+    async assembly(actor,orderId) {
+      requireRole(actor,'customer');requireId(orderId);
+      const row=await first("SELECT manifest_sha256 FROM cloud_test_orders WHERE owner_id=? AND id=? AND state='ASSEMBLED_TEST'",actor.id,orderId);
+      return row?.manifest_sha256??null;
+    },
     async authorize(actor,orderId,confirmSynthetic) {
       enabled();requireRole(actor,'admin');requireId(orderId);
       if(confirmSynthetic!==true)throw new Error('SANDBOX_CONFIRMATION_REQUIRED');
       return view(await first(`UPDATE cloud_test_orders SET state='QUEUED',authorized_by=?,updated=?
         WHERE id=? AND state='AWAITING_SANDBOX_AUTH' RETURNING *`,actor.id,time(),orderId));
     },
-    async claim(actor) {
-      enabled();requireRole(actor,'worker');const now=time();
+    async claim(actor,orderId=null) {
+      enabled();requireRole(actor,'worker');if(orderId!==null)requireId(orderId);const now=time();
       // Unknown external side effects must be reconciled, not silently retried.
       await first(`UPDATE cloud_test_orders SET state='INTERRUPTED',worker_id=NULL,claim_token=NULL,lease_until=NULL,updated=?
         WHERE state='RUNNING' AND lease_until<=? RETURNING id`,now,now);
       const token=id();
       const row=await first(`UPDATE cloud_test_orders SET state='RUNNING',worker_id=?,claim_token=?,lease_until=?,updated=?
-        WHERE id=(SELECT id FROM cloud_test_orders WHERE state='QUEUED' ORDER BY created,id LIMIT 1)
-          AND state='QUEUED' RETURNING *`,actor.id,token,now+leaseMs,now);
+        WHERE id=(SELECT id FROM cloud_test_orders WHERE state='QUEUED' AND (? IS NULL OR id=?) ORDER BY created,id LIMIT 1)
+          AND state='QUEUED' RETURNING *`,actor.id,token,now+leaseMs,now,orderId,orderId);
       return row?{...view(row),claim_token:token,lease_until:row.lease_until}:null;
     },
     async complete(actor,orderId,token,manifestSha) {

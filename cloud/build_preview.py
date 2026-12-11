@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 
-def build(output):
+def build(output, *, order_sandbox=False):
     from pricing_catalog import public_catalog
     output = Path(output)
     output.mkdir(parents=True, exist_ok=False)
@@ -23,11 +23,17 @@ def build(output):
         raise ValueError('Only synthetic preview is allowed')
     (output / 'preview-data.mjs').write_text('export default ' + json.dumps(data, ensure_ascii=True, separators=(',', ':')) + ';\n', encoding='utf-8')
     shutil.copyfile(ROOT / 'cloud/worker.mjs', output / 'worker.mjs')
-    shutil.copyfile(ROOT / 'cloud/entry.mjs', output / 'entry.mjs')
+    entry = 'sandbox_entry.mjs' if order_sandbox else 'entry.mjs'
+    shutil.copyfile(ROOT / 'cloud' / entry, output / 'entry.mjs')
+    if order_sandbox:
+        for name in ('sandbox_book.mjs', 'order_queue.mjs'):
+            shutil.copyfile(ROOT / 'cloud' / name, output / name)
     subprocess.run(['node', str(ROOT / 'cloud/build_epub.mjs'), str(output.resolve())], check=True, timeout=30)
 
 
 if __name__ == '__main__':
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('output')
-    build(p.parse_args().output)
+    p.add_argument('--order-sandbox', action='store_true', help='Build the synthetic-only private order entry; no deployment')
+    args = p.parse_args()
+    build(args.output, order_sandbox=args.order_sandbox)
