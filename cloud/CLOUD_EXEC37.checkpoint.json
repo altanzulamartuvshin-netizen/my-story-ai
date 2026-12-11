@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "checkpoint": "CLOUD_EXEC37",
+  "date": "2026-12-11",
+  "source_commit": "e57858e3d389c5795d7497b8fc36953482b21a4c",
+  "scope": "Existing private sandbox Worker: upload version only; no deployment, public release, inference or storage writes.",
+  "decision": "Reuse exact EXEC33 tested build. Preserve deployed version and existing credentials/bindings. Normalize only equivalent preview-data serialization to reproduce the pinned build SHA-256; do not change prices, fixture or template.",
+  "artifact": {
+    "filename": "MY_STORY_EXEC33_PRIVATE_BUILD_CANDIDATE.zip",
+    "bytes": 59215,
+    "sha256": "8696993c1fefb83e410bbdcabe7c63be5e3bbd7c67fa53da2c156ab02229f3f4",
+    "zip_crc": "PASS",
+    "build_source_commit": "18a2cc49ba6d98e86ef87283cf8f93707fdbdc35",
+    "receipt_sha256": "f4a29ee47c1be8337b6cc9c7290f957a846507992bb19b8b87a77a95bfb5e6f6",
+    "module_hashes_verified_before_upload": 10,
+    "total_modules": 10,
+    "module_bytes": 88968,
+    "initial_mismatch": "preview-data.mjs",
+    "initial_live_serialized_sha256": "f6f3f110b6d0e88b69869b3e6efad9ecd117bb4d2a2c7d2dd089b1f0e6d9fa9e",
+    "normalized_sha256": "6babc5d62bd1d8dfb8a8a6b7097ca29393597e40fc5cfdde9f76b6383989000c",
+    "normalization": "Parse existing JSON export, serialize compact JSON with ASCII escapes; exact pinned candidate hash matched. Original catalog checkout_enabled=false; fixture MANUALLY_EDITED_SYNTHETIC."
+  },
+  "cloud": {
+    "worker": "my-story-ai-sandbox",
+    "previous_version": {
+      "number": 6,
+      "id": "12d14ed2-3fd4-4e82-86c0-13ec077d929a",
+      "traffic_percent": 100
+    },
+    "uploaded_version": {
+      "number": 7,
+      "id": "13bb8b68-e9c3-488c-ba74-662afde1991f",
+      "script_etag": "f982a701e25cf6b496448ef1295e828959d69c2159275994509c9bfeef643711",
+      "upload_success": true,
+      "metadata_readback": "PASS",
+      "traffic_percent": 0
+    },
+    "bindings_readback": {
+      "existing_R2": "my-story-ai-sandbox",
+      "existing_D1": "PRESERVED",
+      "existing_secret": "PREVIEW_KEY_INHERITED_WITHOUT_READING_VALUE",
+      "MEDIA_PREVIEW_ENABLED": "0",
+      "ORDER_SANDBOX_ENABLED": "1",
+      "MEDIA_AUDIO_PREVIEW_ENABLED": "ABSENT_DEFAULT_OFF",
+      "AUDIO_ORDER_SANDBOX_ENABLED": "ABSENT_DEFAULT_OFF"
+    },
+    "previews_enabled": false,
+    "compatibility_date": "2026-12-10",
+    "upload_api": "POST Worker versions with strict binding inheritance; no deployment",
+    "version_content_readback": "NOT_RUN; version metadata and script etag verified, module hashes verified before upload",
+    "live_authenticated_e2e": "NOT_RUN"
+  },
+  "catalog": {
+    "status": "UNCHANGED",
+    "version": "2026-12-10-v1",
+    "quote_only": true,
+    "checkout_enabled": false,
+    "prices_mnt": {
+      "book": 19900,
+      "audio": 25900,
+      "animation": 39900
+    }
+  },
+  "tests": {
+    "new_application_code": false,
+    "new_regression_run": false,
+    "prior_test_evidence": "CLOUD_EXEC33.checkpoint.json, generated sandbox build and integrated local book/audio test; not cloud execution"
+  },
+  "cost": {
+    "paid_AI_calls": 0,
+    "new_compute_resources": 0,
+    "R2_writes": 0,
+    "version_uploads": 1,
+    "deployment_changes": 0,
+    "account_total_charges": "NOT_VERIFIED"
+  },
+  "release_allowed": false,
+  "closed": [
+    "Verified exact archived candidate bundle CRC and SHA-256",
+    "Reconciled preview-data serialization mismatch; 10/10 module hashes match",
+    "Uploaded existing private sandbox V7 and verified server metadata and five preserved bindings",
+    "Verified V6 still receives 100% of traffic"
+  ],
+  "blockers": [
+    "Need authorized existing cloud shell or authenticated private operator path to run checksum-bound audio promotion and live GET/HEAD/range and order tests",
+    "Remaining budget and live operation safety must be confirmed before activation",
+    "Original W12 authoritative runtime and single-use ledger unavailable; no image generation performed",
+    "Full-scene visual QA, cloud GPU animation, real customer generation, payment and privacy acceptance remain unverified"
+  ],
+  "next_action": "Do not re-upload V7. After confirming activation and budget scope, verify exact private operator media import via existing EXEC31 helper; retain checksum and authentication gates. Activate only the private sandbox version with explicit rollback to V6 and verify existing book flow and new audio delivery. Preserve all prior image/audio artifacts and do not bypass W12 original-runtime validation. No public release."
+}
