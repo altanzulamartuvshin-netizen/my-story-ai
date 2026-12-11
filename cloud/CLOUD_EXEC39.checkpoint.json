@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "checkpoint": "CLOUD_EXEC39",
+  "date": "2026-12-11",
+  "base_commit": "54b2c9aca42935995e7f2d8c367fd84b812267b6",
+  "supersedes": "CLOUD_EXEC38.checkpoint.json",
+  "scope": "Read-only private sandbox delivery acceptance client; no deployed application change or secret access.",
+  "decision": "Stop repeating deployment and local application checks. Reuse exact V7 build and existing media, run live acceptance through an authorized existing runtime. No new endpoints, credentials, spend, inference or activation.",
+  "files": {
+    "probe": {
+      "path": "cloud/live_delivery_probe.mjs",
+      "git_blob": "4f59338c64e76a47e57bc9476e056d8385cb0e29",
+      "sha256": "b96d8d3290028cc1b6b32687ad6b6f15a5fd752b7b987b56d4fb6208042b1512"
+    },
+    "tests": {
+      "path": "cloud/test_live_delivery_probe.mjs",
+      "git_blob": "a9e973418baac2d22bf7369768ea1aff77b9220c",
+      "sha256": "3db7b4f23e05d1365c32af8ff64e8c9696b30b3f6cbe9ab80e862f7e60877738"
+    }
+  },
+  "test_results": {
+    "runtime": "Node 22.16.0",
+    "red": "ERR_MODULE_NOT_FOUND before implementation",
+    "green": {
+      "pass": 6,
+      "fail": 0,
+      "skip": 0,
+      "duration_ms": 463.664595
+    },
+    "actual_fixture_bytes": 7429113,
+    "scope": "Exact V7 generated module build from EXEC33, real Basic Auth and SQLite, R2-shaped in-memory storage, in-process injected HTTP transport. No live HTTP/TLS/D1/R2 acceptance. Full repository tests not run.",
+    "command": "STORY_PROBE_BUILD=<exact EXEC33 candidate-build directory> STORY_PROBE_SCHEMA=cloud/order_queue.sql STORY_OPERATOR_FIXTURES=<private staged EPUB/WAV directory> node --test cloud/test_live_delivery_probe.mjs"
+  },
+  "cloud": {
+    "worker_version": "13bb8b68-e9c3-488c-ba74-662afde1991f",
+    "traffic_percent": 100,
+    "existing_completed_synthetic_book_orders": 1,
+    "ledger_manifest_sha256": "1fffc74e9458ede75a889666e9f130dba3d51ac1de79ff03b9616bff7f906261",
+    "ledger_changes": 0,
+    "live_order_id": "Retrieve privately from existing synthetic D1 ledger; not committed.",
+    "actual_https": "BLOCKED: current shell DNS EAI_AGAIN",
+    "github_runner_and_codespaces_management": "Connector rejects unsupported endpoints; no authorized remote shell in current session."
+  },
+  "security": "Fixed HTTPS origin, no redirects, GET/HEAD only, 15 s timeout, bounded response reads, anonymous denial before auth, exact pinned media SHA256, private no-store, explicit synthetic checkout and release fences. PREVIEW_KEY only in existing operator environment, no credential in arguments, output or files.",
+  "operator_next": "Run node cloud/live_delivery_probe.mjs book from existing authorized cloud environment with PREVIEW_KEY and STORY_BOOK_ORDER_ID set privately. Only after successful live book check and verified cost scope, use existing EXEC31 checksum-bound import and explicit private audio flags; then run audio phase with STORY_AUDIO_ORDER_ID too. No new resources or repeated V7 deployment. Original W12 runtime and AI/payment/customer release remain blocked.",
+  "cost": {
+    "new_paid_ai_calls": 0,
+    "deployments": 0,
+    "cloud_writes": 0,
+    "new_resources": 0,
+    "account_total_charges": "NOT_VERIFIED"
+  },
+  "release_allowed": false
+}
