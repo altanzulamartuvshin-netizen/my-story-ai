@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "checkpoint": "CLOUD_EXEC29",
+  "observed_date": "2026-12-11",
+  "base_commit": "36a02e763a2a0cc8cfecb2bd2e0d24da67397c8f",
+  "supersedes": "cloud/CLOUD_EXEC28.r2-verification.json",
+  "decision": "Independent private audio-only scope; preserves the complete three-asset manifest, existing full scope, authentication, checksum and release gates. Missing technical vector preview must not prevent separately authorized audio-only work. No public/customer or production release.",
+  "changes": [
+    "cloud/private_media.mjs",
+    "cloud/test_private_audio_preview.mjs"
+  ],
+  "verified_blobs": {
+    "private_media": "549ad1f7b0916ef494244d86d85f19e9a3eb4c3f",
+    "new_tests": "58601dcc225feb5a89680c52c872da8c85f3876e",
+    "unchanged_import": "e244c61613473107ab1924524df60dee9ccf47d8",
+    "unchanged_auth": "413a7ac5b2c6c0798445abd3d4e1e0b3c6332ebc",
+    "unchanged_old_tests": [
+      "fe76e47efbddc8b351eed0d9da549217b3384b75",
+      "24065d6dba517a8659e023c03088a4f374bac75b"
+    ]
+  },
+  "test_results": {
+    "runtime": "Node 22.16.0 isolated container",
+    "red": {
+      "pass": 2,
+      "fail": 3
+    },
+    "green": {
+      "pass": 5,
+      "fail": 0
+    },
+    "actual_asset_fixture": {
+      "pass": 5,
+      "fail": 0,
+      "bytes_delivered": 7429113,
+      "duration_ms": 445.231095
+    },
+    "affected_regression": {
+      "pass": 16,
+      "fail": 0,
+      "skipped": 0,
+      "duration_ms": 216.177136
+    },
+    "scope": "Real implementation/auth code and actual recovered asset bytes, local R2-shaped fake storage. Not live R2 promotion or browser proof. Full repository suite not run."
+  },
+  "cloud_observed": {
+    "worker_version": "12d14ed2-3fd4-4e82-86c0-13ec077d929a",
+    "staging": "2/3 required keys; unchanged EPUB and narration etags; vector video absent",
+    "deployed_change": false,
+    "quota": "NOT_VERIFIED",
+    "live_audio_e2e": "NOT_RUN"
+  },
+  "next_action": "Verify free quota and a supported private operator execution path. Promote only the two exact staged assets with existing helper. Explicitly set MEDIA_PREVIEW_ENABLED=0 and MEDIA_AUDIO_PREVIEW_ENABLED=1 only in authorized private sandbox. Both flags off or both on fail closed. Keep original manifest and release_allowed=false. Verify actual authenticated GET, HEAD, range and denial; keep movie/payment/customer gates closed.",
+  "cost": {
+    "new_paid_ai_calls": 0,
+    "cloud_writes": 0,
+    "new_resources": 0,
+    "account_total_charges": "NOT_VERIFIED"
+  },
+  "release_allowed": false
+}

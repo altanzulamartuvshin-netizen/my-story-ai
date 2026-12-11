@@ -4,11 +4,13 @@ const types={readalong:['application/epub+zip','naran-readalong.epub'],narration
 const safeHeaders={'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff','X-Frame-Options':'DENY','Referrer-Policy':'no-referrer','X-Robots-Tag':'noindex, nofollow','Content-Security-Policy':"default-src 'none'; frame-ancestors 'none'; base-uri 'none'"};
 const err=(status,code,extra={})=>new Response(JSON.stringify({error:code}),{status,headers:{...safeHeaders,'Content-Type':'application/json; charset=utf-8',...extra}});
 function metadata(env){
-  if(env?.MEDIA_PREVIEW_ENABLED!=='1'||!env.MEDIA_BUCKET||typeof env.MEDIA_PREVIEW_MANIFEST!=='string'||env.MEDIA_PREVIEW_MANIFEST.length>2048)throw Error('DISABLED');
+  const full=env?.MEDIA_PREVIEW_ENABLED==='1',audio=env?.MEDIA_AUDIO_PREVIEW_ENABLED==='1';
+  // Mutually exclusive operator scopes; default closed and never infer scope from the request.
+  if(full===audio||!env.MEDIA_BUCKET||typeof env.MEDIA_PREVIEW_MANIFEST!=='string'||env.MEDIA_PREVIEW_MANIFEST.length>2048)throw Error('DISABLED');
   const m=JSON.parse(env.MEDIA_PREVIEW_MANIFEST);
   if(!m||m.schema!==1||m.mode!=='PRIVATE_IMPORTED_PREVIEW'||m.release_allowed!==false||!m.assets||Object.keys(m.assets).sort().join(',')!=='narration,readalong,video')throw Error('MANIFEST');
   for(const v of Object.values(m.assets))if(!v||Object.keys(v).sort().join(',')!=='bytes,sha256'||typeof v.sha256!=='string'||!/^[a-f0-9]{64}$/.test(v.sha256)||!Number.isSafeInteger(v.bytes)||v.bytes<1||v.bytes>64*1024*1024)throw Error('ASSET');
-  return m.assets;
+  return {assets:m.assets,audio};
 }
 function byteRange(value,size){
   if(!value)return null;
@@ -31,7 +33,9 @@ export async function privateMediaFetch(request,env,data,previewHandler){
   if(!['GET','HEAD'].includes(request.method))return err(405,'METHOD_NOT_ALLOWED',{Allow:'GET, HEAD'});
   const id=url.pathname.slice(prefix.length);if(!Object.hasOwn(types,id)||url.search)return err(404,'NOT_FOUND');
   try{
-    const spec=metadata(env)[id];const key='private-preview/'+spec.sha256+'/'+id;
+    const {assets,audio}=metadata(env);
+    if(audio&&id==='video')return err(404,'NOT_FOUND');
+    const spec=assets[id];const key='private-preview/'+spec.sha256+'/'+id;
     let range=null;
     // Without a verified If-Range validator, use a full response rather than partial stale bytes.
     if(request.method==='GET'&&!request.headers.has('If-Range'))try{range=byteRange(request.headers.get('Range'),spec.bytes);}catch{return err(416,'RANGE_NOT_SATISFIABLE',{'Content-Range':'bytes */'+spec.bytes});}
