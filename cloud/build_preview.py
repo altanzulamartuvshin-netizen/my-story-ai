@@ -27,7 +27,7 @@ def build(output, *, order_sandbox=False):
     entry = 'sandbox_entry.mjs' if order_sandbox else 'entry.mjs'
     shutil.copyfile(ROOT / 'cloud' / entry, output / 'entry.mjs')
     if order_sandbox:
-        for name in ('sandbox_book.mjs', 'order_queue.mjs', 'private_media.mjs', 'sandbox_intake.mjs', 'sandbox_audio.mjs'):
+        for name in ('sandbox_book.mjs', 'order_queue.mjs', 'private_media.mjs', 'sandbox_intake.mjs', 'sandbox_audio.mjs', 'sandbox_audio_ui.mjs'):
             shutil.copyfile(ROOT / 'cloud' / name, output / name)
     subprocess.run(['node', str(ROOT / 'cloud/build_epub.mjs'), str(output.resolve())], check=True, timeout=30)
 
@@ -38,3 +38,4 @@ if __name__ == '__main__':
     p.add_argument('--order-sandbox', action='store_true', help='Build the synthetic-only private order entry; no deployment')
     args = p.parse_args()
     build(args.output, order_sandbox=args.order_sandbox)
+
