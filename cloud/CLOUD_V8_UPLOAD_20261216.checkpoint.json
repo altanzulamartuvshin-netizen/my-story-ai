@@ -1,0 +1,74 @@
+{
+  "recorded": "2026-12-16",
+  "status": "V8_UPLOADED_NOT_ACTIVE",
+  "source_branch": "candidate/online-operator-ui-20261216",
+  "source_commit": "752eb50a6ca37c42609cc6a89f884a5b5f69c3de",
+  "worker": "my-story-ai-sandbox",
+  "active_version": {
+    "number": 7,
+    "id": "13bb8b68-e9c3-488c-ba74-662afde1991f",
+    "deployment_id": "eefa17e7-fc45-4722-8295-3aa9c85b162c",
+    "traffic_percent": 100
+  },
+  "candidate_version": {
+    "number": 8,
+    "id": "ab8b4cdc-460b-41e3-a89d-e0c58627d9f9",
+    "etag": "705d9bee20c3f3819e6a0750c4eed940e7e7c9689ab0e68684c025329c5e45ba",
+    "startup_time_ms": 2,
+    "created_on": "2026-12-16T14:53:06.292805Z"
+  },
+  "d1": {
+    "database_id": "51492244-2236-4307-a816-e49771b54ba6",
+    "pre_upload_bookmark": "0000000d-00000000-00005143-6b9387c1d937fcb083590c1f42013786",
+    "data_changed": false
+  },
+  "r2": {
+    "bucket": "my-story-ai-sandbox",
+    "listed_objects": 3,
+    "data_changed": false
+  },
+  "bindings_verified": [
+    "MEDIA_BUCKET",
+    "MEDIA_PREVIEW_ENABLED=0",
+    "ORDER_DB",
+    "ORDER_SANDBOX_ENABLED=1",
+    "PREVIEW_KEY (inherited, value not read)"
+  ],
+  "tests": {
+    "pass": 39,
+    "fail": 0,
+    "skip": 5,
+    "uploaded_modules": 11,
+    "sha256s": [
+      "10ef579213069cb7123753cc812e035282a126ede842ed4bc53cbf21c955248a  entry.mjs",
+      "860170b503bf9b4dd039e280dfb0d1187befa4815e00345420af85cad668c072  epub-data.mjs",
+      "2c7832d62f38e6be745a8ea94ae2c29edbd47d8d19cd2eddb716fa81148181fa  epub_guard.mjs",
+      "99c26ee5fce4658ab4ddd95c7eeb3a1e939fcc97b5c4adb50a1f6cacc5ee65dc  order_queue.mjs",
+      "da22527fe2e3e8e1a46c3f65addadc2e511c4c8596d5dfd38a15fb7a36fd792e  preview-data.mjs",
+      "0daf969808825143066917e95fc82bd33c6298b5686a6589dee3e6598e0acdd8  private_media.mjs",
+      "2ab03ec69047260b7eb3420f530d5913b44ff66838fa927a9991d4f2409c364d  sandbox_audio.mjs",
+      "fe1151a14367e5f1908e274f5ec2a5daba555d37bee394b921cc089b0da20f58  sandbox_audio_ui.mjs",
+      "63e51d52c65826ac341d82d68828bf0dea90dc8de17e5c76bc5feab0aa3ecd07  sandbox_book.mjs",
+      "9320e0bc1ba6a185725e82fd52576c3b97300b20419127486721a782d4ca175c  sandbox_intake.mjs",
+      "e91bffde16dfd41d634cb2820041fb240edf48779e6d1e0ffb6bc55bf66f4d2c  worker.mjs"
+    ]
+  },
+  "live_probe": {
+    "browser": "ERR_INVALID_AUTH_CREDENTIALS",
+    "authenticated": false,
+    "production_validation": false
+  },
+  "billing": {
+    "paid_provider_calls": 0,
+    "new_resources": 0,
+    "billing_read_granted": false,
+    "account_usage_not_verified": true
+  },
+  "next_steps": [
+    "Authenticate to existing private preview without disclosing credentials; verify baseline V7 before activating V8.",
+    "Confirm Cloudflare current plan/remaining usage and preserve zero incremental spend.",
+    "Activate the already-uploaded V8 only after baseline/usage gates; preserve secret and D1/R2 bindings, leave all audio/media/checkout/release flags closed.",
+    "Verify V8 private HTTPS and synthetic EPUB; roll back to existing V7 on failure.",
+    "Validate pinned audio bytes and checksum-bound import before enabling private audio; never overwrite staging or enable production/paid AI merely from the candidate."
+  ]
+}
