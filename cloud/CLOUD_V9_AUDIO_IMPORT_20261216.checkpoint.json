@@ -1,0 +1,59 @@
+{
+  "recorded": "2026-12-16",
+  "status": "PRIVATE_AUDIO_IMPORT_WAITING_FOR_OPERATOR_CLICK",
+  "worker": "my-story-ai-sandbox",
+  "url": "https://my-story-ai-sandbox.altanzulamartuvshin.workers.dev",
+  "active": {
+    "number": 9,
+    "id": "90afe361-1098-40d5-b1d2-a28867efae6d",
+    "deployment": "6862b71a-6421-4d05-a899-e5c2f3ed9a75",
+    "percent": 100
+  },
+  "rollback": {
+    "number": 8,
+    "id": "ab8b4cdc-460b-41e3-a89d-e0c58627d9f9",
+    "deployment": "d9678ed0-f67a-4ee2-907b-0fe14fec9726"
+  },
+  "source_commit": "5ba03815fc9eab95e1057d7e7ff373beadf7e77c",
+  "verified_staging": {
+    "readalong": {
+      "bytes": 1669069,
+      "sha256": "03c575ede0c3597b04aee8a8d465d7ae30943d51cc62fc8916beab18b8b55f76"
+    },
+    "narration": {
+      "bytes": 5760044,
+      "sha256": "3c083aac722481845e5b89b5be1cacc45d0b92b92eb1870e190ad04419a8bd09"
+    }
+  },
+  "d1_existing_order_summary": [
+    {
+      "state": "ASSEMBLED_TEST",
+      "package_id": "book",
+      "n": 1
+    }
+  ],
+  "r2_account_standard_storage_bytes": 1462859183,
+  "import_authorization": "Operator selected two-file import and test using current private server; no new paid service.",
+  "billing": "No new paid subscription or provider calls; operation counts and actual account invoice not verified.",
+  "route": "/sandbox/operator-audio-import",
+  "promoted_as_of_pre_click": 0,
+  "tests": {
+    "pass": 42,
+    "fail": 0,
+    "skip": 5,
+    "generated_entry_routing_checks": 4
+  },
+  "bindings": {
+    "MEDIA_IMPORT_ENABLED": "1",
+    "MEDIA_PREVIEW_ENABLED": "0",
+    "ORDER_SANDBOX_ENABLED": "1",
+    "AUDIO_ORDER_SANDBOX_ENABLED": "absent",
+    "MEDIA_AUDIO_PREVIEW_ENABLED": "absent"
+  },
+  "next": [
+    "Wait for owner to click authorized same-origin one-time import.",
+    "Confirm both digest-bound target objects exist, original three staging objects intact; confirm actual operator receipt.",
+    "Upload ordinary V8 source with imported-audio flags and exact pinned manifest; do not include temporary import bridge or MEDIA_IMPORT_ENABLED binding; verify and activate then test private audio order/EPUB/WAV and Range.",
+    "Keep full media/video, checkout, production and AI disabled."
+  ]
+}
