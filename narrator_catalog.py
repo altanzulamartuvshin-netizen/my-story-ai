@@ -1,17 +1,13 @@
-"""Eleven v4 Turbo narrator shortlist. No network calls, credits or release approval."""
+"""Eleven v4 narrator shortlist. No network calls, credits or release approval."""
 from html import escape
 import base64
 import json
-from urllib.parse import urlencode
+from eleven_v4_book import MODEL as MODEL_ID, LANGUAGE as LANGUAGE_CODE, FORMAT as OUTPUT_FORMAT, speech_request
 
-MODEL_ID = 'eleven_v4_turbo'
-LANGUAGE_CODE = 'mn'
-OUTPUT_FORMAT = 'mp3_44100_128'
 DEFAULT_VOICE = 'F05'
 DEFAULT_STYLE = 'warm'
 STYLE_TAGS = {'warm': '[warmly]', 'sleep': '[softly]', 'adventure': '[excited]'}
 STYLE_LABELS = {'warm': '\u0414\u0443\u043b\u0430\u0430\u0445\u0430\u043d \u04af\u043b\u0433\u044d\u0440', 'sleep': '\u041d\u0430\u043c\u0443\u0443\u0445\u0430\u043d \u04af\u043b\u0433\u044d\u0440', 'adventure': '\u0410\u0434\u0430\u043b \u044f\u0432\u0434\u0430\u043b'}
-WS_URL = 'wss://api.elevenlabs.io/v1/text-to-dialogue/stream-input'
 VOICES = (
     ('F05', '2fbKY6oIoxb3VdrHU3nZ', 'Цээл залуу эмэгтэй', 'Дулаан, цэвэр, амьд өгүүлэгч'),
     ('F06', 'JLQth0TrZGNkkXDWlIiI', 'Цоглог залуу эмэгтэй', 'Адал явдал, баяр хөөр'),
@@ -34,18 +30,14 @@ def audition_request(key=DEFAULT_VOICE, style=DEFAULT_STYLE):
     if voice is None or style not in STYLE_TAGS:
         raise ValueError('Unknown narrator or reading style')
     spoken = STYLE_TAGS[style] + ' ' + AUDITION
-    query = urlencode({'model_id': MODEL_ID, 'language_code': LANGUAGE_CODE,
-                       'output_format': OUTPUT_FORMAT})
-    return {'voice_id': voice[1], 'style': style, 'url': WS_URL+'?'+query,
-            'frames': [{'voices': [voice[1]]},
-                       {'inputs': [{'text': spoken, 'voice_id': voice[1]}]},
-                       {'close_socket': True}],
+    request = speech_request(spoken, voice[1])
+    return {'voice_id': voice[1], 'style': style, **request,
             'estimated_input_characters': len(spoken),
             'generation_allowed': False, 'commercial_rights_verified': False}
 
 
 def decode_frames(frames, *, max_bytes=2_000_000):
-    """Decode received frames only; no socket or external call. Reject partial audio."""
+    """Decode legacy Turbo frames only; no socket or external call. Reject partial audio."""
     audio = bytearray()
     final = False
     for raw in frames:
@@ -82,7 +74,7 @@ def controls(order, row):
                      f'>{escape(label)}</option>' for key,label in STYLE_LABELS.items())
     return ('<section id="elevenNarrators" aria-label="Дуут номын хоолойн сан" '
             'style="margin:18px auto;text-align:center;max-width:650px;line-height:1.6">'
-            '<h3>Дуут ном · Eleven v4 Turbo</h3>'
+            '<h3>Дуут ном · Eleven v4</h3>'
             '<label>Үлгэр унших хоолой <select id="elevenVoice">'+options+'</select></label>'
             '<label> &middot; <select id="elevenStyle" aria-label="Reading style">'+styles+'</select></label>'
             '<p>Зургаан хоолойн туршилтын сонголт. Одоогоор сонголт хадгалахгүй, дуу үүсгэхгүй.</p>'
