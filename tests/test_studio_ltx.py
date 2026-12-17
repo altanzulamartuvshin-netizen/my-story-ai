@@ -13,6 +13,7 @@ from PIL import Image
 from studio_animation import run
 from studio_media import sha256, probe, stream
 from cloud_animation_worker import execute_order, renderer_command
+from pricing_catalog import CATALOG_VERSION
 from studio_ltx import (MODEL_ID, REVISION, DIFFUSERS_VERSION, native_frames,
                         render_clip, validate_snapshot)
 
@@ -102,7 +103,7 @@ class LTXTest(unittest.TestCase):
         manifest=dict(schema=1,mode='SYNTHETIC_TEST',book_sha256=sha256(book),pages=pages)
         db=sqlite3.connect(':memory:'); self.addCleanup(db.close); db.row_factory=sqlite3.Row
         db.executescript(Path('cloud/order_queue.sql').read_text())
-        db.execute("INSERT INTO cloud_test_orders(id,owner_id,request_key,package_id,catalog_version,price_mnt,state,created,updated,authorized_by) VALUES(?,?,?,'animation','v1',39900,'QUEUED',1,1,?)",('a'*32,'b'*32,'c'*32,'d'*32));db.commit()
+        db.execute("INSERT INTO cloud_test_orders(id,owner_id,request_key,package_id,catalog_version,price_mnt,state,created,updated,authorized_by) VALUES(?,?,?,'animation',?,39900,'QUEUED',1,1,?)",('a'*32,'b'*32,'c'*32,CATALOG_VERSION,'d'*32));db.commit()
         def query(sql,args):
             rows=db.execute(sql,args).fetchall();db.commit();return [dict(r) for r in rows]
         generated=[]
