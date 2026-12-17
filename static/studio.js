@@ -249,6 +249,95 @@ if (me.role==='customer' && os.some(o=>['QUEUED','RUNNING'].includes(o.job?.stat
 }}
 const CAN_BUILD=['PILOT_AUTHORIZED','SANDBOX_PAID','PAID'];
 const PAY_MN={UNPAID:'Төлбөр хүлээгдэж байна',OPEN:'Нэхэмжлэх нээлттэй',PAID:'Банк баталгаажсан',SANDBOX_PAID:'Sandbox баталгаажсан',PILOT_AUTHORIZED:'Туршилтын зөвшөөрөл, мөнгө аваагүй',REFUNDED:'Буцаалт бүртгэгдсэн',REFUND_REQUESTED:'Буцаалт хүсэгдсэн'};
+// Voice contracts are deliberately not inferred from dialogue punctuation.
+// This editor saves assignments only; the private operator audition is a
+// separate, explicitly approved workflow, never a customer-side API spend.
+const VOICE_ROLES={narrator:'Өгүүлэгч',girl:'Охин',boy:'Хүү',mother:'Ээж',father:'Аав',
+    grandmother:'Эмээ',grandfather:'Өвөө',rabbit:'Туулай',animal:'Амьтан',friend:'Найз',
+    older_brother:'Ах',older_sister:'Эгч',younger_sibling:'Дүү'};
+function voiceContractPanel(o,action){
+    const info=o.story_voice||{}, panel=node('details',undefined,'tile');
+    panel.append(node('summary','Дуут ном ба кино · зохиол, дүрийн хоолой'));
+    const status={NOT_CONFIGURED:'Оноогоогүй',STALE:'Зохиол өөрчлөгдсөн. Дахин оноож батална уу.',
+        AWAITING_APPROVAL:'Оноолт хадгалсан. Батлах шаардлагатай.',
+        APPROVED_FOR_PRIVATE_AUDITION:'Баталсан. Дүр бүрийн дууг тусад нь сонсож шалгана.'};
+    panel.append(node('p',status[info.status]||'Оноогоогүй','small'));
+    panel.append(node('p','Өгүүлбэр бүрийн дүрийг заавал сонгоно. Хоолойг автоматаар орлуулахгүй. Эхийн үсэг, зай, тэмдэгтийг өөрчилж болохгүй. Энэ хэсэг API дуудлага хийхгүй.','small'));
+    const source=[o.plan.title,...o.plan.pages.map(p=>p.text)], pages=[], castInputs={};
+    for(const [i,text] of source.entries()){
+        const field=node('fieldset'), legend=node('legend',i===0?'Хавтас':'Хуудас '+i), rows=[];
+        field.append(legend,node('p',text,'small'));
+        const add=(role='',part='')=>{
+            const line=node('div',undefined,'actions'), select=node('select'), blank=node('option','Дүр сонгох');
+            blank.value='';select.append(blank);
+            for(const [value,name] of Object.entries(VOICE_ROLES)){const option=node('option',name);option.value=value;select.append(option);}
+            // Preserve existing custom roles admitted by the server.
+            if(role&&!VOICE_ROLES[role]){const option=node('option',role);option.value=role;select.append(option);}
+            select.value=role;select.setAttribute('aria-label','Унших дүр');
+            const area=node('textarea');area.value=part;area.rows=2;area.setAttribute('aria-label','Эхийн яг хэсэг');
+            const row={select,area,line};
+            line.append(select,area,button('Хэсэг устгах',async()=>{const at=rows.indexOf(row);if(at>=0)rows.splice(at,1);line.remove();},true));
+            rows.push(row);field.insertBefore(line,addButton);
+        };
+        const addButton=button('Хэсэг нэмэх',async()=>add(),true);field.append(addButton);
+        const saved=info.contract?.pages?.[i];
+        if(saved?.text===text)for(const l of saved.lines)add(l.role,l.text);
+        else if(i===0)add('narrator',text);
+        else {
+            // Only a length split, never an inferred speaker. Retain all whitespace.
+            let left=text;
+            while(left.length>130){let cut=left.lastIndexOf(' ',120)+1;if(cut<=0)cut=120;add('',left.slice(0,cut));left=left.slice(cut);}
+            if(left)add('',left);
+        }
+        panel.append(field);pages.push(rows);
+    }
+    const castPanel=node('div',undefined,'tile');castPanel.append(node('h4','ElevenLabs-ийн хоолойн ID'));
+    const addedRoles={...VOICE_ROLES};
+    for(const role of Object.keys(info.contract?.cast||{}))if(!addedRoles[role])addedRoles[role]=role;
+    for(const [role,name] of Object.entries(addedRoles)){
+        const row=node('div',undefined,'actions'), label=node('label',name+' · ID'), id=node('input'), voiceLabel=node('input');
+        id.maxLength=20;id.placeholder='Баталгаажсан 20 тэмдэгттэй ID';id.value=info.contract?.cast?.[role]?.voice_id||'';
+        voiceLabel.maxLength=128;voiceLabel.placeholder='Үйлчилгээний хоолойн нэр';voiceLabel.value=info.contract?.cast?.[role]?.label||'';
+        label.append(id);row.append(label,voiceLabel);castPanel.append(row);castInputs[role]={id,voiceLabel};
+    }
+    panel.append(castPanel);
+    const collect=()=>{
+        const assignments=pages.map((rows,i)=>{
+            const lines=rows.map(r=>({role:r.select.value,text:r.area.value}));
+            if(!lines.length||lines.some(l=>!l.role||!l.text.trim())||lines.map(l=>l.text).join('')!==source[i])
+                throw Error('Хуудас '+i+': бүх үгийг яг эхийн дарааллаар, тодорхой дүрээр онооно.');
+            return lines;
+        });
+        const cast={};for(const l of assignments.flat()){
+            const v=castInputs[l.role]; if(!v||! /^[A-Za-z0-9]{20}$/.test(v.id.value)||!v.voiceLabel.value.trim())
+                throw Error('Дүрийн баталгаажсан хоолойн ID болон нэр хэрэгтэй: '+l.role);
+            cast[l.role]={voice_id:v.id.value,label:v.voiceLabel.value};
+        }
+        return {assignments,cast};
+    };
+    panel.append(button('Эх ба дүрийн оноолтыг хадгалах',async()=>{
+        const selection=collect();
+        await action('stage_voice_contract',{story_sha256:o.story_sha256,...selection})();
+    },true));
+    if(info.contract){
+        panel.append(button('Одоогийн оноолтыг батлах',async()=>{
+            const selection=collect(), savedAssignments=info.contract.pages.map(p=>p.lines.map(l=>({role:l.role,text:l.text})));
+            const roles=Object.keys(info.contract.cast);
+            if(JSON.stringify(selection.assignments)!==JSON.stringify(savedAssignments)||roles.length!==Object.keys(selection.cast).length
+                ||roles.some(k=>!selection.cast[k]||selection.cast[k].voice_id!==info.contract.cast[k].voice_id||selection.cast[k].label!==info.contract.cast[k].label))
+                throw Error('Эхлээд өөрчлөлтөө хадгална уу.');
+            if(!confirm('Одоогийн зохиолын өгүүлбэр бүрийн дүр болон хоолойг баталж байна уу?'))return;
+            if(!confirm('Зөвхөн баталсан үлгэрийн текстийг ElevenLabs-д уншуулахыг зөвшөөрөх үү? Зураг дамжуулахгүй.'))return;
+            await action('approve_voice_contract',{binding_sha256:info.contract.binding_sha256,confirm_cast:true,confirm_elevenlabs_text_only:true})();
+        }));
+        if(info.status==='APPROVED_FOR_PRIVATE_AUDITION')panel.append(button('Баталсан хувилбарыг татах',async()=>{
+            const payload={contract:info.contract,approved_binding:info.approved_binding,consent_binding:info.provider_text_consent_binding};
+            const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));
+            const a=node('a');a.href=url;a.download='approved-story-voice.json';panel.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+        },true));
+    }
+    return panel;
+}
 function renderOrder(o){let d=node('article',undefined,'order');d.id='order-'+o.id;d.dataset.order=o.id;d.append(node('h3',o.title),node('span',o.state,'state'),node('p',`${o.mode==='DEMO_FIXTURE'?'AI БИШ · Зохиомол fixture':o.mode} · ${o.price_mnt}₮ · ${PAY_MN[o.payment_state]||o.payment_state} · ${o.review_state}`,'small'));
 if(o.companion)d.append(node('p','Ерөнхий нэмэлт дүр · 11-р өгүүлэмж · AI биш fixture','small'));
 if(o.budget)d.append(node('p','Туршилтын үнэ; арилжааны үнэ баталгаажаагүй. Зураг үүсгэлтийн үндсэн ажил: '+o.budget.nominal_image_tasks+' · боломжит дүр засварын нэмэлт ажил: '+o.budget.character_revision_extra_tasks+' · бүртгэсэн AI зураг оролдлого: '+o.budget.image_attempts_reserved+'. Нэмэлт дүр, засварын үнэ тогтоогоогүй.','small'));
@@ -276,6 +365,11 @@ if(o.state==='PREVIEW_READY')acts.append(button('Мастер дүр ба заг
     story.append(button('Найруулга хадгалах',async()=>{await action('edit_story_text',{story_sha256:o.story_sha256,texts:editors.map(x=>x.value)})();},true),
       button('Үлгэрийн эхийг батлах',async()=>{if(editors.some((x,i)=>x.value!==o.plan.pages[i].text))throw Error('Эхлээд засвараа хадгална уу.');await action('approve_story',{story_sha256:o.story_sha256})();}));
     d.append(story);
+}
+if (o.story_ready&&o.story_voice&&o.state!=='DELETED'){
+    if(o.story_voice.status==='MANUSCRIPT_APPROVAL_REQUIRED'){
+        if(o.state==='APPROVED')acts.append(button('Дуут номын эхийг батлах',async()=>{await action('approve_story',{story_sha256:o.story_sha256})();},true));
+    }else d.append(voiceContractPanel(o,action));
 }
 if (extended&&o.story_ready&&!o.book_preview_ready&&['APPROVED','BUILD_FAILED'].includes(o.state)&&o.payment_state!=='REFUNDED') {
     acts.append(button('3 хуудаст урьдчилсан ном үүсгэх',job('preview_book')));

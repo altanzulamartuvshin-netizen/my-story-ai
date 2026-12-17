@@ -17,6 +17,7 @@ import offline_visual_qa
 import product_quality
 import continuity_store
 import illustration_store
+import story_voice_contract
 import sys
 from puzzle_library import studio_local_bridge
 ROOT=Path(__file__).resolve().parent
@@ -331,7 +332,11 @@ def order_view(u,i):
         scene_draft=scene_contract.view(c,o,engine.story_digest(o),character_qa.review_digest(o) if o.get('review_digest') else None) if u['role']=='admin' else None
         visual_qa=offline_visual_qa.view(c,o,scene_draft) if u['role']=='admin' else None
     result = {'id':i,'title':o['plan']['title'],'state':o['state'],'style':o.get('style_lock',{}).get('id'),'mode':o['mode'],'payment_state':r['payment_state'],'price_mnt':r['price_mnt'],'review_state':r['review_state'],'assets':p['assets'],'progress':p['progress'],'revision':p['revision'],'quality':o.get('quality'),'review_digest':o.get('review_digest'),'job':dict(j) if j else None,'guide':pipe.guide(i,r['engine_token'],r['topic_id']),'release_class':p['release_class'],'plan':o['plan'],'story_sha256':engine.story_digest(o),'story_ready':engine.story_ready(o),'book_preview_ready':engine.book_preview_ready(o),'preview_sha256':o['assets'].get('preview',{}).get('sha256'),'story_origin':o.get('story_origin','TEMPLATE_NON_AI'),'image_receipts':o.get('image_receipts',[]),'draft_receipt':o.get('draft_receipt'),'preview_phase':o.get('preview_phase'),'strict_character':bool(o.get('strict_character')),'detailed_character_review_required':character_qa.requires_detailed_review(o),'character_lock':o.get('character_lock'),'character_bible_ready':bool(o.get('character_bible')),'personalization_mode':o.get('personalization',{}).get('mode'),'print_preflight':o.get('assets',{}).get('print',{}).get('preflight'),'character_revision':character_revision.view(o,r),'preview_cover_repair_available':o.get('state')=='BOOK_PREVIEW_READY' and not o.get('preview_cover_repair') and o.get('mode')=='FREE_CF_BOOK' and o.get('synthetic_only') is True and o['plan']['cover_scene']=='A fictional young child holding a handmade paper bird with blue wings beside a sunny window, warm picture book art.','angle_repair':{'available':pipe.angle_repair_available(o),'status':o.get('angle_repair',{}).get('status'),'master_sha256':o.get('assets',{}).get('master',{}).get('sha256'),'angle_sha256':o.get('assets',{}).get('angle',{}).get('sha256')},'companion':o.get('companion'),'budget':cast_policy.budget(o,revision_available=character_revision.available(o,r)),'retention':retention,'scene_contract':scene_draft}
-    if u['role']=='admin':result['offline_visual_qa']=visual_qa
+
+
+    if u['role']=='customer' and u['id']==r['user_id']:
+        result['story_voice']=story_voice_contract.order_view(o)
+    if u['role']=='admin':result['offline_visual_qa']=visual_qa
     else:result.pop('scene_contract',None)
     return result
 
@@ -456,6 +461,9 @@ def _action(u,i,b):
                 history.append({'plan':old,'sha256':engine.story_digest(o),'approved_sha256':o.get('story_approval_sha256'),'at':now()})
                 o['plan']=proposed
                 o.pop('story_approval_sha256',None)
+                if isinstance(o.get('story_voice'),dict):
+                    o['story_voice']['approved_binding']=None
+                    o['story_voice']['provider_text_consent_binding']=None
                 o['approval']['plan_sha256']=engine.story_digest(o)
                 engine.save(o)
         elif a=='approve_story':
@@ -465,6 +473,28 @@ def _action(u,i,b):
             if len(o['plan']['pages'])==12 and o['mode'] in config.CLOUD_MODES:
                 engine.generation_guard(o)
             o['story_approval_sha256']=b['story_sha256']
+            engine.save(o)
+        elif a=='stage_voice_contract':
+            if u['role']!='customer' or u['id']!=r['user_id']:raise PermissionError('Owner only')
+            if b.get('story_sha256')!=engine.story_digest(o) or o.get('story_approval_sha256')!=engine.story_digest(o):
+                raise ValueError('Баталсан одоогийн зохиол шаардлагатай.')
+            prior=o.get('story_voice') or {}
+            revision=prior.get('revision',0)+1
+            contract=story_voice_contract.compile_contract(o['plan']['title'],[p['text'] for p in o['plan']['pages']],
+                b.get('assignments'),b.get('cast'),revision)
+            plan_sha=story_voice_contract.current_for_order(o,contract)
+            o['story_voice']={'revision':revision,'plan_sha256':plan_sha,'contract':contract,
+                'approved_binding':None,'provider_text_consent_binding':None}
+            engine.save(o)
+        elif a=='approve_voice_contract':
+            if u['role']!='customer' or u['id']!=r['user_id']:raise PermissionError('Owner only')
+            info=story_voice_contract.order_view(o)
+            if (info['status'] not in ('AWAITING_APPROVAL','APPROVED_FOR_PRIVATE_AUDITION') or
+                b.get('binding_sha256')!=info['contract']['binding_sha256'] or
+                b.get('confirm_cast') is not True or b.get('confirm_elevenlabs_text_only') is not True):
+                raise ValueError('Одоогийн эх, дүрийн хоолой болон ElevenLabs-д зөвхөн текст илгээхийг тусад нь батална уу.')
+            o['story_voice']['approved_binding']=b['binding_sha256']
+            o['story_voice']['provider_text_consent_binding']=b['binding_sha256']
             engine.save(o)
         elif a=='approve_book_preview':
             if u['id']!=r['user_id']:raise PermissionError('Owner only')
@@ -560,6 +590,10 @@ def delete_child(u,i):
 STATIC={'/quality.js':('quality.js','application/javascript; charset=utf-8'),'/':('site.html','text/html; charset=utf-8'),'/site.js':('site.js','application/javascript; charset=utf-8'),'/site.css':('site.css','text/css; charset=utf-8'),'/studio':('studio.html','text/html; charset=utf-8'),'/studio.js':('studio.js','application/javascript; charset=utf-8'),'/studio.css':('studio.css','text/css; charset=utf-8'),'/mark.svg':('mark.svg','image/svg+xml')}
 STATIC['/continuity.js']=('continuity.js','application/javascript; charset=utf-8')
 STATIC['/illustration.js']=('illustration.js','application/javascript; charset=utf-8')
+STATIC['/photo-characters']=('photo-characters.html','text/html; charset=utf-8')
+STATIC['/photo-characters.css']=('photo-characters.css','text/css; charset=utf-8')
+STATIC['/photo-characters.js']=('photo-characters.js','application/javascript; charset=utf-8')
+PHOTO_CHARACTER_CSP="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
 MEDIA={'/media/style-a.png':'samples/integrated_fixture/STYLE_A_NON_AI.png','/media/style-b.png':'samples/integrated_fixture/STYLE_B_NON_AI.png','/media/style-c.png':'samples/integrated_fixture/STYLE_C_NON_AI.png'}
 FLIP_CSP="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
 
@@ -631,7 +665,7 @@ class Handler(BaseHTTPRequestHandler):
     def route(self):
         self.guard();p=urlsplit(self.path).path;method=self.command
         if method=='GET' and p in STATIC:
-            f,ct=STATIC[p];return self.respond(200,(ROOT/'static'/f).read_bytes(),ct)
+            f,ct=STATIC[p];return self.respond(200,(ROOT/'static'/f).read_bytes(),ct,csp=PHOTO_CHARACTER_CSP if p=='/photo-characters' else None)
         if method=='GET' and p in MEDIA:
             rel=MEDIA[p];return self.respond(200,(ROOT/rel).read_bytes(),'image/png')
         if method=='GET' and p=='/api/health':return self.j(200,{'status':'ok','release':'EXEC05_PERSONALIZATION_PILOT','site_release':'EXEC07','live_ready':config.ready('FREE_CF_BOOK'),'live_mode':'FREE_CF_BOOK','extended_cloud_ready':config.extended_cloud_ready(),'cloud_image_only_pilot':config.PRIVATE_FLUX_PILOT,'kb_version':knowledge.KB['version'],'sources':len(knowledge.SOURCES),'topics':len(knowledge.TOPICS),'external_paid_calls':False,'description_only':config.DESCRIPTION_ONLY,'real_photo_storage_ready':not config.DESCRIPTION_ONLY and config.PRIVATE_PHOTO_STORAGE_CONFIRMED,'real_local_ready':config.real_local_ready(),'local_qwen_ready':config.local_ready('LOCAL_QWEN'),'local_flux_ready':config.local_ready('LOCAL_FLUX'),'local_comfy_requested':config.comfy_requested(),'local_comfy_configured':config.comfy_requested() and config.local_ready('LOCAL_FLUX'),'local_comfy_live_probe':'NOT_RUN','print_commercial_ready':False,'payment_sandbox':config.PAYMENT_SANDBOX,'bank_configured':bool(config.BANK_INSTRUCTIONS),'demo_admin':({'username':'studio_admin','password':os.getenv('STORY_PREVIEW_ADMIN_PASSWORD',''),'scope':'LOCAL_PREVIEW_ONLY_NOT_PRODUCTION'} if os.getenv('STORY_PREVIEW')=='1' and os.getenv('STORY_PREVIEW_ADMIN_PASSWORD') else None)})
