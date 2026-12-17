@@ -3,6 +3,9 @@
 const isId = s => typeof s==='string' && /^[a-f0-9]{32}$/.test(s);
 const id = () => crypto.randomUUID().replaceAll('-','');
 const leaseMs = 60000;
+// One known historical catalog; never rewrite a persisted quote.
+const legacyPrices=Object.freeze({book:19900,audio:25900,animation:39900});
+const acceptsLegacy=(row,version)=>version==='2026-12-17-hero-preview-v1'&&row.catalog_version==='2026-12-10-v1'&&row.price_mnt===legacyPrices[row.package_id];
 function requireId(value) { if(!isId(value)) throw new Error('INVALID_ID'); }
 function requireRole(actor,role) {
   if(actor?.role!==role || !isId(actor.id)) throw new Error('ACCESS_DENIED');
@@ -36,7 +39,7 @@ export function orderStore(db,{catalog,sandboxEnabled=false,clock=Date.now}) {
         ON CONFLICT(owner_id,request_key) DO NOTHING RETURNING *`,
         id(),actor.id,key,packageId,version,price,now,now);
       const saved=row??await first('SELECT * FROM cloud_test_orders WHERE owner_id=? AND request_key=?',actor.id,key);
-      if(!saved||saved.package_id!==packageId||saved.catalog_version!==version||saved.price_mnt!==price)
+      if(!saved||saved.package_id!==packageId||!((saved.catalog_version===version&&saved.price_mnt===price)||acceptsLegacy(saved,version)))
         throw new Error('IDEMPOTENCY_CONFLICT');
       return view(saved);
     },

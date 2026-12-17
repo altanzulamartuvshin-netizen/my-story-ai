@@ -110,6 +110,13 @@ class Personalization(unittest.TestCase):
         with Image.open(out) as image:self.assertEqual(image.info['synthetic_test_provenance'],'test credential marker')
         self.assertEqual(self.calls,[])
 
+    def legacy_checkpoint(self, order):
+        # These EXEC05 assertions concern the pre-W08/W09 photo workflow.
+        # Only this isolated test store is converted to a legacy fixture.
+        row=studio.get_order(self.a,order['id']);raw=engine.load(order['id'],row['engine_token'])
+        raw.pop('continuity_policy',None);raw.pop('illustration_policy',None);engine.save(raw)
+        return order
+
     def test_extended_photo_book_locks_bible_and_uses_illustrated_sheet(self):
         child = self.create(pages=13)
         self.refs(child)
@@ -130,7 +137,7 @@ class Personalization(unittest.TestCase):
                 return stream.getvalue()
 
         with patch.object(config,'local_ready',return_value=True), patch.object(engine,'provider',return_value=LocalIllustrator()):
-            order = studio.order_add(self.a, self.order_body(child,'LOCAL_QWEN'))
+            order = self.legacy_checkpoint(studio.order_add(self.a, self.order_body(child,'LOCAL_QWEN')))
             oid = order['id']
             order = self.job(order,'styles')
             with self.assertRaises(ValueError):
@@ -162,7 +169,7 @@ class Personalization(unittest.TestCase):
     def test_mock_photo_pipeline_strict_reference_lineage_review_repair(self):
         c=self.create();refs=self.refs(c,3);req={'topic_id':'RECON-HELP','interest':'toys','external_consent':True,'confirm_api_calls':True}
         draft=studio.make_draft(self.a,c,req);self.assertEqual(len(draft['ideas']),3)
-        o=studio.order_add(self.a,self.order_body(c,'FREE_CF_BOOK',draft_id=draft['draft_id']));i=o['id'];self.assertTrue(o['strict_character']);self.assertEqual(studio.order_add(self.a,self.order_body(c,'FREE_CF_BOOK',draft_id=draft['draft_id']))['id'],i)
+        o=self.legacy_checkpoint(studio.order_add(self.a,self.order_body(c,'FREE_CF_BOOK',draft_id=draft['draft_id'])));i=o['id'];self.assertTrue(o['strict_character']);self.assertEqual(studio.order_add(self.a,self.order_body(c,'FREE_CF_BOOK',draft_id=draft['draft_id']))['id'],i)
         with self.assertRaises(ValueError):studio.photo_delete(self.a,c['id'],refs[0]['id'])
         o=self.job(o,'styles');self.assertEqual(o['state'],'STYLE_PREVIEW');self.assertEqual(len(self.calls),4)
         for _,kw in self.calls[1:]:self.assertEqual(len(kw['files']),3);self.assertIn(strict_character.MASTER,kw['data']['prompt'])

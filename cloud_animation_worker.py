@@ -17,7 +17,7 @@ from pathlib import Path
 
 from studio_animation import plan, raw, digest, save
 from studio_media import sha256, local_file, validate_inputs, MAX_CLIP, MAX_BOOK, RATE, PAGES
-from pricing_catalog import package
+from pricing_catalog import order_price
 
 
 class QueueUncertain(RuntimeError):
@@ -104,17 +104,24 @@ def execute_order(*,query,order_id,worker_id,book,source,manifest,job,render,clo
         verify = lambda job, result: checked_audio_result(job, manifest, result, timeline, samples)
     else:
         raise ValueError('Unsupported order package')
-    price = package(package_id).price_mnt
     job=Path(job);job.mkdir(mode=0o700,exist_ok=True)
     if job.is_symlink() or job.stat().st_uid!=os.getuid() or job.stat().st_mode & 0o077:raise ValueError('Private operator job required')
     fd=os.open(job/'queue.lock',os.O_CREAT|os.O_RDWR|os.O_NOFOLLOW,0o600)
     try:
         fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
         path=job/'cloud-receipt.json';manifest_hash=digest(canonical(manifest))
-        rows=query('SELECT id,package_id,state,manifest_sha256 FROM cloud_test_orders WHERE id=?',[order_id])
-        if rows and rows[0]['package_id']==package_id and rows[0]['state']=='ASSEMBLED_TEST':
+        rows=query('SELECT id,package_id,catalog_version,price_mnt,state,manifest_sha256 FROM cloud_test_orders WHERE id=?',[order_id])
+        if not rows or rows[0]['package_id']!=package_id:
+            return {'state':'NOT_CLAIMED','release_allowed':False}
+        version=rows[0]['catalog_version']
+        try: price=order_price(package_id,version)
+        except ValueError: return {'state':'NOT_CLAIMED','release_allowed':False}
+        if rows[0]['price_mnt']!=price:
+            return {'state':'NOT_CLAIMED','release_allowed':False}
+        if rows[0]['state']=='ASSEMBLED_TEST':
             receipt=json.loads(raw(path,65536))
             if receipt.get('order_id')!=order_id or receipt.get('input_manifest_sha256')!=manifest_hash or sha256(path)!=rows[0]['manifest_sha256']:raise ValueError('Stored order receipt mismatch')
+            if 'catalog_version' in receipt and (receipt['catalog_version']!=version or receipt.get('price_mnt')!=price):raise ValueError('Order price snapshot mismatch')
             verify(job,receipt['result'])
             return {'state':'ASSEMBLED_TEST','release_allowed':False,'reused':True}
         if not rows or rows[0]['package_id']!=package_id or rows[0]['state']!='QUEUED':
@@ -122,14 +129,14 @@ def execute_order(*,query,order_id,worker_id,book,source,manifest,job,render,clo
         if path.exists() or (job/'state.json').exists() or (job/'delivery').exists():raise QueueUncertain('Existing render state must be reconciled')
         token=uuid.uuid4().hex;now=clock();expiry=now+lease_ms
         claim=query("""UPDATE cloud_test_orders SET state='RUNNING',worker_id=?,claim_token=?,lease_until=?,updated=?
-            WHERE id=? AND package_id=? AND price_mnt=? AND state='QUEUED' AND authorized_by IS NOT NULL
-            RETURNING id,worker_id,claim_token,lease_until""",[worker_id,token,expiry,now,order_id,package_id,price])
+            WHERE id=? AND package_id=? AND catalog_version=? AND price_mnt=? AND state='QUEUED' AND authorized_by IS NOT NULL
+            RETURNING id,worker_id,claim_token,lease_until""",[worker_id,token,expiry,now,order_id,package_id,version,price])
         if not claim:return {'state':'NOT_CLAIMED','release_allowed':False}
         if claim[0]!={'id':order_id,'worker_id':worker_id,'claim_token':token,'lease_until':expiry}:raise QueueUncertain('Claim confirmation mismatch')
         try:
             if clock()>=expiry:raise QueueUncertain('Lease expired before render')
             result=verify(job,render(book,source,manifest,job))
-            receipt={'schema':1,'order_id':order_id,'input_manifest_sha256':manifest_hash,'result':result,'release_allowed':False}
+            receipt={'schema':1,'order_id':order_id,'input_manifest_sha256':manifest_hash,'catalog_version':version,'price_mnt':price,'result':result,'release_allowed':False}
             save(path,receipt);h=sha256(path)
         except Exception:
             # No automatic requeue after a potentially costly or incomplete render.
@@ -138,7 +145,7 @@ def execute_order(*,query,order_id,worker_id,book,source,manifest,job,render,clo
             raise
         now=clock()
         completed=query("""UPDATE cloud_test_orders SET state='ASSEMBLED_TEST',manifest_sha256=?,worker_id=NULL,claim_token=NULL,lease_until=NULL,updated=?
-            WHERE id=? AND package_id=? AND price_mnt=? AND state='RUNNING' AND worker_id=? AND claim_token=? AND lease_until>? RETURNING id,manifest_sha256""",[h,now,order_id,package_id,price,worker_id,token,now])
+            WHERE id=? AND package_id=? AND catalog_version=? AND price_mnt=? AND state='RUNNING' AND worker_id=? AND claim_token=? AND lease_until>? RETURNING id,manifest_sha256""",[h,now,order_id,package_id,version,price,worker_id,token,now])
         if completed!=[{'id':order_id,'manifest_sha256':h}]:raise QueueUncertain('Completion unconfirmed; reconcile receipt and queue')
         return {'state':'ASSEMBLED_TEST','release_allowed':False,'reused':False}
     finally:os.close(fd)

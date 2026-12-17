@@ -202,14 +202,19 @@ class LocalComfyProvider:
         raise LocalBlocked('Local image generation timed out; no retry')
 
 
-def ollama_chat(messages, schema):
-    payload = {'model': TEXT_MODEL, 'messages': messages, 'format': schema,
-               'stream': False, 'think': False, 'options': {'temperature': 0.4}}
+def ollama_chat(messages, schema, *, model=TEXT_MODEL):
+    if not isinstance(model, str) or not re.fullmatch(r'[a-zA-Z0-9][a-zA-Z0-9_.-]{0,80}:[a-zA-Z0-9_.-]{1,80}', model) or any(x in model.casefold() for x in ('cloud', 'remote')):
+        raise LocalBlocked('Explicit local model tag required')
+    payload = {'model': model, 'messages': messages, 'format': schema,
+               'stream': False, 'think': False, 'options': {'temperature': 0.4, 'num_predict': 9000, 'repeat_penalty': 1.1}}
     with session() as s:
         result = response_json(request(s, 'POST', OLLAMA, '/api/chat', timeout=600, json=payload))
-    if result.get('model') != TEXT_MODEL or result.get('done') is not True or result.get('done_reason') != 'stop':
+    if result.get('model') != model or result.get('done') is not True or result.get('done_reason') != 'stop':
         raise LocalBlocked('Local story response incomplete or wrong model')
     try:
-        return json.loads(result['message']['content'])
-    except (KeyError, TypeError, ValueError):
+        message = result['message']
+        if message.get('role') != 'assistant' or message.get('tool_calls') or not isinstance(message.get('content'), str):
+            raise ValueError()
+        return json.loads(message['content'])
+    except (KeyError, AttributeError, TypeError, ValueError):
         raise LocalBlocked('Local story is not structured JSON') from None

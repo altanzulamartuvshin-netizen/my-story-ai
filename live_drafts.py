@@ -4,7 +4,7 @@ A single bounded call produces three alternatives with full storyboards.
 No automatic retry after unknown outcome, no fallback. Output requires human review.
 """
 import json, hashlib, re, time, secrets, copy
-import config, engine, providers, knowledge, story_language
+import config, engine, providers, knowledge, story_language, story_privacy
 HERO='БААТАР'
 INTERESTS={'art':'drawing','garden':'gardening','toys':'building blocks','animals':'animals','music':'music'}
 SCHEMA={'type':'object','properties':{'ideas':{'type':'array','minItems':3,'maxItems':3,'items':{'type':'object','properties':{'summary':{'type':'string'},**providers.STORY_SCHEMA['properties']},'required':['summary','title','cover_scene','pages']}}},'required':['ideas']}
@@ -31,6 +31,9 @@ def validate(raw, *, interior_pages=9):
         fields={'text','scene'}|({'emotion','location','props'} if interior_pages==12 else set())
         if len(plan['pages'])!=interior_pages or any(set(p)!=fields for p in row['pages']):raise ValueError('Unexpected draft page count or fields')
         texts=[plan['title'],summary]+[p['text'] for p in plan['pages']]
+        fields_to_check = texts + [plan['cover_scene']] + [v for p in plan['pages'] for v in [p['scene'], p.get('emotion', ''), p.get('location', ''), *p.get('props', [])]]
+        privacy_codes = sorted({code for value in fields_to_check for code in story_privacy.inspect(value)})
+        if privacy_codes: raise story_language.EditorialHold(privacy_codes)
         if not all(re.search('[А-Яа-яЁёӨөҮү]',x) for x in texts):raise ValueError('Mongolian text required')
         if HERO not in plan['title'] or not any(HERO in x for x in texts[2:]):raise ValueError('Hero placeholder required')
         if any(HERO in x or not re.search('[A-Za-z]',x) for x in [plan['cover_scene']]+[p['scene'] for p in plan['pages']]):raise ValueError('Scene must be generic and English')

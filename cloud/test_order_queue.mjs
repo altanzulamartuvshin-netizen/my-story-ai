@@ -81,3 +81,14 @@ test('expired claims are interrupted, never automatically repeated or published'
   assert.equal(await s.get(customer,r.id).then(x=>x.state),'INTERRUPTED');
   assert.equal(await s.authorize(admin,r.id,true),null);
 });
+test('catalog rollout preserves old idempotent receipts and prices, new orders use new quotes',async t=>{
+ const {s,raw}=fixture(t);const old=await s.create(customer,key(1),'book');
+ const newCatalog={...catalog,catalog_version:'2026-12-17-hero-preview-v1',packages:[{id:'book',price_mnt:9900},{id:'audio',price_mnt:19900},{id:'animation',price_mnt:39900}]};
+ const db={prepare:sql=>({bind:(...args)=>({first:async()=>raw.prepare(sql).get(...args)??null})})};
+ const upgraded=orderStore(db,{catalog:newCatalog,sandboxEnabled:true,clock:()=>1000});
+ assert.deepEqual(await upgraded.create(customer,key(1),'book'),old);
+ const fresh=await upgraded.create(customer,key(2),'book');assert.equal(fresh.price_mnt,9900);assert.equal(fresh.catalog_version,newCatalog.catalog_version);
+ await assert.rejects(upgraded.create(customer,key(1),'audio'));
+ raw.prepare('UPDATE cloud_test_orders SET price_mnt=1 WHERE id=?').run(old.id);
+ await assert.rejects(upgraded.create(customer,key(1),'book'));
+});

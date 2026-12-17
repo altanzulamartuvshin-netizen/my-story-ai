@@ -101,6 +101,8 @@ def generate_draft(draft_id, key, age, topic_id, interest, api, save_receipt):
         api.engine.reserve({'id': draft_id, 'mode': MODE, 'cost_attempts': {'text': 0, 'image': 0}}, 'text')
         raw = rt.ollama_chat(messages, schema)
         plans = api.live_drafts.validate(raw, interior_pages=12)
+        if check_text() != receipt['installed_model_digest_before_call']:
+            raise rt.LocalBlocked('Installed text model changed during request')
         if current_key(api) != key:
             raise rt.LocalBlocked('Local configuration changed during request')
         receipt.update(status='RESPONSE_VALIDATED', actual_model=rt.TEXT_MODEL,

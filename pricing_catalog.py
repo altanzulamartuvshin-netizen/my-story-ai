@@ -1,7 +1,7 @@
-"""Owner-approved MY STORY AI prices. Quote-only until commerce gates pass."""
+"""Provisional MY STORY HERO launch prices. Quote-only until commerce gates pass."""
 from dataclasses import dataclass
 
-CATALOG_VERSION = '2026-12-10-v1'
+CATALOG_VERSION = '2026-12-17-hero-preview-v1'
 CURRENCY = 'MNT'
 
 
@@ -14,8 +14,8 @@ class Package:
 
 
 PACKAGES = (
-    Package('book', 'Онлайн үлгэрийн ном', 19900, ('online_reader',)),
-    Package('audio', 'Ярьдаг үлгэрийн ном', 25900, ('online_reader', 'narration')),
+    Package('book', 'Онлайн үлгэрийн ном', 9900, ('online_reader',)),
+    Package('audio', 'Ярьдаг үлгэрийн ном', 19900, ('online_reader', 'narration')),
     Package('animation', 'Хүүхэлдэйн кино', 39900,
             ('online_reader', 'narration', 'animation')),
 )
@@ -26,6 +26,18 @@ def package(package_id: str) -> Package:
         if item.id == package_id:
             return item
     raise ValueError('Багцын сонголт буруу.')
+
+
+# An existing order retains its original amount and version. Never reprice it.
+LEGACY_CATALOG_VERSION = '2026-12-10-v1'
+_LEGACY_PRICES = {'book': 19900, 'audio': 25900, 'animation': 39900}
+
+def order_price(package_id: str, catalog_version: str) -> int:
+    if catalog_version == CATALOG_VERSION:
+        return package(package_id).price_mnt
+    if catalog_version == LEGACY_CATALOG_VERSION and package_id in _LEGACY_PRICES:
+        return _LEGACY_PRICES[package_id]
+    raise ValueError('Unknown order catalog snapshot')
 
 
 def upgrade_quote(current: str, target: str) -> dict:

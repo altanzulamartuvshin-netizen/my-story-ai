@@ -4,6 +4,7 @@ Only applied to the extended cloud pilot. A clean result still needs human revie
 import re
 import unicodedata
 from collections import Counter
+import story_privacy
 
 WORD = re.compile(r'[\u0400-\u04ff]+', re.UNICODE)
 # Observed failures in the fictional 20B smoke, not a general vocabulary ban.
@@ -31,13 +32,20 @@ class EditorialHold(ValueError):
 def inspect(plan, *, hero='БААТАР'):
     """Return stable issue codes only; never log customer names or story contents."""
     codes = set()
+    if not isinstance(plan, dict):
+        return ['INVALID_PLAN']
     pages = plan.get('pages', [])
-    if len(pages) != 12:
+    if not isinstance(pages, list) or len(pages) != 12:
         return ['PAGE_COUNT']
+    codes.update(story_privacy.inspect(plan.get('title')))
     prefixes = Counter()
     phrases = Counter()
     normalized = set()
     for p in pages:
+        if not isinstance(p, dict) or not isinstance(p.get('text'), str):
+            codes.add('INVALID_PAGE')
+            continue
+        codes.update(story_privacy.inspect(p['text']))
         t = unicodedata.normalize('NFKC', p['text'])
         if isinstance(hero, str) and hero:
             t = t.replace(hero, 'БААТАР')
@@ -57,7 +65,13 @@ def inspect(plan, *, hero='БААТАР'):
         if len(w) >= 2:
             prefixes[tuple(w[:2])] += 1
         phrases.update({tuple(w[j:j+3]) for j in range(len(w)-2)})
-        if any('speech bubble' in str(x).casefold() for x in p.get('props', [])):
+        props = p.get('props', [])
+        if not isinstance(props, list) or any(not isinstance(x, str) for x in props):
+            codes.add('INVALID_PAGE')
+            continue
+        for value in [p.get('scene', ''), p.get('emotion', ''), p.get('location', ''), *props]:
+            codes.update(story_privacy.inspect(value))
+        if any('speech bubble' in x.casefold() for x in props):
             codes.add('UNWANTED_TEXT_PROP')
     if any(n >= 4 for n in prefixes.values()) or any(n >= 4 for n in phrases.values()):
         codes.add('REPETITIVE_PHRASING')

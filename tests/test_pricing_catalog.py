@@ -5,15 +5,19 @@ import pricing_catalog as pricing
 class PricingCatalogTests(unittest.TestCase):
     def test_exact_owner_prices(self):
         self.assertEqual({p.id: p.price_mnt for p in pricing.PACKAGES},
-                         {'book': 19900, 'audio': 25900, 'animation': 39900})
+                         {'book': 9900, 'audio': 19900, 'animation': 39900})
+
+    def test_catalog_revision_changes_with_prices(self):
+        self.assertNotEqual(pricing.CATALOG_VERSION, '2026-12-10-v1')
+        self.assertEqual(pricing.public_catalog()['catalog_version'], pricing.CATALOG_VERSION)
 
     def test_integer_mnt(self):
         self.assertTrue(all(type(p.price_mnt) is int for p in pricing.PACKAGES))
         self.assertEqual(pricing.public_catalog()['currency'], 'MNT')
 
     def test_all_upgrade_pairs(self):
-        pairs = {('book', 'audio'): 6000, ('audio', 'animation'): 14000,
-                 ('book', 'animation'): 20000}
+        pairs = {('book', 'audio'): 10000, ('audio', 'animation'): 20000,
+                 ('book', 'animation'): 30000}
         for (a, b), amount in pairs.items():
             with self.subTest(a=a, b=b):
                 quote = pricing.upgrade_quote(a, b)
@@ -40,7 +44,7 @@ class PricingCatalogTests(unittest.TestCase):
         catalog = pricing.public_catalog()
         catalog['packages'][0]['price_mnt'] = 1
         catalog['packages'][0]['includes'].append('animation')
-        self.assertEqual(pricing.package('book').price_mnt, 19900)
+        self.assertEqual(pricing.package('book').price_mnt, 9900)
         self.assertEqual(pricing.package('book').includes, ('online_reader',))
 
     def test_checkout_remains_disabled(self):
@@ -62,3 +66,11 @@ class PricingCatalogTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+class HistoricalPriceTests(unittest.TestCase):
+    def test_order_price_uses_recorded_catalog_version(self):
+        self.assertEqual(pricing.order_price('book',pricing.LEGACY_CATALOG_VERSION),19900)
+        self.assertEqual(pricing.order_price('audio',pricing.LEGACY_CATALOG_VERSION),25900)
+        self.assertEqual(pricing.order_price('book',pricing.CATALOG_VERSION),9900)
+        self.assertEqual(pricing.order_price('audio',pricing.CATALOG_VERSION),19900)
+        with self.assertRaises(ValueError):pricing.order_price('audio','unknown')

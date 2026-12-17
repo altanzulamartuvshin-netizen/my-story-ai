@@ -57,11 +57,12 @@ class DetailedRelease(unittest.TestCase):
     remote=extended.ExtendedCloud.remote
     extended_child=extended.ExtendedCloud.extended_child
     job=extended.ExtendedCloud.job
+    legacy_checkpoint=extended.ExtendedCloud.legacy_checkpoint
 
     def test_13_page_release_requires_all_143_explicit_character_decisions(self):
         self.extended_child()
         with patch.object(config,'EXTENDED_CLOUD_PILOT',True):
-            o,_=self.order();i=o['id'];o=self.job(self.job(o,'styles'),'style:B')
+            o,_=self.order();self.legacy_checkpoint(o);i=o['id'];o=self.job(self.job(o,'styles'),'style:B')
             o=studio.action(self.user,i,{'action':'approve','approve':True,'revision':o['revision'],'preview_review':{'source_match':True,'same_character':True,'safe':True,'story_sample':True}})
             o=studio.action(self.user,i,{'action':'approve_story','story_sha256':o['story_sha256']})
             o=self.job(o,'preview_book');o=studio.action(self.user,i,{'action':'approve_book_preview','preview_sha256':o['preview_sha256'],'visual_review':True})

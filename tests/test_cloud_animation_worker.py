@@ -47,7 +47,7 @@ class WorkerTest(unittest.TestCase):
         self.add(OTHER,'audio',25900)
     def tearDown(self):self.conn.close()
     def add(self,id,package,price):
-        self.conn.execute("INSERT INTO cloud_test_orders(id,owner_id,request_key,package_id,catalog_version,price_mnt,state,created,updated,authorized_by) VALUES(?,?,?,?,'v1',?,'QUEUED',1,1,?)",(id,'e'*32,id,package,price,ADMIN));self.conn.commit()
+        self.conn.execute("INSERT INTO cloud_test_orders(id,owner_id,request_key,package_id,catalog_version,price_mnt,state,created,updated,authorized_by) VALUES(?,?,?,?,'2026-12-10-v1',?,'QUEUED',1,1,?)",(id,'e'*32,id,package,price,ADMIN));self.conn.commit()
     def query(self,sql,args):
         rows=self.conn.execute(sql,args).fetchall();self.conn.commit();return [dict(r) for r in rows]
     def status(self,id=ORDER):return self.query('SELECT * FROM cloud_test_orders WHERE id=?',[id])[0]

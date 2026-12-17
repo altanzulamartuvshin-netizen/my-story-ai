@@ -46,10 +46,10 @@ class PackageTest(unittest.TestCase):
         with self.assertRaises(exc):self.run_package(kind,**kw)
         self.assertFalse(self.out.exists())
     def test_book(self):
-        r=self.run_package();self.verify(r,'book',{'book.epub','reader.html'});self.assertEqual(r['price_mnt'],19900)
+        r=self.run_package();self.verify(r,'book',{'book.epub','reader.html'});self.assertEqual(r['price_mnt'],9900)
         self.assertIn('Content-Security-Policy',(self.out/'reader.html').read_text())
     def test_audio(self):
-        r=self.run_package('audio',book=self.book,source=self.source,manifest=self.manifest('audio'));self.verify(r,'audio',{'book.epub','reader.html','narrated.html','narration.mp3'});self.assertEqual(r['price_mnt'],25900);self.assertEqual(r['audio_duration_s'],6.5)
+        r=self.run_package('audio',book=self.book,source=self.source,manifest=self.manifest('audio'));self.verify(r,'audio',{'book.epub','reader.html','narrated.html','narration.mp3'});self.assertEqual(r['price_mnt'],19900);self.assertEqual(r['audio_duration_s'],6.5)
     def test_animation(self):
         r=self.run_package('animation',book=self.book,source=self.source,manifest=self.manifest('animation'));self.verify(r,'animation',{'book.epub','reader.html','narrated.html','narration.mp3','animation.mp4'});self.assertEqual(r['price_mnt'],39900);self.assertEqual(r['video_frames'],156);self.assertLessEqual(r['av_delta_ms'],42)
     def test_revoked_or_unreviewed(self):

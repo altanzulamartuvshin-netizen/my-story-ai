@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from pricing_catalog import public_catalog
 
-TITLE = 'Хүүхдийн хувийн үлгэрийн ном | MY STORY AI'
+TITLE = 'Хүүхдийн хувийн үлгэрийн ном | MY STORY HERO'
 DESCRIPTION = ('Хүүхдийн нас, сонирхолд тохирсон 13 хуудаст зурагт үлгэрийн ном, '
                'дуу оруулгатай ном, хөдөлгөөнт хүүхэлдэйн киноны багцуудтай танилцаарай.')
 FEATURES = {
@@ -59,14 +59,14 @@ def build(output, *, canonical_origin=None, indexable=False):
 {head}<link rel="stylesheet" href="/landing.css">
 </head><body>
 <a class="skip" href="#main">Агуулга руу</a>
-<header><span class="brand">MY STORY AI</span><nav aria-label="Үндсэн цэс"><a href="#packages">Багцууд</a><a href="#process">Хэрхэн бүтэх вэ?</a><a href="#privacy">Нууцлал</a></nav></header>
-<main id="main"><section class="hero"><h1>Хүүхэд бүр өөрийн үлгэртэй</h1>
+<header><span class="brand">MY STORY HERO</span><nav aria-label="Үндсэн цэс"><a href="#packages">Багцууд</a><a href="#process">Хэрхэн бүтэх вэ?</a><a href="#privacy">Нууцлал</a></nav></header>
+<main id="main"><section class="hero"><h1>Би өөрөө үлгэрийн баатар</h1>
 <p>Хүүхдийн нас, дуртай зүйлс, зан араншинд тохируулан бүтээх хувийн зурагт үлгэрийн ном. Хавтас болон 12 өгүүлэмжээр адал явдлыг өрнүүлэхээр төлөвлөсөн.</p>
-<p class="note">Захиалга, төлбөр одоогоор нээгдээгүй. Энд зөвхөн бүтээгдэхүүний танилцуулга, баталсан үнэ байна.</p></section>
+<p class="note">Захиалга, төлбөр одоогоор нээгдээгүй. Энд зөвхөн бүтээгдэхүүний танилцуулга, урьдчилсан үнэ байна.</p></section>
 <section id="packages"><h2>Үлгэрийн гурван багц</h2><div class="grid">{''.join(cards)}</div></section>
 <section id="process"><h2>Үлгэр хэрхэн бүтэх вэ?</h2><ol><li>Нас, сонирхол, үлгэрийн сэдвийг сонгоно.</li><li>Дүрийн загвар болон өгүүлэмжийг хянаж батална.</li><li>Сонгосон багцын ном, дуу эсвэл киног хүлээн авна.</li></ol><p>Энэ нь төлөвлөсөн үйлчилгээний дараалал. Онлайн үүсгэлт, хүргэлтийн баталгаажуулалт үргэлжилж байна.</p></section>
 <section id="privacy"><h2>Хүүхдийн мэдээллийн хамгаалалт</h2><p>Энэ танилцуулгын хуудас хүүхдийн зураг, нэр, холбоо барих мэдээлэл цуглуулахгүй. Хувийн ном, зураг болон захиалга нь тусдаа хамгаалагдсан үйлчилгээ байх ёстой.</p><p>Бодит зураг боловсруулах нөхцөл, зөвшөөрөл, устгалтын журам нь үйлчилгээ нээгдэхээс өмнө баталгаажна.</p></section></main>
-<footer>MY STORY AI · Бүтээгдэхүүний танилцуулга</footer></body></html>
+<footer>MY STORY HERO · Бүтээгдэхүүний танилцуулга</footer></body></html>
 '''
     headers = ('/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: no-referrer\n'
                "  Content-Security-Policy: default-src 'none'; style-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'\n")

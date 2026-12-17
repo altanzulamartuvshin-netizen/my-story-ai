@@ -9,7 +9,7 @@ class ReceiptRecovery(unittest.TestCase):
     def setUp(self):
         self.h=harness.Personalization();self.h.setUp();self.addCleanup(self.h.tearDown)
         c=self.h.create();self.h.refs(c)
-        self.o=studio.order_add(self.h.a,self.h.order_body(c))
+        self.o=self.h.legacy_checkpoint(studio.order_add(self.h.a,self.h.order_body(c)))
         r=studio.get_order(self.h.a,self.o['id']);self.i=r['id'];self.t=r['engine_token']
     def raw(self):return engine.load(self.i,self.t)
     def first(self):

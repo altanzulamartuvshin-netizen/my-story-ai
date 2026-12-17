@@ -17,9 +17,12 @@ function fixture(t,entry,blob=encoded,receipt=sha){
   copyFileSync(new URL(entry,root),join(dir,'entry.mjs'));
   // Exercise the real entrypoint with observation-only downstream boundaries.
   // No claim of real auth, D1 or EPUB reader validation from these doubles.
-  writeFileSync(join(dir,'worker.mjs'),`export function handle(request,env,payload){return new Response(JSON.stringify({catalog:payload.catalog,available:typeof payload.epubBase64==='string',value:payload.epubBase64??null}),{status:payload.epubBase64?200:503});}`);
+  writeFileSync(join(dir,'worker.mjs'),`export function prepareRequest(){throw new Error("unexpected request")} export function handle(request,env,payload){return new Response(JSON.stringify({catalog:payload.catalog,available:typeof payload.epubBase64==='string',value:payload.epubBase64??null}),{status:payload.epubBase64?200:503});}`);
   writeFileSync(join(dir,'sandbox_book.mjs'),`export function sandboxFetch(request,env,payload,handle){return handle(request,env,payload);}`);
   writeFileSync(join(dir,'private_media.mjs'),`export function privateMediaFetch(){return null;}`);
+  writeFileSync(join(dir,'sandbox_intake.mjs'),`export function sandboxIntakeFetch(){return null;}`);
+  writeFileSync(join(dir,'sandbox_audio.mjs'),`export function sandboxAudioFetch(){return null;}`);
+  writeFileSync(join(dir,'sandbox_audio_ui.mjs'),`export function sandboxAudioUI(){return null;}`);
   writeFileSync(join(dir,'preview-data.mjs'),'export default {catalog:{checkout_enabled:false},epubBase64:"untrusted-inline"};');
   writeFileSync(join(dir,'epub-data.mjs'),'export default '+JSON.stringify(blob)+';\n'+(receipt===null?'':'export const sha256='+JSON.stringify(receipt)+';\n'));
   const guard=new URL('epub_guard.mjs',root);if(existsSync(guard))copyFileSync(guard,join(dir,'epub_guard.mjs'));

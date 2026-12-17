@@ -67,11 +67,11 @@ def check_image(s, entry, count):
     validate_graph(entry, count, info)
 
 
-def check_text():
+def check_text(model=rt.TEXT_MODEL):
     with rt.session() as s:
         data = rt.response_json(rt.request(s, 'GET', rt.OLLAMA, '/api/tags', timeout=15))
-    matches = [m for m in data.get('models', []) if isinstance(m, dict) and m.get('name') == rt.TEXT_MODEL] if isinstance(data.get('models'), list) else []
-    if len(matches) != 1 or not isinstance(matches[0].get('digest'), str) or not re.fullmatch(r'(?:sha256:)?[a-f0-9]{64}', matches[0]['digest']):
+    matches = [m for m in data.get('models', []) if isinstance(m, dict) and m.get('name') == model] if isinstance(data.get('models'), list) else []
+    if len(matches) != 1 or matches[0].get('remote_model') or matches[0].get('remote_host') or not isinstance(matches[0].get('digest'), str) or not re.fullmatch(r'(?:sha256:)?[a-f0-9]{64}', matches[0]['digest']):
         raise rt.LocalBlocked('Required Ollama model not installed or digest unavailable')
     return matches[0]['digest']
 

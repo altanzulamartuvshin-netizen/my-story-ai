@@ -52,7 +52,7 @@ class AudioOrderTests(unittest.TestCase):
         self.add(OTHER,'animation',39900)
         self.clock=1000000
     def add(self,id,package,price,state='QUEUED'):
-        self.db.execute('INSERT INTO cloud_test_orders(id,owner_id,request_key,package_id,catalog_version,price_mnt,state,created,updated,authorized_by) VALUES(?,?,?,?,?,?,?,?,?,?)',(id,'e'*32,id,package,'v1',price,state,1,1,None if state=='AWAITING_SANDBOX_AUTH' else ADMIN))
+        self.db.execute('INSERT INTO cloud_test_orders(id,owner_id,request_key,package_id,catalog_version,price_mnt,state,created,updated,authorized_by) VALUES(?,?,?,?,?,?,?,?,?,?)',(id,'e'*32,id,package,'2026-12-10-v1',price,state,1,1,None if state=='AWAITING_SANDBOX_AUTH' else ADMIN))
         self.db.commit()
     def query(self,sql,args):
         rows=self.db.execute(sql,args).fetchall();self.db.commit();return [dict(r) for r in rows]
@@ -86,6 +86,16 @@ class AudioOrderTests(unittest.TestCase):
         self.assertEqual(self.state()['state'],'QUEUED')
     def test_wrong_package_not_claimed(self):
         self.assertEqual(self.execute(order_id=OTHER)['state'],'NOT_CLAIMED');self.assertEqual(self.state(OTHER)['state'],'QUEUED')
+    def test_new_catalog_and_legacy_version_are_bound(self):
+        self.query("UPDATE cloud_test_orders SET catalog_version=?,price_mnt=? WHERE id=?",["2026-12-17-hero-preview-v1",19900,ORDER])
+        self.assertEqual(self.execute()["state"],"ASSEMBLED_TEST")
+        receipt=json.loads((self.job/"cloud-receipt.json").read_text())
+        self.assertEqual((receipt["catalog_version"],receipt["price_mnt"]),("2026-12-17-hero-preview-v1",19900))
+        self.assertTrue(self.execute()["reused"])
+    def test_unknown_catalog_not_claimed(self):
+        self.query("UPDATE cloud_test_orders SET catalog_version=? WHERE id=?",["unknown",ORDER])
+        self.assertEqual(self.execute()["state"],"NOT_CLAIMED")
+        self.assertEqual(self.state()["state"],"QUEUED")
     def test_price_mismatch_not_claimed(self):
         self.query('UPDATE cloud_test_orders SET price_mnt=1 WHERE id=?',[ORDER])
         self.assertEqual(self.execute()['state'],'NOT_CLAIMED');self.assertEqual(self.state()['state'],'QUEUED')
