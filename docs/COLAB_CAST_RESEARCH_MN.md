@@ -28,3 +28,7 @@ V1 T4 туршилтад GPU → ZIP → My Story AI гэсэн холболт �
 - https://huggingface.co/guoyww/animatediff-sparsectrl-rgb ; https://huggingface.co/guoyww/animatediff-motion-adapter-v1-5-3 — FP16 safetensors хувилбарууд.
 - https://github.com/guoyww/AnimateDiff — academic use disclaimer; https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-v1-5 — SD1.5 model card, CreativeML OpenRAIL-M.
 - https://research.google.com/colaboratory/faq.html — үнэгүй notebook GPU quota баталгаагүй.
+
+### Бодит T4 туршилтын нөөцийн тэмдэглэл
+
+Эхний V2 туршилт үнэгүй Colab-ийн 12.67 GB host RAM дүүрч runtime тасарсан; зураг, бичлэг баталгаажаагүй. Шинэ оролдлого SDXL FP16 үндсэн загварыг эхэлж GPU-д шилжүүлэн хоёр эх дүрийг үүсгээд, дараа нь тусдаа image encoder болон adapter-ийг ачаална. 14 GiB-аас бага GPU дээр энэ горимыг эхлүүлэхгүй. Энэ арга GPU дээр ажиллах нь хараахан баталгаажаагүй; санах ой дахин хүрэхгүй бол төлбөртэй үйлчилгээ рүү автоматаар шилжихгүй.

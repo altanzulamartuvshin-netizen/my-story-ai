@@ -5,6 +5,7 @@ Research only (including AnimateDiff academic-use restriction). It never marks
 an image, video, or model as production-ready. Run stages in separate processes.
 """
 import argparse
+import gc
 import json
 import re
 import time
@@ -111,27 +112,39 @@ def image(root):
     torch,device=base.get_runtime()
     from diffusers import StableDiffusionXLPipeline
     from diffusers.image_processor import IPAdapterMaskProcessor
-    from transformers import CLIPVisionModelWithProjection
+    from transformers import CLIPVisionModelWithProjection, CLIPImageProcessor
     began=time.monotonic(); rev,adapt_rev=map(base.revision,IMAGE_MODELS)
     print('SDXL and IP-Adapter revisions:',rev,adapt_rev,flush=True)
-    encoder=CLIPVisionModelWithProjection.from_pretrained(ADAPTER,subfolder='models/image_encoder',
-                 revision=adapt_rev,torch_dtype=torch.float16,use_safetensors=True,token=False)
+    # Free Colab T4 has more device memory than usable host RAM. Keep the base
+    # on GPU before loading the separate image encoder; CPU offload would retain
+    # both models in the host, which exhausted the first real runtime.
+    if device.total_memory < 14*1024**3:
+        raise RuntimeError('This unverified low-host-RAM strategy needs a GPU with at least 14 GiB')
+    print('Loading base SDXL without image encoder (FP16, low host memory)...',flush=True)
     pipe=StableDiffusionXLPipeline.from_pretrained(IMAGE,revision=rev,variant='fp16',torch_dtype=torch.float16,
-                  image_encoder=encoder,use_safetensors=True,token=False)
-    # Generate separate source illustrations before loading the adapter; do not use private input.
-    pipe.enable_model_cpu_offload();pipe.enable_vae_tiling()
+                  image_encoder=None,low_cpu_mem_usage=True,use_safetensors=True,token=False).to('cuda')
+    gc.collect();pipe.enable_vae_tiling()
+    print('Base on device; generating separate fictional references...',flush=True)
     refs=[]
     with torch.inference_mode():
         for i,prompt in enumerate(REFERENCE_PROMPTS):
             im=pipe(prompt=prompt,negative_prompt=NEGATIVE,width=SIZE[0],height=SIZE[1],num_inference_steps=STEPS,
                        generator=torch.Generator('cpu').manual_seed(SEED+i)).images[0].convert('RGB')
             im.save(root/REFS[i]);refs.append(im)
+    gc.collect()
+    print('References generated; loading image encoder on device...',flush=True)
+    encoder=CLIPVisionModelWithProjection.from_pretrained(ADAPTER,subfolder='models/image_encoder',
+             revision=adapt_rev,torch_dtype=torch.float16,low_cpu_mem_usage=True,use_safetensors=True,token=False).to('cuda')
+    pipe.register_modules(image_encoder=encoder,feature_extractor=pipe.feature_extractor or CLIPImageProcessor())
+    gc.collect()
+    print('Loading separate spatial adapter...',flush=True)
     # Diffusers supports mask-based conditioning: each reference owns a spatial region.
     pipe.load_ip_adapter(ADAPTER,subfolder='sdxl_models',weight_name=ADAPTER_WEIGHT,
                          revision=adapt_rev,image_encoder_folder=None,token=False)
     pipe.set_ip_adapter_scale([[0.65,0.65]])
     mask=IPAdapterMaskProcessor().preprocess(masks(*SIZE),height=SIZE[1],width=SIZE[0])
     mask=[mask.reshape(1,mask.shape[0],mask.shape[2],mask.shape[3])]
+    print('Generating action keyframes with two spatial references...',flush=True)
     with torch.inference_mode():
         for i,prompt in enumerate(SCENE_PROMPTS):
             im=pipe(prompt=prompt,negative_prompt=NEGATIVE,width=SIZE[0],height=SIZE[1],num_inference_steps=STEPS,
