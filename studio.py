@@ -696,6 +696,21 @@ class Handler(BaseHTTPRequestHandler):
                     or self.headers.get('X-Forwarded-Host')):
                 raise PermissionError('Local private cast only')
             return self.private_cast_route(u,p,method)
+        colab_match=re.fullmatch(r'/api/admin/colab-pilot/([a-f0-9]{32})(?:/(reference\.png|scene\.png|motion\.mp4|report\.json))?',p)
+        if method=='GET' and colab_match:
+            require_admin(u)
+            if (os.getenv('STORY_COLAB_PILOT_PREVIEW')!='1' or not private_photo_cast.local_context()
+                or self.client_address[0] not in ('127.0.0.1','::1')
+                or any(self.headers.get(h) for h in ('Forwarded','X-Forwarded-For','X-Forwarded-Host'))):
+                raise PermissionError('Local fictional GPU preview only')
+            import colab_pilot_import as ci
+            pid,name=colab_match.groups();store=config.DATA/'colab-pilots'
+            if store.is_symlink():raise ValueError('Invalid pilot store')
+            root=store/pid
+            if name=='report.json':return self.j(200,ci.preview_report(root))
+            if name:return self.respond(200,ci.preview_asset(root,name),'video/mp4' if name=='motion.mp4' else 'image/png')
+            return self.respond(200,ci.comparison_html(root),'text/html; charset=utf-8',
+                csp="default-src 'none'; style-src 'self'; img-src 'self'; media-src 'self'; base-uri 'none'; frame-ancestors 'none'")
         trial_match=re.fullmatch(r'/api/admin/page10-trial/([a-f0-9]{32})',p)
         if method=='GET' and trial_match:
             require_admin(u)

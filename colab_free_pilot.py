@@ -60,7 +60,7 @@ def write_json(path, obj):
 def read_job(root):
     raw=(root/'job.json').read_bytes()
     payload=json.loads(raw)
-    if payload != job(payload.get('job_id')) or raw!=canonical(payload):
+    if not isinstance(payload,dict) or raw!=canonical(job(payload.get('job_id'))):
         raise ValueError('Invalid pilot job, custom inputs not permitted')
     return payload
 

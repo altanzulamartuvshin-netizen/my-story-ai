@@ -70,3 +70,5 @@ select{display:block;width:100%;min-height:42px;padding:8px 10px;margin-top:5px;
 .private-cast .story-art audio{width:100%;max-width:520px}
 .private-cast .story-art video{display:block;width:100%;max-width:760px;max-height:440px;background:#101614;border-radius:10px}
 .private-cast .story-art .tile{min-width:0;overflow-wrap:anywhere}
+
+.colab-pilot-preview h1{font-size:clamp(25px,5vw,42px);letter-spacing:-.025em}.colab-pilot-images{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:16px}.colab-pilot-preview figure{margin:0}.colab-pilot-preview img,.colab-pilot-preview video{display:block;width:100%;max-width:768px;height:auto;background:#e4e8de;border-radius:10px}.colab-pilot-preview figcaption{margin:7px 0 0;color:var(--muted)}
