@@ -61,3 +61,9 @@ select{display:block;width:100%;min-height:42px;padding:8px 10px;margin-top:5px;
 .private-cast #sceneCast{display:grid;gap:8px}
 .private-cast #deleteProject{margin-bottom:20px}
 .private-cast #people img,.private-cast #scenes img{max-height:320px}
+
+.private-cast .story-editor{display:grid;gap:12px;margin:16px 0}
+.private-cast .story-editor article,.private-cast .story-audit article,.private-cast .story-art article{display:grid;gap:8px;margin:10px 0}
+.private-cast .story-editor label{min-width:0}
+.private-cast .story-art img{display:block;max-width:420px;max-height:420px;width:100%;height:auto;object-fit:contain}
+.private-cast .story-audit,.private-cast .story-art{margin:16px 0}

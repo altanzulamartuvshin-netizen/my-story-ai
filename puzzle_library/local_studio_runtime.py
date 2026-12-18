@@ -202,15 +202,29 @@ class LocalComfyProvider:
         raise LocalBlocked('Local image generation timed out; no retry')
 
 
-def ollama_chat(messages, schema, *, model=TEXT_MODEL):
+def ollama_chat(messages, schema, *, model=TEXT_MODEL, num_ctx=None):
     if not isinstance(model, str) or not re.fullmatch(r'[a-zA-Z0-9][a-zA-Z0-9_.-]{0,80}:[a-zA-Z0-9_.-]{1,80}', model) or any(x in model.casefold() for x in ('cloud', 'remote')):
         raise LocalBlocked('Explicit local model tag required')
     payload = {'model': model, 'messages': messages, 'format': schema,
                'stream': False, 'think': False, 'options': {'temperature': 0.4, 'num_predict': 9000, 'repeat_penalty': 1.1}}
+    if num_ctx is not None:
+        if type(num_ctx) is not int or not 16384 <= num_ctx <= 32768:
+            raise LocalBlocked('Invalid bounded local context')
+        payload['options']['num_ctx']=num_ctx
     with session() as s:
         result = response_json(request(s, 'POST', OLLAMA, '/api/chat', timeout=600, json=payload))
     if result.get('model') != model or result.get('done') is not True or result.get('done_reason') != 'stop':
         raise LocalBlocked('Local story response incomplete or wrong model')
+    if num_ctx is not None:
+        # Explicit context request plus server token counts. Fail near the
+        # configured ceiling rather than accept a potentially clipped response.
+        # These counts are not proof of semantic coverage or server configuration.
+        prompt_count,output_count=result.get('prompt_eval_count'),result.get('eval_count')
+        if (type(prompt_count) is not int or type(output_count) is not int
+                or not 0<prompt_count<=num_ctx-payload['options']['num_predict']
+                or not 0<output_count<=payload['options']['num_predict']
+                or prompt_count+output_count>=num_ctx):
+            raise LocalBlocked('Local story context or output token budget not verified')
     try:
         message = result['message']
         if message.get('role') != 'assistant' or message.get('tool_calls') or not isinstance(message.get('content'), str):

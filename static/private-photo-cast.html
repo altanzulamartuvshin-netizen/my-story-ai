@@ -7,7 +7,19 @@
 <section id="project" hidden class="tile"><h2 id="title"></h2><button id="deleteProject" class="secondary" type="button">Төсөл болон бүх зургийг устгах</button>
 <h3>1. Дүрүүдээ бүртгэх</h3>
 <form id="addPerson"><label>Дүрийн хоч<input id="personName" maxlength="30" required></label><label>Үүрэг<select id="role" required></select></label><label class="check"><input id="rights" type="checkbox" required> Энэ хүний (амьтны эзний) зөвшөөрөлтэй; хүүхэд бол асран хамгаалагч зөвшөөрсөн.</label><label class="check"><input id="oneSubject" type="checkbox" required> Зөвхөн тухайн дүрийг харуулсан тусдаа зураг оруулна.</label><button>Дүр нэмэх</button></form><div id="people" class="tiles"></div>
-<h3>2. Хамтарсан үзэгдэл</h3><p>Оролцох дүрүүдээ сонгоно. Эхлээд төсөлд бүртгэсэн бүх дүрийн зураг, мастер төрхийг батална. Дараа нь нэг үзэгдэлд 1–4 дүр сонгоно.</p>
+<h3>2. Өөрийн санаагаар бүтэн үлгэр зохиох</h3>
+<p>Таны санааг өөрчлөхгүй, шалтгаан–үйлдэл–үр дүн–төгсгөлийг бүрэн тусгасан зохиол бичнэ. Дүрүүд зурагтай бүртгэлээс сонгогдоно.</p>
+<p id="storyAvailability" class="small"></p>
+<form id="storyForm">
+<label>Үлгэрийн санаа<textarea id="idea" rows="5" maxlength="3000" required placeholder="Хүүхдийн сонирхол, нөхцөл байдал, ямар зүйлийг ойлгуулахыг дэлгэрэнгүй бичээрэй."></textarea></label>
+<label>Заавал тусгах санаа (нэг мөрөнд нэг шаардлага)<textarea id="requirements" rows="4" maxlength="3000" required placeholder="Яагаад энэ арга үр дүнтэй болохыг харуулах&#10;Дараа нь хүүхэд өөрөө шинэ аргаа хэрэглэж сурах"></textarea></label>
+<div class="split"><label>Нас<select id="storyAge"><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select></label><label>Номын урт<select id="storyLength"><option value="9">10 нүүр (хавтас + 9)</option><option value="12">13 нүүр (хавтас + 12)</option></select></label></div>
+<label>Гол дүр<select id="hero"></select></label>
+<label class="check"><input id="storyCastConfirmed" type="checkbox" required> Үлгэрт оролцох бүх дүр тусдаа зурагтай, баталгаажсан.</label>
+<label class="check"><input id="storyLocalConfirmed" type="checkbox" required> Санаа, нэр, зохиолыг зөвхөн баталгаажуулсан локал AI-аар зохиож, шалгаж, дутуу бол нэг удаа засахыг зөвшөөрнө.</label>
+<button id="makeStory" type="submit">Бүтэн үлгэр зохиох</button>
+</form><div id="storyResult"></div>
+<details><summary>Тусдаа хамтарсан үзэгдэл турших</summary><p>Оролцох дүрүүдээ сонгоно. Эхлээд төсөлд бүртгэсэн бүх дүрийн зураг, мастер төрхийг батална. Дараа нь нэг үзэгдэлд 1–4 дүр сонгоно.</p>
 <form id="sceneForm"><div id="sceneCast"></div><label>Үйлдэл<textarea id="sceneAction" rows="3" maxlength="350" required placeholder="Жишээ: Ээж, охин хоёр тоглоомоо хамт эвлүүлж байна."></textarea></label><label class="check"><input id="completeCast" type="checkbox" required> Үзэгдэлд гарах бүх хүн, амьтныг сонгосон. Өөр дүр нэмэхгүй.</label><button id="createScene" type="submit">Үзэгдэл үүсгэх</button></form>
-<div id="scenes" class="tiles"></div>
+<div id="scenes" class="tiles"></div></details>
 </section></main><script src="/private-photo-cast.js" defer></script></body></html>

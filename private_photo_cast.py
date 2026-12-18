@@ -152,6 +152,8 @@ def add_person(c, u, pid, body):
     cid = id_new()
     c.execute('INSERT INTO photo_cast_people(id,project_id,role,label,consent_at,created) VALUES (?,?,?,?,?,?)',
               (cid, pid, body['role'], label, timestamp(), timestamp()))
+    from private_photo_story import invalidate_cast
+    invalidate_cast(c,pid)
     return {'id': cid, 'role': body['role'], 'label': label}
 
 
@@ -164,6 +166,8 @@ def invalidate(c, cid, pid):
     c.execute('UPDATE photo_cast_people SET master=NULL,master_sha256=NULL,binding_sha256=NULL,approved=0 WHERE id=?', (cid,))
     # All existing scene candidates are invalid when any identity source is changed.
     c.execute('DELETE FROM photo_cast_scenes WHERE project_id=?', (pid,))
+    from private_photo_story import invalidate_cast
+    invalidate_cast(c,pid)
 
 
 def upload(c, u, pid, cid, raw, attested):
@@ -195,6 +199,8 @@ def delete_person(c,u,pid,cid):
     if c.execute('DELETE FROM photo_cast_people WHERE id=? AND project_id=?',(cid,pid)).rowcount != 1:
         raise PermissionError('Private cast access denied')
     c.execute('DELETE FROM photo_cast_scenes WHERE project_id=?',(pid,))
+    from private_photo_story import invalidate_cast
+    invalidate_cast(c,pid)
     return {'state':'DELETED'}
 
 

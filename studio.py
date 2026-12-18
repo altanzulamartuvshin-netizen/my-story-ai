@@ -19,6 +19,7 @@ import continuity_store
 import illustration_store
 import story_voice_contract
 import private_photo_cast
+import private_photo_story
 import sys
 from puzzle_library import studio_local_bridge
 ROOT=Path(__file__).resolve().parent
@@ -51,6 +52,7 @@ def init():
         c.executescript((ROOT/'migrations/009_visual_continuity.sql').read_text())
         c.executescript((ROOT/'migrations/010_professional_illustration.sql').read_text())
         c.executescript((ROOT/'migrations/011_private_photo_cast.sql').read_text())
+        c.executescript((ROOT/'migrations/012_private_photo_story.sql').read_text())
         if c.execute("SELECT 1 FROM live_drafts WHERE state='RUNNING'").fetchone():
             engine.stop_cloud('text','interrupted_unknown_draft_outcome')
             c.execute("UPDATE live_drafts SET state='AMBIGUOUS' WHERE state='RUNNING'")
@@ -856,7 +858,7 @@ class Handler(BaseHTTPRequestHandler):
         prefix='/api/private-photo-cast'
         if p==prefix+'/status' and method=='GET':
             private_photo_cast.check_customer(u,destructive=True)
-            return self.j(200,private_photo_cast.status())
+            return self.j(200,private_photo_cast.status()|{'story_text_enabled':private_photo_story.text_enabled(),'story_text_model':'qwen3:4b (offline only)'})
         if p==prefix:
             with WRITE,db() as c:
                 if method=='GET':return self.j(200,private_photo_cast.list_projects(c,u))
@@ -866,6 +868,24 @@ class Handler(BaseHTTPRequestHandler):
         pid,rest=m.groups()
         with WRITE,db() as c:
             if method=='GET' and rest is None:return self.j(200,private_photo_cast.view(c,u,pid))
+            if rest=='story' and method=='GET':
+                private_photo_cast.project(c,u,pid)
+                row=c.execute('SELECT 1 FROM photo_stories WHERE project_id=?',(pid,)).fetchone()
+                return self.j(200,private_photo_story.view(c,u,pid) if row else None)
+            if rest in ('story/generate','story/edit','story/review','story/repair','story/approve') and method=='POST':
+                action=rest.split('/')[-1];b=self.body()
+                return self.j(200,getattr(private_photo_story,action)(c,u,pid,b))
+            if rest=='story/book.pdf' and method=='GET':
+                return self.respond(200,private_photo_story.pdf(c,u,pid),'application/pdf',attachment='my-story.pdf')
+            story_art=re.fullmatch(r'story/pages/([0-9]{1,2})/(render|approve|reset|image)',rest or '')
+            if story_art:
+                page,action=story_art.groups();page=int(page)
+                if method=='GET' and action=='image':
+                    return self.respond(200,private_photo_story.image(c,u,pid,page),'image/png')
+                if method=='POST' and action in ('render','approve','reset'):
+                    fn={'render':private_photo_story.generate_art,'approve':private_photo_story.approve_art,'reset':private_photo_story.reset_art}[action]
+                    return self.j(200,fn(c,u,pid,page,self.body()))
+
             if method=='POST' and rest=='delete':
                 self.body();return self.j(200,private_photo_cast.delete_project(c,u,pid))
             if method=='POST' and rest=='people':
