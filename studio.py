@@ -602,6 +602,7 @@ STATIC['/photo-characters.css']=('photo-characters.css','text/css; charset=utf-8
 STATIC['/photo-characters.js']=('photo-characters.js','application/javascript; charset=utf-8')
 STATIC['/private-photo-cast']=('private-photo-cast.html','text/html; charset=utf-8')
 STATIC['/private-photo-cast.js']=('private-photo-cast.js','application/javascript; charset=utf-8')
+STATIC['/colab-cast-review.js']=('colab-cast-review.js','application/javascript; charset=utf-8')
 PHOTO_CHARACTER_CSP="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
 MEDIA={'/media/style-a.png':'samples/integrated_fixture/STYLE_A_NON_AI.png','/media/style-b.png':'samples/integrated_fixture/STYLE_B_NON_AI.png','/media/style-c.png':'samples/integrated_fixture/STYLE_C_NON_AI.png'}
 FLIP_CSP="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
@@ -711,6 +712,26 @@ class Handler(BaseHTTPRequestHandler):
             if name:return self.respond(200,ci.preview_asset(root,name),'video/mp4' if name=='motion.mp4' else 'image/png')
             return self.respond(200,ci.comparison_html(root),'text/html; charset=utf-8',
                 csp="default-src 'none'; style-src 'self'; img-src 'self'; media-src 'self'; base-uri 'none'; frame-ancestors 'none'")
+        cast_pilot=re.fullmatch(r'/api/admin/colab-cast-pilot/([a-f0-9]{32})/(image-preview|video-preview)(?:/(rabbit\.png|fox\.png|before\.png|after\.png|motion\.mp4|report\.json|review))?',p)
+        if cast_pilot:
+            require_admin(u)
+            if (os.getenv('STORY_COLAB_PILOT_PREVIEW')!='1' or not private_photo_cast.local_context()
+                or self.client_address[0] not in ('127.0.0.1','::1')
+                or any(self.headers.get(h) for h in ('Forwarded','X-Forwarded-For','X-Forwarded-Host'))):
+                raise PermissionError('Local fictional GPU research only')
+            import colab_cast_import as ci
+            pid,stage,name=cast_pilot.groups();store=config.DATA/'colab-cast-pilots'
+            if store.is_symlink():raise ValueError('Invalid pilot store')
+            root=store/pid
+            if method=='POST' and name=='review':
+                body=self.body()
+                if body.get('stage')!=stage:raise ValueError('Review stage mismatch')
+                with WRITE:return self.j(200,ci.record_review(root,body))
+            if method!='GET' or name=='review':raise ValueError('Invalid research request')
+            if name=='report.json':return self.j(200,ci.report_view(root,stage))
+            if name:return self.respond(200,ci.asset(root,stage,name),'video/mp4' if name=='motion.mp4' else 'image/png')
+            return self.respond(200,ci.comparison_html(root,stage),'text/html; charset=utf-8',
+                csp="default-src 'none'; style-src 'self'; script-src 'self'; connect-src 'self'; img-src 'self'; media-src 'self'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'")
         trial_match=re.fullmatch(r'/api/admin/page10-trial/([a-f0-9]{32})',p)
         if method=='GET' and trial_match:
             require_admin(u)
