@@ -36,23 +36,39 @@
     "expected_frames": 25,
     "expected_fps": 7,
     "silent_preview": true,
-    "local_ffprobe_verified": false
+    "local_ffprobe_verified": true,
+    "decoded_frames": 25,
+    "distinct_decoded_frame_hashes": 25,
+    "width": 768,
+    "height": 448,
+    "duration_seconds": 3.5714285714285716,
+    "visual_observation": "Minor facial and body appearance changes; no convincing directed character action. Silent; not voice/lip-sync qualified."
   },
   "bundle": {
-    "state": "CREATED_IN_COLAB_AWAITING_OPERATOR_DOWNLOAD",
+    "state": "IMPORTED_OPERATOR_PREVIEW",
     "bytes_reported": 988547,
     "sha256_reported": "e809fa47428535f538e1f17cd032e2f64aeeb2ae887c36f7a3de061b6505a540",
-    "local_import_verified": false,
-    "blocker": "Browser download timeouts; browser security policy blocked embedded ZIP link. Drive connector had no access to the browser-created notebook. Do not circumvent controls."
+    "local_import_verified": true,
+    "local_archive_sha256": "e809fa47428535f538e1f17cd032e2f64aeeb2ae887c36f7a3de061b6505a540",
+    "local_archive_bytes": 988547,
+    "transfer": "Operator supplied exact archive after private Google Drive save; Colab Drive access revoked."
   },
   "tests": {
     "colab_import_synthetic": "5 passed",
     "primary_regression_including_colab_import": "30 passed, 10 subtests",
     "additional_regression": "39 passed",
-    "real_bundle_preview_smoke": "PENDING_OPERATOR_DOWNLOAD"
+    "real_bundle_preview_smoke": "PASS: imported exact archive; authenticated local operator rendered both PNGs, browser loaded and played MP4 for >1s, duration 3.571429s; responsive 1280px desktop and 390px mobile; no page errors."
   },
   "customer_data_sent": false,
   "paid_actions_performed": 0,
   "commercial_release_allowed": false,
-  "deployed": false
+  "deployed": false,
+  "release_gates": {
+    "quality_approved": false,
+    "identity_verified": false,
+    "model_provenance_attested": false,
+    "customer_data_allowed": false,
+    "voice_lip_sync_verified": false,
+    "production_release_allowed": false
+  }
 }
