@@ -9,7 +9,7 @@ from pathlib import Path
 from unittest.mock import Mock
 from urllib.parse import urlsplit
 from story_voice_contract import utterances, compile_contract
-from story_voice_render import execute, approve_auditions, assemble, verify_track, mux_movie, _provider, approve_full_review, verify_reviewed_track
+from story_voice_render import execute, approve_auditions, assemble, verify_track, mux_movie, _provider, approve_full_review, verify_reviewed_track, normalize_mp3
 from tests.test_story_voice_contract import contract, TITLE, PAGES, ASSIGNMENTS, CAST
 from studio_media import sha256, probe, stream
 
@@ -104,6 +104,20 @@ class VoiceRender(unittest.TestCase):
         self.job=self.root/"corrected";self.calls=[]
         self.generate()
         self.assertEqual(next(x for x in self.calls if x[1]=="girl")[3],"Туулаай, туслаач!")
+
+    def test_cartoon_effect_applies_to_only_the_chosen_role_and_requires_new_job(self):
+        old=self.contract
+        self.generate()
+        self.contract=compile_contract(TITLE,PAGES,ASSIGNMENTS,CAST,1,voice_effects={"rabbit":"cartoon_young_v1"})
+        with self.assertRaises(PermissionError):self.generate(approved_binding=old["binding_sha256"])
+        with self.assertRaises(ValueError):self.generate()
+        self.job=self.root/"effect"
+        self.generate()
+        baseline=normalize_mp3(self.mp3)
+        styled=normalize_mp3(self.mp3,"cartoon_young_v1")
+        self.assertNotEqual(styled,baseline)
+        self.assertEqual((self.job/"line-005.wav").read_bytes(),styled)
+        self.assertEqual((self.job/"line-004.wav").read_bytes(),baseline)
 
     def test_uncertain_no_fallback(self):
         def fail(line,key):

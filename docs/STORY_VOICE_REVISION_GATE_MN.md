@@ -97,6 +97,12 @@ line-NNN.wav файлуудыг сонсоод тайлангийн audition_sha
   бусад дүрээс ялгарах байдлыг хамруулна. Туулай нь хүүхэдтэй найз шиг
   дуугарахыг баталгаажуулах; нэр эсвэл ID зөв гэдэг нь дангаараа хүрэлцэхгүй.
 - Төрөлх хэл биш хоолойг Монгол хэлээр туршвал зөв дуудлагыг сонсож батална.
+- Дүрийн сонголтоор `cartoon_young_v1` (дууны өнгө өсгөх pitch 1.224,
+  хугацаа өөрчлөхгүй tempo 1, formant shifted) гэсэн нэг тогтмол, локал
+  боловсруулалт туршиж болно. Энэ нь хүүхдийн бодит дуу биш, синтетик
+  дүрийн effect. Эх, Voice ID, preset болон аудио receipt нэг binding-д орно;
+  өөрчилсөн effect нь өмнөх баталсан дээж, job-г ашиглахгүй. FFmpeg-ийн
+  rubberband/alimiter шалгалт төлбөртэй хүсэлтээс өмнө хийгдэнэ.
 
     python -m pytest -q tests/test_story_voice_contract.py tests/test_story_voice_render.py tests/test_eleven_v4_book.py tests/test_narrator_catalog.py tests/test_studio_media.py tests/test_narrated_reader.py tests/test_own_story.py tests/test_studio.py
     node --check static/studio.js

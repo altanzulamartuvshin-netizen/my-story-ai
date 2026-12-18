@@ -18,6 +18,8 @@ SHA = re.compile(r"[0-9a-f]{64}\Z")
 MAX_LINES = 240
 MAX_CHARS = 14000
 MAX_UTTERANCE = 130
+# A bounded local, fictional-character effect, not a provider voice or clone.
+YOUNG_CARTOON = "cartoon_young_v1"
 
 
 def canonical(value):
@@ -75,7 +77,7 @@ def pronounce(text, rules, used):
     return "".join(output)
 
 
-def compile_contract(title, pages, assignments, cast, revision, pronunciations=None):
+def compile_contract(title, pages, assignments, cast, revision, pronunciations=None, voice_effects=None):
     """Cover title + body, exact coverage; no inferred or default voices."""
     require_text(title, 160)
     if type(revision) is not int or revision < 1:
@@ -100,6 +102,10 @@ def compile_contract(title, pages, assignments, cast, revision, pronunciations=N
         if len(roles) > 1 and set(roles) != {"narrator", "grandmother"}:
             raise ValueError("Distinct character voices required; narrator/grandmother may share")
     rules = pronunciation_rules(pronunciations)
+    if voice_effects is None:
+        voice_effects = {}
+    if not isinstance(voice_effects, dict) or any(role not in cast or role == "narrator" or preset != YOUNG_CARTOON for role, preset in voice_effects.items()):
+        raise ValueError("Unsupported voice effect or speaker; owner must select a known preset")
     pronounced = set()
     content = []
     used = set()
@@ -128,8 +134,11 @@ def compile_contract(title, pages, assignments, cast, revision, pronunciations=N
                 raise ValueError("Too many utterances")
             used.add(role)
             exact.append(fragment)
-            lines.append({"id": line_no, "role": role, "text": fragment,
-                          "spoken": spoken, "voice_id": cast[role]["voice_id"]})
+            line = {"id": line_no, "role": role, "text": fragment,
+                    "spoken": spoken, "voice_id": cast[role]["voice_id"]}
+            if role in voice_effects:
+                line["voice_effect"] = voice_effects[role]
+            lines.append(line)
         if "".join(exact) != text:
             raise ValueError("Speaker lines do not cover exact approved manuscript")
         content.append({"page": i, "text": text, "lines": lines})
@@ -143,6 +152,8 @@ def compile_contract(title, pages, assignments, cast, revision, pronunciations=N
               "pages": content}
     if rules:
         result.update(schema=2, pronunciations=rules)
+    if voice_effects:
+        result.update(schema=3, voice_effects=dict(voice_effects))
     result["binding_sha256"] = sha(result)
     return result
 
@@ -156,7 +167,7 @@ def validate(contract):
             raise ValueError("Invalid pages")
         rebuilt = compile_contract(pages[0]["text"], [p["text"] for p in pages[1:]],
             [[{"role": l["role"], "text": l["text"]} for l in p["lines"]] for p in pages],
-            contract["cast"], contract["revision"], contract.get("pronunciations"))
+            contract["cast"], contract["revision"], contract.get("pronunciations"), contract.get("voice_effects"))
     except (KeyError, TypeError, IndexError) as exc:
         raise ValueError("Malformed contract") from exc
     if canonical(rebuilt) != canonical(contract):

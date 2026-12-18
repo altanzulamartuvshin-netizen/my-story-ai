@@ -20,7 +20,7 @@ import wave
 from eleven_turbo_batch import (digest, private_root, open_db, transaction,
     publish_bytes, wav_bytes, RATE, MAX_MP3)
 from eleven_v4_book import speech_request, NoRedirect
-from story_voice_contract import validate, utterances, sha, canonical, MODEL, LANGUAGE, FORMAT
+from story_voice_contract import validate, utterances, sha, canonical, MODEL, LANGUAGE, FORMAT, YOUNG_CARTOON
 from studio_media import probe, stream, local_file
 
 MAX_OUTPUT = 80 * 1024 * 1024
@@ -48,11 +48,22 @@ def validate_wav(raw):
     except (wave.Error,EOFError) as exc:
         raise ValueError("Invalid WAV") from exc
 
-def normalize_mp3(raw):
+YOUNG_CARTOON_FILTER = "rubberband=pitch=1.224:tempo=1:formant=shifted:pitchq=quality,alimiter=limit=0.97:level=false"
+
+def effect_preflight(contract):
+    if contract.get("voice_effects"):
+        result=subprocess.run(["ffmpeg","-nostdin","-v","error","-filters"],capture_output=True,check=True,timeout=10).stdout
+        if b"rubberband" not in result or b"alimiter" not in result:
+            raise RuntimeError("Required cartoon voice filter unavailable; no paid request sent")
+
+def normalize_mp3(raw, effect=None):
     if not isinstance(raw,bytes) or not 0<len(raw)<=MAX_MP3:
         raise ValueError("Invalid provider MP3")
+    if effect not in (None,YOUNG_CARTOON):
+        raise ValueError("Unknown voice effect; no fallback")
+    effect_args=["-af",YOUNG_CARTOON_FILTER] if effect==YOUNG_CARTOON else []
     decoded=subprocess.run(["ffmpeg","-nostdin","-v","error","-xerror","-protocol_whitelist","pipe",
-        "-f","mp3","-i","pipe:0","-map","0:a:0","-ac","1","-ar",str(RATE),
+        "-f","mp3","-i","pipe:0","-map","0:a:0",*effect_args,"-ac","1","-ar",str(RATE),
         "-t",str(MAX_UTTERANCE_SECONDS+0.1),"-f","s16le","pipe:1"],
         input=raw,capture_output=True,check=True,timeout=30).stdout
     # Read just beyond the bound and reject, never cut accepted output.
@@ -142,6 +153,7 @@ def execute(contract, job, *, approved_binding, consent_binding, approved_chars,
         raise PermissionError("Exact revision approval, text-only ElevenLabs consent, character ceiling and existing credits required")
     if stage not in ("audition", "full"):
         raise ValueError("Invalid stage")
+    effect_preflight(contract)
     root = private_root(job, create=True)
     with closing(open_db(root, create=True)) as c:
         with transaction(c):
@@ -160,7 +172,7 @@ def execute(contract, job, *, approved_binding, consent_binding, approved_chars,
                 c.execute("INSERT INTO voice_attempts VALUES (?,?,?,?,'RESERVED',NULL,NULL)",
                           (i, line["role"], line["voice_id"], sha(line["spoken"])))
             try:
-                raw = normalize_mp3(provider(dict(line), key))
+                raw = normalize_mp3(provider(dict(line), key),line.get("voice_effect"))
             except Exception:
                 raise RuntimeError("Speech generation or validation failed; reservation retained, no fallback or retry") from None
             with transaction(c):

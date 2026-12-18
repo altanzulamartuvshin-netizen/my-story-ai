@@ -80,6 +80,21 @@ class VoiceContract(unittest.TestCase):
         damaged=copy.deepcopy(corrected);damaged["pages"][2]["lines"][0]["spoken"]="Туулай аа, туслаач!"
         with self.assertRaises(ValueError):validate(damaged)
 
+    def test_cartoon_effect_is_explicit_role_bound_and_invalidates_binding(self):
+        original=contract()
+        effects={"rabbit":"cartoon_young_v1"}
+        changed=compile_contract(TITLE,PAGES,ASSIGNMENTS,CAST,1,voice_effects=effects)
+        self.assertEqual(changed["schema"],3)
+        self.assertEqual(changed["source_sha256"],original["source_sha256"])
+        self.assertNotEqual(changed["binding_sha256"],original["binding_sha256"])
+        for l in utterances(changed):
+            self.assertEqual(l.get("voice_effect"),effects.get(l["role"]))
+        self.assertEqual(validate(changed),changed)
+        for invalid in ({"narrator":"cartoon_young_v1"},{"rabbit":"arbitrary"},{"unknown":"cartoon_young_v1"}):
+            with self.assertRaises(ValueError):compile_contract(TITLE,PAGES,ASSIGNMENTS,CAST,1,voice_effects=invalid)
+        damaged=copy.deepcopy(changed);damaged["pages"][2]["lines"][1].pop("voice_effect")
+        with self.assertRaises(ValueError):validate(damaged)
+
 
 class StudioVoice(unittest.TestCase):
     def setUp(self):

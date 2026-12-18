@@ -295,10 +295,13 @@ function voiceContractPanel(o,action){
     const addedRoles={...VOICE_ROLES};
     for(const role of Object.keys(info.contract?.cast||{}))if(!addedRoles[role])addedRoles[role]=role;
     for(const [role,name] of Object.entries(addedRoles)){
-        const row=node('div',undefined,'actions'), label=node('label',name+' · ID'), id=node('input'), voiceLabel=node('input');
+        const row=node('div',undefined,'actions'), label=node('label',name+' · ID'), id=node('input'), voiceLabel=node('input'), effect=node('select');
         id.maxLength=20;id.placeholder='Баталгаажсан 20 тэмдэгттэй ID';id.value=info.contract?.cast?.[role]?.voice_id||'';
         voiceLabel.maxLength=128;voiceLabel.placeholder='Үйлчилгээний хоолойн нэр';voiceLabel.value=info.contract?.cast?.[role]?.label||'';
-        label.append(id);row.append(label,voiceLabel);castPanel.append(row);castInputs[role]={id,voiceLabel};
+        const natural=node('option','Байгалийн өнгө');natural.value='';effect.append(natural);
+        if(role!=='narrator'){const young=node('option','Хүүхэлдэйн цовоо өнгө (дуу боловсруулалт)');young.value='cartoon_young_v1';effect.append(young);}
+        effect.value=info.contract?.voice_effects?.[role]||'';effect.setAttribute('aria-label',name+' · Дууны өнгө');
+        label.append(id);row.append(label,voiceLabel,effect);castPanel.append(row);castInputs[role]={id,voiceLabel,effect};
     }
     panel.append(castPanel);
     const pronunciationPanel=node('fieldset'), pronunciationRows=[];
@@ -327,14 +330,15 @@ function voiceContractPanel(o,action){
                 throw Error('Хуудас '+i+': бүх үгийг яг эхийн дарааллаар, тодорхой дүрээр онооно.');
             return lines;
         });
-        const cast={};for(const l of assignments.flat()){
+        const cast={},voice_effects={};for(const l of assignments.flat()){
             const v=castInputs[l.role]; if(!v||! /^[A-Za-z0-9]{20}$/.test(v.id.value)||!v.voiceLabel.value.trim())
                 throw Error('Дүрийн баталгаажсан хоолойн ID болон нэр хэрэгтэй: '+l.role);
             cast[l.role]={voice_id:v.id.value,label:v.voiceLabel.value};
+            if(v.effect.value)voice_effects[l.role]=v.effect.value;
         }
         const pronunciations=pronunciationRows.map(r=>({source:r.a.value.trim(),spoken:r.b.value.trim()}));
         if(pronunciations.some(r=>!r.source||!r.spoken))throw Error('Эхийн үг болон дуудлагыг хоёуланг нь оруулна уу.');
-        return {assignments,cast,pronunciations};
+        return {assignments,cast,pronunciations,voice_effects};
     };
     panel.append(button('Эх ба дүрийн оноолтыг хадгалах',async()=>{
         const selection=collect();
@@ -344,7 +348,8 @@ function voiceContractPanel(o,action){
         panel.append(button('Одоогийн оноолтыг батлах',async()=>{
             const selection=collect(), savedAssignments=info.contract.pages.map(p=>p.lines.map(l=>({role:l.role,text:l.text})));
             const roles=Object.keys(info.contract.cast);
-            if(JSON.stringify(selection.assignments)!==JSON.stringify(savedAssignments)||JSON.stringify(selection.pronunciations)!==JSON.stringify(info.contract.pronunciations||[])||roles.length!==Object.keys(selection.cast).length
+            const priorEffects=info.contract.voice_effects||{};
+            if(JSON.stringify(selection.assignments)!==JSON.stringify(savedAssignments)||JSON.stringify(selection.pronunciations)!==JSON.stringify(info.contract.pronunciations||[])||Object.keys(selection.voice_effects).length!==Object.keys(priorEffects).length||Object.keys(selection.voice_effects).some(k=>selection.voice_effects[k]!==priorEffects[k])||roles.length!==Object.keys(selection.cast).length
                 ||roles.some(k=>!selection.cast[k]||selection.cast[k].voice_id!==info.contract.cast[k].voice_id||selection.cast[k].label!==info.contract.cast[k].label))
                 throw Error('Эхлээд өөрчлөлтөө хадгална уу.');
             if(!confirm('Одоогийн зохиолын өгүүлбэр бүрийн дүр, хоолой, унших дуудлагыг баталж байна уу?'))return;
