@@ -10,7 +10,7 @@ const ROLES={
 };
 const defaults=(role='boy')=>({nickname:'Миний баатар',role,skin:role==='animal'?'#eee4d1':'#dca783',hair:role==='grandmother'||role==='grandfather'?'#c2c0b5':'#4c3329',hairStyle:ROLES[role][2],outfit:ROLES[role][3],faceShape:'round',glasses:false,stylize:.45,consent:false,refs:[],active:0,cropZoom:1,cropX:0,cropY:0,texture:null,dirty:false});
 let cast=[defaults()], selected=0, model=[],yaw=0, drag=null, buildSerial=0, texture=null, gl=null,program=null, loc=null;
-const current=()=>cast[selected], clamp=(v,a,b)=>Math.min(b,Math.max(a,v)), rad=v=>v*Math.PI/180;
+const current=()=>cast[selected], ready=c=>Boolean(c.consent&&c.refs.length&&c.texture&&!c.dirty), clamp=(v,a,b)=>Math.min(b,Math.max(a,v)), rad=v=>v*Math.PI/180;
 function status(t,error=false){$('status').textContent=t;$('status').className=error?'error':''}
 function rgba(h){ if(!/^#[a-f0-9]{6}$/i.test(h))h='#dca783';return [1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).concat(1)}
 function mix(a,b,q){return a+(b-a)*q}
@@ -143,7 +143,7 @@ function initGL(){
 function releaseBuffers(){if(!gl)return;for(let m of model)if(m.gpu)for(let b of Object.values(m.gpu))gl.deleteBuffer(b);if(texture){gl.deleteTexture(texture);texture=null}}
 function buffer(a,index=false){let b=gl.createBuffer(),k=index?gl.ELEMENT_ARRAY_BUFFER:gl.ARRAY_BUFFER;gl.bindBuffer(k,b);gl.bufferData(k,a,gl.STATIC_DRAW);return b}
 function rebuild(reset=false){
- releaseBuffers();model=makeModel(current());
+ releaseBuffers();model=current().consent&&current().refs.length&&current().texture?makeModel(current()):[];
  if(gl){for(let m of model)m.gpu={p:buffer(m.p),n:buffer(m.n),uv:buffer(m.uv),i:buffer(m.i,true)};
   {
    texture=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,texture);
@@ -154,8 +154,8 @@ function rebuild(reset=false){
  }
  if(reset)yaw=0;
  $('stageName').textContent=current().nickname||ROLES[current().role][0];
- $('stageType').textContent=current().texture?'Зурагтай 3D mesh · туршилт':'3D загварын жишээ · зураггүй';
- $('exportGLB').disabled=current().dirty||(!current().consent&&!!current().texture);
+ $('stageType').textContent=current().texture?'Зурагтай 3D mesh · туршилт':'Тусдаа лавлагаа зураг шаардлагатай';
+ $('exportGLB').disabled=!ready(current());
  $('exportPNG').disabled=!gl||$('exportGLB').disabled;
  render()
 }
@@ -177,13 +177,13 @@ function syncCast(){
  $('castList').replaceChildren();$('castCount').textContent=cast.length+' / 10';$('add').disabled=cast.length>=10;
  cast.forEach((a,i)=>{let b=document.createElement('button');b.type='button';b.className='cast-item'+(i===selected?' active':'');b.setAttribute('aria-pressed',String(i===selected));
   let icon=document.createElement('span');icon.textContent=ROLES[a.role][1];let info=document.createElement('span'),name=document.createElement('strong'),sub=document.createElement('small');
-  name.textContent=a.nickname||ROLES[a.role][0];sub.textContent=a.refs.length?a.refs.length+' зураг':'Зураггүй';info.append(name,sub);b.append(icon,info);
+  name.textContent=a.nickname||ROLES[a.role][0];sub.textContent=ready(a)?'Зурагтай · бэлэн':a.refs.length?a.refs.length+' зураг · баталгаажуулна':'Зураг шаардлагатай';info.append(name,sub);b.append(icon,info);
   b.addEventListener('click',()=>{selected=i;loadForm();rebuild(true)});$('castList').append(b)
  })
 }
 function loadForm(){
  let c=current();for(let id of ['nickname','role','skin','hair','hairStyle','outfit','faceShape','stylize','cropZoom','cropX','cropY'])$(id).value=c[id];$('glasses').checked=c.glasses;$('consent').checked=c.consent;
- $('voiceRole').textContent='Дууны ангилал: '+ROLES[c.role][0];$('file').disabled=!c.consent||c.refs.length>=3;
+ $('role').disabled=!!c.refs.length; $('voiceRole').textContent='Дууны ангилал: '+ROLES[c.role][0];$('file').disabled=!c.consent||c.refs.length>=3;
  $('deleteRef').disabled=!c.refs.length;syncCast();showRefs();showCrop()
 }
 function showRefs(){
@@ -260,6 +260,8 @@ $('file').addEventListener('change',async()=>{
  try{
   for(let f of files)decoded.push(await decodeImage(f));
   if(ticket!==buildSerial||!cast.includes(c)||!c.consent){for(let d of decoded)d.width=d.height=1;return}
+  const existing=new Set(cast.flatMap(a=>a.refs).map(r=>r.toDataURL('image/png')));
+  for(const d of decoded){const key=d.toDataURL('image/png');if(existing.has(key))throw Error('Давхардсан зураг. Дүр бүрийн тусдаа зургийг сонгоно уу.');existing.add(key)}
   c.refs.push(...decoded);if(c.refs.length===decoded.length)c.active=0;c.dirty=true;
   if(c===current()){loadForm();dirty()}
   status('Зургийг төхөөрөмж дээр уншлаа. Нүүрээ хүрээнд тохируулж 3D дүр үүсгэнэ үү.')
@@ -271,11 +273,11 @@ $('role').addEventListener('change',()=>{let c=current();c.role=$('role').value;
 for(let id of ['skin','hair','hairStyle','outfit','faceShape','glasses','stylize','cropZoom','cropX','cropY']){
  $(id).addEventListener('input',()=>{let c=current();c[id]=id==='glasses'?$(id).checked:['stylize','cropZoom','cropX','cropY'].includes(id)?Number($(id).value):$(id).value;if(id.startsWith('crop'))showCrop();dirty()})
 }
-$('add').onclick=()=>{if(cast.length>=10)return;cast.push(defaults('girl'));selected=cast.length-1;loadForm();rebuild(true);status('Шинэ дүр нэмэгдлээ.')};
+$('add').onclick=()=>{if(cast.length>=10)return;cast.push(defaults('girl'));selected=cast.length-1;loadForm();rebuild(true);status('Шинэ дүр нэмэгдлээ. Зөвхөн тухайн дүрийн зургийг оруулна уу.')};
 $('deleteRef').onclick=()=>{let c=current();if(!c.refs.length)return;++buildSerial;c.refs[c.active].width=c.refs[c.active].height=1;c.refs.splice(c.active,1);c.active=Math.max(0,Math.min(c.active,c.refs.length-1));c.cropZoom=1;c.cropX=c.cropY=0;if(c.texture)c.texture.width=c.texture.height=1;c.texture=null;c.dirty=!!c.refs.length;loadForm();rebuild();status('Зургийг арилгалаа.')};
 $('clearAll').onclick=()=>{if(!window.confirm('Энэ хуудасны бүх зургийг арилгах уу? Татаж авсан файлууд хэвээр үлдэнэ.'))return;++buildSerial;for(let c of cast){wipeOne(c);c.consent=false}loadForm();rebuild(true);status('Бүх зураг, нүүрний texture-г хуудасны санах ойгоос арилгалаа.')};
-$('apply').onclick=()=>{let c=current();if(c.refs.length&&!c.consent){status('Зөвшөөрөл шаардлагатай.',true);return}
- try{let tex=c.refs.length?textureFromPhoto(c):null;if(c.texture)c.texture.width=c.texture.height=1;c.texture=tex;c.dirty=false;rebuild(true);syncCast();status(c.texture?'Зурагтай 3D дүр бэлэн. Өнцгийг эргүүлж шалгаад GLB татна уу.':'Зураггүй 3D жишээ дүр бэлэн.')}catch(e){status('Дүр үүсгэж чадсангүй: '+e.message,true)}
+$('apply').onclick=()=>{let c=current();if(!c.refs.length||!c.consent){status('Тухайн дүрийн тусдаа зураг болон зөвшөөрөл шаардлагатай.',true);return}
+ try{let tex=textureFromPhoto(c);if(!tex)throw Error('Нүүрний лавлагаа шаардлагатай.');if(c.texture)c.texture.width=c.texture.height=1;c.texture=tex;c.dirty=false;rebuild(true);syncCast();status('Зурагтай 3D дүр бэлэн. Өнцгийг эргүүлж шалгаад GLB татна уу.')}catch(e){status('Дүр үүсгэж чадсангүй: '+e.message,true)}
 };
 for(let b of document.querySelectorAll('.angle'))b.addEventListener('click',()=>{yaw=Number(b.dataset.yaw);render()});
 const viewport=$('viewport');viewport.addEventListener('pointerdown',e=>{drag={x:e.clientX,yaw};viewport.setPointerCapture(e.pointerId)});viewport.addEventListener('pointermove',e=>{if(drag){yaw=drag.yaw+(e.clientX-drag.x)*.65;render()}});
@@ -304,9 +306,9 @@ async function glb(parts,c){
  let bh=new Uint8Array(8),bv=new DataView(bh.buffer);bv.setUint32(0,size,true);bv.setUint32(4,0x004e4942,true);
  return new Blob([header,json,new Uint8Array(jp).fill(32),bh,...chunks],{type:'model/gltf-binary'})
 }
-$('exportGLB').onclick=async()=>{let c=current();if(c.dirty||c.texture&&!c.consent)return;
- let b=$('exportGLB'),ticket=buildSerial;b.disabled=true;try{let out=await glb(model,c);if(ticket!==buildSerial||current()!==c||c.dirty||c.texture&&!c.consent)return;saveBlob(out,'my-story-'+c.role+'.glb');status('GLB файл бэлэн. Зурагтай бол хувийн файл болгон хадгална уу.')}catch(e){status(e.message,true)}finally{b.disabled=current().dirty}};
-$('exportPNG').onclick=async()=>{if(!gl||current().dirty)return;let c=current(),ticket=buildSerial;render();try{let out=await blobCanvas(viewport);if(ticket!==buildSerial||current()!==c||c.dirty||c.texture&&!c.consent)return;saveBlob(out,'my-story-'+c.role+'.png');status('PNG зураг бэлэн.')}catch(e){status(e.message,true)}};
+$('exportGLB').onclick=async()=>{let c=current();if(!ready(c))return;
+ let b=$('exportGLB'),ticket=buildSerial;b.disabled=true;try{let out=await glb(model,c);if(ticket!==buildSerial||current()!==c||!ready(c))return;saveBlob(out,'my-story-'+c.role+'.glb');status('GLB файл бэлэн. Зурагтай бол хувийн файл болгон хадгална уу.')}catch(e){status(e.message,true)}finally{b.disabled=!ready(current())}};
+$('exportPNG').onclick=async()=>{if(!gl||!ready(current()))return;let c=current(),ticket=buildSerial;render();try{let out=await blobCanvas(viewport);if(ticket!==buildSerial||current()!==c||!ready(c))return;saveBlob(out,'my-story-'+c.role+'.png');status('PNG зураг бэлэн.')}catch(e){status(e.message,true)}};
 window.addEventListener('pagehide',()=>{++buildSerial;for(let c of cast)wipeOne(c);releaseBuffers()});
 try{initGL()}catch(e){gl=null;$('webglError').hidden=false;$('webglError').textContent=e.message}
 loadForm();rebuild(true)

@@ -45,3 +45,19 @@ select{display:block;width:100%;min-height:42px;padding:8px 10px;margin-top:5px;
 .continuity-cards label{display:flex;flex-direction:column;align-items:stretch;gap:.35rem}.continuity-cards input:not([type=checkbox]){width:100%}.continuity-refs label{flex-direction:row;align-items:center}.continuity-panel pre{max-height:420px;overflow:auto}
 .illustration-panel{margin-top:1rem;border:1px solid #b6cac1;border-radius:12px;padding:1rem;overflow:hidden}.illustration-panel summary{font-weight:700;cursor:pointer}.illustration-panel label{display:flex;flex-direction:column;align-items:stretch;gap:.35rem}.illustration-panel input[type=checkbox]{width:auto;align-self:flex-start}.illustration-panel input,.illustration-panel select{max-width:100%;box-sizing:border-box}.professional-review{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:1rem}.professional-review fieldset{min-width:0}.professional-review>h3,.professional-review>p,.professional-review>textarea,.professional-review>label,.professional-review>button{grid-column:1/-1}.professional-editor,.illustration-panel pre{width:100%;max-width:100%;box-sizing:border-box;font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere}.illustration-panel pre{max-height:420px;overflow:auto}.professional-sheet{padding:.75rem;border:1px solid #ccd7ce;margin:1rem 0}.professional-sheet img{display:block;width:511px;max-width:100%;height:auto}.professional-storyboard,.professional-sheets{margin:1rem 0}.professional-pending{color:#765321}
 .professional-art img{display:block;width:560px;max-width:100%;height:auto}.professional-art blockquote{margin:1rem 0;padding:.75rem;background:#f5f6ee;font-weight:700}
+
+/* Private per-person photo studio: readable roster, previews, and review controls. */
+.private-cast header{flex-wrap:wrap}
+.private-cast main{max-width:1120px}
+.private-cast h1{font-size:clamp(32px,6vw,56px)}
+.private-cast #people,.private-cast #scenes{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));margin:16px 0 28px}
+.private-cast #people .tile,.private-cast #scenes .tile{min-width:0;display:grid;gap:10px;align-content:start}
+.private-cast #people .tiles{grid-template-columns:repeat(auto-fit,minmax(min(100%,100px),1fr));margin:0}
+.private-cast #people .tiles .tile{padding:6px;gap:4px}
+.private-cast #people .tiles button{font-size:12px;padding:4px;min-height:34px}
+.private-cast .check{display:flex;align-items:flex-start;gap:8px;line-height:1.5;font-weight:500;overflow-wrap:anywhere}
+.private-cast .check input{width:18px;height:18px;flex-shrink:0}
+.private-cast textarea{font:inherit;width:100%;border:1px solid #b7c8be;border-radius:9px;background:white;padding:12px;resize:vertical}
+.private-cast #sceneCast{display:grid;gap:8px}
+.private-cast #deleteProject{margin-bottom:20px}
+.private-cast #people img,.private-cast #scenes img{max-height:320px}

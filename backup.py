@@ -8,10 +8,12 @@ def backup(data,out):
     data=pathlib.Path(data).resolve();out=pathlib.Path(out).resolve()
     if out.exists() or data in out.parents:raise ValueError('New archive outside data directory required')
     with exclusive(data):
+        if any(data.glob('cast-render-*')):raise ValueError('Interrupted private photo render data must be cleaned before backup')
         # Existing backup format is unencrypted; never export real child profiles in it.
         if (data/'studio.sqlite3').is_file():
             with closing(sqlite3.connect(data/'studio.sqlite3')) as c:
                 if c.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='child_questionnaires'").fetchone() and c.execute('SELECT 1 FROM child_questionnaires WHERE fictional=0 LIMIT 1').fetchone():raise ValueError('Real child profiles require a separately approved encrypted backup; unencrypted archive blocked')
+                if c.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='photo_cast_projects'").fetchone() and c.execute('SELECT 1 FROM photo_cast_projects LIMIT 1').fetchone():raise ValueError('Private photo cast requires a separately approved encrypted backup; unencrypted archive blocked')
         names=[p for p in data.rglob('*') if p.is_file() and p.name!='.instance.lock']
         if not {'studio.sqlite3','orders.sqlite3'}<=set(p.relative_to(data).as_posix() for p in names):raise ValueError('No initialized databases')
         if any(p.is_symlink() for p in names):raise ValueError('Symlinks unsupported')

@@ -108,6 +108,8 @@ def generation_guard(o, *, allow_empty=False):
     """Current pilot accepts only original server-generated fixture references.
     Legacy orders are never rewritten. Unknown or external reference bytes fail closed.
     """
+    if o.get('synthetic_only') is False and not allow_empty:
+        raise ValueError('Real-photo legacy generation disabled; use private per-person photo cast.')
     if (config.PRIVATE_FLUX_PILOT and o.get('mode') in config.CLOUD_MODES
             and not cloud_manuscript(o) and not allow_empty):
         raise ValueError('Private FLUX pilot requires a consented illustration storyboard')

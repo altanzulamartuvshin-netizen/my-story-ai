@@ -18,6 +18,7 @@ import product_quality
 import continuity_store
 import illustration_store
 import story_voice_contract
+import private_photo_cast
 import sys
 from puzzle_library import studio_local_bridge
 ROOT=Path(__file__).resolve().parent
@@ -49,6 +50,7 @@ def init():
         c.executescript((ROOT/'migrations/008_story_quality_review.sql').read_text())
         c.executescript((ROOT/'migrations/009_visual_continuity.sql').read_text())
         c.executescript((ROOT/'migrations/010_professional_illustration.sql').read_text())
+        c.executescript((ROOT/'migrations/011_private_photo_cast.sql').read_text())
         if c.execute("SELECT 1 FROM live_drafts WHERE state='RUNNING'").fetchone():
             engine.stop_cloud('text','interrupted_unknown_draft_outcome')
             c.execute("UPDATE live_drafts SET state='AMBIGUOUS' WHERE state='RUNNING'")
@@ -245,7 +247,8 @@ def order_add(u,b):
         raise ValueError('Энэ туршилтад зөвхөн бэлэн зохиолын зураг үүсгэнэ.')
     with db() as c:profile=personalization.get(c,ch['id'])
     cast_policy.gate(cast_policy.from_profile(profile),mode)
-    if profile and not profile['fictional'] and mode in config.CLOUD_MODES:raise ValueError('Real child data cannot be sent to cloud')
+    if profile and not profile['fictional']:
+        raise ValueError('Бодит хүний зурагтай хуучин номын урсгал хаалттай. Дүр бүрийн зурагтай шинэ урлан ашиглана уу.')
     if type(idea)!=int or not 0<=idea<3:raise ValueError('Invalid idea')
     count = profile['answers'].get('pages', 10) if profile else 10
     if count == 13 and mode in config.CLOUD_MODES:
@@ -593,6 +596,8 @@ STATIC['/illustration.js']=('illustration.js','application/javascript; charset=u
 STATIC['/photo-characters']=('photo-characters.html','text/html; charset=utf-8')
 STATIC['/photo-characters.css']=('photo-characters.css','text/css; charset=utf-8')
 STATIC['/photo-characters.js']=('photo-characters.js','application/javascript; charset=utf-8')
+STATIC['/private-photo-cast']=('private-photo-cast.html','text/html; charset=utf-8')
+STATIC['/private-photo-cast.js']=('private-photo-cast.js','application/javascript; charset=utf-8')
 PHOTO_CHARACTER_CSP="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
 MEDIA={'/media/style-a.png':'samples/integrated_fixture/STYLE_A_NON_AI.png','/media/style-b.png':'samples/integrated_fixture/STYLE_B_NON_AI.png','/media/style-c.png':'samples/integrated_fixture/STYLE_C_NON_AI.png'}
 FLIP_CSP="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
@@ -680,6 +685,13 @@ class Handler(BaseHTTPRequestHandler):
             with db() as c:c.execute('DELETE FROM sessions WHERE token_hash=?',(sha(self.token()),))
             return self.j(200,{'status':'logged_out'},cookie='story_session=; Path=/; HttpOnly; SameSite=Strict; Max-Age=0')
         if method=='GET' and p=='/api/me':return self.j(200,u)
+        if p=='/api/private-photo-cast' or p.startswith('/api/private-photo-cast/'):
+            # No public proxy, preview, or cloud session may use this private workflow.
+            if (self.client_address[0] not in ('127.0.0.1','::1')
+                    or self.headers.get('Forwarded') or self.headers.get('X-Forwarded-For')
+                    or self.headers.get('X-Forwarded-Host')):
+                raise PermissionError('Local private cast only')
+            return self.private_cast_route(u,p,method)
         trial_match=re.fullmatch(r'/api/admin/page10-trial/([a-f0-9]{32})',p)
         if method=='GET' and trial_match:
             require_admin(u)
@@ -840,6 +852,62 @@ class Handler(BaseHTTPRequestHandler):
                     name='story-print-technical-proof.pdf';inline=False
                 return self.respond(200,raw,ct,attachment=None if inline else name,csp=FLIP_CSP if key=='flipbook' and inline else None)
         return self.j(404,{'error':'Not found'})
+    def private_cast_route(self,u,p,method):
+        prefix='/api/private-photo-cast'
+        if p==prefix+'/status' and method=='GET':
+            private_photo_cast.check_customer(u,destructive=True)
+            return self.j(200,private_photo_cast.status())
+        if p==prefix:
+            with WRITE,db() as c:
+                if method=='GET':return self.j(200,private_photo_cast.list_projects(c,u))
+                if method=='POST':return self.j(201,private_photo_cast.create(c,u,self.body()))
+        m=re.fullmatch(prefix+r'/([a-f0-9]{32})(?:/(.*))?',p)
+        if not m:raise ValueError('Invalid private cast path')
+        pid,rest=m.groups()
+        with WRITE,db() as c:
+            if method=='GET' and rest is None:return self.j(200,private_photo_cast.view(c,u,pid))
+            if method=='POST' and rest=='delete':
+                self.body();return self.j(200,private_photo_cast.delete_project(c,u,pid))
+            if method=='POST' and rest=='people':
+                return self.j(201,private_photo_cast.add_person(c,u,pid,self.body()))
+            if method=='POST' and rest=='scenes':
+                return self.j(201,private_photo_cast.generate_scene(c,u,pid,self.body()))
+            sub=re.fullmatch(r'people/([a-f0-9]{32})/(refs|render|approve|reset|delete|master)(?:/([a-f0-9]{32})(/delete)?)?',rest or '')
+            if sub:
+                cid,action,rid,delete=sub.groups()
+                if action=='refs' and method=='POST' and not rid:
+                    private_photo_cast.person(c,u,pid,cid)
+                    n=int(self.headers.get('Content-Length','0'));ct=self.headers.get('Content-Type','').split(';')[0]
+                    if not 0<n<=config.MAX_UPLOAD or ct not in ('image/jpeg','image/png','image/webp'):
+                        raise ValueError('Still image, max 5 MiB required')
+                    raw=self.rfile.read(n)
+                    return self.j(201,private_photo_cast.upload(c,u,pid,cid,raw,self.headers.get('X-Photo-Single-Subject')=='1'))
+                if action=='refs' and method=='GET' and rid and not delete:
+                    return self.respond(200,private_photo_cast.image(c,u,pid,'ref',cid,rid),'image/png')
+                if action=='refs' and method=='POST' and rid and delete:
+                    self.body();return self.j(200,private_photo_cast.remove_ref(c,u,pid,cid,rid))
+                if method=='GET' and action=='master' and not rid:
+                    download=parse_qs(urlsplit(self.path).query).get('download')==['1']
+                    return self.respond(200,private_photo_cast.image(c,u,pid,'master',cid,download=download),'image/png',attachment='character.png' if download else None)
+                if method=='POST' and not rid and action in ('render','approve','reset','delete'):
+                    b=self.body()
+                    if action=='render':result=private_photo_cast.generate_master(c,u,pid,cid,b)
+                    elif action=='approve':result=private_photo_cast.approve_master(c,u,pid,cid,b)
+                    elif action=='reset':result=private_photo_cast.reset_master(c,u,pid,cid)
+                    else:result=private_photo_cast.delete_person(c,u,pid,cid)
+                    return self.j(200,result)
+            sub=re.fullmatch(r'scenes/([a-f0-9]{32})/(image|approve|delete)',rest or '')
+            if sub:
+                sid,action=sub.groups()
+                if method=='GET' and action=='image':
+                    download=parse_qs(urlsplit(self.path).query).get('download')==['1']
+                    return self.respond(200,private_photo_cast.image(c,u,pid,'scene',sid,download=download),'image/png',attachment='scene.png' if download else None)
+                if method=='POST' and action=='approve':
+                    return self.j(200,private_photo_cast.approve_scene(c,u,pid,sid,self.body()))
+                if method=='POST' and action=='delete':
+                    self.body();return self.j(200,private_photo_cast.delete_scene(c,u,pid,sid))
+        return self.j(404,{'error':'Not found'})
+
     def handle_request(self):
         try:self.route()
         except (BrokenPipeError,ConnectionResetError):return
@@ -855,7 +923,10 @@ def _main():
     p=argparse.ArgumentParser();p.add_argument('--port',type=int,default=8770);p.add_argument('--bind',default=os.getenv('STORY_BIND','127.0.0.1'));p.add_argument('--init-admin');p.add_argument('--open-browser',action='store_true');a=p.parse_args();PORT=a.port
     if a.bind not in ('127.0.0.1','0.0.0.0','::1'):raise SystemExit('Refusing bind address')
     codespace_security.startup(a.bind,PORT)
+    if os.getenv('STORY_PRIVATE_CAST_LOCAL_CONFIRMED')=='1' and (a.bind not in ('127.0.0.1','::1') or not private_photo_cast.local_context()):
+        raise SystemExit('Private photo cast requires direct protected loopback; no cloud or preview.')
     init()
+    private_photo_cast.cleanup_interrupted_renders()
     if a.init_admin:
         pw=getpass.getpass('Admin password (12+ characters): ');create_user(a.init_admin,pw,'admin');print('Admin created.');return
     with ThreadingHTTPServer((a.bind,PORT),Handler) as server:
