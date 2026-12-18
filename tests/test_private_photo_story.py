@@ -312,4 +312,163 @@ class PhotoStoryTest(unittest.TestCase):
         with self.assertRaises(ValueError):self.call(ps.view,self.u,self.pid)
 
 
+    def media_setup(self,d):
+        import private_story_media as pm
+        parts=[]
+        for i,text in enumerate(pm.source(d)):
+            role='p_'+self.mother if i==5 else 'p_'+self.hero if i==6 else None
+            if role:
+                a=text.index('“');b=text.index('”')+1
+                parts.append([{'role':'narrator','text':text[:a]},
+                              {'role':role,'text':text[a:b]},{'role':'narrator','text':text[b:]}])
+            else:parts.append([{'role':'narrator','text':text}])
+        voices={'narrator':{'voice_id':'N'*20,'label':'Narrator QA'},
+                'p_'+self.hero:{'voice_id':'H'*20,'label':'Hero QA'},
+                'p_'+self.mother:{'voice_id':'M'*20,'label':'Mother QA'}}
+        return self.binding(d)|{'assignments':parts,'voices':voices,'pronunciations':[{'source':'Ээж ээ','spoken':'Ээжээ'}],
+                                 'voice_effects':{},'replace_binding':None}
+
+    def test_private_media_http_full_book_to_audio_and_motion(self):
+        import private_story_media as pm
+        import story_voice_render as vr
+        import math,struct,subprocess
+        from studio_media import probe,stream
+        d=self.approved()
+        for i in range(10):self.art(d,i)
+        # Provider is a synthetic *tone*, not human voice or actual ElevenLabs.
+        pcm=b''.join(struct.pack('<h',int(2000*math.sin(2*math.pi*440*i/24000))) for i in range(7200))
+        mp3=vr._encode(pcm)[1]
+        calls=[];motion=[]
+        def provider(line,key):
+            calls.append(line.copy());return mp3
+        def fake_motion(image,prompt,frames,seed,output,settings):
+            motion.append((engine.digest(image.read_bytes()),prompt,frames))
+            # A changing synthetic test pattern, not AI motion or real photo.
+            subprocess.run(['ffmpeg','-nostdin','-v','error','-f','lavfi','-i','testsrc2=size=160x90:rate=24',
+                            '-frames:v',str(frames),'-c:v','libx264','-threads','1','-pix_fmt','yuv420p',str(output)],check=True)
+        server=studio.ThreadingHTTPServer(('127.0.0.1',0),studio.Handler)
+        with patch.object(studio,'PORT',server.server_address[1]),patch.dict(os.environ,{'STORY_PRIVATE_ELEVEN_TEXT_CONFIRMED':'1','STORY_PRIVATE_ELEVEN_CHAR_CEILING':'100000','ELEVENLABS_API_KEY':'QA-NOT-A-REAL-KEY'}),patch.object(vr,'_provider',side_effect=provider),patch.object(pm,'motion_config',return_value=(None,None,None,'synthetic-qa')),patch.object(pm,'local_motion',side_effect=fake_motion):
+            url=f'http://127.0.0.1:{studio.PORT}';th=threading.Thread(target=server.serve_forever,daemon=True);th.start()
+            try:
+                with requests.Session() as session,requests.Session() as other:
+                    h={'X-Story-Local':'1'}
+                    for s,name in [(session,'owner'),(other,'other')]:
+                        self.assertEqual(s.post(url+'/api/login',json={'username':'story_'+name,'password':'test-password-'+name},headers=h,timeout=10).status_code,200)
+                    base=url+'/api/private-photo-cast/'+self.pid+'/story/media'
+                    def post(path,body,expected=200):
+                        r=session.post(base+path,json=body,headers=h,timeout=60);self.assertEqual(r.status_code,expected,r.text[:250]);return r.json()
+                    def get(path,expected=200):
+                        r=session.get(base+path,timeout=90);self.assertEqual(r.status_code,expected);return r
+                    self.assertEqual(get('').json()['status'],'NOT_CONFIGURED')
+                    self.assertEqual(other.get(base,timeout=10).status_code,403)
+                    bad=self.media_setup(d);bad['assignments'][1][0]['role']='p_'+self.mother
+                    post('/setup',bad,400)
+                    bad=self.media_setup(d);bad['assignments'][1][0]['text']='Дутуу бичвэр';post('/setup',bad,400)
+                    m=post('/setup',self.media_setup(d))
+                    ls=[l for p in m['contract']['pages'] for l in p['lines']]
+                    bind={'binding':m['binding']}
+                    post('/lines/1/render',bind|{'confirm_existing_credits':True},400)
+                    get('/audiobook.mp3',400)
+                    post('/approve',bind|{'exact_speakers':True,'text_only_consent':False,'existing_credits':True,'characters':m['characters']},400)
+                    m=post('/approve',bind|{'exact_speakers':True,'text_only_consent':True,'existing_credits':True,'characters':m['characters']})
+                    first=set(m['audition_lines']);other_line=next(l['id'] for l in ls if l['id'] not in first)
+                    post(f'/lines/{other_line}/render',bind|{'confirm_existing_credits':True},400)
+                    for i in sorted(first)+[l['id'] for l in ls if l['id'] not in first]:
+                        m=post(f'/lines/{i}/render',bind|{'confirm_existing_credits':True})
+                        row=next(x for x in m['lines'] if x['line']==i)
+                        self.assertTrue(get(f'/lines/{i}/audio').content.startswith(b'RIFF'))
+                        post(f'/lines/{i}/review',bind|{'sha256':row['sha256'],'text_match':True,'speaker_match':False},400)
+                        m=post(f'/lines/{i}/review',bind|{'sha256':row['sha256'],'text_match':True,'speaker_match':True})
+                    self.assertTrue(m['audio_ready'])
+                    self.assertEqual(len(calls),len(ls))
+                    self.assertEqual({l['id']:l['voice_id'] for l in calls},{l['id']:l['voice_id'] for l in ls})
+                    self.assertIn('Ээжээ',next(l['spoken'] for l in calls if l['role']=='p_'+self.hero))
+                    self.assertTrue(get('/audiobook.mp3').headers['Content-Type'].startswith('audio/mpeg'))
+                    self.assertEqual(other.get(base+'/audiobook.mp3',timeout=10).status_code,403)
+                    self.assertFalse(m['movie_ready']);get('/film.mp4',400)
+                    self.assertTrue(any(s['kind']=='DIALOGUE' for s in m['shots']))
+                    self.assertTrue(any(s['kind']=='VISUAL_ACTION' for s in m['shots']))
+                    with studio.db() as c:
+                        _,_,book,film,timeline=pm.tracks(c,self.u,self.pid)
+                        self.assertEqual(len(book),len(film))
+                        for row in timeline:
+                            a,b=row['start_sample']*2,row['end_sample']*2
+                            self.assertEqual(film[a:b],bytes(b-a) if row['role']=='narrator' else book[a:b])
+                    for shot in m['shots']:
+                        i=shot['shot']
+                        m=post(f'/shots/{i}/render',bind|{'shot_binding':shot['binding'],'confirm_local_motion':True})
+                        row=next(x for x in m['shots'] if x['shot']==i)
+                        self.assertEqual(motion[-1][0],shot['image_sha256'])
+                        self.assertIn(shot['action'],motion[-1][1])
+                        if i==1:
+                            p=Path(self.tmp.name)/'shot.mp4';p.write_bytes(get(f'/shots/{i}/video').content);self.assertEqual(stream(probe(p),'audio')['codec_name'],'aac')
+                        m=post(f'/shots/{i}/review',bind|{'sha256':row['sha256'],'action_match':True,'identity_match':True,'speaker_match':True,'safe':True})
+                    self.assertTrue(m['movie_assemble_ready']);self.assertFalse(m['movie_ready'])
+                    m=post('/movie/assemble',bind|{'confirm_assemble':True});get('/film.mp4',400)
+                    preview=get('/film-preview.mp4').content
+                    full_review=bind|{'sha256':m['movie_preview_sha256'],'idea_complete':True,'cause_clear':True,'ending_complete':True,'visual_continuity':True,'voices_correct':True,'safe':True}
+                    post('/movie/approve',full_review|{'ending_complete':False},400)
+                    m=post('/movie/approve',full_review)
+                    self.assertTrue(m['movie_ready'])
+                    self.assertEqual(get('/film.mp4').content,preview)
+                    video=Path(self.tmp.name)/'film.mp4';video.write_bytes(get('/film.mp4').content)
+                    info=probe(video,True);self.assertEqual(int(stream(info,'video')['nb_read_frames']),sum(s['frames'] for s in m['shots']))
+                    self.assertLessEqual(abs(float(stream(info,'video')['duration'])-float(stream(info,'audio')['duration'])),0.05)
+                    self.assertEqual(other.get(base+'/film.mp4',timeout=10).status_code,403)
+                    # Changing the picture invalidates film only; changing source invalidates both.
+                    a=d['revision'];row=self.call(ps.view,self.u,self.pid)['art'][0]
+                    self.call(ps.reset_art,self.u,self.pid,0,self.binding(d)|{'sha256':row['sha256']})
+                    self.assertTrue(get('').json()['audio_ready']);get('/film.mp4',400)
+                    self.call(pc.reset_master,self.u,self.pid,self.hero);get('/audiobook.mp3',400)
+            finally:
+                server.shutdown();server.server_close();th.join(timeout=5)
+
+    def test_private_media_failed_charge_and_source_invalidation(self):
+        import private_story_media as pm
+        import story_voice_render as vr
+        d=self.approved();m=self.call(pm.setup,self.u,self.pid,self.media_setup(d));b={'binding':m['binding']}
+        m=self.call(pm.approve,self.u,self.pid,b|{'exact_speakers':True,'text_only_consent':True,'existing_credits':True,'characters':m['characters']})
+        with patch.dict(os.environ,{'STORY_PRIVATE_ELEVEN_TEXT_CONFIRMED':'1','STORY_PRIVATE_ELEVEN_CHAR_CEILING':'100000','ELEVENLABS_API_KEY':'QA-NOT-A-REAL-KEY'}),patch.object(vr,'_provider',side_effect=TimeoutError) as provider:
+            with patch.dict(os.environ,{'STORY_PRIVATE_ELEVEN_CHAR_CEILING':'1'}):
+                with self.assertRaises(ValueError):self.call(pm.render_line,self.u,self.pid,1,b|{'confirm_existing_credits':True})
+                self.assertEqual(provider.call_count,0)
+            with self.assertRaises(ValueError):self.call(pm.render_line,self.u,self.pid,1,b|{'confirm_existing_credits':True})
+            with self.assertRaises(ValueError):self.call(pm.render_line,self.u,self.pid,1,b|{'confirm_existing_credits':True})
+            self.assertEqual(provider.call_count,1)
+            self.assertEqual(self.call(pm.view,self.u,self.pid)['lines'][0]['state'],'RESERVED')
+        reset=self.media_setup(d);reset['replace_binding']=m['binding'];reset['voices']['narrator']['voice_id']='X'*20
+        with self.assertRaises(ValueError):self.call(pm.setup,self.u,self.pid,reset)
+        self.call(pc.delete_project,self.u,self.pid)
+        with studio.db() as c:
+            for table in ('photo_story_media','photo_story_voice_lines','photo_story_film_shots','photo_story_voice_attempts','photo_story_movie'):
+                self.assertEqual(c.execute('SELECT count(*) FROM '+table).fetchone()[0],0)
+            self.assertGreater(c.execute('SELECT attempted_chars FROM photo_story_voice_meter WHERE id=1').fetchone()[0],0)
+
+    def test_fictional_animal_registered_without_guessing_real_person(self):
+        rabbit=self.call(pc.add_fictional_animal,self.u,self.pid,{'label':'Туулай','species':'rabbit','appearance':'Саарал үстэй найрсаг туулай','confirm_fictional':True})
+        cid=rabbit['id']
+        with self.assertRaises(ValueError):self.call(pc.upload,self.u,self.pid,cid,drawing(3),True)
+        with self.assertRaises(ValueError):self.call(pc.add_fictional_animal,self.u,self.pid,{'label':'Хүн','species':'person','appearance':'Actual human','confirm_fictional':True})
+        r=self.call(pc.generate_master,self.u,self.pid,cid,{'confirm_local_render':True})
+        self.assertEqual(self.render_calls[-1][0],[pc.seed_animal()])
+        self.assertIn('fictional talking rabbit',self.render_calls[-1][1])
+        self.call(pc.approve_master,self.u,self.pid,cid,{'sha256':r['sha256'],'matches_photo':True,'only_this_subject':True,'safe':True})
+        with studio.db() as c:
+            cast=ps.current_cast(c,self.u,self.pid)
+            animal=next(x for x in cast if x['id']==cid)
+            self.assertEqual(animal['fictional_animal']['species'],'rabbit')
+            rows,_,_=pc.scene_inputs(c,self.u,self.pid,[self.hero,cid])
+            pc.require_mentioned_cast(c,self.pid,rows,'Туулай найз нь инээлээ.')
+            with self.assertRaises(ValueError):pc.require_mentioned_cast(c,self.pid,rows,'Аав нь инээлээ.')
+            with self.assertRaises(ValueError):pc.require_mentioned_cast(c,self.pid,rows,'Туулай найз ба өөр найз тэнд байна.')
+
+
+    def test_motion_frozen_clip_rejected(self):
+        import private_story_media as pm
+        import subprocess
+        out=Path(self.tmp.name)/'frozen.mp4'
+        subprocess.run(['ffmpeg','-nostdin','-v','error','-f','lavfi','-i','color=c=red:size=160x90:rate=24',
+                        '-frames:v','10','-c:v','libx264','-threads','1','-pix_fmt','yuv420p',str(out)],check=True)
+        with self.assertRaises(ValueError):pm.moving_clip(out)
+
 if __name__=='__main__':unittest.main()

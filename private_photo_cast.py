@@ -5,6 +5,7 @@ attests that each portrait depicts one authorized subject, and reviews each outp
 No face recognition, identity inference, guessed supporting humans or fixture fallback.
 """
 import json
+import io
 import os
 import re
 import tempfile
@@ -157,6 +158,31 @@ def add_person(c, u, pid, body):
     return {'id': cid, 'role': body['role'], 'label': label}
 
 
+ANIMAL_SPECIES={'rabbit':'Туулай','cat':'Муур','dog':'Нохой','bear':'Баавгай','fox':'Үнэг','bird':'Шувуу','deer':'Буга','squirrel':'Хэрэм'}
+
+
+def fictional_animal(c,cid):
+    return c.execute('SELECT species,appearance FROM photo_cast_fictional_animals WHERE person_id=?',(cid,)).fetchone()
+
+
+def add_fictional_animal(c,u,pid,body):
+    project(c,u,pid)
+    if (not isinstance(body,dict) or set(body)!={'label','species','appearance','confirm_fictional'}
+        or body['confirm_fictional'] is not True or not isinstance(body['species'],str) or body['species'] not in ANIMAL_SPECIES):
+        raise ValueError('Зөвхөн зохиомол амьтны төрхийг тодорхойлно; бодит хүнийг таамаглахгүй.')
+    appearance=engine.safe_str(body['appearance'],250)
+    result=add_person(c,u,pid,{'label':body['label'],'role':'pet','authorized':True,'single_subject':True})
+    c.execute('INSERT INTO photo_cast_fictional_animals VALUES (?,?,?)',(result['id'],body['species'],appearance))
+    return result|{'fictional_animal':True}
+
+
+def seed_animal():
+    # Deliberately abstract seed, never a substitute for a real-person photo.
+    from PIL import Image
+    canvas=Image.new('RGB',(512,512),(205,212,222))
+    buf=io.BytesIO();canvas.save(buf,'PNG');return buf.getvalue()
+
+
 def refs(c, cid, *, data=True):
     cols = 'id,sha256'+(',data' if data else '')
     return c.execute(f'SELECT {cols} FROM photo_cast_refs WHERE person_id=? ORDER BY created,rowid', (cid,)).fetchall()
@@ -172,6 +198,7 @@ def invalidate(c, cid, pid):
 
 def upload(c, u, pid, cid, raw, attested):
     person(c, u, pid, cid)
+    if fictional_animal(c,cid):raise ValueError('Зохиомол амьтанд бодит хүний зураг оруулахгүй.')
     if attested is not True:
         raise ValueError('Зөвхөн энэ дүрийн ганцаараа байгаа зураг, ашиглах зөвшөөрлийг батална уу.')
     if len(refs(c, cid)) >= 3:
@@ -225,10 +252,19 @@ def master_binding(row, rows):
                       'references':[r['sha256'] for r in rows],'model':config.model_identity('LOCAL_QWEN')[0]})
 
 
+def fiction_binding(row,fiction):
+    return hash_json({'policy':'FICTIONAL_ANIMAL_V1','person':row['id'],'species':fiction['species'],
+                      'appearance':fiction['appearance'],'model':config.model_identity('LOCAL_QWEN')[0]})
+
+
 def master_verified(c,row,*,approval=True):
-    rows = verified_refs(c,row['id'])
+    fiction=fictional_animal(c,row['id'])
+    if fiction:
+        if row['role']!='pet' or refs(c,row['id']):raise ValueError('Зохиомол амьтны бүртгэл буруу.')
+        expected=fiction_binding(row,fiction)
+    else:expected=master_binding(row,verified_refs(c,row['id']))
     if (not row['master'] or engine.digest(row['master']) != row['master_sha256']
-            or row['binding_sha256'] != master_binding(row,rows)
+            or row['binding_sha256'] != expected
             or (approval and not row['approved'])):
         raise ValueError('Энэ дүрийн эх зурагтай тулган баталсан мастер дүр шаардлагатай.')
     return row['master']
@@ -264,6 +300,14 @@ def generate_master(c,u,pid,cid,body):
         raise ValueError('Локал AI ажиллуулахыг тусад нь батална уу.')
     if row['master'] is not None:
         raise ValueError('Өмнөх дүрийг устгаж байж дахин үүсгэнэ.')
+    fiction=fictional_animal(c,cid)
+    if fiction:
+        if row['role']!='pet' or refs(c,cid):raise ValueError('Зохиомол амьтны бүртгэл буруу.')
+        prompt=STYLE+' Generate an original fictional talking '+fiction['species']+' character, one animal only, no humans. Use the blank supplied canvas only as a starting point; full-body neutral reference. Appearance: '+json.dumps(fiction['appearance'],ensure_ascii=False)
+        data=local_render(pid,[seed_animal()],prompt);h=engine.digest(data)
+        if c.execute('SELECT 1 FROM photo_cast_people WHERE project_id=? AND master_sha256=?',(pid,h)).fetchone():raise ValueError('Өөр дүрийн мастертай давхардсан.')
+        c.execute('UPDATE photo_cast_people SET master=?,master_sha256=?,binding_sha256=?,approved=0 WHERE id=?',(data,h,fiction_binding(row,fiction),cid))
+        return {'state':'REVIEW_REQUIRED','sha256':h}
     rows=verified_refs(c,cid)
     # Multiple references here are of the SAME subject. The role is explicitly
     # entered, not guessed from the image or companion's appearance.
@@ -325,6 +369,18 @@ def require_mentioned_cast(c,pid,rows,action):
     text=action.casefold()
     for role,pattern in RELATION_MENTIONS.items():
         if role not in roles and re.search(r'(?<!\w)(?:'+pattern+r')(?!\w)',text):
+            # A deliberately registered fictional animal can itself be a friend,
+            # only if all matched friend phrases explicitly identify that animal.
+            if role=='friend':
+                remaining=text
+                for r in rows:
+                    f=fictional_animal(c,r['id'])
+                    if f:
+                        terms={r['label'].casefold(),f['species'],ANIMAL_SPECIES[f['species']].casefold()}
+                        for term in terms:
+                            named=re.escape(term)
+                            remaining=re.sub(r'(?<!\w)(?:'+named+r'\s+(?:'+pattern+r')|(?:'+pattern+r')\s+'+named+r')(?!\w)','',remaining)
+                if not re.search(r'(?<!\w)(?:'+pattern+r')(?!\w)',remaining):continue
             raise ValueError(ROLES[role][0]+' дүрийн тусдаа зураг, мастер ба сонголт шаардлагатай.')
     for r in c.execute('SELECT id,label FROM photo_cast_people WHERE project_id=?',(pid,)):
         if r['id'] not in selected and re.search(r'(?<!\w)'+re.escape(r['label'].casefold())+r'(?!\w)',text):
@@ -388,8 +444,8 @@ def view(c,u,pid):
     p=project(c,u,pid)
     people=[]
     for r in c.execute('SELECT id,role,label,master_sha256,approved FROM photo_cast_people WHERE project_id=? ORDER BY created,id',(pid,)):
-        d=dict(r);d['refs']=[dict(x) for x in refs(c,r['id'],data=False)]
-        d['state']='APPROVED' if r['approved'] else 'REVIEW_REQUIRED' if r['master_sha256'] else 'READY_FOR_RENDER' if d['refs'] else 'PHOTO_REQUIRED'
+        d=dict(r);d['refs']=[dict(x) for x in refs(c,r['id'],data=False)];f=fictional_animal(c,r['id']);d['fictional_animal']=dict(f) if f else None
+        d['state']='APPROVED' if r['approved'] else 'REVIEW_REQUIRED' if r['master_sha256'] else 'READY_FOR_RENDER' if d['refs'] or f else 'PHOTO_REQUIRED'
         people.append(d)
     scenes=[dict(r)|{'character_ids':json.loads(r['cast_json'])} for r in c.execute(
         'SELECT id,cast_json,action,sha256,approved FROM photo_cast_scenes WHERE project_id=? ORDER BY created,rowid',(pid,))]

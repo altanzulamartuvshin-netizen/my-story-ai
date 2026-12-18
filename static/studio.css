@@ -67,3 +67,6 @@ select{display:block;width:100%;min-height:42px;padding:8px 10px;margin-top:5px;
 .private-cast .story-editor label{min-width:0}
 .private-cast .story-art img{display:block;max-width:420px;max-height:420px;width:100%;height:auto;object-fit:contain}
 .private-cast .story-audit,.private-cast .story-art{margin:16px 0}
+.private-cast .story-art audio{width:100%;max-width:520px}
+.private-cast .story-art video{display:block;width:100%;max-width:760px;max-height:440px;background:#101614;border-radius:10px}
+.private-cast .story-art .tile{min-width:0;overflow-wrap:anywhere}

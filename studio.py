@@ -20,6 +20,7 @@ import illustration_store
 import story_voice_contract
 import private_photo_cast
 import private_photo_story
+import private_story_media
 import sys
 from puzzle_library import studio_local_bridge
 ROOT=Path(__file__).resolve().parent
@@ -53,6 +54,7 @@ def init():
         c.executescript((ROOT/'migrations/010_professional_illustration.sql').read_text())
         c.executescript((ROOT/'migrations/011_private_photo_cast.sql').read_text())
         c.executescript((ROOT/'migrations/012_private_photo_story.sql').read_text())
+        c.executescript((ROOT/'migrations/013_private_story_media.sql').read_text())
         if c.execute("SELECT 1 FROM live_drafts WHERE state='RUNNING'").fetchone():
             engine.stop_cloud('text','interrupted_unknown_draft_outcome')
             c.execute("UPDATE live_drafts SET state='AMBIGUOUS' WHERE state='RUNNING'")
@@ -858,7 +860,7 @@ class Handler(BaseHTTPRequestHandler):
         prefix='/api/private-photo-cast'
         if p==prefix+'/status' and method=='GET':
             private_photo_cast.check_customer(u,destructive=True)
-            return self.j(200,private_photo_cast.status()|{'story_text_enabled':private_photo_story.text_enabled(),'story_text_model':'qwen3:4b (offline only)'})
+            return self.j(200,private_photo_cast.status()|{'story_text_enabled':private_photo_story.text_enabled(),'story_text_model':'qwen3:4b (offline only)'}|private_story_media.status())
         if p==prefix:
             with WRITE,db() as c:
                 if method=='GET':return self.j(200,private_photo_cast.list_projects(c,u))
@@ -875,6 +877,33 @@ class Handler(BaseHTTPRequestHandler):
             if rest in ('story/generate','story/edit','story/review','story/repair','story/approve') and method=='POST':
                 action=rest.split('/')[-1];b=self.body()
                 return self.j(200,getattr(private_photo_story,action)(c,u,pid,b))
+            if rest=='story/media' and method=='GET':
+                return self.j(200,private_story_media.view(c,u,pid))
+            if rest in ('story/media/suggest','story/media/setup','story/media/approve') and method=='POST':
+                fn={'suggest':private_story_media.suggest,'setup':private_story_media.setup,'approve':private_story_media.approve}[rest.split('/')[-1]]
+                return self.j(200,fn(c,u,pid,self.body()))
+            if rest=='story/media/audiobook.mp3' and method=='GET':
+                return self.respond(200,private_story_media.audiobook(c,u,pid),'audio/mpeg',attachment='my-story.mp3')
+            if rest in ('story/media/movie/assemble','story/media/movie/approve') and method=='POST':
+                fn=private_story_media.assemble_movie if rest.endswith('/assemble') else private_story_media.approve_movie
+                return self.j(200,fn(c,u,pid,self.body()))
+            if rest=='story/media/film-preview.mp4' and method=='GET':
+                return self.respond(200,private_story_media.movie(c,u,pid,preview=True),'video/mp4')
+            if rest=='story/media/film.mp4' and method=='GET':
+                return self.respond(200,private_story_media.movie(c,u,pid),'video/mp4',attachment='my-story-film.mp4')
+            media_line=re.fullmatch(r'story/media/(lines|shots)/([0-9]{1,4})/(render|review|reset|audio|video)',rest or '')
+            if media_line:
+                kind,num,action=media_line.groups();num=int(num)
+                if action=='audio' and method=='GET' and kind=='lines':
+                    return self.respond(200,private_story_media.line_audio(c,u,pid,num),'audio/wav')
+                if action=='video' and method=='GET' and kind=='shots':
+                    return self.respond(200,private_story_media.shot_video(c,u,pid,num),'video/mp4')
+                if action=='reset' and kind=='shots' and method=='POST':
+                    return self.j(200,private_story_media.reset_shot(c,u,pid,num,self.body()))
+                if action in ('render','review') and method=='POST':
+                    fn={('lines','render'):private_story_media.render_line,('lines','review'):private_story_media.review_line,
+                        ('shots','render'):private_story_media.render_shot,('shots','review'):private_story_media.review_shot}[kind,action]
+                    return self.j(200,fn(c,u,pid,num,self.body()))
             if rest=='story/book.pdf' and method=='GET':
                 return self.respond(200,private_photo_story.pdf(c,u,pid),'application/pdf',attachment='my-story.pdf')
             story_art=re.fullmatch(r'story/pages/([0-9]{1,2})/(render|approve|reset|image)',rest or '')
@@ -888,6 +917,8 @@ class Handler(BaseHTTPRequestHandler):
 
             if method=='POST' and rest=='delete':
                 self.body();return self.j(200,private_photo_cast.delete_project(c,u,pid))
+            if method=='POST' and rest=='fictional-animal':
+                return self.j(201,private_photo_cast.add_fictional_animal(c,u,pid,self.body()))
             if method=='POST' and rest=='people':
                 return self.j(201,private_photo_cast.add_person(c,u,pid,self.body()))
             if method=='POST' and rest=='scenes':

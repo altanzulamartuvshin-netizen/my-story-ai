@@ -56,13 +56,18 @@ def current_cast(c,u,pid):
     out=[]
     for i,row in enumerate(rows,1):
         pc.master_verified(c,row)
-        out.append({'token':'C'+str(i),'id':row['id'],'label':row['label'],'role':row['role'],
-                    'source_binding':row['binding_sha256'],'master_sha256':row['master_sha256']})
+        item={'token':'C'+str(i),'id':row['id'],'label':row['label'],'role':row['role'],
+                    'source_binding':row['binding_sha256'],'master_sha256':row['master_sha256']}
+        fiction=pc.fictional_animal(c,row['id'])
+        if fiction:item['fictional_animal']=dict(fiction)
+        out.append(item)
     return out
 
 
 def invalidate_cast(c,pid):
     # Keep the parent's idea and draft for correction, but never reuse stale art.
+    from private_story_media import invalidate
+    invalidate(c,pid)
     c.execute('DELETE FROM photo_story_art WHERE project_id=?',(pid,))
     c.execute('UPDATE photo_stories SET stale=1,approved=0,audit_json=NULL,audit_sha256=NULL WHERE project_id=?',(pid,))
 
@@ -108,7 +113,7 @@ def draft_schema(spec,cast):
 
 
 def model_cast(cast):
-    return [{k:x[k] for k in ('token','label','role')} for x in cast]
+    return [{k:x[k] for k in ('token','label','role','fictional_animal') if k in x} for x in cast]
 
 
 def model_intake(spec,cast):
@@ -210,6 +215,8 @@ def draft_messages(spec,cast):
 
 
 def save_draft(c,pid,revision,spec,cast,plan,receipt):
+    from private_story_media import invalidate
+    invalidate(c,pid)
     c.execute('DELETE FROM photo_story_art WHERE project_id=?',(pid,))
     c.execute('''INSERT INTO photo_stories(project_id,revision,intake_json,intake_sha256,cast_json,cast_sha256,plan_json,plan_sha256,receipt_json,updated)
                  VALUES (?,?,?,?,?,?,?,?,?,?)
@@ -440,6 +447,8 @@ def reset_art(c,u,pid,page,body):
     d=approved_record(c,u,pid);expected(d,body,('sha256',))
     r=art(c,u,pid,d,page)
     if body['sha256']!=r['sha256']:raise ValueError('Зургийн хувилбар өөрчлөгдсөн.')
+    from private_story_media import invalidate
+    invalidate(c,pid,film_only=True)
     c.execute('DELETE FROM photo_story_art WHERE project_id=? AND page=?',(pid,page))
     return {'state':'RESET'}
 
