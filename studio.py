@@ -481,7 +481,7 @@ def _action(u,i,b):
             prior=o.get('story_voice') or {}
             revision=prior.get('revision',0)+1
             contract=story_voice_contract.compile_contract(o['plan']['title'],[p['text'] for p in o['plan']['pages']],
-                b.get('assignments'),b.get('cast'),revision)
+                b.get('assignments'),b.get('cast'),revision,b.get('pronunciations'))
             plan_sha=story_voice_contract.current_for_order(o,contract)
             o['story_voice']={'revision':revision,'plan_sha256':plan_sha,'contract':contract,
                 'approved_binding':None,'provider_text_consent_binding':None}

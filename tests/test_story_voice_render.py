@@ -8,9 +8,9 @@ from email.message import Message
 from pathlib import Path
 from unittest.mock import Mock
 from urllib.parse import urlsplit
-from story_voice_contract import utterances
+from story_voice_contract import utterances, compile_contract
 from story_voice_render import execute, approve_auditions, assemble, verify_track, mux_movie, _provider, approve_full_review, verify_reviewed_track
-from tests.test_story_voice_contract import contract
+from tests.test_story_voice_contract import contract, TITLE, PAGES, ASSIGNMENTS, CAST
 from studio_media import sha256, probe, stream
 
 class VoiceRender(unittest.TestCase):
@@ -93,6 +93,17 @@ class VoiceRender(unittest.TestCase):
         with self.assertRaises(ValueError):assemble(newer,self.job)
         (self.job/"dialogue.wav").write_bytes(b"old audio")
         with self.assertRaises(ValueError):verify_track(self.contract,self.job,"dialogue")
+
+    def test_pronunciation_binds_provider_text_and_rejects_previous_audio(self):
+        old=self.contract
+        self.generate()
+        corrected=compile_contract(TITLE,PAGES,ASSIGNMENTS,CAST,1,[{"source":"Туулай аа","spoken":"Туулаай"}])
+        self.contract=corrected
+        with self.assertRaises(PermissionError):self.generate(approved_binding=old["binding_sha256"])
+        with self.assertRaises(ValueError):self.generate()
+        self.job=self.root/"corrected";self.calls=[]
+        self.generate()
+        self.assertEqual(next(x for x in self.calls if x[1]=="girl")[3],"Туулаай, туслаач!")
 
     def test_uncertain_no_fallback(self):
         def fail(line,key):

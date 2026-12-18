@@ -253,7 +253,7 @@ const PAY_MN={UNPAID:'Төлбөр хүлээгдэж байна',OPEN:'Нэхэ
 // This editor saves assignments only; the private operator audition is a
 // separate, explicitly approved workflow, never a customer-side API spend.
 const VOICE_ROLES={narrator:'Өгүүлэгч',girl:'Охин',boy:'Хүү',mother:'Ээж',father:'Аав',
-    grandmother:'Эмээ',grandfather:'Өвөө',rabbit:'Туулай',animal:'Амьтан',friend:'Найз',
+    grandmother:'Эмээ',grandfather:'Өвөө',rabbit:'Туулай · үеийн хөгжилтэй найз',animal:'Амьтан',friend:'Найз',
     older_brother:'Ах',older_sister:'Эгч',younger_sibling:'Дүү'};
 function voiceContractPanel(o,action){
     const info=o.story_voice||{}, panel=node('details',undefined,'tile');
@@ -262,7 +262,7 @@ function voiceContractPanel(o,action){
         AWAITING_APPROVAL:'Оноолт хадгалсан. Батлах шаардлагатай.',
         APPROVED_FOR_PRIVATE_AUDITION:'Баталсан. Дүр бүрийн дууг тусад нь сонсож шалгана.'};
     panel.append(node('p',status[info.status]||'Оноогоогүй','small'));
-    panel.append(node('p','Өгүүлбэр бүрийн дүрийг заавал сонгоно. Хоолойг автоматаар орлуулахгүй. Эхийн үсэг, зай, тэмдэгтийг өөрчилж болохгүй. Энэ хэсэг API дуудлага хийхгүй.','small'));
+    panel.append(node('p','Өгүүлбэр бүрийн дүрийг заавал сонгоно. Хоолойг автоматаар орлуулахгүй. Дүрийн нас, зан төрхөд тохирсон эсэхийг дууны дээжийг сонсож батална. Эхийн үсэг, зай, тэмдэгтийг өөрчилж болохгүй. Энэ хэсэг API дуудлага хийхгүй.','small'));
     const source=[o.plan.title,...o.plan.pages.map(p=>p.text)], pages=[], castInputs={};
     for(const [i,text] of source.entries()){
         const field=node('fieldset'), legend=node('legend',i===0?'Хавтас':'Хуудас '+i), rows=[];
@@ -301,6 +301,25 @@ function voiceContractPanel(o,action){
         label.append(id);row.append(label,voiceLabel);castPanel.append(row);castInputs[role]={id,voiceLabel};
     }
     panel.append(castPanel);
+    const pronunciationPanel=node('fieldset'), pronunciationRows=[];
+    pronunciationPanel.append(node('legend','Нэр, үгийн зөв дуудлага'),node('p','Номын эх өөрчлөгдөхгүй. Зөвхөн дуу оруулахад яг тохирох үгсийг таны заасан дуудлагаар уншина.','small'));
+    const addPronunciation=(source='',spoken='')=>{
+        const row=node('div',undefined,'actions'), a=node('input'), b=node('input');
+        a.placeholder='Зохиолын яг үг';b.placeholder='Унших дуудлага';a.maxLength=b.maxLength=50;
+        a.setAttribute('aria-label','Зохиолын яг үг');b.setAttribute('aria-label','Унших дуудлага');a.value=source;b.value=spoken;
+        const record={a,b};pronunciationRows.push(record);
+        row.append(a,b,button('Устгах',async()=>{const i=pronunciationRows.indexOf(record);if(i>=0)pronunciationRows.splice(i,1);row.remove();},true));
+        pronunciationPanel.insertBefore(row,addPronunciationButton);
+    };
+    const addPronunciationButton=button('Дуудлага нэмэх',async()=>addPronunciation(),true);
+    pronunciationPanel.append(addPronunciationButton);
+    for(const rule of info.contract?.pronunciations||[])addPronunciation(rule.source,rule.spoken);
+    panel.append(pronunciationPanel);
+    if(info.contract?.pronunciations?.length){
+        const preview=node('details');preview.append(node('summary','Хадгалсан унших текстийг шалгах'));
+        for(const p of info.contract.pages)for(const l of p.lines)if(l.spoken!==l.text.trim())preview.append(node('p',`${l.text.trim()} → ${l.spoken}`,'small'));
+        panel.append(preview);
+    }
     const collect=()=>{
         const assignments=pages.map((rows,i)=>{
             const lines=rows.map(r=>({role:r.select.value,text:r.area.value}));
@@ -313,7 +332,9 @@ function voiceContractPanel(o,action){
                 throw Error('Дүрийн баталгаажсан хоолойн ID болон нэр хэрэгтэй: '+l.role);
             cast[l.role]={voice_id:v.id.value,label:v.voiceLabel.value};
         }
-        return {assignments,cast};
+        const pronunciations=pronunciationRows.map(r=>({source:r.a.value.trim(),spoken:r.b.value.trim()}));
+        if(pronunciations.some(r=>!r.source||!r.spoken))throw Error('Эхийн үг болон дуудлагыг хоёуланг нь оруулна уу.');
+        return {assignments,cast,pronunciations};
     };
     panel.append(button('Эх ба дүрийн оноолтыг хадгалах',async()=>{
         const selection=collect();
@@ -323,10 +344,10 @@ function voiceContractPanel(o,action){
         panel.append(button('Одоогийн оноолтыг батлах',async()=>{
             const selection=collect(), savedAssignments=info.contract.pages.map(p=>p.lines.map(l=>({role:l.role,text:l.text})));
             const roles=Object.keys(info.contract.cast);
-            if(JSON.stringify(selection.assignments)!==JSON.stringify(savedAssignments)||roles.length!==Object.keys(selection.cast).length
+            if(JSON.stringify(selection.assignments)!==JSON.stringify(savedAssignments)||JSON.stringify(selection.pronunciations)!==JSON.stringify(info.contract.pronunciations||[])||roles.length!==Object.keys(selection.cast).length
                 ||roles.some(k=>!selection.cast[k]||selection.cast[k].voice_id!==info.contract.cast[k].voice_id||selection.cast[k].label!==info.contract.cast[k].label))
                 throw Error('Эхлээд өөрчлөлтөө хадгална уу.');
-            if(!confirm('Одоогийн зохиолын өгүүлбэр бүрийн дүр болон хоолойг баталж байна уу?'))return;
+            if(!confirm('Одоогийн зохиолын өгүүлбэр бүрийн дүр, хоолой, унших дуудлагыг баталж байна уу?'))return;
             if(!confirm('Зөвхөн баталсан үлгэрийн текстийг ElevenLabs-д уншуулахыг зөвшөөрөх үү? Зураг дамжуулахгүй.'))return;
             await action('approve_voice_contract',{binding_sha256:info.contract.binding_sha256,confirm_cast:true,confirm_elevenlabs_text_only:true})();
         }));

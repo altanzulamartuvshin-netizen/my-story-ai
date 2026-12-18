@@ -62,6 +62,24 @@ class VoiceContract(unittest.TestCase):
         bad=copy.deepcopy(CAST);bad["rabbit"]["voice_id"]=bad["girl"]["voice_id"]
         with self.assertRaises(ValueError):compile_contract(TITLE,PAGES,ASSIGNMENTS,bad,1)
 
+    def test_private_pronunciation_changes_spoken_not_source(self):
+        original=contract()
+        rules=[{"source":"Туулай аа","spoken":"Туулаай"}]
+        corrected=compile_contract(TITLE,PAGES,ASSIGNMENTS,CAST,1,rules)
+        self.assertEqual(corrected["schema"],2)
+        self.assertEqual(corrected["source_sha256"],original["source_sha256"])
+        self.assertNotEqual(corrected["binding_sha256"],original["binding_sha256"])
+        self.assertEqual(utterances(corrected)[3]["text"],"Туулай аа, туслаач! ")
+        self.assertEqual(utterances(corrected)[3]["spoken"],"Туулаай, туслаач!")
+        self.assertEqual(utterances(corrected)[3]["voice_id"],"G"*20)
+        self.assertEqual(validate(corrected),corrected)
+        for bad in ([{"source":"Зохиолд байхгүй","spoken":"Өөр үг"}],
+                    [{"source":"Туулай аа","spoken":"Өөр. Өгүүлбэр"}],
+                    rules+[{"source":"Туулай","spoken":"Туулаай"}], rules+rules):
+            with self.assertRaises(ValueError):compile_contract(TITLE,PAGES,ASSIGNMENTS,CAST,1,bad)
+        damaged=copy.deepcopy(corrected);damaged["pages"][2]["lines"][0]["spoken"]="Туулай аа, туслаач!"
+        with self.assertRaises(ValueError):validate(damaged)
+
 
 class StudioVoice(unittest.TestCase):
     def setUp(self):

@@ -36,7 +36,46 @@ def require_text(value, limit):
     return value
 
 
-def compile_contract(title, pages, assignments, cast, revision):
+def pronunciation_rules(rules):
+    """Explicit, private phrase-to-pronunciation map; never rewrite source text."""
+    if rules is None:
+        return []
+    if not isinstance(rules, list) or len(rules) > 32:
+        raise ValueError("At most 32 pronunciation corrections are allowed")
+    checked = []
+    seen = set()
+    for rule in rules:
+        if not isinstance(rule, dict) or set(rule) != {"source", "spoken"}:
+            raise ValueError("Pronunciation needs source and spoken phrase")
+        source, spoken = rule["source"], rule["spoken"]
+        for phrase in (source, spoken):
+            require_text(phrase, 50)
+            if not 1 <= len(phrase.split(" ")) <= 4 or not all(w.isalpha() for w in phrase.split(" ")):
+                raise ValueError("Correct only short words/phrases, not sentences or punctuation")
+        if source == spoken or source in seen:
+            raise ValueError("Duplicate or unchanged pronunciation correction")
+        seen.add(source)
+        checked.append({"source": source, "spoken": spoken})
+    return checked
+
+
+def pronounce(text, rules, used):
+    matches = []
+    for rule in rules:
+        for match in re.finditer(r"(?<!\w)" + re.escape(rule["source"]) + r"(?!\w)", text):
+            matches.append((match.start(), match.end(), rule))
+    output, cursor = [], 0
+    for start, end, rule in sorted(matches, key=lambda m: (m[0], m[1])):
+        if start < cursor:
+            raise ValueError("Overlapping pronunciation corrections; choose an exact phrase")
+        output.extend((text[cursor:start], rule["spoken"]))
+        used.add(rule["source"])
+        cursor = end
+    output.append(text[cursor:])
+    return "".join(output)
+
+
+def compile_contract(title, pages, assignments, cast, revision, pronunciations=None):
     """Cover title + body, exact coverage; no inferred or default voices."""
     require_text(title, 160)
     if type(revision) is not int or revision < 1:
@@ -60,6 +99,8 @@ def compile_contract(title, pages, assignments, cast, revision):
     for roles in voices.values():
         if len(roles) > 1 and set(roles) != {"narrator", "grandmother"}:
             raise ValueError("Distinct character voices required; narrator/grandmother may share")
+    rules = pronunciation_rules(pronunciations)
+    pronounced = set()
     content = []
     used = set()
     line_no = 0
@@ -77,8 +118,10 @@ def compile_contract(title, pages, assignments, cast, revision):
             if not isinstance(role, str) or role not in cast:
                 raise ValueError("Unassigned speaker; no fallback")
             fragment = require_text(part["text"], MAX_UTTERANCE + 20)
-            spoken = fragment.strip()
-            if len(spoken) > MAX_UTTERANCE or "\n" in spoken or "\r" in spoken or "\t" in spoken:
+            original = fragment.strip()
+            spoken = pronounce(original, rules, pronounced)
+            require_text(spoken, MAX_UTTERANCE)
+            if len(original) > MAX_UTTERANCE or "\n" in spoken or "\r" in spoken or "\t" in spoken:
                 raise ValueError("Split long speech into approved short utterances")
             line_no += 1
             if line_no > MAX_LINES:
@@ -92,10 +135,14 @@ def compile_contract(title, pages, assignments, cast, revision):
         content.append({"page": i, "text": text, "lines": lines})
     if set(cast) != used:
         raise ValueError("Voice mapping includes unused roles")
+    if pronounced != {r["source"] for r in rules}:
+        raise ValueError("Pronunciation correction does not match an exact source phrase")
     result = {"schema": 1, "model_id": MODEL, "language_code": LANGUAGE,
               "output_format": FORMAT, "revision": revision,
               "source_sha256": sha(source), "cast": json.loads(canonical(cast)),
               "pages": content}
+    if rules:
+        result.update(schema=2, pronunciations=rules)
     result["binding_sha256"] = sha(result)
     return result
 
@@ -109,7 +156,7 @@ def validate(contract):
             raise ValueError("Invalid pages")
         rebuilt = compile_contract(pages[0]["text"], [p["text"] for p in pages[1:]],
             [[{"role": l["role"], "text": l["text"]} for l in p["lines"]] for p in pages],
-            contract["cast"], contract["revision"])
+            contract["cast"], contract["revision"], contract.get("pronunciations"))
     except (KeyError, TypeError, IndexError) as exc:
         raise ValueError("Malformed contract") from exc
     if canonical(rebuilt) != canonical(contract):
