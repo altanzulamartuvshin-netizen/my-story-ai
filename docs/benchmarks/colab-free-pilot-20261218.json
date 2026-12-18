@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "date": "2026-12-18",
+  "scope": "FICTIONAL_GPU_PILOT_ONLY",
+  "runner_remote_commit": "67c35a09c01e682d8a76773039e86de4597afe9d",
+  "runner_sha256": "f61dac405cdc6e0849957756e2bc968e1a7832a28b430cba9e97c7b5bc235b86",
+  "gpu": {
+    "name": "Tesla T4",
+    "total_mib": 14912,
+    "cuda": true,
+    "native_bf16": false,
+    "fp16_matrix_test": "PASS",
+    "torch": "2.14.1+cu130",
+    "diffusers": "0.36.0"
+  },
+  "job_sha256": "ec0aed42420ca2098b97f77f92da8a791bf5f34b02d401dab3321b8fd9c78429",
+  "job_hash_matches_local": true,
+  "image": {
+    "state": "GENERATED_OBSERVED_IN_COLAB",
+    "model": "stabilityai/stable-diffusion-xl-base-1.0",
+    "revision": "462165984030d82259a11f4367a4eed129e94a7b",
+    "elapsed_ms": 101808,
+    "peak_allocated_mib": 5335,
+    "reference_sha256_reported": "d489e199e4311748926dd049940afd194b2d4bdecc7051ef4750bd5ef60c70a6",
+    "scene_sha256_reported": "c527a4ab03b45b3592d4d9acfbbca3879267b81ed9b965a6418abcc3d741a852",
+    "visual_observation": "Rounded white rabbit in 3D style; requested scarf and yellow ball not clearly visible; quality not approved."
+  },
+  "video": {
+    "state": "GENERATED_OBSERVED_IN_COLAB",
+    "model": "stabilityai/stable-video-diffusion-img2vid-xt",
+    "revision": "9e43909513c6714f1bc78bcb44d96e733cd242aa",
+    "elapsed_ms": 217223,
+    "peak_allocated_mib": 6485,
+    "source_sha256_reported": "c527a4ab03b45b3592d4d9acfbbca3879267b81ed9b965a6418abcc3d741a852",
+    "mp4_sha256_reported": "bf1d5da413af09b8d3dcd4fcf8c40c62d56f679fa141a47d030830cf8d47c010",
+    "expected_frames": 25,
+    "expected_fps": 7,
+    "silent_preview": true,
+    "local_ffprobe_verified": false
+  },
+  "bundle": {
+    "state": "CREATED_IN_COLAB_AWAITING_OPERATOR_DOWNLOAD",
+    "bytes_reported": 988547,
+    "sha256_reported": "e809fa47428535f538e1f17cd032e2f64aeeb2ae887c36f7a3de061b6505a540",
+    "local_import_verified": false,
+    "blocker": "Browser download timeouts; browser security policy blocked embedded ZIP link. Drive connector had no access to the browser-created notebook. Do not circumvent controls."
+  },
+  "tests": {
+    "colab_import_synthetic": "5 passed",
+    "primary_regression_including_colab_import": "30 passed, 10 subtests",
+    "additional_regression": "39 passed",
+    "real_bundle_preview_smoke": "PENDING_OPERATOR_DOWNLOAD"
+  },
+  "customer_data_sent": false,
+  "paid_actions_performed": 0,
+  "commercial_release_allowed": false,
+  "deployed": false
+}
