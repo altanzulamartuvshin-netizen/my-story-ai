@@ -755,6 +755,36 @@ class Handler(BaseHTTPRequestHandler):
             if name:return self.respond(200,sp.asset(root,name),'video/mp4' if name=='motion.mp4' else 'image/png')
             return self.respond(200,sp.comparison_html(root),'text/html; charset=utf-8',
                 csp="default-src 'none'; style-src 'self'; script-src 'self'; connect-src 'self'; img-src 'self'; media-src 'self'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'")
+        lip=re.fullmatch(r'/api/admin/lipsync-pilot/([a-f0-9]{32})(?:/(motion\.mp4|receipt\.json))?',p)
+        if method=='GET' and lip:
+            require_admin(u)
+            if (os.getenv('STORY_LIPSYNC_PILOT_PREVIEW')!='1' or not private_photo_cast.local_context()
+                or self.client_address[0] not in ('127.0.0.1','::1')
+                or any(self.headers.get(h) for h in ('Forwarded','X-Forwarded-For','X-Forwarded-Host'))):
+                raise PermissionError('Local fictional lip-sync preview only')
+            import studio_lipsync_pilot as lp
+            pid,name=lip.groups()
+            store=config.DATA/'lipsync-pilots'
+            if store.is_symlink():raise ValueError('Invalid preview store')
+            report,video=lp.preview(store/pid)
+            if name=='motion.mp4':return self.respond(200,video,'video/mp4')
+            if name=='receipt.json':return self.j(200,report)
+            return self.respond(200,lp.comparison_html(report,'/api/admin/lipsync-pilot/'+pid),
+                'text/html; charset=utf-8',csp="default-src 'none'; style-src 'self'; media-src 'self'; base-uri 'none'; frame-ancestors 'none'")
+        film3d=re.fullmatch(r'/api/admin/film3d-preview/([a-f0-9]{32})/(motion\.mp4|report\.json)',p)
+        if film3d:
+            require_admin(u)
+            if (method!='GET' or os.getenv('STORY_FILM3D_PREVIEW')!='1' or not private_photo_cast.local_context()
+                or self.client_address[0] not in ('127.0.0.1','::1')
+                or any(self.headers.get(h) for h in ('Forwarded','X-Forwarded-For','X-Forwarded-Host'))):
+                raise PermissionError('Local private previsualization only')
+            import film3d_preview as fp
+            store=config.DATA/'film3d-previews'
+            if store.is_symlink():raise ValueError('Invalid preview store')
+            pid,name=film3d.groups()
+            report,video=fp.preview(store/pid)
+            if name=='report.json':return self.j(200,report)
+            return self.respond(200,video,'video/mp4')
         trial_match=re.fullmatch(r'/api/admin/page10-trial/([a-f0-9]{32})',p)
         if method=='GET' and trial_match:
             require_admin(u)
