@@ -107,6 +107,24 @@ def masks(width,height):
     return out
 
 
+def assert_prompt_budget(tokenizers, prompts):
+    """Never generate a partial instruction by silently truncating CLIP tokens.
+
+    A prompt contract change needs a new version, preserving old job/receipt
+    bindings. This intentionally blocks the observed overlength V2 replay.
+    """
+    for i,tokenizer in enumerate(tokenizers,1):
+        if tokenizer is None:raise ValueError('Missing text tokenizer')
+        limit=tokenizer.model_max_length
+        if type(limit) is not int or not 2 <= limit <= 4096:
+            raise ValueError('Unknown text tokenizer context limit')
+        for label,content in prompts:
+            token_ids=tokenizer(content,add_special_tokens=True,truncation=False,
+                                return_attention_mask=False,verbose=False)['input_ids']
+            if len(token_ids)>limit:
+                raise ValueError(f'PROMPT_BUDGET_EXCEEDED: tokenizer {i}, {label}: {len(token_ids)} > {limit}; revise a versioned prompt contract, never truncate')
+
+
 def image(root):
     read_job(root);ensure_empty(root,(*IMAGES,'image-receipt.json'))
     torch,device=base.get_runtime()
@@ -123,6 +141,10 @@ def image(root):
     print('Loading base SDXL without image encoder (FP16, low host memory)...',flush=True)
     pipe=StableDiffusionXLPipeline.from_pretrained(IMAGE,revision=rev,variant='fp16',torch_dtype=torch.float16,
                   image_encoder=None,low_cpu_mem_usage=True,use_safetensors=True,token=False).to('cuda')
+    assert_prompt_budget((pipe.tokenizer,pipe.tokenizer_2),[
+       *[(f'reference_{i}',p) for i,p in enumerate(REFERENCE_PROMPTS)],
+       *[(f'scene_{i}',p) for i,p in enumerate(SCENE_PROMPTS)],
+       ('negative',NEGATIVE)])
     gc.collect();pipe.enable_vae_tiling()
     print('Base on device; generating separate fictional references...',flush=True)
     refs=[]
@@ -176,6 +198,7 @@ def video(root,reviewed_hash):
     control=SparseControlNetModel.from_pretrained(CONTROL,revision=ct,variant='fp16',torch_dtype=torch.float16,use_safetensors=True,token=False)
     pipe=AnimateDiffSparseControlNetPipeline.from_pretrained(VIDEO,revision=rev,motion_adapter=adapter,
             controlnet=control,torch_dtype=torch.float16,use_safetensors=True,token=False)
+    assert_prompt_budget((pipe.tokenizer,),[('motion',MOTION_PROMPT),('negative',NEGATIVE)])
     pipe.scheduler=DPMSolverMultistepScheduler.from_config(pipe.scheduler.config,beta_schedule='linear',algorithm_type='dpmsolver++',use_karras_sigmas=True)
     pipe.enable_model_cpu_offload();pipe.enable_vae_slicing()
     if hasattr(pipe.unet,'enable_forward_chunking'):pipe.unet.enable_forward_chunking()

@@ -62,6 +62,19 @@ class CastPilotTest(unittest.TestCase):
         d['cast']=['customer'];(self.root/'job.json').write_bytes(base.canonical(d))
         with self.assertRaises(ValueError):cp.read_job(self.root)
 
+    def test_prompt_budget_checks_every_tokenizer_and_disallows_truncation(self):
+        class Tokenizer:
+            model_max_length=77
+            def __init__(self,n):self.n=n
+            def __call__(self,text,**kw):
+                assert kw['truncation'] is False and kw['add_special_tokens'] is True
+                return {'input_ids':list(range(self.n if text=='scene' else 2))}
+        cp.assert_prompt_budget((Tokenizer(77),Tokenizer(77)),[('action','scene')])
+        with self.assertRaisesRegex(ValueError,'tokenizer 2, action: 81 > 77'):
+            cp.assert_prompt_budget((Tokenizer(77),Tokenizer(81)),[('action','scene')])
+        with self.assertRaisesRegex(ValueError,'Missing text tokenizer'):
+            cp.assert_prompt_budget((None,),[('action','scene')])
+
     def test_stage_review_strict_and_success(self):
         with self.assertRaises(ValueError):ci.import_bundle(self.root,self.full)
         image=ci.import_bundle(self.root,self.images);self.assertEqual(ci.report_view(self.root,'image-preview')['review']['state'],'REVIEW_REQUIRED')

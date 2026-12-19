@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-19",
+  "scope": "fixed fictional research only; no customer material",
+  "candidate_commit_run": "16fa23f96d788fd44991735eab983b1bab524e86",
+  "first_attempt": {"status": "FAILED_HOST_RAM", "host_ram_total_gb_ui": 12.67, "artifacts_verified": false},
+  "retry": {
+    "status": "IMAGE_GENERATION_SUCCEEDED_QUALITY_FAILED",
+    "observed_in": "Colab notebook output and visual review board",
+    "job_id": "7f334df3dfc145598ab58e824b593231",
+    "job_sha256": "3fcbd81a884a3f3463f2b53098f6b96018c94312cec879ec8ffb09258361a1a4",
+    "gpu": "Tesla T4",
+    "gpu_total_mib": 14912,
+    "peak_allocated_mib": 9923,
+    "host_ram_last_observed_gb_ui": 4.32,
+    "diffusers": "0.36.0",
+    "torch": "2.14.1+cu130",
+    "dtype": "float16",
+    "elapsed_ms": 84181,
+    "model_revisions": {
+      "stabilityai/stable-diffusion-xl-base-1.0": "462165984030d82259a11f4367a4eed129e94a7b",
+      "h94/IP-Adapter": "018e402774aeeddd60609b4ecdb7e298259dc729"
+    },
+    "image_sha256": {
+      "rabbit.png": "765cab9901ba7db080ea1ba39c88c581bd9c9e3c665d664253fa40e5058c9659",
+      "fox.png": "0076f5caa78cd4b71a937b01472c1e06a5e54cf5cb3d49f88b8097e1b5db62f7",
+      "before.png": "ad3aa3944aa6167366abb731d766bb4409d8ad720f346aa0c080a6f2139c9e43",
+      "after.png": "d55901cfd5219d75f392096768ca973a0fdcb3ff316cdfd81df9d5961d705365"
+    },
+    "archive_bytes": 1646119,
+    "archive_sha256": "94e2a34382117a294d9273934c9c70bf6706715b7819b7b836eab4f4bffd3ee0",
+    "criteria_observed_not_system_imported_review": {
+      "references_distinct": {"pass": true, "observation": "Separate white rabbit with teal scarf and orange fox with blue vest."},
+      "identity_consistent": {"pass": false, "observation": "Fox remains recognizable but rabbit absent in both scene images."},
+      "cast_exact": {"pass": false, "observation": "Only fox in both scene images; rabbit absent."},
+      "action_before": {"pass": false, "observation": "No rabbit holding yellow ball; no yellow ball visible."},
+      "action_after": {"pass": false, "observation": "No yellow ball in fox paws; rabbit absent."},
+      "image_quality": {"pass": true, "observation": "Stylized clear, harmless animal illustrations, but incomplete composition is failed separately."}
+    },
+    "text_warning": "Both positive scene prompts exceeded CLIP context; first reported 81 > 77; truncated endings of action text.",
+    "artifact_zip_imported_in_my_story": false,
+    "motion_attempted": false,
+    "identity_verified": false,
+    "release_allowed": false
+  },
+  "paid_services_used": false,
+  "production_changed": false
+}
