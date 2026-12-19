@@ -88,3 +88,17 @@ def test_loopback_admin_only(tmp_path):
                         assert admin.get(route+'/report.json',timeout=5).status_code==403
             finally:
                 http.shutdown();http.server_close();worker.join(timeout=5)
+
+def test_viseme_audio_binding_and_silence(tmp_path):
+    wav=tmp_path/'line.wav'
+    with wave.open(str(wav),'wb') as w:
+        w.setparams((1,2,16000,0,'NONE','not compressed'))
+        w.writeframes(b'\x00\x01'*16000)
+    spec={'schema':1,'method':'qa_fixture','audio_sha256':c.digest(wav.read_bytes()),
+          'mouthCues':[{'start':.12,'end':.4,'value':'D'},{'start':.5,'end':.8,'value':'F'}]}
+    poses=c.viseme_frames(spec,wav,8)
+    assert poses[0]==poses[-1]=='X' and {'D','F'} <= set(poses)
+    bad=copy.deepcopy(spec);bad['mouthCues'][1]['start']=.3
+    with pytest.raises(ValueError,match='Overlapping'):c.viseme_frames(bad,wav,8)
+    bad=copy.deepcopy(spec);bad['audio_sha256']='0'*64
+    with pytest.raises(ValueError,match='hash mismatch'):c.viseme_frames(bad,wav,8)

@@ -89,3 +89,29 @@ def speech_at(shot, frame):
         if line['start']<=frame<line['end']:
             return line['role'], .18+.60*abs(math.sin((frame-line['start'])*1.91))
     return None, 0
+
+# Explicit timed mouth shapes are accepted only when bound to the exact WAV.
+# These are control poses, not an automatic Mongolian speech recognizer.
+VISEME_SHAPES={'X':(0.0,.045,.012),'A':(.12,.045,.012),'B':(.28,.056,.022),
+    'C':(.50,.066,.035),'D':(.90,.062,.061),'E':(.65,.035,.050),
+    'F':(.55,.025,.037),'G':(.35,.070,.020),'H':(.75,.050,.048)}
+def viseme_frames(spec, wav, frame_count):
+    require(isinstance(spec,dict) and set(spec)=={'schema','method','audio_sha256','mouthCues'},'Invalid viseme spec')
+    require(spec['schema']==1 and spec['method'] in ('manual','phonetic','qa_fixture'),'Unknown viseme source')
+    require(spec['audio_sha256']==digest(local_bytes(wav,10_000_000)),'Viseme/audio hash mismatch')
+    with wave.open(str(wav),'rb') as w: duration=w.getnframes()/w.getframerate()
+    require(frame_count==math.ceil(duration*FPS),'Viseme video duration mismatch')
+    cues=spec['mouthCues'];require(isinstance(cues,list) and 0<len(cues)<=500,'Invalid viseme count')
+    prev=0;valid=[]
+    for q in cues:
+        require(isinstance(q,dict) and set(q)=={'start','end','value'},'Invalid mouth cue')
+        a,b,v=q['start'],q['end'],q['value']
+        require(type(a) in (float,int) and type(b) in (float,int) and math.isfinite(a) and math.isfinite(b) and 0<=prev<=a<b<=duration+.015,'Overlapping or out-of-range viseme')
+        require(isinstance(v,str) and v in VISEME_SHAPES,'Unknown mouth shape')
+        valid.append((a,b,v));prev=b
+    result=[]
+    for i in range(frame_count):
+        t=(i+.5)/FPS
+        result.append(next((v for a,b,v in valid if a<=t<b),'X'))
+    require(len(set(result)-{'X'})>=2,'Need two visible speech shapes')
+    return result

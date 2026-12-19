@@ -7,7 +7,7 @@ from math import sin,cos,pi
 args=sys.argv[sys.argv.index('--')+1:]
 P=Path(args[0]).resolve()
 sys.path.insert(0,str(Path(__file__).resolve().parent))
-from film3d_contract import validate, bind_dialogue, FPS, SIZE, speech_at
+from film3d_contract import validate, bind_dialogue, FPS, SIZE, speech_at, viseme_frames, VISEME_SHAPES
 T=json.loads((P/'plan.json').read_text()); validation=validate(T)
 if not (P/'envelope.json').exists(): bind_dialogue(T,json.loads((P/'approved_dialogue.json').read_text()))
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -301,7 +301,7 @@ def camera(target,scale=5.1,angle=0):
     cam.rotation_euler=(target-cam.location).to_track_quat('-Z','Y').to_euler();cam.data.ortho_scale=scale
 def face(x,y,otherx,othery):
     return math.atan2(otherx-x,-(othery-y))
-def animate(shot,frame,globalframe,envelope):
+def animate(shot,frame,globalframe,envelope,visemes=None):
     n=shot['frames'];u=frame/max(n-1,1);t=frame/FPS;a=shot['action']
     speaker,talk=speech_at(shot,frame)
     if envelope is not None:
@@ -376,26 +376,37 @@ def animate(shot,frame,globalframe,envelope):
     if envelope is not None:
         g=(-4.0,.1);m=(4.0,.2);r=(0,-.35);ry=.04;rr_hop=0;raise_r=.28
         focus=(0,-.35,.80);scale=1.95
+    if visemes is not None:talk=VISEME_SHAPES[visemes[frame]][0]
     gt= talk if speaker=='girl' else 0;mt=talk if speaker=='mother' else 0;rt=talk if speaker=='rabbit' else 0
     G.pose(*g,gy,t,talk=gt,walk=g_w,crouch=g_c,targets=targets,raise_amt=0 if targets else raise_g,joy=g_joy,expression=g_expr,breath=breath)
     M.pose(*m,my,t,talk=mt,crouch=m_c,targets=mtargets,expression=m_expr)
     R.pose(*r,ry,t,talk=rt,hop=rr_hop,raise_amt=raise_r)
+    if visemes is not None:
+        actor={'girl':G,'mother':M,'rabbit':R}[speaker]
+        _,w,h=VISEME_SHAPES[visemes[frame]]
+        factor=.75 if speaker=='rabbit' else 1.0
+        actor.mouth.scale.x=w*factor;actor.mouth.scale.z=h*factor
+        actor.mouth.hide_render=visemes[frame]=='X';actor.smile.hide_render=visemes[frame]!='X'
     ballobj.location=ballpos;toyroot.location=toypos
     for o in toyroot.children:o.hide_render=not play_on
     camera(focus,scale,angle=.18*sin(u*pi))
-    return {'frame':globalframe,'shot':shot['id'],'speaker':speaker,'mouth_energy':round(talk,4),'girl_position':list(G.root.location),'mother_position':list(M.root.location),'rabbit_position':list(R.root.location),'girl_crouch':g_c,'girl_expression':g_expr,'girl_hands':{str(k):list(v) for k,v in G.hands.items()},'ball_position':list(ballobj.location)}
+    return {'frame':globalframe,'shot':shot['id'],'speaker':speaker,'mouth_energy':round(talk,4),'viseme':visemes[frame] if visemes is not None else None,'girl_position':list(G.root.location),'mother_position':list(M.root.location),'rabbit_position':list(R.root.location),'girl_crouch':g_c,'girl_expression':g_expr,'girl_hands':{str(k):list(v) for k,v in G.hands.items()},'ball_position':list(ballobj.location)}
 # Optional prevalidated audio audition envelope (never on full film plan).
 envelope=None
 if (P/'envelope.json').exists():
     envelope=json.loads((P/'envelope.json').read_text())
     if len(T['shots'])!=1 or len(T['shots'][0]['lines'])!=1 or len(envelope)!=T['shots'][0]['frames'] or any(type(x) not in (float,int) or not 0<=x<=1 for x in envelope):
         raise ValueError('Invalid single-audition audio envelope')
+visemes=None
+if (P/'visemes.json').exists():
+    if envelope is None: raise ValueError('Timed visemes require an audio audition')
+    visemes=viseme_frames(json.loads((P/'visemes.json').read_text()),P/'audition.wav',len(envelope))
 out=P/'frames';out.mkdir(exist_ok=False)
 trace=[];began=time.monotonic();k=0
 for shot in T['shots']:
     for i in range(shot['frames']):
-        trace.append(animate(shot,i,k,envelope))
+        trace.append(animate(shot,i,k,envelope,visemes))
         s.render.filepath=str(out/f'{k:05d}.png')
         bpy.ops.render.render(write_still=True);k+=1
     print('SHOT_DONE',shot['id'],k,validation['frames'],'elapsed',round(time.monotonic()-began,1),flush=True)
-(P/'trace.json').write_text(json.dumps({'renderer':bpy.app.version_string,'mode':'AUDIO_ENVELOPE_AUDITION' if envelope is not None else 'SILENT_PACING_PREVIS','frames':trace}))
+(P/'trace.json').write_text(json.dumps({'renderer':bpy.app.version_string,'mode':'TIMED_VISEME_AUDITION' if visemes is not None else 'AUDIO_ENVELOPE_AUDITION' if envelope is not None else 'SILENT_PACING_PREVIS','frames':trace}))

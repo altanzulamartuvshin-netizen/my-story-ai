@@ -66,9 +66,15 @@ def package(root, *, audition=False):
         approved=json.loads(c.local_bytes(root/'approved_dialogue.json',100_000))
         source_hash=c.bind_dialogue(plan,approved)
     if audition:
-        c.require(len(plan['shots'])==len(plan['shots'][0]['lines'])==1 and trace['mode']=='AUDIO_ENVELOPE_AUDITION','Single voice audition only')
+        c.require(len(plan['shots'])==len(plan['shots'][0]['lines'])==1 and trace['mode'] in ('AUDIO_ENVELOPE_AUDITION','TIMED_VISEME_AUDITION'),'Single voice audition only')
         wav=root/'audition.wav';env=c.pcm_envelope(wav)
-        c.require(len(env)==expected and all(abs(p['mouth_energy']-v)<.0002 for p,v in zip(frames,env)), 'PCM/animation timing mismatch')
+        c.require(len(env)==expected, 'PCM/animation duration mismatch')
+        if trace['mode']=='TIMED_VISEME_AUDITION':
+            spec=json.loads(c.local_bytes(root/'visemes.json',100_000))
+            shapes=c.viseme_frames(spec,wav,expected)
+            c.require(all(p.get('viseme')==v and abs(p['mouth_energy']-c.VISEME_SHAPES[v][0])<.0002 for p,v in zip(frames,shapes)), 'Viseme/animation timing mismatch')
+        else:
+            c.require(not (root/'visemes.json').exists() and all(abs(p['mouth_energy']-v)<.0002 for p,v in zip(frames,env)), 'PCM/animation timing mismatch')
         c.require(all(p['speaker']==plan['shots'][0]['lines'][0]['role'] for p in frames), 'Actor mismatch')
     else:
         c.require(trace['mode']=='SILENT_PACING_PREVIS' and not (root/'envelope.json').exists(),'Silent preview expected')
@@ -101,7 +107,7 @@ def package(root, *, audition=False):
             'dialogue_sha256':plan['dialogue_sha256'],'source_dialogue_sha256':source_hash,'coverage':info,'renderer':trace['renderer'],'video_frames':expected*3,
             'unique_render_frames':expected,'render_fps':c.FPS,'delivery_fps':24,'duration_s':expected/c.FPS,
             'video_sha256':c.digest(payload),'video_bytes':len(payload),'audio_present':audition,
-            'audio_sha256':c.digest(wav.read_bytes()) if audition else None,'sync_method':'PCM_ENERGY_ONLY_NOT_PHONEME' if audition else 'SILENT_PACING_ONLY',
+            'audio_sha256':c.digest(wav.read_bytes()) if audition else None,'sync_method':'EXTERNAL_TIMED_VISEMES_NOT_LANGUAGE_VERIFIED' if trace['mode']=='TIMED_VISEME_AUDITION' else 'PCM_ENERGY_ONLY_NOT_PHONEME' if audition else 'SILENT_PACING_ONLY',
             'photo_to_mesh':False,'identity_verified':False,'voice_approved':False,'release_allowed':False,'paid_calls':0}
         dest=root/'preview';pending=d/'preview';pending.mkdir(mode=0o700)
         shutil.move(video,pending/'motion.mp4');write_new(pending/'report.json',c.canonical(report))
