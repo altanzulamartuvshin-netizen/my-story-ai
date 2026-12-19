@@ -1,0 +1,106 @@
+{
+  "date": "2026-12-19",
+  "scope": "fictional local CPU 3D research only",
+  "code_commit": "c2bef5d3232be90e4f0656a90048212bbda75d36",
+  "actual_run": {
+    "ai_generated": false,
+    "artifacts": {
+      "end.png": "204d72bf84129424913d655967cb02fd25d298ed5c35ba15b1ef8b4df36b1fb2",
+      "handoff.png": "73e27fea5e97dabc86462b2c785a1e30881b11f37a6c421cea37a177288efb0a",
+      "motion.mp4": "ba3964df9752564b0b395fd2f7c2f796e54bf34e45906e819fb27b3ddff1f28e",
+      "start.png": "42261ef8687a30c3b57df83c2c995301dc5596b49063aeed766600ff978a4506",
+      "trace.json": "9aebac64f75f2e4dbe137e8c7cda167f3790f51b113b6362f615fd82833b6858"
+    },
+    "audio_present": false,
+    "customer_data_allowed": false,
+    "elapsed_ms": 240927,
+    "geometry": {
+      "all_actor_and_prop_geometry_visible": true,
+      "geometry_checked_frames": 36,
+      "owner_end": "fox",
+      "owner_start": "rabbit"
+    },
+    "identity_verified": false,
+    "job_id": "d3063d01d9354bdcb88238da00108627",
+    "job_sha256": "635fd3301be31c0a598c208ce658dadac4070a39e349ce0992c9d19b614c3bce",
+    "media": {
+      "distinct_frame_hashes": 36,
+      "fps": 12,
+      "height": 448,
+      "keyframe_rgb_mae": {
+        "end.png": 1.782,
+        "handoff.png": 1.764,
+        "start.png": 1.694
+      },
+      "video_frames": 36,
+      "width": 768
+    },
+    "paid_calls": 0,
+    "release_allowed": false,
+    "renderer": "BLENDER_CYCLES_CPU",
+    "renderer_version": "4.3.2",
+    "schema": 3,
+    "stage": "preview",
+    "state": "LOCAL_3D_RESEARCH_PREVIEW",
+    "review": {
+      "state": "PASS_RESEARCH_ONLY",
+      "criteria": {
+        "cast_continuity": {
+          "observation": "Agent QA: decoded sample of nine frames shows same white rabbit with teal scarf and orange fox with blue vest. Geometry ray cast passed all 36 frames.",
+          "pass": true
+        },
+        "final_owner": {
+          "observation": "Agent QA: decoded frame 35 shows fox holding single yellow ball and rabbit paw empty.",
+          "pass": true
+        },
+        "initial_owner": {
+          "observation": "Agent QA: decoded frame 0 and 6 have single yellow ball in rabbit paw; fox paws empty.",
+          "pass": true
+        },
+        "motion_quality": {
+          "observation": "Agent QA: 36 distinct frames decoded; smooth pose timeline, nine sampled frames and local browser playback passed. Stylized limbs and slight sampling grain; not final film quality.",
+          "pass": true
+        },
+        "transfer": {
+          "observation": "Agent QA: decoded frames 12, 17, 18, 22 show reaching paws, ball contact at center and release by rabbit; locked camera.",
+          "pass": true
+        }
+      }
+    },
+    "review_binding": "b95ba1ce1f9c25f7f4c072fa608f145c70ef16365d96afa54bb5a7e357b14247"
+  },
+  "actual_browser": {
+    "job_id": "d3063d01d9354bdcb88238da00108627",
+    "actual_rendered_assets": true,
+    "viewports": [
+      {
+        "width": 1280,
+        "height": 900,
+        "no_overflow": true
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "no_overflow": true
+      }
+    ],
+    "release_allowed": false,
+    "studio_index": true,
+    "three_images": true,
+    "video_playback": true,
+    "video_duration": 3,
+    "browser": "158.0.8127.0"
+  },
+  "review_type": "agent visual inspection of nine decoded samples plus geometric trace and local playback; not an independent human/guardian review",
+  "quality_limitations": [
+    "Simple original procedural meshes; not generated from a photo or AI",
+    "12 fps, 3 seconds, silent, grain from CPU render without denoising",
+    "No facial lip sync, approved photo rig or production release"
+  ],
+  "focused_tests": 17,
+  "regression_tests": 82,
+  "regression_subtests": 10,
+  "final_index_tests": 5,
+  "additional_paid_cost_mnt": 0,
+  "production_changed": false
+}
