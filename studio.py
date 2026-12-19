@@ -678,7 +678,7 @@ class Handler(BaseHTTPRequestHandler):
             f,ct=STATIC[p];return self.respond(200,(ROOT/'static'/f).read_bytes(),ct,csp=PHOTO_CHARACTER_CSP if p=='/photo-characters' else None)
         if method=='GET' and p in MEDIA:
             rel=MEDIA[p];return self.respond(200,(ROOT/rel).read_bytes(),'image/png')
-        if method=='GET' and p=='/api/health':return self.j(200,{'status':'ok','release':'EXEC05_PERSONALIZATION_PILOT','site_release':'EXEC07','live_ready':config.ready('FREE_CF_BOOK'),'live_mode':'FREE_CF_BOOK','extended_cloud_ready':config.extended_cloud_ready(),'cloud_image_only_pilot':config.PRIVATE_FLUX_PILOT,'kb_version':knowledge.KB['version'],'sources':len(knowledge.SOURCES),'topics':len(knowledge.TOPICS),'external_paid_calls':False,'description_only':config.DESCRIPTION_ONLY,'real_photo_storage_ready':not config.DESCRIPTION_ONLY and config.PRIVATE_PHOTO_STORAGE_CONFIRMED,'real_local_ready':config.real_local_ready(),'local_qwen_ready':config.local_ready('LOCAL_QWEN'),'local_flux_ready':config.local_ready('LOCAL_FLUX'),'local_comfy_requested':config.comfy_requested(),'local_comfy_configured':config.comfy_requested() and config.local_ready('LOCAL_FLUX'),'local_comfy_live_probe':'NOT_RUN','print_commercial_ready':False,'payment_sandbox':config.PAYMENT_SANDBOX,'bank_configured':bool(config.BANK_INSTRUCTIONS),'demo_admin':({'username':'studio_admin','password':os.getenv('STORY_PREVIEW_ADMIN_PASSWORD',''),'scope':'LOCAL_PREVIEW_ONLY_NOT_PRODUCTION'} if os.getenv('STORY_PREVIEW')=='1' and os.getenv('STORY_PREVIEW_ADMIN_PASSWORD') else None)})
+        if method=='GET' and p=='/api/health':return self.j(200,{'status':'ok','release':'EXEC05_PERSONALIZATION_PILOT','site_release':'EXEC07','live_ready':config.ready('FREE_CF_BOOK'),'live_mode':'FREE_CF_BOOK','extended_cloud_ready':config.extended_cloud_ready(),'cloud_image_only_pilot':config.PRIVATE_FLUX_PILOT,'kb_version':knowledge.KB['version'],'sources':len(knowledge.SOURCES),'topics':len(knowledge.TOPICS),'external_paid_calls':False,'scene3d_preview_enabled':os.getenv('STORY_SCENE3D_PILOT_PREVIEW')=='1' and private_photo_cast.local_context(),'description_only':config.DESCRIPTION_ONLY,'real_photo_storage_ready':not config.DESCRIPTION_ONLY and config.PRIVATE_PHOTO_STORAGE_CONFIRMED,'real_local_ready':config.real_local_ready(),'local_qwen_ready':config.local_ready('LOCAL_QWEN'),'local_flux_ready':config.local_ready('LOCAL_FLUX'),'local_comfy_requested':config.comfy_requested(),'local_comfy_configured':config.comfy_requested() and config.local_ready('LOCAL_FLUX'),'local_comfy_live_probe':'NOT_RUN','print_commercial_ready':False,'payment_sandbox':config.PAYMENT_SANDBOX,'bank_configured':bool(config.BANK_INSTRUCTIONS),'demo_admin':({'username':'studio_admin','password':os.getenv('STORY_PREVIEW_ADMIN_PASSWORD',''),'scope':'LOCAL_PREVIEW_ONLY_NOT_PRODUCTION'} if os.getenv('STORY_PREVIEW')=='1' and os.getenv('STORY_PREVIEW_ADMIN_PASSWORD') else None)})
         if method=='GET' and p=='/api/packages':return self.j(200,pricing_catalog.public_catalog())
         if method=='POST' and p=='/api/signup':
             b=self.body();SIGNUP_LIMIT.check('signup');create_user(b.get('username'),b.get('password'));SIGNUP_LIMIT.fail('signup');return self.j(201,{'status':'created'})
@@ -731,6 +731,29 @@ class Handler(BaseHTTPRequestHandler):
             if name=='report.json':return self.j(200,ci.report_view(root,stage))
             if name:return self.respond(200,ci.asset(root,stage,name),'video/mp4' if name=='motion.mp4' else 'image/png')
             return self.respond(200,ci.comparison_html(root,stage),'text/html; charset=utf-8',
+                csp="default-src 'none'; style-src 'self'; script-src 'self'; connect-src 'self'; img-src 'self'; media-src 'self'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'")
+        scene3d=re.fullmatch(r'/api/admin/scene3d-pilot/([a-f0-9]{32})/preview(?:/(start\.png|handoff\.png|end\.png|motion\.mp4|report\.json|review))?',p)
+        if scene3d or p=='/api/admin/scene3d-pilot':
+            require_admin(u)
+            if (os.getenv('STORY_SCENE3D_PILOT_PREVIEW')!='1' or not private_photo_cast.local_context()
+                or self.client_address[0] not in ('127.0.0.1','::1')
+                or any(self.headers.get(h) for h in ('Forwarded','X-Forwarded-For','X-Forwarded-Host'))):
+                raise PermissionError('Local fictional 3D research only')
+            import scene3d_pilot as sp
+            store=config.DATA/'scene3d-pilots'
+            if store.is_symlink():raise ValueError('Invalid pilot store')
+            if not scene3d:
+                if method!='GET':raise ValueError('Invalid research request')
+                return self.j(200,{'jobs':sp.list_jobs(store),'release_allowed':False})
+            pid,name=scene3d.groups()
+            root=store/pid
+            if method=='POST' and name=='review':
+                body=self.body()
+                with WRITE:return self.j(200,sp.record_review(root,body))
+            if method!='GET' or name=='review':raise ValueError('Invalid research request')
+            if name=='report.json':return self.j(200,sp.report_view(root))
+            if name:return self.respond(200,sp.asset(root,name),'video/mp4' if name=='motion.mp4' else 'image/png')
+            return self.respond(200,sp.comparison_html(root),'text/html; charset=utf-8',
                 csp="default-src 'none'; style-src 'self'; script-src 'self'; connect-src 'self'; img-src 'self'; media-src 'self'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'")
         trial_match=re.fullmatch(r'/api/admin/page10-trial/([a-f0-9]{32})',p)
         if method=='GET' and trial_match:

@@ -225,7 +225,23 @@ function bookOverview(order) {
     view.append(grid, zoom);
     return view;
 }
-async function enter(){try{me=await api('/me');}catch{me=null;}$('auth').hidden=!!me;$('workspace').hidden=!me;$('logout').hidden=!me;$('productQuality').hidden=me?.role!=='admin';if(me?.role!=='admin')$('productQuality').replaceChildren();if(me){$('welcome').textContent=me.role==='admin'?'Админ · Туршилтын зөвшөөрөл':'Миний урлан · '+me.username;$('customer').hidden=me.role!=='customer';$('orderHeading').textContent=me.role==='admin'?'Захиалгын хяналт':'03 · Миний захиалга, номын сан';health=await api('/health');$('photoType').querySelector('[value=real]').disabled=!health.real_photo_storage_ready||!!health.description_only;$('profileMode').querySelector('[value=photo]').disabled=!!health.description_only;if(health.description_only){$('photoType').value='synthetic';$('profileMode').value='description';}$('photoStatus').textContent=health.real_photo_storage_ready?'Хамгаалсан локал хадгалалтын операторын тохиргоо батлагдсан.':'Бодит хүүхдийн мэдээлэл хадгалах горим идэвхгүй. Операторын хамгаалсан хадгалалтын баталгаа шаардлагатай.';$('modeSelect').querySelector('[value=FREE_CF_BOOK]').disabled=!health.live_ready;$('providerStatus').textContent=health.live_ready?'Free горим тохируулсан. Бодит account quota ба нөхцөлийг оператор шалгасан байх ёстой.':'Бодит AI BLOCKED · Cloudflare Free эрх болон 15+ image attempt шаардлагатай.';await refresh();if(me.role==='admin')await loadProductQuality();}}
+async function loadScene3dPilot(){
+    const panel=$('scene3dPilot');panel.replaceChildren();panel.hidden=!(me?.role==='admin'&&health?.scene3d_preview_enabled);
+    if(panel.hidden)return;
+    panel.append(node('h2','3D дүрийн үйлдлийн туршилт'),node('p','Зөвхөн зохиомол дүр. Үйлдвэрлэлд ашиглах зөвшөөрөл биш.','small'));
+    try{
+        const data=await api('/admin/scene3d-pilot');
+        if(!data.jobs.length)panel.append(node('p','Үүсгэсэн туршилт байхгүй.','small'));
+        const labels={REVIEW_REQUIRED:'Харааны үнэлгээ шаардлагатай',PASS_RESEARCH_ONLY:'Судалгааны шалгалт тэнцсэн',FAILED_QUALITY:'Чанарын шалгалт унасан',NOT_COMPLETED:'Дуусаагүй',INVALID_PREVIEW:'Баталгаажсан үр дүн байхгүй'};
+        for(const job of data.jobs){
+            if(!/^[a-f0-9]{32}$/.test(job.job_id))continue;
+            const tile=node('div',undefined,'tile');tile.append(node('p',(labels[job.state]||'Тодорхойгүй')+' · '+job.frames+' кадр'));
+            if(job.frames>0){const a=node('a','3D бичлэг, кадр үзэх','download secondary');a.href='/api/admin/scene3d-pilot/'+job.job_id+'/preview';tile.append(a);}
+            panel.append(tile);
+        }
+    }catch(e){panel.append(node('p','Туршилтын үр дүнг уншиж чадсангүй.','small'));}
+}
+async function enter(){try{me=await api('/me');}catch{me=null;}$('auth').hidden=!!me;$('workspace').hidden=!me;$('logout').hidden=!me;$('productQuality').hidden=me?.role!=='admin';$('scene3dPilot').hidden=true;$('scene3dPilot').replaceChildren();if(me?.role!=='admin')$('productQuality').replaceChildren();if(me){$('welcome').textContent=me.role==='admin'?'Админ · Туршилтын зөвшөөрөл':'Миний урлан · '+me.username;$('customer').hidden=me.role!=='customer';$('orderHeading').textContent=me.role==='admin'?'Захиалгын хяналт':'03 · Миний захиалга, номын сан';health=await api('/health');$('photoType').querySelector('[value=real]').disabled=!health.real_photo_storage_ready||!!health.description_only;$('profileMode').querySelector('[value=photo]').disabled=!!health.description_only;if(health.description_only){$('photoType').value='synthetic';$('profileMode').value='description';}$('photoStatus').textContent=health.real_photo_storage_ready?'Хамгаалсан локал хадгалалтын операторын тохиргоо батлагдсан.':'Бодит хүүхдийн мэдээлэл хадгалах горим идэвхгүй. Операторын хамгаалсан хадгалалтын баталгаа шаардлагатай.';$('modeSelect').querySelector('[value=FREE_CF_BOOK]').disabled=!health.live_ready;$('providerStatus').textContent=health.live_ready?'Free горим тохируулсан. Бодит account quota ба нөхцөлийг оператор шалгасан байх ёстой.':'Бодит AI BLOCKED · Cloudflare Free эрх болон 15+ image attempt шаардлагатай.';await refresh();if(me.role==='admin'){await loadProductQuality();await loadScene3dPilot();}}}
 $('authForm').onsubmit=run(async()=>{await api('/login',{username:$('username').value,password:$('password').value});$('password').value='';await enter();});
 $('signup').onclick=run(async()=>{await api('/signup',{username:$('username').value,password:$('password').value});await api('/login',{username:$('username').value,password:$('password').value});$('password').value='';await enter();});
 $('logout').onclick=run(async()=>{await api('/logout',{});currentChild=null;clearTimeout(orderRefreshTimer);$('ideaPanel').hidden=true;$('photoList').replaceChildren();$('photoFiles').value='';$('ideas').replaceChildren();$('children').replaceChildren();$('orders').replaceChildren();$('childForm').reset();await enter();});
