@@ -361,7 +361,20 @@ def animate(shot,frame,globalframe,envelope,visemes=None,full_audio=None):
         focus=(-.15,-.1,1.10);scale=4.7
     elif a=='guess':
         g_c=.64;raise_r=.75 if u>.72 else .2;g_expr='confused';gy=.55
-        if speaker=='girl':targets[-1]=V((-1.85 if u<.40 else -1.51,-.46,.31))
+        if speaker=='girl':
+            if draft24:
+                # Point towards each prop. Keep the elbow flexed as the wrist
+                # approaches the reach limit, ease the arm back between lines.
+                line=next(l for l in shot['lines'] if l['start']<=frame<l['end'])
+                elapsed=frame-line['start']
+                left=line['end']-frame-1
+                g_reach=ease(min(elapsed,left)/6)
+                first=line is shot['lines'][0] and len(shot['lines'])>1
+                prop=V((-1.85 if first else -1.51,-.46,.31))
+                shoulder=V((*g,0))+rotz(V((-.275,-.015,1.12-.43*g_c)),gy)
+                targets[-1]=shoulder+(prop-shoulder).normalized()*.49
+            else:
+                targets[-1]=V((-1.85 if u<.40 else -1.51,-.46,.31))
         focus=(-.15,-.2,1.10);scale=4.7
     elif a=='hug_rabbit':
         g_reach=contact_blend(u,.09,.38,.76,1.)
