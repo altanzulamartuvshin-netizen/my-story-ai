@@ -43,6 +43,24 @@ def exercise(b, page_path, movie, width, height, counts):
     assert report['results'][3]['review']=='ok' and not report['release_allowed']
     assert report['results'][4]['review']=='bad'
     assert sum(x['review']=='unchecked' for x in report['results'])==total-2
+    def restore(r):
+        page.locator('#restore').set_input_files({'name':'saved.json','mimeType':'application/json','buffer':json.dumps(r).encode()})
+    restore(dict(report,movie_sha256='0'*64))
+    expect(page.locator('#status')).to_contain_text('зөрчилтэй')
+    rows.nth(3).click()
+    page.locator('#clear').click()
+    expect(page.locator('#count')).to_contain_text('1 /')
+    restore(report)
+    expect(page.locator('#status')).to_contain_text('сэргээсэн')
+    expect(page.locator('#count')).to_contain_text('2 /')
+    expect(rows.nth(3)).to_have_attribute('data-mark','ok')
+    report['results'][0]['review']='ok'
+    report['results'][4]['review']='ok'
+    restore(report)
+    expect(page.locator('#status')).to_contain_text('зөрчилтэй')
+    expect(page.locator('#count')).to_contain_text('2 /')
+    page.locator('#next').click()
+    expect(rows.nth(5)).to_have_attribute('aria-current','true')
     page.locator('#all').click()
     expect(page.locator('#caption')).to_have_text('')
     assert page.locator('video').evaluate('v=>v.currentTime')<2
