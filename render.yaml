@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: my-story-v6-audio
+    runtime: docker
+    plan: free
+    branch: candidate/audio-free-20261220
+    dockerfilePath: ./Dockerfile.audio
+    autoDeployTrigger: "off"
+    healthCheckPath: /healthz
+    envVars:
+      - key: STORY_AUDIO_TOKEN
+        generateValue: true
+      - key: OPENBLAS_NUM_THREADS
+        value: "1"
+      - key: OMP_NUM_THREADS
+        value: "1"
+      - key: PORT
+        value: "8791"

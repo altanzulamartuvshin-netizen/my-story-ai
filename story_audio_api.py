@@ -110,3 +110,9 @@ async def audio(request: Request):
         return JSONResponse(result,headers={'Cache-Control':'no-store'})
     finally:
         gate.release()
+
+@app.get('/healthz')
+async def health():
+    if len(os.getenv('STORY_AUDIO_TOKEN','')) < 32:
+        raise HTTPException(503)
+    return {'ready': True}
