@@ -1,0 +1,62 @@
+"""Run on two viewport sizes. No network is permitted during draft review."""
+import argparse,json,os
+from pathlib import Path
+from playwright.sync_api import sync_playwright,expect
+
+
+def exercise(b, page_path, movie, width, height):
+    page=b.new_page(viewport={'width':width,'height':height})
+    errors=[]
+    requests=[]
+    page.on('pageerror',lambda e: errors.append(str(e)))
+    page.on('request',lambda r:requests.append(r.url) if r.url.startswith('http') else None)
+    page.route('http**://**/*',lambda route:route.abort())
+    page.goto(page_path.resolve().as_uri())
+    rows=page.locator('.line')
+    expect(rows).to_have_count(12)
+    page.locator('#open').set_input_files({'name':'wrong.mp4','mimeType':'video/mp4','buffer':b'bad'})
+    expect(page.locator('#status')).to_contain_text('зөрж')
+    page.locator('#open').set_input_files(str(movie))
+    expect(page.locator('#status')).to_contain_text('Бэлэн',timeout=15000)
+    for actor,number in [('girl',6),('mother',2),('rabbit',4)]:
+        page.select_option('#role',actor)
+        expect(page.locator('.line:visible')).to_have_count(number)
+    page.select_option('#role','')
+    page.select_option('#speed','.5')
+    for k in range(12):
+        rows.nth(k).click()
+        expect(rows.nth(k)).to_have_attribute('aria-current','true')
+        page.locator('video').evaluate("""v=>new Promise((ok,fail)=>{
+          let t=setTimeout(()=>fail(Error('video did not advance')),5000);
+          v.requestVideoFrameCallback(()=>{clearTimeout(t);ok(true)})
+        })""")
+        if k==3:
+            page.locator('#ok').click()
+        if k==4:
+            page.locator('#bad').click()
+    assert page.locator('video').evaluate('e=>e.playbackRate')==.5
+    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    with page.expect_download() as grab:
+        page.locator('#save').click()
+    report=json.load(open(grab.value.path()))
+    assert report['results'][3]['review']=='ok' and not report['release_allowed']
+    assert report['results'][4]['review']=='bad'
+    assert sum(x['review']=='unchecked' for x in report['results'])==10
+    page.locator('#all').click()
+    expect(page.locator('#caption')).to_have_text('')
+    assert page.locator('video').evaluate('v=>v.currentTime')<2
+    assert not errors and not requests,(errors,requests)
+    page.close()
+    print(width,height,'passed, 12/12 selections, no HTTP requests')
+
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser()
+    parser.add_argument('html',type=Path)
+    parser.add_argument('movie',type=Path)
+    a=parser.parse_args()
+    with sync_playwright() as p:
+        b=p.chromium.launch(executable_path=os.getenv('CHROME_BIN'),headless=True,args=['--disable-dev-shm-usage'])
+        for size in [(1366,800),(390,844)]:
+            exercise(b,a.html,a.movie,*size)
+        b.close()
