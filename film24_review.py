@@ -33,6 +33,7 @@ footer{margin-top:22px;border-top:1px solid #bfc9c4;padding-top:15px}
 <main><section>
 <video id="film" controls playsinline preload="metadata"></video>
 <div class="bar"><button id="all">Эхнээс үзэх</button><button id="again">Мөр давтах</button><select id="speed" aria-label="Хурд"><option value="1">1× хурд</option><option value=".75">0.75× хурд</option><option value=".5">0.5× хурд</option></select></div>
+<div class="bar" style="margin-top:12px"><button id="prevFrame" aria-label="Өмнөх кадр">−1 кадр</button><small id="frameNo" style="font-variant-numeric:tabular-nums">Кадр сонгох</small><button id="nextFrame" aria-label="Дараагийн кадр">+1 кадр</button></div>
 <div id="caption" aria-live="polite"></div>
 <div class="bar"><button id="ok">Таарсан</button><button id="bad">Засах</button><button id="clear">Тэмдэглэгээ арилгах</button></div>
 </section>
@@ -41,7 +42,7 @@ footer{margin-top:22px;border-top:1px solid #bfc9c4;padding-top:15px}
 <script>
 'use strict'
 const $=id=>document.getElementById(id), v=$('film'), data=__DATA__, names={girl:'Мөнхнаран',mother:'Ээж',rabbit:'Туулай'}
-const marks={}, nodes=[]
+const marks={}, flagged={}, nodes=[]
 let active=-1, stop=null, objectURL=null, ready=false, seq=0, last=0
 function select(i){
  active=i
@@ -55,7 +56,7 @@ function show(){
  const l=data.lines[i]
  el.style.display=$('role').value && l.role!==$('role').value?'none':'grid'
  el.dataset.mark=marks[i]||''
- el.querySelector('b').textContent=names[l.role]+(marks[i]==='ok'?' · Таарсан':marks[i]==='bad'?' · Засах':'')
+ el.querySelector('b').textContent=names[l.role]+(marks[i]==='ok'?' · Таарсан':marks[i]==='bad'?' · Засах'+(flagged[i]?' #'+flagged[i]:''):'')
  })
 }
 async function play(i){
@@ -71,10 +72,30 @@ data.lines.forEach((l,i)=>{
  const b=document.createElement('b'), span=document.createElement('span');span.textContent=l.text
  el.append(t,b,span);el.onclick=()=>play(i);nodes.push(el);$('rows').append(el)
 })
+const frame=()=>Math.min(data.frames-1,Math.max(0,Math.floor(v.currentTime*24+.00001)))
+function updateFrame(){
+ const n=frame()
+ $('frameNo').textContent='Кадр '+(n+1)+' / '+data.frames
+ if(v.paused && stop===null){
+  const i=data.lines.findIndex(l=>l.start<=n&&n<l.start+l.frames)
+  if(i!==active)select(i)
+ }
+}
+function step(delta){
+ if(!ready)return
+ v.pause();stop=null
+ const n=Math.min(data.frames-1,Math.max(0,frame()+delta))
+ v.currentTime=(n+.5)/24
+ updateFrame()
+}
+$('prevFrame').onclick=()=>step(-1)
+$('nextFrame').onclick=()=>step(1)
+v.onseeked=()=>{if(ready)updateFrame()}
 function tick(){
+ if(ready&&!v.paused)updateFrame()
  if(ready&&!v.paused){
  const f=v.currentTime*24
- if(stop!==null&&v.currentTime>=stop){v.pause();stop=null}
+ if(stop!==null&&v.currentTime>=stop){v.pause();v.currentTime=stop-.5/24;stop=null}
  else if(stop===null){const k=data.lines.findIndex(l=>l.start<=f&&f<l.start+l.frames);if(k!==active)select(k)}
  }
  requestAnimationFrame(tick)
@@ -82,7 +103,7 @@ function tick(){
 $('open').onchange=async e=>{
  const f=e.target.files[0];if(!f)return
  const ticket=++seq
- ready=false;stop=null;v.pause();select(-1)
+ ready=false;stop=null;v.pause();select(-1);$('frameNo').textContent='Кадр сонгох'
  if(objectURL)URL.revokeObjectURL(objectURL)
  v.removeAttribute('src');v.load()
  if(f.size!==data.size){$('status').textContent='Файлын хэмжээ зөрж байна.';return}
@@ -104,6 +125,11 @@ $('all').onclick=()=>play(-1);$('again').onclick=()=>play(active<0?last:active)
 $('role').onchange=show
 for(const mark of ['ok','bad','clear'])$(mark).onclick=()=>{
  if(!ready||active<0)return
+ if(mark==='bad'){
+  v.pause()
+  const l=data.lines[active]
+  flagged[active]=Math.max(l.start,Math.min(frame(),l.start+l.frames-1))+1
+ }else delete flagged[active]
  if(mark==='clear')delete marks[active];else marks[active]=mark
  show()
 }
@@ -127,22 +153,28 @@ $('restore').onchange=async e=>{
   if(ticket!==seq||!ready)return
   if(report.schema!==1||report.release_allowed!==false||report.movie_sha256!==data.sha||
      !Array.isArray(report.results)||report.results.length!==nodes.length)throw Error()
-  const updated={}
+  const updated={}, frames={}
   report.results.forEach((r,i)=>{
    if(r.line!==data.lines[i].line||r.role!==data.lines[i].role||
       !['ok','bad','unchecked'].includes(r.review))throw Error()
+   if(r.frame_1based!==undefined){
+    const l=data.lines[i],n=r.frame_1based
+    if(r.review!=='bad'||!Number.isInteger(n)||n<=l.start||n>l.start+l.frames||
+       (flagged[i]&&flagged[i]!==n))throw Error()
+    frames[i]=n
+   }
    if(r.review==='unchecked')return
    if(marks[i] && marks[i]!==r.review)throw Error()
    updated[i]=r.review
   })
-  Object.assign(marks,updated);show()
+  Object.assign(marks,updated);Object.assign(flagged,frames);show()
   $('status').textContent='Тэмдэглэгээг сэргээсэн. Үргэлжлүүлж болно.'
  }catch{
   $('status').textContent='Дүн таарахгүй эсвэл зөрчилтэй байна. Тэмдэглэгээг өөрчлөөгүй.'
  }
 }
 $('save').onclick=()=>{
- const report={schema:1,release_allowed:false,movie_sha256:data.sha,results:data.lines.map((l,i)=>({line:l.line,role:l.role,review:marks[i]||'unchecked'}))}
+ const report={schema:1,release_allowed:false,movie_sha256:data.sha,results:data.lines.map((l,i)=>({line:l.line,role:l.role,review:marks[i]||'unchecked',frame_1based:flagged[i]}))}
  const a=document.createElement('a');a.download='MyStory-review.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
 }
 show();tick()
