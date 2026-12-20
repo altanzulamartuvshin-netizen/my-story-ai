@@ -19,6 +19,12 @@ def exercise(b, page_path, movie, width, height, counts):
     expect(page.locator('#status')).to_contain_text('зөрж')
     page.locator('#open').set_input_files(str(movie))
     expect(page.locator('#status')).to_contain_text('Бэлэн',timeout=15000)
+    video=page.locator('video')
+    for selector,index in [('prevFrame',1),('nextFrame',2),('nextFrame',3),('prevFrame',2)]:
+        page.locator('#'+selector).click()
+        expect(page.locator('#frameNo')).to_contain_text('Кадр %s /'%index)
+        expect(video).to_have_js_property('seeking',False)
+        assert video.evaluate('v=>v.paused && Math.floor(v.currentTime*24)+1')==index
     for actor,number in zip(('girl','mother','rabbit'),counts):
         page.select_option('#role',actor)
         expect(page.locator('.line:visible')).to_have_count(number)
@@ -42,9 +48,14 @@ def exercise(b, page_path, movie, width, height, counts):
     report=json.load(open(grab.value.path()))
     assert report['results'][3]['review']=='ok' and not report['release_allowed']
     assert report['results'][4]['review']=='bad'
+    assert report['results'][4]['frame_1based']>0
     assert sum(x['review']=='unchecked' for x in report['results'])==total-2
     def restore(r):
         page.locator('#restore').set_input_files({'name':'saved.json','mimeType':'application/json','buffer':json.dumps(r).encode()})
+    invalid=json.loads(json.dumps(report))
+    invalid['results'][4]['frame_1based']=0
+    restore(invalid)
+    expect(page.locator('#status')).to_contain_text('зөрчилтэй')
     restore(dict(report,movie_sha256='0'*64))
     expect(page.locator('#status')).to_contain_text('зөрчилтэй')
     rows.nth(3).click()
