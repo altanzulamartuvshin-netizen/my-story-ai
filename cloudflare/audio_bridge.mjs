@@ -67,12 +67,12 @@ export async function audioBridge(req,env,auth) {
  const reply=(data,status)=>Response.json(data,{status,headers:{'cache-control':'no-store','x-content-type-options':'nosniff'}})
  if(req.method!=='POST'||req.headers.get('x-story-operator')!=='v6'||(req.headers.has('origin')&&req.headers.get('origin')!==u.origin))return reply({error:'operator required'},403)
  if(req.headers.get('content-type')?.split(';')[0]!=='application/json')return reply({},415)
- const size=Number(req.headers.get('content-length'))
- if(!Number.isSafeInteger(size)||size<1||size>2100000)return reply({},413)
+ const size=req.headers.has('content-length')?Number(req.headers.get('content-length')):undefined
+ if(size!==undefined&&(!Number.isSafeInteger(size)||size<1||size>2100000))return reply({},413)
  const key=env.STORY_AUDIO_TOKEN
  if(typeof key!=='string'||key.length<32)return reply({error:'audio unconfigured'},503)
  let body
- try{body=await readBounded(req,size,size)}catch(e){return reply({},e instanceof RangeError?413:400)}
+ try{body=await readBounded(req,size??2100000,size)}catch(e){return reply({},e instanceof RangeError?413:400)}
  if(!['text','prepare','cues'].includes(body?.op))return reply({},422)
  const field=body.op==='text'?'text':'wav'
  if(typeof body[field]!=='string'||!body[field].length||body[field].length>(field==='text'?1000:2099900))return reply({},422)
