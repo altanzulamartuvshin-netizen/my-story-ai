@@ -435,6 +435,17 @@ def animate(shot,frame,globalframe,envelope,visemes=None,full_audio=None):
     ballobj.location=ballpos;toyroot.location=toypos
     ballobj.hide_render=envelope is not None or not (play_on or kitchen_on)
     for o in toyroot.children:o.hide_render=envelope is not None or not play_on
+    if draft24:
+        # Leave headroom above the adult and keep floor props within frame.
+        if a=='confused':
+            focus=(.08,-.1,1.17);scale=4.73
+        elif a=='guess':
+            focus=(-.15,-.2,1.16);scale=5.12
+        elif a=='handoff':
+            focus=(0,-.15,1.18);scale=5.02
+        elif a=='wait_play':
+            lower=ease((u-.60)*5)
+            focus=(0,-.1,1.33-.19*lower);scale=5.78-.74*lower
     camera(focus,scale,angle=.18*sin(u*pi))
     return {'frame':globalframe,'shot':shot['id'],'speaker':speaker,'mouth_energy':round(talk,4),'viseme':shape,'girl_position':list(G.root.location),'mother_position':list(M.root.location),'rabbit_position':list(R.root.location),'girl_crouch':g_c,'girl_expression':g_expr,'girl_hands':{str(k):list(v) for k,v in G.hands.items()},'ball_position':list(ballobj.location),'ball_visible':not ballobj.hide_render,'reach':{'girl':round(g_reach,4),'mother':round(m_reach,4)},'mother_hands':{str(k):list(v) for k,v in M.hands.items()}}
 # Optional prevalidated audio audition envelope (never on full film plan).
@@ -452,6 +463,15 @@ full_path=P/'reviewed_voice'
 if full_path.exists() or full_path.is_symlink():
     if envelope is not None or visemes is not None: raise ValueError('Full audio and a single audition cannot be combined')
     full_audio=load_full_audio(P,T)[0]['frames']
+subset=None
+if draft24 and len(args)>2:
+    if len(args)!=3 or not args[2].startswith('--shots='):
+        raise ValueError('use --shots=1,2 in a separate draft folder')
+    subset=[int(n) for n in args[2][8:].split(',')]
+    if sorted(set(subset))!=subset or not set(subset)<={s['id'] for s in T['shots']}:
+        raise ValueError('invalid shot list')
+    draft_receipt['shots']=subset
+    draft_receipt['mode']='DRAFT_24FPS_PATCH'
 out=P/'frames'
 if draft24:
     import hashlib
@@ -469,8 +489,19 @@ if draft24:
 out.mkdir(exist_ok=draft24)
 trace=[];began=time.monotonic();k=0
 for shot in T['shots']:
+    if subset and shot['id'] not in subset:
+        k+=shot['frames']
+        continue
     for i in range(shot['frames']):
         trace.append(animate(shot,i,k,envelope,visemes,full_audio))
+        if subset:
+            bpy.context.view_layer.update()
+            # Measure projected vertical extents of the actual hair geometry.
+            view=cam.matrix_world.inverted()
+            top=max((view @ obj.matrix_world @ v.co).y
+                    for obj in M.head.children if obj.name.startswith(('Hair cap','Side swept hair'))
+                    for v in obj.data.vertices)
+            trace[-1]['headroom_px']=round(540-top*1920/cam.data.ortho_scale,2)
         dest=out/f'{k:05d}.png'
         if draft24 and dest.exists():
             if dest.is_symlink() or not dest.is_file(): raise ValueError('unsafe frame')
@@ -484,5 +515,5 @@ for shot in T['shots']:
         if draft24:Path(s.render.filepath).replace(dest)
         k+=1
     print('SHOT_DONE',shot['id'],k,validation['frames'],'elapsed',round(time.monotonic()-began,1),flush=True)
-(P/'trace.json').write_text(json.dumps({'renderer':bpy.app.version_string,'mode':'DRAFT_24FPS_PHONETIC' if draft24 else FULL_V5_AUDIO_MODE if full_audio is not None else 'TIMED_VISEME_AUDITION' if visemes is not None else 'AUDIO_ENVELOPE_AUDITION' if envelope is not None else 'SILENT_PACING_PREVIS','frames':trace}))
+(P/'trace.json').write_text(json.dumps({'renderer':bpy.app.version_string,'mode':'DRAFT_24FPS_PATCH' if subset else 'DRAFT_24FPS_PHONETIC' if draft24 else FULL_V5_AUDIO_MODE if full_audio is not None else 'TIMED_VISEME_AUDITION' if visemes is not None else 'AUDIO_ENVELOPE_AUDITION' if envelope is not None else 'SILENT_PACING_PREVIS','frames':trace}))
 
