@@ -4,7 +4,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright,expect
 
 
-def exercise(b, page_path, movie, width, height):
+def exercise(b, page_path, movie, width, height, counts):
     page=b.new_page(viewport={'width':width,'height':height})
     errors=[]
     requests=[]
@@ -13,17 +13,18 @@ def exercise(b, page_path, movie, width, height):
     page.route('http**://**/*',lambda route:route.abort())
     page.goto(page_path.resolve().as_uri())
     rows=page.locator('.line')
-    expect(rows).to_have_count(12)
+    total=sum(counts)
+    expect(rows).to_have_count(total)
     page.locator('#open').set_input_files({'name':'wrong.mp4','mimeType':'video/mp4','buffer':b'bad'})
     expect(page.locator('#status')).to_contain_text('зөрж')
     page.locator('#open').set_input_files(str(movie))
     expect(page.locator('#status')).to_contain_text('Бэлэн',timeout=15000)
-    for actor,number in [('girl',6),('mother',2),('rabbit',4)]:
+    for actor,number in zip(('girl','mother','rabbit'),counts):
         page.select_option('#role',actor)
         expect(page.locator('.line:visible')).to_have_count(number)
     page.select_option('#role','')
     page.select_option('#speed','.5')
-    for k in range(12):
+    for k in range(total):
         rows.nth(k).click()
         expect(rows.nth(k)).to_have_attribute('aria-current','true')
         page.locator('video').evaluate("""v=>new Promise((ok,fail)=>{
@@ -41,22 +42,23 @@ def exercise(b, page_path, movie, width, height):
     report=json.load(open(grab.value.path()))
     assert report['results'][3]['review']=='ok' and not report['release_allowed']
     assert report['results'][4]['review']=='bad'
-    assert sum(x['review']=='unchecked' for x in report['results'])==10
+    assert sum(x['review']=='unchecked' for x in report['results'])==total-2
     page.locator('#all').click()
     expect(page.locator('#caption')).to_have_text('')
     assert page.locator('video').evaluate('v=>v.currentTime')<2
     assert not errors and not requests,(errors,requests)
     page.close()
-    print(width,height,'passed, 12/12 selections, no HTTP requests')
+    print(width,height,f'passed, {total}/{total} selections, no HTTP requests')
 
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser()
     parser.add_argument('html',type=Path)
     parser.add_argument('movie',type=Path)
+    parser.add_argument('--counts',type=int,nargs=3,default=(6,2,4),metavar=('GIRL','MOTHER','RABBIT'))
     a=parser.parse_args()
     with sync_playwright() as p:
         b=p.chromium.launch(executable_path=os.getenv('CHROME_BIN'),headless=True,args=['--disable-dev-shm-usage'])
         for size in [(1366,800),(390,844)]:
-            exercise(b,a.html,a.movie,*size)
+            exercise(b,a.html,a.movie,*size,a.counts)
         b.close()
