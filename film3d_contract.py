@@ -99,12 +99,13 @@ VISEME_SHAPES={'X':(0.0,.045,.012),'A':(.12,.045,.012),'B':(.28,.056,.022),
 def viseme_frames(spec, wav, frame_count):
     return viseme_frames_for_pcm(spec, local_bytes(wav, 10_000_000), frame_count)
 
-def viseme_frames_for_pcm(spec, wav_bytes, frame_count):
+def viseme_frames_for_pcm(spec, wav_bytes, frame_count, *, fps=FPS):
+    require(type(fps) is int and fps in (8, 24, 30), "Unsupported viseme rate")
     require(isinstance(spec,dict) and set(spec)=={'schema','method','audio_sha256','mouthCues'},'Invalid viseme spec')
     require(spec['schema']==1 and spec['method'] in ('manual','phonetic','qa_fixture'),'Unknown viseme source')
     require(isinstance(wav_bytes,bytes) and 0<len(wav_bytes)<=10_000_000 and spec['audio_sha256']==digest(wav_bytes),'Viseme/audio hash mismatch')
     with wave.open(io.BytesIO(wav_bytes),'rb') as w: duration=w.getnframes()/w.getframerate()
-    require(frame_count==math.ceil(duration*FPS),'Viseme video duration mismatch')
+    require(frame_count==math.ceil(duration*fps),'Viseme video duration mismatch')
     cues=spec['mouthCues'];require(isinstance(cues,list) and 0<len(cues)<=500,'Invalid viseme count')
     prev=0;valid=[]
     for q in cues:
@@ -115,7 +116,7 @@ def viseme_frames_for_pcm(spec, wav_bytes, frame_count):
         valid.append((a,b,v));prev=b
     result=[]
     for i in range(frame_count):
-        t=(i+.5)/FPS
+        t=(i+.5)/fps
         result.append(next((v for a,b,v in valid if a<=t<b),'X'))
     require(len(set(result)-{'X'})>=2,'Need two visible speech shapes')
     return result
