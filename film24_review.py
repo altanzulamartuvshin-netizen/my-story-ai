@@ -37,7 +37,7 @@ footer{margin-top:22px;border-top:1px solid #bfc9c4;padding-top:15px}
 <div class="bar"><button id="ok">Таарсан</button><button id="bad">Засах</button><button id="clear">Тэмдэглэгээ арилгах</button></div>
 </section>
 <section><div class="bar"><b id="count"></b><select id="role" aria-label="Дүр"><option value="">Бүх дүр</option><option value="girl">Мөнхнаран</option><option value="mother">Ээж</option><option value="rabbit">Туулай</option></select></div><aside id="rows" aria-label="Ярианы мөрүүд"></aside></section></main>
-<footer class="bar"><small>Тэмдэглэгээг хадгалж авахаас өмнө цонхыг хаавал устна.</small><button class="primary" id="save">Дүнг татах</button></footer>
+<footer class="bar"><small>Тэмдэглэгээгээ татаж аваад дараа нь энэ кинотой хамт нээж үргэлжлүүлээрэй.</small><label class="pick">Дүнг нээх<input id="restore" type="file" accept=".json,application/json"></label><button id="next">Дараагийн шалгаагүй мөр</button><button class="primary" id="save">Дүнг татах</button></footer>
 <script>
 'use strict'
 const $=id=>document.getElementById(id), v=$('film'), data=__DATA__, names={girl:'Мөнхнаран',mother:'Ээж',rabbit:'Туулай'}
@@ -107,6 +107,40 @@ for(const mark of ['ok','bad','clear'])$(mark).onclick=()=>{
  if(mark==='clear')delete marks[active];else marks[active]=mark
  show()
 }
+$('next').onclick=()=>{
+ for(let n=1;n<=nodes.length;n++){
+  const i=(active+n)%nodes.length
+  if(!marks[i] && nodes[i].style.display!=='none'){
+   nodes[i].scrollIntoView({block:'nearest'});play(i);return
+  }
+ }
+ $('status').textContent='Сонгосон дүрийн бүх мөрийг тэмдэглэсэн байна.'
+}
+$('restore').onchange=async e=>{
+ const file=e.target.files[0];e.target.value=''
+ if(!file)return
+ if(!ready){$('status').textContent='Эхлээд кино сонгоно уу.';return}
+ const ticket=seq
+ try{
+  if(file.size>65536)throw Error()
+  const report=JSON.parse(await file.text())
+  if(ticket!==seq||!ready)return
+  if(report.schema!==1||report.release_allowed!==false||report.movie_sha256!==data.sha||
+     !Array.isArray(report.results)||report.results.length!==nodes.length)throw Error()
+  const updated={}
+  report.results.forEach((r,i)=>{
+   if(r.line!==data.lines[i].line||r.role!==data.lines[i].role||
+      !['ok','bad','unchecked'].includes(r.review))throw Error()
+   if(r.review==='unchecked')return
+   if(marks[i] && marks[i]!==r.review)throw Error()
+   updated[i]=r.review
+  })
+  Object.assign(marks,updated);show()
+  $('status').textContent='Тэмдэглэгээг сэргээсэн. Үргэлжлүүлж болно.'
+ }catch{
+  $('status').textContent='Дүн таарахгүй эсвэл зөрчилтэй байна. Тэмдэглэгээг өөрчлөөгүй.'
+ }
+}
 $('save').onclick=()=>{
  const report={schema:1,release_allowed:false,movie_sha256:data.sha,results:data.lines.map((l,i)=>({line:l.line,role:l.role,review:marks[i]||'unchecked'}))}
  const a=document.createElement('a');a.download='MyStory-review.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
@@ -138,3 +172,4 @@ if __name__ == '__main__':
     page=render(a.movie,json.loads(a.receipt.read_bytes()),json.loads(a.lines.read_bytes()))
     with a.output.open('x',encoding='utf8') as f:
         f.write(page)
+
