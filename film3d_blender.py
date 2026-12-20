@@ -7,7 +7,7 @@ from math import sin,cos,pi
 args=sys.argv[sys.argv.index('--')+1:]
 P=Path(args[0]).resolve()
 sys.path.insert(0,str(Path(__file__).resolve().parent))
-from film3d_contract import validate, bind_dialogue, FPS, SIZE, speech_at, viseme_frames, VISEME_SHAPES
+from film3d_contract import validate, bind_dialogue, FPS, SIZE, speech_at, viseme_frames, VISEME_SHAPES, load_full_audio, FULL_V5_AUDIO_MODE
 T=json.loads((P/'plan.json').read_text()); validation=validate(T)
 if not (P/'envelope.json').exists(): bind_dialogue(T,json.loads((P/'approved_dialogue.json').read_text()))
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -30,6 +30,10 @@ def V(x):return Vector(x)
 def clip(x,a=0,b=1):return max(a,min(b,x))
 def ease(x):x=clip(x);return x*x*(3-2*x)
 def mix(a,b,t):return a+(b-a)*t
+def contact_blend(u,start,arrive,depart=1.,end=1.):
+    """Smooth reach, hold and release in normalized shot time."""
+    approach=ease((u-start)/(arrive-start))
+    return approach*(1-ease((u-depart)/(end-depart))) if depart<end else approach
 def lerpv(a,b,t):return V(a).lerp(V(b),t)
 def rotz(p,yaw):return Matrix.Rotation(yaw,3,'Z')@V(p)
 def new_mesh(name,verts,faces,smooth=False):
@@ -135,7 +139,7 @@ class Child:
         return V(self.root.location)+rotz(V(p)*self.root.scale.x,self.yaw)
     def local(self,p):
         return rotz(V(p)-V(self.root.location),-self.yaw)/self.root.scale.x
-    def pose(self,x,y,yaw,t,talk=0,walk=0,crouch=0,targets=None,carry_side=None,raise_amt=0,wave=0,joy=0,look=0,expression="happy",breath=0):
+    def pose(self,x,y,yaw,t,talk=0,walk=0,crouch=0,targets=None,carry_side=None,raise_amt=0,wave=0,joy=0,look=0,expression="happy",breath=0,target_blend=1.):
         targets=targets or {};self.yaw=yaw
         hop=.10*abs(sin(t*6))*joy;bob=.025*abs(sin(t*9))*walk
         self.root.location=(x,y,hop+bob);self.root.rotation_euler.z=yaw
@@ -165,7 +169,7 @@ class Child:
                 hand=lerpv(hand,(side*.48,-.22,1.85-drop),raise_amt)
             if wave and side==1:
                 hand=lerpv(hand,(.46+.06*sin(t*10),-.22,1.65+.09*sin(t*10)-drop),wave)
-            if side in targets:hand=self.local(targets[side])
+            if side in targets:hand=lerpv(hand,self.local(targets[side]),target_blend)
             elbow=shoulder.lerp(hand,.5)+V((side*.075,.025,-.015))
             a,b,h=self.arms[side];segment(a,shoulder,elbow,.090);segment(b,elbow,hand,.067);h.location=hand
             self.hands[side]=self.world(hand)
@@ -301,12 +305,16 @@ def camera(target,scale=5.1,angle=0):
     cam.rotation_euler=(target-cam.location).to_track_quat('-Z','Y').to_euler();cam.data.ortho_scale=scale
 def face(x,y,otherx,othery):
     return math.atan2(otherx-x,-(othery-y))
-def animate(shot,frame,globalframe,envelope,visemes=None):
+def animate(shot,frame,globalframe,envelope,visemes=None,full_audio=None):
     n=shot['frames'];u=frame/max(n-1,1);t=frame/FPS;a=shot['action']
     speaker,talk=speech_at(shot,frame)
+    shape=visemes[frame] if visemes is not None else None
     if envelope is not None:
         # Separate single-actor audio audition; no silent pacing fallback.
         speaker=shot['lines'][0]['role'];talk=envelope[frame] if frame<len(envelope) else 0
+    if full_audio is not None:
+        cue=full_audio[globalframe];speaker=cue['speaker'];shape=cue['viseme']
+    if shape is not None:talk=VISEME_SHAPES[shape][0]
     play_on=a not in ('walk','wait_play','bedtime','hug_mother','ending')
     kitchen_on=a in ('walk','wait_play')
     bed_on=a in ('bedtime','hug_mother','ending')
@@ -319,8 +327,9 @@ def animate(shot,frame,globalframe,envelope,visemes=None):
     g=(-.85,-.15);m=(1.15,.18);r=(.18,-.6)
     gy=.37;my=-.56;ry=-.05
     g_c=0;m_c=.82;g_w=0;g_expr='happy';m_expr='happy';g_joy=0;rr_hop=0;breath=0
-    targets={};mtargets={};raise_g=0;raise_r=0
-    ballpos=(1.84,1.03,1.84);toypos=(2.27,1.01,1.66)
+    targets={};mtargets={};raise_g=0;raise_r=0;g_reach=1.;m_reach=1.
+    # Keep the prop centered on its support surface.
+    ballpos=(1.84,1.18,1.655+ballobj.scale.z);toypos=(2.27,1.18,1.655-.03)
     focus=(.05,.0,1.12);scale=5.15
     if a=='intro':
         g=(-1.4+.45*ease(u),-.12);g_w=.7 if u<.8 else 0
@@ -329,7 +338,7 @@ def animate(shot,frame,globalframe,envelope,visemes=None):
         g=(-.4,-.10);m=(1.2,.22);gy=.90;g_expr='upset';raise_g=.60+.20*sin(t*4);r=(-1.45,-.46);focus=(.5,.2,1.2);scale=4.65
     elif a=='wrong':
         g=(-.85,-.1);g_expr='upset';gy=.6;m=(.85,.2)
-        toypos=(.80-.58*ease(u),-.18,1.08);mtargets[-1]=toypos;g_joy=.1
+        toypos=(.80-.58*ease(u),-.18,1.08);mtargets[-1]=V(toypos)+V((.09,.02,.22));g_joy=.1
     elif a=='confused':
         g_expr='upset';m_expr='confused';gy=.8;my=-.8;g_c=.12;m_c=1;focus=(.08,-.1,1.20);scale=3.9
     elif a=='rabbit_arrives':
@@ -340,18 +349,21 @@ def animate(shot,frame,globalframe,envelope,visemes=None):
         if speaker=='girl':targets[-1]=V((-1.85 if u<.40 else -1.51,-.46,.31))
         focus=(-.15,-.2,1.10);scale=4.7
     elif a=='hug_rabbit':
-        g=(-.58,-.10);g_c=.64;r=(.0,-.48);gy=.75
-        target=V((r[0],r[1],.47))
-        for side in [-1,1]: targets[side]=target+V((side*.20,-.03,.10))
+        g_reach=contact_blend(u,.09,.38,.76,1.)
+        g=(mix(-.71,-.56,ease(u/.38)),-.10);g_c=.58+.06*g_reach;r=(.0,-.48);gy=.75
+        for side in [-1,1]: targets[side]=V((r[0]+side*.25,r[1]-.055,.50))
         g_joy=.12;focus=(-.1,-.12,1.10);scale=4.6
     elif a=='breathe_ask':
         g_c=.68*(1-ease((u-.35)*3));breath=.5+.5*sin(t*2.5);gy=.65
         g_expr='calm';raise_g=.75*ease((u-.40)*3);focus=(.08,-.1,1.13);scale=4.5
     elif a=='handoff':
         g=(-.65,-.10);m=(.72,.1);g_joy=.15
-        ballpos=(.74-1.10*ease(u*1.2),-.50,1.20-.13*ease(u))
-        mtargets[-1]=V(ballpos)+V((.17,0,0))
-        if u>.28:targets[1]=V(ballpos)+V((-.16,0,0))
+        transfer=ease((u-.20)/.56)
+        ballpos=(mix(.50,-.36,transfer),-.50,mix(1.20,1.07,transfer)+.045*sin(pi*transfer))
+        g_reach=ease((u-.20)/.28);m_reach=1-ease((u-.54)/.28)
+        grip=ballobj.scale.x+.04
+        mtargets[-1]=V(ballpos)+V((grip,0,0))
+        targets[1]=V(ballpos)+V((-grip,0,0))
         focus=(.0,-.15,1.18);scale=4.1
     elif a=='walk':
         g=(-1.90+1.22*ease(u*1.25),-.12);g_w=.8 if u<.78 else 0;gy=.72
@@ -360,15 +372,17 @@ def animate(shot,frame,globalframe,envelope,visemes=None):
     elif a=='wait_play':
         g=(-.84,-.12);g_c=ease(u*2)*.9;m_c=.35+.62*ease((u-.60)*5)
         if u<.6:mtargets[1]=V((1.11,1.25,1.39))
-        r=(.05,-.6);ballpos=(-.43+1.00*ease((u-.65)*3),-.68,.21);g_expr='calm'
+        r=(.05,-.6);ballpos=(-.43+1.00*ease((u-.65)*3),-.68,ballobj.scale.z-.01);g_expr='calm'
         focus=(.0,-.1,1.0);scale=4.7
     elif a in ('bedtime','hug_mother'):
         g=(-.50,-.12);g_c=.82;m=(.35,.15);m_c=1;r=(-1.35,-.40);gy=.75;my=-.50
-        ballpos=(1.8,1.05,1.84)
-        if a=='hug_mother' or u>.60:
-            for side in [-1,1]:
-                targets[side]=V((m[0]+side*.25,-.17,1.08))
-                mtargets[side]=V((g[0]+side*.21,-.26,.73))
+        g_reach=m_reach=(contact_blend(u,.08,.42,.78,1.) if a=='hug_mother'
+                          else contact_blend(u,.59,.83))
+        g=(g[0]+.075*g_reach,g[1]+.035*g_reach)
+        m=(m[0]-.075*m_reach,m[1]-.035*m_reach)
+        for side in [-1,1]:
+            targets[side]=V((m[0]+side*.25,m[1]-.29,1.08))
+            mtargets[side]=V((g[0]+side*.21,g[1]-.14,.73))
         focus=(-.07,-.04,1.17);scale=4.6
     elif a=='ending':
         g=(-.58,-.1);m=(.58,.08);r=(-1.25,-.40);g_c=.48;m_c=.92;g_joy=.12
@@ -376,21 +390,25 @@ def animate(shot,frame,globalframe,envelope,visemes=None):
     if envelope is not None:
         g=(-4.0,.1);m=(4.0,.2);r=(0,-.35);ry=.04;rr_hop=0;raise_r=.28
         focus=(0,-.35,.80);scale=1.95
-    if visemes is not None:talk=VISEME_SHAPES[visemes[frame]][0]
     gt= talk if speaker=='girl' else 0;mt=talk if speaker=='mother' else 0;rt=talk if speaker=='rabbit' else 0
-    G.pose(*g,gy,t,talk=gt,walk=g_w,crouch=g_c,targets=targets,raise_amt=0 if targets else raise_g,joy=g_joy,expression=g_expr,breath=breath)
-    M.pose(*m,my,t,talk=mt,crouch=m_c,targets=mtargets,expression=m_expr)
+    G.pose(*g,gy,t,talk=gt,walk=g_w,crouch=g_c,targets=targets,raise_amt=0 if targets else raise_g,joy=g_joy,expression=g_expr,breath=breath,target_blend=g_reach)
+    M.pose(*m,my,t,talk=mt,crouch=m_c,targets=mtargets,expression=m_expr,target_blend=m_reach)
     R.pose(*r,ry,t,talk=rt,hop=rr_hop,raise_amt=raise_r)
-    if visemes is not None:
+    if shape is not None and speaker is not None:
         actor={'girl':G,'mother':M,'rabbit':R}[speaker]
-        _,w,h=VISEME_SHAPES[visemes[frame]]
+        _,w,h=VISEME_SHAPES[shape]
         factor=.75 if speaker=='rabbit' else 1.0
         actor.mouth.scale.x=w*factor;actor.mouth.scale.z=h*factor
-        actor.mouth.hide_render=visemes[frame]=='X';actor.smile.hide_render=visemes[frame]!='X'
+        if full_audio is None:
+            actor.mouth.hide_render=shape=='X';actor.smile.hide_render=shape!='X'
+        elif shape!='X':
+            actor.mouth.hide_render=False;actor.smile.hide_render=True
+            if hasattr(actor,'frown'):actor.frown.hide_render=True
     ballobj.location=ballpos;toyroot.location=toypos
-    for o in toyroot.children:o.hide_render=not play_on
+    ballobj.hide_render=envelope is not None or not (play_on or kitchen_on)
+    for o in toyroot.children:o.hide_render=envelope is not None or not play_on
     camera(focus,scale,angle=.18*sin(u*pi))
-    return {'frame':globalframe,'shot':shot['id'],'speaker':speaker,'mouth_energy':round(talk,4),'viseme':visemes[frame] if visemes is not None else None,'girl_position':list(G.root.location),'mother_position':list(M.root.location),'rabbit_position':list(R.root.location),'girl_crouch':g_c,'girl_expression':g_expr,'girl_hands':{str(k):list(v) for k,v in G.hands.items()},'ball_position':list(ballobj.location)}
+    return {'frame':globalframe,'shot':shot['id'],'speaker':speaker,'mouth_energy':round(talk,4),'viseme':shape,'girl_position':list(G.root.location),'mother_position':list(M.root.location),'rabbit_position':list(R.root.location),'girl_crouch':g_c,'girl_expression':g_expr,'girl_hands':{str(k):list(v) for k,v in G.hands.items()},'ball_position':list(ballobj.location),'ball_visible':not ballobj.hide_render,'reach':{'girl':round(g_reach,4),'mother':round(m_reach,4)},'mother_hands':{str(k):list(v) for k,v in M.hands.items()}}
 # Optional prevalidated audio audition envelope (never on full film plan).
 envelope=None
 if (P/'envelope.json').exists():
@@ -401,12 +419,17 @@ visemes=None
 if (P/'visemes.json').exists():
     if envelope is None: raise ValueError('Timed visemes require an audio audition')
     visemes=viseme_frames(json.loads((P/'visemes.json').read_text()),P/'audition.wav',len(envelope))
+full_audio=None
+full_path=P/'reviewed_voice'
+if full_path.exists() or full_path.is_symlink():
+    if envelope is not None or visemes is not None: raise ValueError('Full audio and a single audition cannot be combined')
+    full_audio=load_full_audio(P,T)[0]['frames']
 out=P/'frames';out.mkdir(exist_ok=False)
 trace=[];began=time.monotonic();k=0
 for shot in T['shots']:
     for i in range(shot['frames']):
-        trace.append(animate(shot,i,k,envelope,visemes))
+        trace.append(animate(shot,i,k,envelope,visemes,full_audio))
         s.render.filepath=str(out/f'{k:05d}.png')
         bpy.ops.render.render(write_still=True);k+=1
     print('SHOT_DONE',shot['id'],k,validation['frames'],'elapsed',round(time.monotonic()-began,1),flush=True)
-(P/'trace.json').write_text(json.dumps({'renderer':bpy.app.version_string,'mode':'TIMED_VISEME_AUDITION' if visemes is not None else 'AUDIO_ENVELOPE_AUDITION' if envelope is not None else 'SILENT_PACING_PREVIS','frames':trace}))
+(P/'trace.json').write_text(json.dumps({'renderer':bpy.app.version_string,'mode':FULL_V5_AUDIO_MODE if full_audio is not None else 'TIMED_VISEME_AUDITION' if visemes is not None else 'AUDIO_ENVELOPE_AUDITION' if envelope is not None else 'SILENT_PACING_PREVIS','frames':trace}))

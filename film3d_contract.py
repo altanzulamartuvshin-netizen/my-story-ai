@@ -1,5 +1,6 @@
 """Local 3-D previsualization contract. No network, voice guessing or release."""
 import hashlib
+import io
 import json
 import math
 import re
@@ -96,10 +97,13 @@ VISEME_SHAPES={'X':(0.0,.045,.012),'A':(.12,.045,.012),'B':(.28,.056,.022),
     'C':(.50,.066,.035),'D':(.90,.062,.061),'E':(.65,.035,.050),
     'F':(.55,.025,.037),'G':(.35,.070,.020),'H':(.75,.050,.048)}
 def viseme_frames(spec, wav, frame_count):
+    return viseme_frames_for_pcm(spec, local_bytes(wav, 10_000_000), frame_count)
+
+def viseme_frames_for_pcm(spec, wav_bytes, frame_count):
     require(isinstance(spec,dict) and set(spec)=={'schema','method','audio_sha256','mouthCues'},'Invalid viseme spec')
     require(spec['schema']==1 and spec['method'] in ('manual','phonetic','qa_fixture'),'Unknown viseme source')
-    require(spec['audio_sha256']==digest(local_bytes(wav,10_000_000)),'Viseme/audio hash mismatch')
-    with wave.open(str(wav),'rb') as w: duration=w.getnframes()/w.getframerate()
+    require(isinstance(wav_bytes,bytes) and 0<len(wav_bytes)<=10_000_000 and spec['audio_sha256']==digest(wav_bytes),'Viseme/audio hash mismatch')
+    with wave.open(io.BytesIO(wav_bytes),'rb') as w: duration=w.getnframes()/w.getframerate()
     require(frame_count==math.ceil(duration*FPS),'Viseme video duration mismatch')
     cues=spec['mouthCues'];require(isinstance(cues,list) and 0<len(cues)<=500,'Invalid viseme count')
     prev=0;valid=[]
@@ -115,3 +119,78 @@ def viseme_frames(spec, wav, frame_count):
         result.append(next((v for a,b,v in valid if a<=t<b),'X'))
     require(len(set(result)-{'X'})>=2,'Need two visible speech shapes')
     return result
+
+
+FULL_V5_AUDIO_MODE = 'EXTERNAL_REVIEWED_FULL_V5_VISEMES'
+V5_TIMING_PACKAGE = 'REVIEWED_FULL_V5_TIMING_NOT_RELEASED'
+
+
+def load_full_audio(root, plan):
+    """Lightweight Blender-side structural validation, not human approval.
+
+    The muxing CLI independently recompiles and verifies the approved voice
+    job before recognizing an artifact derived from these render inputs.
+    """
+    metrics = validate(plan)
+    require((metrics['shots'],metrics['lines'])==(14,20), 'Full V5 plan is required')
+    staged = Path(root)/'reviewed_voice'
+    require(staged.is_dir() and not staged.is_symlink(), 'Private reviewed voice stage is required')
+    receipt = json.loads(local_bytes(staged/'film_audio_timing.json',1_000_000))
+    expected_keys = {'schema','mode','plan_sha256','dialogue_sha256','voice_binding_sha256',
+                     'sample_rate','fps','total_samples','mixed_wav_sha256','frames','lines',
+                     'phonetics_verified','release_allowed'}
+    require(isinstance(receipt,dict) and set(receipt)==expected_keys and receipt['schema']==1
+            and receipt['mode']==V5_TIMING_PACKAGE and receipt['release_allowed'] is False
+            and receipt['phonetics_verified'] is False
+            and receipt['plan_sha256']==digest(canonical(plan)) and receipt['dialogue_sha256']==plan['dialogue_sha256']
+            and isinstance(receipt['voice_binding_sha256'],str)
+            and re.fullmatch(r'[0-9a-f]{64}',receipt['voice_binding_sha256']),
+            'Full audio receipt does not match current V5 plan')
+    rate = 24000
+    per_frame = rate//FPS
+    require(receipt['sample_rate']==rate and receipt['fps']==FPS
+            and receipt['total_samples']==metrics['frames']*per_frame,
+            'Full audio receipt duration mismatch')
+    wav = local_bytes(staged/'film_audio.wav',44+rate*2*360)
+    require(digest(wav)==receipt['mixed_wav_sha256'], 'Full audio WAV bytes changed')
+    with wave.open(io.BytesIO(wav),'rb') as decoded:
+        require((decoded.getnchannels(),decoded.getsampwidth(),decoded.getframerate(),decoded.getnframes())
+                == (1,2,rate,receipt['total_samples']) and decoded.getcomptype()=='NONE',
+                'Full audio WAV format or duration changed')
+        require(len(decoded.readframes(decoded.getnframes()))==receipt['total_samples']*2, 'Full audio WAV truncated')
+    frames, lines = receipt['frames'], receipt['lines']
+    require(isinstance(frames,list) and len(frames)==metrics['frames']
+            and isinstance(lines,list) and len(lines)==metrics['lines'], 'Incomplete full-audio timing')
+    expected_speaker=[None]*len(frames)
+    offset=0;last_voice_id=0
+    for shot in plan['shots']:
+        for line in shot['lines']:
+            clip=lines[line['id']-1]
+            start=(offset+line['start'])*per_frame
+            require(isinstance(clip,dict) and set(clip)=={'film_line','voice_line','shot','role',
+                    'start_sample','end_sample','wav_sha256','cue_sha256'}
+                    and (clip['film_line'],clip['shot'],clip['role'],clip['start_sample'])==
+                        (line['id'],shot['id'],line['role'],start)
+                    and type(clip['voice_line']) is int and clip['voice_line']>last_voice_id
+                    and type(clip['end_sample']) is int
+                    and start<clip['end_sample']<=(offset+line['end'])*per_frame,
+                    'Full-audio line order or slot changed')
+            require(all(isinstance(clip[k],str) and re.fullmatch(r'[0-9a-f]{64}',clip[k])
+                        for k in ('wav_sha256','cue_sha256')), 'Missing reviewed WAV/cue digest')
+            last_voice_id=clip['voice_line']
+            stop=-(-clip['end_sample']//per_frame)
+            visible=set()
+            for i in range(start//per_frame,stop):
+                expected_speaker[i]=line['role']
+                pose=frames[i]
+                require(isinstance(pose,dict) and isinstance(pose.get('viseme'),str)
+                        and pose['viseme'] in VISEME_SHAPES,'Unknown full-audio viseme')
+                visible.add(pose['viseme'])
+            require(len(visible-{'X'})>=2, 'Missing active full-audio visemes')
+        offset+=shot['frames']
+    for pose,expected in zip(frames,expected_speaker):
+        require(isinstance(pose,dict) and set(pose)=={'speaker','viseme'} and pose['speaker']==expected
+                and isinstance(pose['viseme'],str) and pose['viseme'] in VISEME_SHAPES
+                and (expected is not None or pose['viseme']=='X'),
+                'Unexpected speaker or active mouth during silence')
+    return receipt,wav
