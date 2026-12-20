@@ -16,7 +16,7 @@ export async function audioBridge(req,env,auth) {
  const field=body.op==='text'?'text':'wav'
  if(typeof body[field]!=='string'||!body[field].length||body[field].length>(field==='text'?1000:2099900))return reply({},422)
  try{
- const res=await fetch('https://my-story-v6-audio.onrender.com/v6/audio',{method:'POST',redirect:'error',signal:AbortSignal.timeout(85000),headers:{'content-type':'application/json',authorization:'Bearer '+key},body:JSON.stringify({op:body.op,[field]:body[field]})})
+ const res=await fetch('https://my-story-v6-audio.onrender.com/v6/audio',{method:'POST',redirect:'manual',signal:AbortSignal.timeout(85000),headers:{'content-type':'application/json',authorization:'Bearer '+key},body:JSON.stringify({op:body.op,[field]:body[field]})})
  if(!res.ok)return reply({error:'audio upstream'},[422,429,503,504].includes(res.status)?res.status:502)
  const data=await res.json()
  if(field==='text' ? typeof data?.normalized!=='string' : data?.release_allowed!==false||!Array.isArray(data.spec?.mouthCues))throw Error()
