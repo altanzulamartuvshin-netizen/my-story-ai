@@ -1,0 +1,3 @@
+# 2026-12-20 Ulaanbaatar 21:18
+At 0daf0983, Python 3.12 + FFmpeg, tests/test_film3d_full_audio.py passed 9 cases (1 warning) on synthetic audio. Partial checkout lacked knowledge via studio, so isolated the unchanged CAST assignment from tests/test_story_voice_contract.py via AST and injected only that fixture module for collection. No application code substituted. Full suite, listening, rendered lip sync and online requests remain unverified.
+Next compare candidate/audio-free-20261220 render.yaml, Dockerfile.audio.dockerignore and story_audio_api.py against V6 (no render.yaml here). Preserve authenticated V6 processing. Confirm actual deployed branch, free quota, private health and synthetic authorized request before reporting readiness. No private media or paid calls.
