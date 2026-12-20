@@ -59,3 +59,14 @@ for(const extra of [{wav:'UklGRg=='},{spec:{...ok.spec,audio_sha256:'0'.repeat(6
  response={...ok,...extra}
  assert.equal((await call('prepare')).status,502)
 }
+
+function noLength(body){
+ return audioBridge(new Request('https://preview.test/api/v6/audio',{method:'POST',
+  headers:{'x-story-operator':'v6','content-type':'application/json'},body}),env,auth)
+}
+response={normalized:'sample'}
+const previous=attempts
+assert.equal((await noLength(' '.repeat(2100001))).status,413)
+assert.equal(attempts,previous)
+assert.equal((await noLength(JSON.stringify({op:'text',text:'sample'}))).status,200)
+assert.equal(attempts,previous+1)
