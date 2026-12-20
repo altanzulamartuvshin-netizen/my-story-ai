@@ -8,8 +8,23 @@ args=sys.argv[sys.argv.index('--')+1:]
 P=Path(args[0]).resolve()
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from film3d_contract import validate, bind_dialogue, FPS, SIZE, speech_at, viseme_frames, VISEME_SHAPES, load_full_audio, FULL_V5_AUDIO_MODE
-T=json.loads((P/'plan.json').read_text()); validation=validate(T)
-if not (P/'envelope.json').exists(): bind_dialogue(T,json.loads((P/'approved_dialogue.json').read_text()))
+draft24 = len(args)>1 and args[1]=='--draft24'
+draft_motion = None
+T=json.loads((P/'plan.json').read_text())
+if draft24:
+    import film3d_contract as contract
+    from film24_dialogue import assemble
+    if any((P/name).exists() or (P/name).is_symlink() for name in
+           ('envelope.json','visemes.json','reviewed_voice')):
+        raise ValueError('Separate preview inputs required')
+    FPS = contract.FPS = 24
+    SIZE = (1920,1080)
+    lines = json.loads((P/'draft_lines.json').read_text())
+    validate(T)
+    draft_motion, draft_pcm, draft_receipt = assemble(T,lines,P/'voices')
+    del draft_pcm
+validation=validate(T)
+if not draft24 and not (P/'envelope.json').exists(): bind_dialogue(T,json.loads((P/'approved_dialogue.json').read_text()))
 bpy.ops.wm.read_factory_settings(use_empty=True)
 s=bpy.context.scene
 s.render.engine='BLENDER_WORKBENCH'
@@ -146,9 +161,9 @@ class Child:
         drop=.43*crouch
         self.body.location=(0,-.07*crouch,-drop)
         self.body.rotation_euler.x=-.12*crouch;self.body.scale=(1+.025*breath,1+.06*breath,1+.025*breath)
-        self.head.rotation_euler.z=look;self.head.rotation_euler.x=-.09*crouch+.05*sin(t*2)+(.15 if expression=="upset" else 0)
+        self.head.rotation_euler.z=look+(.036*sin(2*t+2*int(self.root.location.x>0)) if draft24 else 0);self.head.rotation_euler.x=-.09*crouch+.05*sin(t*2)+(.15 if expression=="upset" else 0)
         phase=sin(t*9)
-        blink=(t%3.5)<.10 and t>.15
+        blink=((t+(.65 if draft24 and x>0 else 0))%3.5)<.10 and t>.15
         for a,n in self.eyes:a.scale.z=n*(.10 if blink else 1)
         self.smile.hide_render=talk>.10 or expression in ("upset","confused")
         self.frown.hide_render=talk>.10 or expression not in ("upset","confused")
@@ -314,7 +329,7 @@ def animate(shot,frame,globalframe,envelope,visemes=None,full_audio=None):
         speaker=shot['lines'][0]['role'];talk=envelope[frame] if frame<len(envelope) else 0
     if full_audio is not None:
         cue=full_audio[globalframe];speaker=cue['speaker'];shape=cue['viseme']
-    if shape is not None:talk=VISEME_SHAPES[shape][0]
+    if shape is not None:talk=0 if draft24 and shape=='A' else VISEME_SHAPES[shape][0]
     play_on=a not in ('walk','wait_play','bedtime','hug_mother','ending')
     kitchen_on=a in ('walk','wait_play')
     bed_on=a in ('bedtime','hug_mother','ending')
@@ -401,7 +416,7 @@ def animate(shot,frame,globalframe,envelope,visemes=None,full_audio=None):
         actor.mouth.scale.x=w*factor;actor.mouth.scale.z=h*factor
         if full_audio is None:
             actor.mouth.hide_render=shape=='X';actor.smile.hide_render=shape!='X'
-        elif shape!='X':
+        elif shape!='X' and not (draft24 and shape=='A'):
             actor.mouth.hide_render=False;actor.smile.hide_render=True
             if hasattr(actor,'frown'):actor.frown.hide_render=True
     ballobj.location=ballpos;toyroot.location=toypos
@@ -419,17 +434,42 @@ visemes=None
 if (P/'visemes.json').exists():
     if envelope is None: raise ValueError('Timed visemes require an audio audition')
     visemes=viseme_frames(json.loads((P/'visemes.json').read_text()),P/'audition.wav',len(envelope))
-full_audio=None
+full_audio=draft_motion
 full_path=P/'reviewed_voice'
 if full_path.exists() or full_path.is_symlink():
     if envelope is not None or visemes is not None: raise ValueError('Full audio and a single audition cannot be combined')
     full_audio=load_full_audio(P,T)[0]['frames']
-out=P/'frames';out.mkdir(exist_ok=False)
+out=P/'frames'
+if draft24:
+    import hashlib
+    state=P/'draft24_receipt.json'
+    draft_receipt['plan_sha256']=hashlib.sha256((P/'plan.json').read_bytes()).hexdigest()
+    draft_receipt['renderer_sha256']=hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
+    draft_receipt['blender']=bpy.app.version_string
+    if out.is_symlink() or state.is_symlink(): raise ValueError('unsafe path')
+    if state.exists():
+        if json.loads(state.read_text())!=draft_receipt: raise ValueError('draft changed')
+    else:
+        if out.exists(): raise ValueError('unbound frames')
+        with state.open('x') as f:json.dump(draft_receipt,f)
+    s.render.image_settings.compression=4
+out.mkdir(exist_ok=draft24)
 trace=[];began=time.monotonic();k=0
 for shot in T['shots']:
     for i in range(shot['frames']):
         trace.append(animate(shot,i,k,envelope,visemes,full_audio))
-        s.render.filepath=str(out/f'{k:05d}.png')
-        bpy.ops.render.render(write_still=True);k+=1
+        dest=out/f'{k:05d}.png'
+        if draft24 and dest.exists():
+            if dest.is_symlink() or not dest.is_file(): raise ValueError('unsafe frame')
+            with dest.open('rb') as f:
+                f.seek(-12,2)
+                if f.read()!=bytes.fromhex('0000000049454e44ae426082'):raise ValueError('bad frame')
+            k+=1
+            continue
+        s.render.filepath=str(out/f'{k:05d}.part.png') if draft24 else str(dest)
+        bpy.ops.render.render(write_still=True)
+        if draft24:Path(s.render.filepath).replace(dest)
+        k+=1
     print('SHOT_DONE',shot['id'],k,validation['frames'],'elapsed',round(time.monotonic()-began,1),flush=True)
-(P/'trace.json').write_text(json.dumps({'renderer':bpy.app.version_string,'mode':FULL_V5_AUDIO_MODE if full_audio is not None else 'TIMED_VISEME_AUDITION' if visemes is not None else 'AUDIO_ENVELOPE_AUDITION' if envelope is not None else 'SILENT_PACING_PREVIS','frames':trace}))
+(P/'trace.json').write_text(json.dumps({'renderer':bpy.app.version_string,'mode':'DRAFT_24FPS_PHONETIC' if draft24 else FULL_V5_AUDIO_MODE if full_audio is not None else 'TIMED_VISEME_AUDITION' if visemes is not None else 'AUDIO_ENVELOPE_AUDITION' if envelope is not None else 'SILENT_PACING_PREVIS','frames':trace}))
+
