@@ -1,0 +1,416 @@
+{
+  "mock": true,
+  "book": {
+    "version": 1,
+    "projectId": "mock-project",
+    "storyId": "mock-story",
+    "genre": "Адал явдал",
+    "title": "Сарны гүүр",
+    "lesson": "Нөхөрлөл, бусдад туслах",
+    "visualTheme": "Өндөр чанартай 3D хүүхэлдэйн кино",
+    "characters": [
+      {
+        "id": "hero",
+        "name": "Мөнхнаран",
+        "face": "дугуй",
+        "hair": "хар",
+        "eyes": "бор",
+        "skin": "бор",
+        "clothing": "цамц",
+        "color": "шар",
+        "body": "жижиг",
+        "appearance": "face=дугуй, hair=хар, eyes=бор, skin=бор, clothing=цамц, color=шар, body=жижиг",
+        "personality": "сониуч",
+        "imageId": "mock_child",
+        "approved": true
+      },
+      {
+        "id": "rabbit",
+        "name": "Шидэт цагаан туулай",
+        "face": "урт чихтэй",
+        "hair": "цагаан үс",
+        "eyes": "бор",
+        "skin": "цагаан",
+        "clothing": "ороолт",
+        "color": "хөх",
+        "body": "жижиг",
+        "appearance": "face=урт чихтэй, hair=цагаан үс, eyes=бор, skin=цагаан, clothing=ороолт, color=хөх, body=жижиг",
+        "personality": "тусч",
+        "imageId": "mock_rabbit",
+        "approved": true
+      }
+    ],
+    "pages": [
+      {
+        "number": 1,
+        "text": "Мөнхнаран горхины дэргэд цагаан туулайтай таарав.",
+        "characterIds": [
+          "hero",
+          "rabbit"
+        ],
+        "setting": "Горхины эрэг",
+        "action": "Мөнхнаран горхины дэргэд цагаан туулайтай таарав.",
+        "mood": "Догдолсон",
+        "camera": "Ойртоно",
+        "narration": "Мөнхнаран горхины дэргэд цагаан туулайтай таарав.",
+        "imagePrompt": "Style: Өндөр чанартай 3D хүүхэлдэйн кино. Scene: Горхины эрэг, Мөнхнаран горхины дэргэд цагаан туулайтай таарав., Догдолсон, Ойртоно. Characters present: Мөнхнаран (face=дугуй, hair=хар, eyes=бор, skin=бор, clothing=цамц, color=шар, body=жижиг), Шидэт цагаан туулай (face=урт чихтэй, hair=цагаан үс, eyes=бор, skin=цагаан, clothing=ороолт, color=хөх, body=жижиг). No text, no words, high quality illustration.",
+        "scene": {
+          "action": "Мөнхнаран горхины дэргэд цагаан туулайтай таарав.",
+          "camera": "Ойртоно",
+          "mood": "Догдолсон",
+          "characterIds": [
+            "hero",
+            "rabbit"
+          ],
+          "setting": "Горхины эрэг",
+          "motion": "Чихээ хөдөлгөнө"
+        }
+      },
+      {
+        "number": 2,
+        "text": "Туулайн чихнээс бяцхан од унах нь тэр!",
+        "characterIds": [
+          "hero",
+          "rabbit"
+        ],
+        "setting": "Горхины эрэг",
+        "action": "Туулайн чихнээс бяцхан од унах нь тэр!",
+        "mood": "Догдолсон",
+        "camera": "Ойртоно",
+        "narration": "Туулайн чихнээс бяцхан од унах нь тэр!",
+        "imagePrompt": "Style: Өндөр чанартай 3D хүүхэлдэйн кино. Scene: Горхины эрэг, Туулайн чихнээс бяцхан од унах нь тэр!, Догдолсон, Ойртоно. Characters present: Мөнхнаран (face=дугуй, hair=хар, eyes=бор, skin=бор, clothing=цамц, color=шар, body=жижиг), Шидэт цагаан туулай (face=урт чихтэй, hair=цагаан үс, eyes=бор, skin=цагаан, clothing=ороолт, color=хөх, body=жижиг). No text, no words, high quality illustration.",
+        "scene": {
+          "action": "Туулайн чихнээс бяцхан од унах нь тэр!",
+          "camera": "Ойртоно",
+          "mood": "Догдолсон",
+          "characterIds": [
+            "hero",
+            "rabbit"
+          ],
+          "setting": "Горхины эрэг",
+          "motion": "Чихээ хөдөлгөнө"
+        }
+      },
+      {
+        "number": 3,
+        "text": "— Чи яагаад уйлаа вэ гэж Мөнхнаран асуув.",
+        "characterIds": [
+          "hero",
+          "rabbit"
+        ],
+        "setting": "Горхины эрэг",
+        "action": "— Чи яагаад уйлаа вэ гэж Мөнхнаран асуув.",
+        "mood": "Догдолсон",
+        "camera": "Ойртоно",
+        "narration": "— Чи яагаад уйлаа вэ гэж Мөнхнаран асуув.",
+        "imagePrompt": "Style: Өндөр чанартай 3D хүүхэлдэйн кино. Scene: Горхины эрэг, — Чи яагаад уйлаа вэ гэж Мөнхнаран асуув., Догдолсон, Ойртоно. Characters present: Мөнхнаран (face=дугуй, hair=хар, eyes=бор, skin=бор, clothing=цамц, color=шар, body=жижиг), Шидэт цагаан туулай (face=урт чихтэй, hair=цагаан үс, eyes=бор, skin=цагаан, clothing=ороолт, color=хөх, body=жижиг). No text, no words, high quality illustration.",
+        "scene": {
+          "action": "— Чи яагаад уйлаа вэ гэж Мөнхнаран асуув.",
+          "camera": "Ойртоно",
+          "mood": "Догдолсон",
+          "characterIds": [
+            "hero",
+            "rabbit"
+          ],
+          "setting": "Горхины эрэг",
+          "motion": "Чихээ хөдөлгөнө"
+        }
+      },
+      {
+        "number": 4,
+        "text": "— Сарны гүүр нурчихлаа. Би гэртээ яаж харина аа?",
+        "characterIds": [
+          "hero",
+          "rabbit"
+        ],
+        "setting": "Горхины эрэг",
+        "action": "— Сарны гүүр нурчихлаа. Би гэртээ яаж харина аа?",
+        "mood": "Догдолсон",
+        "camera": "Ойртоно",
+        "narration": "— Сарны гүүр нурчихлаа. Би гэртээ яаж харина аа?",
+        "imagePrompt": "Style: Өндөр чанартай 3D хүүхэлдэйн кино. Scene: Горхины эрэг, — Сарны гүүр нурчихлаа. Би гэртээ яаж харина аа?, Догдолсон, Ойртоно. Characters present: Мөнхнаран (face=дугуй, hair=хар, eyes=бор, skin=бор, clothing=цамц, color=шар, body=жижиг), Шидэт цагаан туулай (face=урт чихтэй, hair=цагаан үс, eyes=бор, skin=цагаан, clothing=ороолт, color=хөх, body=жижиг). No text, no words, high quality illustration.",
+        "scene": {
+          "action": "— Сарны гүүр нурчихлаа. Би гэртээ яаж харина аа?",
+          "camera": "Ойртоно",
+          "mood": "Догдолсон",
+          "characterIds": [
+            "hero",
+            "rabbit"
+          ],
+          "setting": "Горхины эрэг",
+          "motion": "Чихээ хөдөлгөнө"
+        }
+      },
+      {
+        "number": 5,
+        "text": "Мөнхнаран усан дээр хөвөх навчийг ажиглав.",
+        "characterIds": [
+          "hero",
+          "rabbit"
+        ],
+        "setting": "Горхины эрэг",
+        "action": "Мөнхнаран усан дээр хөвөх навчийг ажиглав.",
+        "mood": "Догдолсон",
+        "camera": "Ойртоно",
+        "narration": "Мөнхнаран усан дээр хөвөх навчийг ажиглав.",
+        "imagePrompt": "Style: Өндөр чанартай 3D хүүхэлдэйн кино. Scene: Горхины эрэг, Мөнхнаран усан дээр хөвөх навчийг ажиглав., Догдолсон, Ойртоно. Characters present: Мөнхнаран (face=дугуй, hair=хар, eyes=бор, skin=бор, clothing=цамц, color=шар, body=жижиг), Шидэт цагаан туулай (face=урт чихтэй, hair=цагаан үс, eyes=бор, skin=цагаан, clothing=ороолт, color=хөх, body=жижиг). No text, no words, high quality illustration.",
+        "scene": {
+          "action": "Мөнхнаран усан дээр хөвөх навчийг ажиглав.",
+          "camera": "Ойртоно",
+          "mood": "Догдолсон",
+          "characterIds": [
+            "hero",
+            "rabbit"
+          ],
+          "setting": "Горхины эрэг",
+          "motion": "Чихээ хөдөлгөнө"
+        }
+      },
+      {
+        "number": 6,
+        "text": "— Навч бүр дээр нэг од тавибал яах бол?",
+        "characterIds": [
+          "hero",
+          "rabbit"
+        ],
+        "setting": "Горхины эрэг",
+        "action": "— Навч бүр дээр нэг од тавибал яах бол?",
+        "mood": "Догдолсон",
+        "camera": "Ойртоно",
+        "narration": "— Навч бүр дээр нэг од тавибал яах бол?",
+        "imagePrompt": "Style: Өндөр чанартай 3D хүүхэлдэйн кино. Scene: Горхины эрэг, — Навч бүр дээр нэг од тавибал яах бол?, Догдолсон, Ойртоно. Characters present: Мөнхнаран (face=дугуй, hair=хар, eyes=бор, skin=бор, clothing=цамц, color=шар, body=жижиг), Шидэт цагаан туулай (face=урт чихтэй, hair=цагаан үс, eyes=бор, skin=цагаан, clothing=ороолт, color=хөх, body=жижиг). No text, no words, high quality illustration.",
+        "scene": {
+          "action": "— Навч бүр дээр нэг од тавибал яах бол?",
+          "camera": "Ойртоно",
+          "mood": "Догдолсон",
+          "characterIds": [
+            "hero",
+            "rabbit"
+          ],
+          "setting": "Горхины эрэг",
+          "motion": "Чихээ хөдөлгөнө"
+        }
+      },
+      {
+        "number": 7,
+        "text": "Туулай чихээ сэгсэртэл арван хоёр од асгарлаа.",
+        "characterIds": [
+          "hero",
+          "rabbit"
+        ],
+        "setting": "Горхины эрэг",
+        "action": "Туулай чихээ сэгсэртэл арван хоёр од асгарлаа.",
+        "mood": "Догдолсон",
+        "camera": "Ойртоно",
+        "narration": "Туулай чихээ сэгсэртэл арван хоёр од асгарлаа.",
+        "imagePrompt": "Style: Өндөр чанартай 3D хүүхэлдэйн кино. Scene: Горхины эрэг, Туулай чихээ сэгсэртэл арван хоёр од асгарлаа., Догдолсон, Ойртоно. Characters present: Мөнхнаран (face=дугуй, hair=хар, eyes=бор, skin=бор, clothing=цамц, color=шар, body=жижиг), Шидэт цагаан туулай (face=урт чихтэй, hair=цагаан үс, eyes=бор, skin=цагаан, clothing=ороолт, color=хөх, body=жижиг). No text, no words, high quality illustration.",
+        "scene": {
+          "action": "Туулай чихээ сэгсэртэл арван хоёр од асгарлаа.",
+          "camera": "Ойртоно",
+          "mood": "Догдолсон",
+          "characterIds": [
+            "hero",
+            "rabbit"
+          ],
+          "setting": "Горхины эрэг",
+          "motion": "Чихээ хөдөлгөнө"
+        }
+      },
+      {
+        "number": 8,
+        "text": "Хоёр найз оддыг навч бүр дээр тавив.",
+        "characterIds": [
+          "hero",
+          "rabbit"
+        ],
+        "setting": "Горхины эрэг",
+        "action": "Хоёр найз оддыг навч бүр дээр тавив.",
+        "mood": "Догдолсон",
+        "camera": "Ойртоно",
+        "narration": "Хоёр найз оддыг навч бүр дээр тавив.",
+        "imagePrompt": "Style: Өндөр чанартай 3D хүүхэлдэйн кино. Scene: Горхины эрэг, Хоёр найз оддыг навч бүр дээр тавив., Догдолсон, Ойртоно. Characters present: Мөнхнаран (face=дугуй, hair=хар, eyes=бор, skin=бор, clothing=цамц, color=шар, body=жижиг), Шидэт цагаан туулай (face=урт чихтэй, hair=цагаан үс, eyes=бор, skin=цагаан, clothing=ороолт, color=хөх, body=жижиг). No text, no words, high quality illustration.",
+        "scene": {
+          "action": "Хоёр найз оддыг навч бүр дээр тавив.",
+          "camera": "Ойртоно",
+          "mood": "Догдолсон",
+          "characterIds": [
+            "hero",
+            "rabbit"
+          ],
+          "setting": "Горхины эрэг",
+          "motion": "Чихээ хөдөлгөнө"
+        }
+      },
+      {
+        "number": 9,
+        "text": "Гэтэл сүүлчийн навч урсаад явчихлаа!",
+        "characterIds": [
+          "hero",
+          "rabbit"
+        ],
+        "setting": "Горхины эрэг",
+        "action": "Гэтэл сүүлчийн навч урсаад явчихлаа!",
+        "mood": "Догдолсон",
+        "camera": "Ойртоно",
+        "narration": "Гэтэл сүүлчийн навч урсаад явчихлаа!",
+        "imagePrompt": "Style: Өндөр чанартай 3D хүүхэлдэйн кино. Scene: Горхины эрэг, Гэтэл сүүлчийн навч урсаад явчихлаа!, Догдолсон, Ойртоно. Characters present: Мөнхнаран (face=дугуй, hair=хар, eyes=бор, skin=бор, clothing=цамц, color=шар, body=жижиг), Шидэт цагаан туулай (face=урт чихтэй, hair=цагаан үс, eyes=бор, skin=цагаан, clothing=ороолт, color=хөх, body=жижиг). No text, no words, high quality illustration.",
+        "scene": {
+          "action": "Гэтэл сүүлчийн навч урсаад явчихлаа!",
+          "camera": "Ойртоно",
+          "mood": "Догдолсон",
+          "characterIds": [
+            "hero",
+            "rabbit"
+          ],
+          "setting": "Горхины эрэг",
+          "motion": "Чихээ хөдөлгөнө"
+        }
+      },
+      {
+        "number": 10,
+        "text": "Мөнхнаран мөчир сунгаж, туулай навчийг шүүрэв.",
+        "characterIds": [
+          "hero",
+          "rabbit"
+        ],
+        "setting": "Горхины эрэг",
+        "action": "Мөнхнаран мөчир сунгаж, туулай навчийг шүүрэв.",
+        "mood": "Догдолсон",
+        "camera": "Ойртоно",
+        "narration": "Мөнхнаран мөчир сунгаж, туулай навчийг шүүрэв.",
+        "imagePrompt": "Style: Өндөр чанартай 3D хүүхэлдэйн кино. Scene: Горхины эрэг, Мөнхнаран мөчир сунгаж, туулай навчийг шүүрэв., Догдолсон, Ойртоно. Characters present: Мөнхнаран (face=дугуй, hair=хар, eyes=бор, skin=бор, clothing=цамц, color=шар, body=жижиг), Шидэт цагаан туулай (face=урт чихтэй, hair=цагаан үс, eyes=бор, skin=цагаан, clothing=ороолт, color=хөх, body=жижиг). No text, no words, high quality illustration.",
+        "scene": {
+          "action": "Мөнхнаран мөчир сунгаж, туулай навчийг шүүрэв.",
+          "camera": "Ойртоно",
+          "mood": "Догдолсон",
+          "characterIds": [
+            "hero",
+            "rabbit"
+          ],
+          "setting": "Горхины эрэг",
+          "motion": "Чихээ хөдөлгөнө"
+        }
+      },
+      {
+        "number": 11,
+        "text": "Гэрэлт гүүрээр хоёр найз хөтлөлцөн гарлаа.",
+        "characterIds": [
+          "hero",
+          "rabbit"
+        ],
+        "setting": "Горхины эрэг",
+        "action": "Гэрэлт гүүрээр хоёр найз хөтлөлцөн гарлаа.",
+        "mood": "Догдолсон",
+        "camera": "Ойртоно",
+        "narration": "Гэрэлт гүүрээр хоёр найз хөтлөлцөн гарлаа.",
+        "imagePrompt": "Style: Өндөр чанартай 3D хүүхэлдэйн кино. Scene: Горхины эрэг, Гэрэлт гүүрээр хоёр найз хөтлөлцөн гарлаа., Догдолсон, Ойртоно. Characters present: Мөнхнаран (face=дугуй, hair=хар, eyes=бор, skin=бор, clothing=цамц, color=шар, body=жижиг), Шидэт цагаан туулай (face=урт чихтэй, hair=цагаан үс, eyes=бор, skin=цагаан, clothing=ороолт, color=хөх, body=жижиг). No text, no words, high quality illustration.",
+        "scene": {
+          "action": "Гэрэлт гүүрээр хоёр найз хөтлөлцөн гарлаа.",
+          "camera": "Ойртоно",
+          "mood": "Догдолсон",
+          "characterIds": [
+            "hero",
+            "rabbit"
+          ],
+          "setting": "Горхины эрэг",
+          "motion": "Чихээ хөдөлгөнө"
+        }
+      },
+      {
+        "number": 12,
+        "text": "Тэр оройноос тэд орой бүр гүүрэн дээрээ уулздаг болов.",
+        "characterIds": [
+          "hero",
+          "rabbit"
+        ],
+        "setting": "Горхины эрэг",
+        "action": "Тэр оройноос тэд орой бүр гүүрэн дээрээ уулздаг болов.",
+        "mood": "Догдолсон",
+        "camera": "Ойртоно",
+        "narration": "Тэр оройноос тэд орой бүр гүүрэн дээрээ уулздаг болов.",
+        "imagePrompt": "Style: Өндөр чанартай 3D хүүхэлдэйн кино. Scene: Горхины эрэг, Тэр оройноос тэд орой бүр гүүрэн дээрээ уулздаг болов., Догдолсон, Ойртоно. Characters present: Мөнхнаран (face=дугуй, hair=хар, eyes=бор, skin=бор, clothing=цамц, color=шар, body=жижиг), Шидэт цагаан туулай (face=урт чихтэй, hair=цагаан үс, eyes=бор, skin=цагаан, clothing=ороолт, color=хөх, body=жижиг). No text, no words, high quality illustration.",
+        "scene": {
+          "action": "Тэр оройноос тэд орой бүр гүүрэн дээрээ уулздаг болов.",
+          "camera": "Ойртоно",
+          "mood": "Догдолсон",
+          "characterIds": [
+            "hero",
+            "rabbit"
+          ],
+          "setting": "Горхины эрэг",
+          "motion": "Чихээ хөдөлгөнө"
+        }
+      }
+    ],
+    "quality": {
+      "automatic": {
+        "warnings": []
+      },
+      "humanReview": null,
+      "target": 95,
+      "score": null,
+      "status": "HUMAN_REVIEW_REQUIRED",
+      "checks": {
+        "structure": true,
+        "pageCount": 12,
+        "characterReferences": true,
+        "mediaCount": 12
+      },
+      "criteria": [
+        {
+          "criterion": "language",
+          "max": 25,
+          "score": null,
+          "reviewRequired": true
+        },
+        {
+          "criterion": "plot",
+          "max": 20,
+          "score": null,
+          "reviewRequired": true
+        },
+        {
+          "criterion": "age",
+          "max": 15,
+          "score": null,
+          "reviewRequired": true
+        },
+        {
+          "criterion": "consistency",
+          "max": 10,
+          "score": null,
+          "reviewRequired": true
+        },
+        {
+          "criterion": "emotion",
+          "max": 10,
+          "score": null,
+          "reviewRequired": true
+        },
+        {
+          "criterion": "dialogue",
+          "max": 10,
+          "score": null,
+          "reviewRequired": true
+        },
+        {
+          "criterion": "media",
+          "max": 5,
+          "score": null,
+          "reviewRequired": true
+        },
+        {
+          "criterion": "safety",
+          "max": 5,
+          "score": null,
+          "reviewRequired": true
+        }
+      ]
+    },
+    "requests": {
+      "story": 1,
+      "layout": 1,
+      "total": 2
+    }
+  }
+}
