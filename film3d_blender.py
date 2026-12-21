@@ -154,14 +154,24 @@ class Child:
         return V(self.root.location)+rotz(V(p)*self.root.scale.x,self.yaw)
     def local(self,p):
         return rotz(V(p)-V(self.root.location),-self.yaw)/self.root.scale.x
-    def pose(self,x,y,yaw,t,talk=0,walk=0,crouch=0,targets=None,carry_side=None,raise_amt=0,wave=0,joy=0,look=0,expression="happy",breath=0,target_blend=1.):
+    def pose(self,x,y,yaw,t,talk=0,walk=0,crouch=0,targets=None,carry_side=None,raise_amt=0,wave=0,joy=0,look=0,expression="happy",breath=0,target_blend=1.,embrace=None):
         targets=targets or {};self.yaw=yaw
         hop=.10*abs(sin(t*6))*joy;bob=.025*abs(sin(t*9))*walk
         self.root.location=(x,y,hop+bob);self.root.rotation_euler.z=yaw
         drop=.43*crouch
         self.body.location=(0,-.07*crouch,-drop)
         self.body.rotation_euler.x=-.12*crouch;self.body.scale=(1+.025*breath,1+.06*breath,1+.025*breath)
+        lean=V((0,0,0))
+        if embrace:
+            lean=rotz(V(embrace[0]),-yaw)/self.root.scale.x
+            self.body.location+=lean
         self.head.rotation_euler.z=look+(.036*sin(2*t+2*int(self.root.location.x>0)) if draft24 else 0);self.head.rotation_euler.x=-.09*crouch+.05*sin(t*2)+(.15 if expression=="upset" else 0)
+        if embrace:
+            self.head.rotation_euler.x+=embrace[1]
+            self.head.rotation_euler.y=embrace[2]
+        else:
+            self.head.rotation_euler.y=0
+        self.reaches=[]
         phase=sin(t*9)
         blink=((t+(.65 if draft24 and x>0 else 0))%3.5)<.10 and t>.15
         for a,n in self.eyes:a.scale.z=n*(.10 if blink else 1)
@@ -173,6 +183,9 @@ class Child:
             hip=V((side*.135,.025,.67-drop))
             swing=side*phase*walk
             foot=V((side*(.15+.045*crouch),.22*swing-.10*crouch,.11+.13*max(0,-swing)))
+            if embrace:
+                # The supporting feet stay fixed as the torso inclines.
+                foot.z=.118+embrace[3]/self.root.scale.x
             knee=hip.lerp(foot,.52)+V((side*.09*crouch,-.09-.13*crouch,0))
             a,b,shoe=self.legs[side]
             segment(a,hip,knee,.095);segment(b,knee,foot,.086)
@@ -184,8 +197,21 @@ class Child:
                 hand=lerpv(hand,(side*.48,-.22,1.85-drop),raise_amt)
             if wave and side==1:
                 hand=lerpv(hand,(.46+.06*sin(t*10),-.22,1.65+.09*sin(t*10)-drop),wave)
+            shoulder+=lean
+            hand+=lean
             if side in targets:hand=lerpv(hand,self.local(targets[side]),target_blend)
             elbow=shoulder.lerp(hand,.5)+V((side*.075,.025,-.015))
+            if embrace:
+                delta=hand-shoulder
+                distance=delta.length
+                direction=delta.normalized()
+                span=min(distance,.52)
+                hand=shoulder+direction*span
+                # Solve the equal-length upper/lower arm triangle in a stable bend plane.
+                pole=V((side*.72,.42,-.79))
+                bend=(pole-direction*direction.dot(pole)).normalized()
+                elbow=shoulder.lerp(hand,.5)+bend*math.sqrt(max(0,.26**2-(span/2)**2))
+                self.reaches.append(round(span,5))
             a,b,h=self.arms[side];segment(a,shoulder,elbow,.090);segment(b,elbow,hand,.067);h.location=hand
             self.hands[side]=self.world(hand)
         return self.hands
@@ -322,6 +348,10 @@ def face(x,y,otherx,othery):
     return math.atan2(otherx-x,-(othery-y))
 def animate(shot,frame,globalframe,envelope,visemes=None,full_audio=None):
     n=shot['frames'];u=frame/max(n-1,1);t=frame/FPS;a=shot['action']
+    if draft24 and a=='hug_mother' and shot['id']>1:
+        previous=T['shots'][shot['id']-2]
+        if previous['action']=='bedtime':
+            t+=previous['frames']/FPS
     speaker,talk=speech_at(shot,frame)
     shape=visemes[frame] if visemes is not None else None
     if envelope is not None:
@@ -418,10 +448,48 @@ def animate(shot,frame,globalframe,envelope,visemes=None,full_audio=None):
     if envelope is not None:
         g=(-4.0,.1);m=(4.0,.2);r=(0,-.35);ry=.04;rr_hop=0;raise_r=.28
         focus=(0,-.35,.80);scale=1.95
+    gp=mp=None
+    gl=ml=0.
+    if draft24 and a=='hug_rabbit':
+        g=(-.63,-.13);gy=.94;g_c=.61;g_joy=0
+        r=(.0,-.48);ry=-.24
+        gp=((.12*g_reach,-.04*g_reach,0),.24+.06*g_reach,.10*g_reach,.058)
+        mp=((0,0,0),.24,0,.056)
+        gl=.045;ml=-.20
+        targets={-1:V((-.30,-.60,.56)),1:V((-.205,-.275,.50))}
+        focus=(-.06,-.12,1.19);scale=5.12
+    elif draft24 and a in ('bedtime','hug_mother'):
+        # Start and end the two cuts in the same supported stance.
+        g=(-.46,-.22);m=(.36,.13);gy=1.05;my=-1.03
+        g_c=.82;m_c=1.;r=(-1.40,-.4);ry=.32
+        h=contact_blend(u,.22,.49,.82,1.) if a=='hug_mother' else 0.
+        comfort=contact_blend(u,.30,.50,.68,.95) if a=='bedtime' else 0.
+        g_reach=h;m_reach=h or comfort
+        gp=((.135*h,.025*h,0),-.25+.13*h,.115*h,-.010)
+        mp=((- .145*h-.06*comfort,-.05*h,0),.39+.06*h,-.14*h,-.010)
+        gl=-.15+.09*h;ml=.18-.13*h
+        targets={-1:V((-.02,-.27,.79)),1:V((.04,.155,.89))}
+        if a=='bedtime':
+            mtargets={-1:V((-.255,-.11,.90))}
+        else:
+            mtargets={-1:V((-.41,.08,.94)),1:V((-.275,-.515,.88))}
+        focus=(-.07,-.04,1.10);scale=4.72
     gt= talk if speaker=='girl' else 0;mt=talk if speaker=='mother' else 0;rt=talk if speaker=='rabbit' else 0
-    G.pose(*g,gy,t,talk=gt,walk=g_w,crouch=g_c,targets=targets,raise_amt=0 if targets else raise_g,joy=g_joy,expression=g_expr,breath=breath,target_blend=g_reach)
-    M.pose(*m,my,t,talk=mt,crouch=m_c,targets=mtargets,expression=m_expr,target_blend=m_reach)
+    G.pose(*g,gy,t,talk=gt,walk=g_w,crouch=g_c,targets=targets,raise_amt=0 if targets else raise_g,joy=g_joy,expression=g_expr,breath=breath,target_blend=g_reach,look=gl,embrace=gp)
+    M.pose(*m,my,t,talk=mt,crouch=m_c,targets=mtargets,expression=m_expr,target_blend=m_reach,look=ml,embrace=mp)
     R.pose(*r,ry,t,talk=rt,hop=rr_hop,raise_amt=raise_r)
+    if draft24 and a=='hug_mother':
+        # Brief shared blink after the reply.
+        if speaker is None:
+            blink=contact_blend(u,.975,.988,.995,1.)
+            for actor in (G,M):
+                for eye,normal in actor.eyes:
+                    eye.scale.z=min(eye.scale.z,normal*(1-.87*blink))
+    if gp:
+        R.root.location.z=gp[3]
+        R.head.rotation_euler.z=-.18 if a=='hug_rabbit' else .15
+    else:
+        R.head.rotation_euler.z=0
     if shape is not None and speaker is not None:
         actor={'girl':G,'mother':M,'rabbit':R}[speaker]
         _,w,h=VISEME_SHAPES[shape]
@@ -447,7 +515,14 @@ def animate(shot,frame,globalframe,envelope,visemes=None,full_audio=None):
             lower=ease((u-.60)*5)
             focus=(0,-.1,1.33-.19*lower);scale=5.78-.74*lower
     camera(focus,scale,angle=.18*sin(u*pi))
-    return {'frame':globalframe,'shot':shot['id'],'speaker':speaker,'mouth_energy':round(talk,4),'viseme':shape,'girl_position':list(G.root.location),'mother_position':list(M.root.location),'rabbit_position':list(R.root.location),'girl_crouch':g_c,'girl_expression':g_expr,'girl_hands':{str(k):list(v) for k,v in G.hands.items()},'ball_position':list(ballobj.location),'ball_visible':not ballobj.hide_render,'reach':{'girl':round(g_reach,4),'mother':round(m_reach,4)},'mother_hands':{str(k):list(v) for k,v in M.hands.items()}}
+    pose_check={}
+    if gp:
+        for actor,name in [(G,'girl'),(M,'mother')]:
+            pose_check[name]={'feet':[list(actor.world(leg[2].location)) for leg in actor.legs.values()],
+                              'arms':actor.reaches,'head':list(actor.head.rotation_euler),
+                              'target_error':[round((actor.hands[side]-point).length,6)
+                              for side,point in (targets if actor==G else mtargets).items()]}
+    return {'pose_check':pose_check,'frame':globalframe,'shot':shot['id'],'speaker':speaker,'mouth_energy':round(talk,4),'viseme':shape,'girl_position':list(G.root.location),'mother_position':list(M.root.location),'rabbit_position':list(R.root.location),'girl_crouch':g_c,'girl_expression':g_expr,'girl_hands':{str(k):list(v) for k,v in G.hands.items()},'ball_position':list(ballobj.location),'ball_visible':not ballobj.hide_render,'reach':{'girl':round(g_reach,4),'mother':round(m_reach,4)},'mother_hands':{str(k):list(v) for k,v in M.hands.items()}}
 # Optional prevalidated audio audition envelope (never on full film plan).
 envelope=None
 if (P/'envelope.json').exists():
