@@ -1,3 +1,4 @@
+import {ageGuide} from './vendor/storia/guides.mjs';
 import {validateProject} from './project_validation.mjs';
 import {generateWithStoryGen} from './.story-dist/storygen_adapter.js';
 import {createStoryProvider} from './story_provider.mjs';
@@ -14,7 +15,7 @@ export async function generateBook({projectId,storyId=crypto.randomUUID(),profil
  if(!['fast','high'].includes(mode))throw Error('INVALID_MODE');
  const cast=bible.map(({id,name,personality})=>({id,name,personality}));
  const audience=child.age+' настай хүүхэд';
- const inputs={audience,READING_AGE_NOTE:audience+' ойлгох энгийн үг хэрэглэ.',
+ const inputs={audience,READING_AGE_NOTE:audience+' ойлгох энгийн үг хэрэглэ. '+ageGuide(child.age),
   CRAFT_GUIDE_TEXT:'12 хэсэгт хувааж болох адал явдал, тодорхой төгсгөл.',
   FRAMEWORK_SUMMARY_TEXT:genre,USER_SUGGESTIONS_TEXT:JSON.stringify({idea:child.idea,interests:child.interests,
    temperament:child.temperament,genre,lesson,companions:child.characters}),
