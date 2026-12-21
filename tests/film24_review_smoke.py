@@ -75,6 +75,39 @@ def exercise(b, page_path, movie, width, height, counts):
     page.locator('#all').click()
     expect(page.locator('#caption')).to_have_text('')
     assert page.locator('video').evaluate('v=>v.currentTime')<2
+    if page.locator('#scenes').is_visible():
+        scene=page.locator('#jump')
+        scene_count=scene.locator('option').count()
+        for idx in range(scene_count):
+            start=int(scene.locator('option').nth(idx).get_attribute('value'))
+            scene.select_option(index=idx)
+            page.locator('#jumpStart').click()
+            expect(video).to_have_js_property('seeking',False)
+            assert video.evaluate('v=>v.paused && Math.floor(v.currentTime*24)')==start
+        page.locator('#kind').select_option('pose')
+        page.locator('#pin').click()
+        page.locator('#pin').click()
+        tags=page.locator('#pins button')
+        expect(tags).to_have_count(1)
+        with page.expect_download() as export:
+            page.locator('#save').click()
+        notes=json.load(open(export.value.path()))
+        assert notes['issues']==[dict(shot=scene_count,frame_1based=start+1,kind='pose')]
+        page.locator('#unpin').click()
+        expect(tags).to_have_count(0)
+        invalid=json.loads(json.dumps(notes))
+        invalid['issues'].append(dict(shot=1,frame_1based=0,kind='eyes'))
+        restore(invalid)
+        expect(page.locator('#status')).to_contain_text('зөрчилтэй')
+        expect(tags).to_have_count(0)
+        restore(notes)
+        expect(tags).to_have_count(1)
+        scene.select_option(index=0)
+        tags.first.click()
+        expect(video).to_have_js_property('seeking',False)
+        assert video.evaluate('v=>Math.floor(v.currentTime*24)')==start
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+        print(width,height,'checked',scene_count,'scenes and issue round trip')
     assert not errors and not requests,(errors,requests)
     page.close()
     print(width,height,f'passed, {total}/{total} selections, no HTTP requests')
