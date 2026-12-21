@@ -1,3 +1,4 @@
+import {readerScript} from './vendor/storia/reader.mjs';
 import {styles} from './vendor/storia/guides.mjs';
 export function studioPage(){
  return `<!doctype html><html lang="mn"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -10,11 +11,12 @@ input,textarea,button,select,a{font:inherit;padding:10px 14px;border-radius:12px
 input,textarea,select{width:100%;display:block;margin-bottom:12px}input[type=checkbox]{width:auto;display:inline}
 button,a{cursor:pointer;color:white;background:#195b50;text-decoration:none;margin:4px}button:disabled{background:#66746f}
 img{max-width:175px;max-height:175px}#msg{color:#893a14}h1{line-height:1.15}article{white-space:pre-wrap}
-@media print{body{background:white}header,main> :not(section),aside,nav,#msg{display:none}article{break-before:page}}
+@media print{body{background:white}header,main> :not(section),aside,nav,#msg{display:none}article,article[hidden]{display:block!important;break-before:page}}
 </style><header>MY STORY AI<nav></nav></header><aside>Хаалттай туршилт · Зөвхөн зохиомол мэдээлэл, туршилтын зураг ашиглана уу.</aside>
 <div role="status" id="msg"></div><main></main>
 <script>
 const styles=${JSON.stringify(styles)};
+${readerScript}
 `+String.raw`
 const main=document.querySelector('main'),nav=document.querySelector('nav'),msg=document.querySelector('#msg');
 let busy=false,dirty=false,ai=false;
@@ -134,6 +136,7 @@ function editor(p){
 function reader(p){
  const b=p.book,path='projects/'+p.id;
  reset('Номын эх');menu();
+ el(main,'h2','Бичвэр засах');
  const title=field(main,'Гарчиг',b.title);
  const texts=b.pages.map(page=>field(main,'Хуудас '+page.number,page.text,'long'));
  button(main,'Засварыг хадгалах',async()=>{
@@ -142,9 +145,11 @@ function reader(p){
  });
  button(main,'Буцах',()=>{if(leave())editor(p)});
  button(main,'PDF хэвлэх',()=>{if(dirty)throw Error('Эхлээд хадгална уу.');window.print()});
- el(main,'a','EPUB · бичвэр').href='/api/'+path+'/epub';
+ const link=el(main,'a','EPUB · бичвэр');link.href='/api/'+path+'/epub';
+ link.onclick=e=>{if(dirty){e.preventDefault();msg.textContent='Эхлээд хадгална уу.'}};
  const preview=el(main,'section');el(preview,'h2',b.title);
- for(const page of b.pages)el(preview,'article',page.text);
+ mountReader(preview,b.pages);
+ main.querySelector('h1').after(preview);
 }
 act(async()=>{try{await library()}catch{login()}});
 </script></html>`;
