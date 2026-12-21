@@ -1,8 +1,8 @@
 // src/pipeline.ts
 
-import { callAgentAPI } from './api';
-import { constructAgentPrompt, checkNarrativeVoiceConsistency, sanitizeGeneratedTitle } from './utils';
-import type { AgentDefinition, PipelineData, CommonInputs } from './types';
+import type { callAgentAPI } from './api.js';
+import { constructAgentPrompt, checkNarrativeVoiceConsistency, sanitizeGeneratedTitle } from './utils.js';
+import type { AgentDefinition, PipelineData, CommonInputs } from './types.js';
 import {
     PROMPT_AGENT_1_STORY_CRAFTER_TEMPLATE,
     PROMPT_AGENT_2_ELABORATOR_TEMPLATE,
@@ -12,9 +12,9 @@ import {
     PROMPT_AGENT_6_TITLER_TEMPLATE,
     PROMPT_AGENT_X_CONSOLIDATOR_TEMPLATE,
     PROMPT_EXPERIMENTAL_FAST_STORY_TEMPLATE,
-} from './prompts/agent_prompts';
-import { FAST_STORY_SYSTEM_INSTRUCTION, STORY_SYSTEM_INSTRUCTION } from './prompts/system_policy';
-import appState from './appState';
+} from './prompts/agent_prompts.js';
+import { FAST_STORY_SYSTEM_INSTRUCTION, STORY_SYSTEM_INSTRUCTION } from './prompts/system_policy.js';
+import appState from './appState.js';
 
 // --- Agent Definitions ---
 const AGENT_1_CRAFTER_DEF: AgentDefinition = { name: "Agent 1: Story Crafter", promptTemplate: PROMPT_AGENT_1_STORY_CRAFTER_TEMPLATE, dataKeys: ['charactersList', 'audience', 'USER_SUGGESTIONS_TEXT', 'READING_AGE_NOTE', 'CRAFT_GUIDE_TEXT', 'AUTHOR_STYLE_GUIDE', 'ADJUSTMENT_MODULES_TEXT', 'NARRATOR_PERSONA_TEXT', 'SENSITIVITY_GUIDANCE_TEXT'], outputKey: 'storyText' };
@@ -192,8 +192,8 @@ export async function runFastStoryGeneration(
     pipelineData: PipelineData,
     commonInputs: CommonInputs,
     statusCallback: ((msg: string) => void) | null,
-    agentCaller: typeof callAgentAPI = callAgentAPI,
-    privateRun = false,
+    agentCaller: typeof callAgentAPI,
+    privateRun = true,
 ): Promise<PipelineData> {
     if (commonInputs.abortSignal?.aborted) {
         throw new DOMException('Story generation was cancelled.', 'AbortError');
@@ -246,7 +246,7 @@ export async function runFastStoryGeneration(
  * @param statusCallback - Receives progress messages for the UI.
  * @returns The final data object from the pipeline.
  */
-export async function runPipeline(pipelineConfig: AgentDefinition[], pipelineData: PipelineData, commonInputs: CommonInputs, statusCallback: ((msg: string) => void) | null, agentCaller: typeof callAgentAPI = callAgentAPI, privateRun = false): Promise<PipelineData> {
+export async function runPipeline(pipelineConfig: AgentDefinition[], pipelineData: PipelineData, commonInputs: CommonInputs, statusCallback: ((msg: string) => void) | null, agentCaller: typeof callAgentAPI, privateRun = true): Promise<PipelineData> {
     let currentPipelineData: PipelineData = { ...pipelineData };
 
     for (const agentDef of pipelineConfig) {
