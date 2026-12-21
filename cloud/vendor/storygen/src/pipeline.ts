@@ -193,6 +193,7 @@ export async function runFastStoryGeneration(
     commonInputs: CommonInputs,
     statusCallback: ((msg: string) => void) | null,
     agentCaller: typeof callAgentAPI = callAgentAPI,
+    privateRun = false,
 ): Promise<PipelineData> {
     if (commonInputs.abortSignal?.aborted) {
         throw new DOMException('Story generation was cancelled.', 'AbortError');
@@ -210,7 +211,7 @@ export async function runFastStoryGeneration(
         commonInputs.modelId,
         FAST_STORY_AGENT_NAME,
         0,
-        appState.lastRunChatLog,
+        privateRun ? [] : appState.lastRunChatLog,
         statusCallback,
         commonInputs.minApiIntervalMs,
         enableThinking,
@@ -223,11 +224,11 @@ export async function runFastStoryGeneration(
     try {
         const parsed = parseFastStoryResponse(rawOutput);
         const result = { ...pipelineData, ...parsed };
-        logVoiceConsistencyWarnings(result.storyText);
+        if (!privateRun) logVoiceConsistencyWarnings(result.storyText);
         return result;
     } catch (error) {
         const message = error instanceof Error ? error.message : String(error);
-        appState.addLogEntry({
+        if (!privateRun) appState.addLogEntry({
             agentName: FAST_STORY_AGENT_NAME,
             type: 'fast-mode-parse-error',
             content: message,
@@ -245,7 +246,7 @@ export async function runFastStoryGeneration(
  * @param statusCallback - Receives progress messages for the UI.
  * @returns The final data object from the pipeline.
  */
-export async function runPipeline(pipelineConfig: AgentDefinition[], pipelineData: PipelineData, commonInputs: CommonInputs, statusCallback: ((msg: string) => void) | null): Promise<PipelineData> {
+export async function runPipeline(pipelineConfig: AgentDefinition[], pipelineData: PipelineData, commonInputs: CommonInputs, statusCallback: ((msg: string) => void) | null, agentCaller: typeof callAgentAPI = callAgentAPI, privateRun = false): Promise<PipelineData> {
     let currentPipelineData: PipelineData = { ...pipelineData };
 
     for (const agentDef of pipelineConfig) {
@@ -266,13 +267,13 @@ export async function runPipeline(pipelineConfig: AgentDefinition[], pipelineDat
         // Determine if this specific agent should use thinking
         const enableThinking = commonInputs.agentThinkingConfig[agentDef.name] || false;
         
-        const agentOutput = await callAgentAPI(
+        const agentOutput = await agentCaller(
             currentPrompt, 
             commonInputs.apiKey, 
             commonInputs.modelId, 
             agentDef.name, 
             0, 
-            appState.lastRunChatLog, 
+            privateRun ? [] : appState.lastRunChatLog, 
             statusCallback, 
             commonInputs.minApiIntervalMs,
             enableThinking,
@@ -289,7 +290,7 @@ export async function runPipeline(pipelineConfig: AgentDefinition[], pipelineDat
         }
     }
     
-    logVoiceConsistencyWarnings(currentPipelineData.storyText);
+    if (!privateRun) logVoiceConsistencyWarnings(currentPipelineData.storyText);
     
     return currentPipelineData;
 }
