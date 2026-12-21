@@ -26,6 +26,12 @@ aside{display:grid;gap:8px;max-height:72vh;overflow:auto;align-content:start;pad
 #status{min-height:24px;color:#745220}#caption{min-height:64px;font-size:19px;margin:18px 0 8px}
 footer{margin-top:22px;border-top:1px solid #bfc9c4;padding-top:15px}
 @media(max-width:800px){main{display:block}section+section{margin-top:24px}aside{margin-top:16px;max-height:50vh}.bar{justify-content:flex-start}button,select,label.pick{font-size:14px}#caption{font-size:16px}}
+#scenes{padding:12px 0;border-top:1px solid #c5cdc4;margin-top:14px}
+#scenes select{max-width:100%;min-width:0}
+#pins{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;max-height:138px;overflow:auto}
+#pins button{font-size:14px;padding:7px}
+#pinCount{font-weight:600}
+#sceneTitle{display:block;font-weight:600;margin-bottom:8px}
 </style>
 <header><strong>My Story</strong><small>Хувийн ноорог · 24 кадр/с</small><label class="pick">Кино сонгох<input id="open" type="file" accept="video/mp4"></label></header>
 <h1>Яриа ба амны хөдөлгөөн</h1>
@@ -34,6 +40,14 @@ footer{margin-top:22px;border-top:1px solid #bfc9c4;padding-top:15px}
 <video id="film" controls playsinline preload="metadata"></video>
 <div class="bar"><button id="all">Эхнээс үзэх</button><button id="again">Мөр давтах</button><select id="speed" aria-label="Хурд"><option value="1">1× хурд</option><option value=".75">0.75× хурд</option><option value=".5">0.5× хурд</option></select></div>
 <div class="bar" style="margin-top:12px"><button id="prevFrame" aria-label="Өмнөх кадр">−1 кадр</button><small id="frameNo" style="font-variant-numeric:tabular-nums">Кадр сонгох</small><button id="nextFrame" aria-label="Дараагийн кадр">+1 кадр</button></div>
+<div id="scenes" hidden>
+<label id="sceneTitle" for="jump">Үзэгдэл сонгох</label>
+<div class="bar"><select id="jump"></select><button id="jumpStart">Эхэнд очих</button></div>
+<div class="bar" style="margin-top:10px">
+<select id="kind" aria-label="Засах зүйл"><option value="pose">Гар, тэврэлт</option><option value="step">Хөлийн тулалт</option><option value="eyes">Харц, нүүр</option><option value="camera">Камер</option><option value="speech">Дуу, дуудлага</option><option value="sync">Амны хөдөлгөөн</option></select>
+<button id="pin">Кадр тэмдэглэх</button></div>
+<div class="bar" style="margin-top:10px"><small id="pinCount"></small><button id="unpin">Энэ тэмдэглэгээг арилгах</button></div>
+<div id="pins"></div></div>
 <div id="caption" aria-live="polite"></div>
 <div class="bar"><button id="ok">Таарсан</button><button id="bad">Засах</button><button id="clear">Тэмдэглэгээ арилгах</button></div>
 </section>
@@ -73,8 +87,44 @@ data.lines.forEach((l,i)=>{
  el.append(t,b,span);el.onclick=()=>play(i);nodes.push(el);$('rows').append(el)
 })
 const frame=()=>Math.min(data.frames-1,Math.max(0,Math.floor(v.currentTime*24+.00001)))
+const pins=new Map(),kinds=new Map(Array.from($('kind').options,o=>[o.value,o.text]))
+const sceneAt=n=>data.scenes.find(s=>s.start<=n && n<s.end)
+const keyFor=p=>p.frame_1based+'-'+p.kind
+function seekTo(n){
+ if(!ready)return
+ v.pause();stop=null;v.currentTime=(n+.5)/24;updateFrame()
+}
+function showPins(){
+ $('pinCount').textContent='Засахаар тэмдэглэсэн · '+pins.size
+ $('pins').replaceChildren()
+ for(const p of Array.from(pins.values()).sort((a,b)=>a.frame_1based-b.frame_1based)){
+  const b=document.createElement('button')
+  b.textContent='#'+p.frame_1based+' · '+kinds.get(p.kind)
+  b.onclick=()=>{$('kind').value=p.kind;seekTo(p.frame_1based-1)}
+  $('pins').append(b)
+ }
+}
+if(data.scenes.length){
+ $('scenes').hidden=false
+ for(const s of data.scenes)$('jump').add(new Option(s.id+' · '+s.title,s.start))
+ $('jumpStart').onclick=()=>seekTo(Number($('jump').value))
+ $('jump').onchange=$('jumpStart').onclick
+ $('pin').onclick=()=>{
+  if(!ready)return
+  v.pause()
+  const n=frame(),p={shot:sceneAt(n).id,frame_1based:n+1,kind:$('kind').value}
+  if(pins.size>=250){$('status').textContent='250 тэмдэглэгээгээ татаж хадгална уу.';return}
+  pins.set(keyFor(p),p);showPins()
+ }
+ $('unpin').onclick=()=>{
+  if(!ready)return
+  pins.delete((frame()+1)+'-'+$('kind').value);showPins()
+ }
+ showPins()
+}
 function updateFrame(){
  const n=frame()
+ if(data.scenes.length && document.activeElement!==$('jump'))$('jump').value=sceneAt(n).start
  $('frameNo').textContent='Кадр '+(n+1)+' / '+data.frames
  if(v.paused && stop===null){
   const i=data.lines.findIndex(l=>l.start<=n&&n<l.start+l.frames)
@@ -167,6 +217,17 @@ $('restore').onchange=async e=>{
    if(marks[i] && marks[i]!==r.review)throw Error()
    updated[i]=r.review
   })
+  const combined=new Map(pins)
+  const issues=report.issues===undefined?[]:report.issues
+  if(!Array.isArray(issues)||issues.length>250)throw Error()
+  for(const p of issues){
+   const n=p.frame_1based
+   if(!Number.isInteger(n)||!kinds.has(p.kind)||!Number.isInteger(p.shot)||sceneAt(n-1)?.id!==p.shot)throw Error()
+   combined.set(keyFor(p),{frame_1based:n,shot:p.shot,kind:p.kind})
+  }
+  if(combined.size>250)throw Error()
+  for(const [k,p] of combined)pins.set(k,p)
+  showPins()
   Object.assign(marks,updated);Object.assign(flagged,frames);show()
   $('status').textContent='Тэмдэглэгээг сэргээсэн. Үргэлжлүүлж болно.'
  }catch{
@@ -174,14 +235,36 @@ $('restore').onchange=async e=>{
  }
 }
 $('save').onclick=()=>{
- const report={schema:1,release_allowed:false,movie_sha256:data.sha,results:data.lines.map((l,i)=>({line:l.line,role:l.role,review:marks[i]||'unchecked',frame_1based:flagged[i]}))}
+ const report={schema:1,release_allowed:false,movie_sha256:data.sha,issues:Array.from(pins.values()),results:data.lines.map((l,i)=>({line:l.line,role:l.role,review:marks[i]||'unchecked',frame_1based:flagged[i]}))}
  const a=document.createElement('a');a.download='MyStory-review.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
 }
 show();tick()
 </script></html>"""
 
 
-def render(movie, receipt, lines):
+SCENES=dict(intro='Эхлэл',want='Хүсэл',wrong='Андуурал',confused='Ээжийн асуулт',
+    rabbit_arrives='Туулай ирлээ',guess='Таавар',hug_rabbit='Туулайг тэврэх',
+    breathe_ask='Хүслээ хэлэх',handoff='Бөмбөг өгөх',walk='Гал тогоонд',
+    wait_play='Хүлээж тоглох',bedtime='Унтахын өмнө',hug_mother='Ээжийг тэврэх',ending='Төгсгөл')
+
+
+def scene_index(source,receipt,lines):
+    if source is None:
+        return []
+    from film24_dialogue import assemble
+    plan=json.loads((source/'plan.json').read_bytes())
+    if assemble(plan,lines,source/'voices')[2]!=receipt:
+        raise ValueError('scene timing does not match audio receipt')
+    offset=0
+    result=[]
+    for scene in plan['shots']:
+        end=offset+scene['frames']
+        result.append(dict(id=scene['id'],title=SCENES[scene['action']],start=offset,end=end))
+        offset=end
+    return result
+
+
+def render(movie, receipt, lines,source=None):
     if receipt['fps'] != 24 or receipt['release_allowed'] is not False or len(lines) != len(receipt['lines']):
         raise ValueError('not a 24 fps review draft')
     entries = []
@@ -191,7 +274,7 @@ def render(movie, receipt, lines):
         entries.append(dict(line=line['id'], role=line['role'], text=line['text'],
                             start=slot['start'], frames=slot['frames']))
     data = dict(sha=hashlib.sha256(movie.read_bytes()).hexdigest(),
-                size=movie.stat().st_size,frames=receipt['frames'],lines=entries)
+                size=movie.stat().st_size,frames=receipt['frames'],lines=entries,scenes=scene_index(source,receipt,lines))
     return TEMPLATE.replace('__FILE__', html.escape(movie.name)).replace('__DATA__',
         json.dumps(data,ensure_ascii=False).replace('<', r'\u003c'))
 
@@ -200,8 +283,9 @@ if __name__ == '__main__':
     ap = argparse.ArgumentParser()
     for arg in ('movie','receipt','lines','output'):
         ap.add_argument(arg,type=Path)
+    ap.add_argument('--source',type=Path)
     a=ap.parse_args()
-    page=render(a.movie,json.loads(a.receipt.read_bytes()),json.loads(a.lines.read_bytes()))
+    page=render(a.movie,json.loads(a.receipt.read_bytes()),json.loads(a.lines.read_bytes()),a.source)
     with a.output.open('x',encoding='utf8') as f:
         f.write(page)
 
