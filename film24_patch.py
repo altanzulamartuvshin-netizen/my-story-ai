@@ -13,6 +13,7 @@ from tempfile import TemporaryDirectory
 
 from film24_dialogue import assemble
 from film24_qa import delivery
+from film24_timing import check_pair
 from film24_export import sha
 
 
@@ -102,6 +103,7 @@ def render(root,base,trusted,script,output):
             '-pix_fmt','yuv420p','-color_primaries','bt709','-color_trc','bt709',
             '-colorspace','bt709','-c:a','copy','-c:s','copy','-movflags','+faststart',str(dest)],check=True)
         delivery(dest,total)
+        check_pair(base,dest,total)
         for stream in ('a','s'):
             if stream_hash(base,stream)!=stream_hash(dest,stream):
                 raise ValueError('audio or subtitle changed')
