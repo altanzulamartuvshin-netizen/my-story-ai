@@ -1,0 +1,7 @@
+# Next work
+
+1. Verify the existing private preview build with studio_entry.mjs in an isolated Worker. Check D1 capacity, R2 privacy, quotas, CPU and secret configuration before any deployment. Apply 0001_projects.sql then 0002_story_studio.sql once on an isolated test database. No migration has run online.
+2. Keep synthetic-only access until security review. Verify session and rate limits across isolates, add account deletion and object retention, validate image decoding beyond PNG header, chunk and CRC checks. Review password hashing limits and registration abuse. Add historical revision selection. Editing a profile currently starts a new book revision.
+3. Implement a private cast approval store and image generation service. Bind each asset to the authenticated project and character. Never accept approved cast records from client JSON. Wire studioRouter(legacy, services) only after verifying costs, opt-in and atomic quota reservation. The default entry supplies no provider. Validate Mongolian output with human reviewers.
+4. Add approved illustrations to both exports, validate EPUB using EPUBCheck, test print pagination on mobile, and verify typography. Check scene consistency again after text edits. No direct PDF binary endpoint yet.
+5. After approval, connect ElevenLabs and LTX 2.5 only with verified free quotas. Test real tracks and timing before enabling any delivery. Do not use mock fixtures outside tests.

@@ -1,0 +1,8 @@
+# Third-party notices
+
+Keep the full MIT license texts with redistributions.
+
+- [StoryGen](https://github.com/LightningPhil/StoryGen/tree/168862589c6ca00f4b985c3d72451351f8478aec), copyright 2026 Phil Leichauer. MIT in cloud/vendor/storygen/LICENSE. The existing src/pipeline.ts now uses ESM paths and requires injected calls. The server uses upstream prompts, types, helpers and configurations. The browser API is excluded from the runtime dependency graph. Server calls request Mongolian output and use private logs.
+- [Storybook Creator](https://github.com/buildfastwithai/storybook/tree/630a90e00fd3dae5769436b24538c5ea4b185c77), copyright 2025 Build Fast with AI. MIT in cloud/vendor/storybook/NOTICE.txt. src/app/api/generate-story/route.ts, reference blob 66352285e3785a96a7a73b6d9d529b4cd58ad1bb. cloud/storybook_adapter.mjs adapts the prompt construction. Native validation and a provider schema replace Zod, Next and the paid SDK. IDs replace name matching.
+- [Storia](https://github.com/ShevonRuzen/Storia/tree/d228c81afa189444f0f25385fb441143ef17177b), copyright 2025 ShevonRuzen. MIT in cloud/vendor/storia/LICENSE. pages/1_generate.py style and age descriptions converted to guides.mjs. storia/ui/components/flipbook_reader.py navigation adapted to reader.mjs with scoped keyboard and text-only DOM. storia/core/subtitle_builder.py SRT/VTT methods adapted to subtitles.py with standard library cues, no logs and corrected millisecond carry. No Streamlit, local model, voice, database, MoviePy or placeholder fallback shipped. Library, editor and local FFmpeg invocation use project code.
+- TypeScript 5.8.3 is build-only. Python Playwright, Chromium, FFmpeg and ffprobe are external local test tools. No binaries or runtime package installs are bundled.
